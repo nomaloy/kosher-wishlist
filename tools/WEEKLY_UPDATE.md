@@ -21,6 +21,8 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 `{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s","g"}`
 - `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
 - `os`: 1 = certified kosher but OPEN ON SHABBAT. Keep these on the list (Noam's rule, Dec 7): they show an "Open on Shabbat" badge. When checking hours, set `os` for any place whose Google hours show it open on Saturday before nightfall; remove `os` if that changes.
+- `pp`: price per person exactly as Google Maps shows it under the name ("$10–20", "$20–30", "$100+"). Update it when you check a place; leave it out if Google shows none.
+- "Last checked" is not stored here: build.py takes it from `tools/checks.json`, which `queue.py --mark` updates. So always mark every place you checked (step 6), or its date goes stale on the site.
 - `r`: `nyc` | `bergen` | `monsey` | `five` | `passaic` | `lakewood` (incl. Toms River, Jackson, Howell) | `li` (Great Neck, West Hempstead, Roslyn, Plainview) | `westchester` | `hp` (Highland Park, New Brunswick) | `essex` (West Orange, Livingston, Roseland) | `shore` (Deal, Oakhurst, Allenhurst, Long Branch)
 - `n` name, `a` borough (NYC) or town, `h` NYC neighborhood (NYC only)
 - `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.
@@ -32,7 +34,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 
 ## Steps
 1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~170 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
-2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
+2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Note its price per person for `pp`. Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
 3. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, the Five Towns, Passaic, Lakewood, Great Neck/West Hempstead, Westchester, Highland Park, West Orange and Deal/Long Branch. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the Vaads' own lists (rcbc.org for Bergen; directory.yeahthatskosher.com searched by town lists each place's certifier). Check each lead on Google Maps before adding.
 4. If `noshscore/config.js` has a Supabase URL and key, read visitor reports:
    `<supabaseUrl>/rest/v1/listing_reports?select=*&order=created_at.desc&apikey=<anonKey>`
@@ -43,7 +45,8 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 8. Claude app: get the artifact's live version, then publish `tools/dist/kosher_app.html` as `index.html` to slug `af35f14d-7dfe-4db2-979a-ece535388e15`.
 9. Sheet (node `6bf6bb84-e3f7`, engine `workbook`, tabs "NYC Kosher", "Bergen County", "Monsey & Area", "Five Towns", "Passaic & Clifton", "Lakewood", "Long Island", "Westchester", "Highland Park", "West Orange & Livingston", "Jersey Shore"). `tools/dist/sheet_rows.json` has the exact row for every place, keyed by tab and name.
    - Removed place: find its row by name (column B) and delete that row.
-   - Added place: write its row after the last filled row (NYC from column B to K, other tabs B to J), and give column A the tab's existing dropdown (read it from `readCells` on column A).
+   - Added place: write its row after the last filled row (NYC from column B to M, other tabs B to L; the last two are price per person and last checked), and give column A the tab's existing dropdown (read it from `readCells` on column A).
    - Changed place: rewrite columns B onward of its row.
+   - Every place you checked: update its "Last checked" cell (NYC column M, other tabs L) and price (NYC L, others K).
    - Never change column A: those are Noam's picks.
 10. Report to Noam: what was removed, added and changed (one line each, with the reason), and anything you weren't sure enough to change. If nothing changed, say so in one line.

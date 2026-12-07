@@ -117,6 +117,7 @@ function filtered(){
   return L.sort(by);
 }
 function pts(n){ return n == null ? `<span class="pts none">not yet scored</span>` : `<span class="pts ${band(n)}" aria-label="Score ${fmt(n)} out of 10">${fmt(n)}</span>`; }
+function checkedTxt(d){ const [y,m,dd]=d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}); }
 function kind(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="kind ${c}">${esc(t)}</span>`; }
 function card(r){
   const s = SCORES[r.id] || {};
@@ -125,7 +126,7 @@ function card(r){
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   return `<a class="card" href="#/r/${encodeURIComponent(r.id)}">
     <div class="line"><h3>${esc(r.n)}</h3><span class="lead" aria-hidden="true"></span>${pts(v)}</div>
-    <div class="sub">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span></div>
+    <div class="sub">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span>${r.price?`<span>${esc(r.price)} pp</span>`:""}</div>
     ${!r.cert || n ? `<div class="sub2">${!r.cert?`<span class="warn">Hechsher unconfirmed</span>`:""}${n?`<span>${n} community review${n>1?"s":""}${off!=null?`, averaging ${fmt(com)}`:""}</span>`:""}</div>` : ""}
   </a>`;
 }
@@ -256,6 +257,8 @@ async function viewRestaurant(id){
         <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)}</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
+        ${r.price ? `<dt>Price</dt><dd>${esc(r.price)} per person</dd>` : ""}
+        ${r.checked ? `<dt>Last checked</dt><dd>${checkedTxt(r.checked)}</dd>` : ""}
       </dl>
       ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
       ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button></p>` : ""}

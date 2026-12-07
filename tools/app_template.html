@@ -98,6 +98,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
 .bk a.go{background:var(--band);color:var(--bandink);border-color:transparent}
 .bk a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .bk .wi{font-size:13px;color:var(--mute)}
+.pl{font-size:13px;color:var(--mute);margin:0 0 4px}.pl b{color:inherit;font-weight:700}
 .osb{display:inline-block;margin:2px 0 4px;padding:2px 8px;border-radius:6px;background:#fde8e4;color:#9b2c1a;font-size:12px;font-weight:700}
 </style>
 </head>
@@ -246,6 +247,7 @@ function initBook(){
   $("bt").addEventListener("change", e => { bk.t = e.target.value; save(); });
   $("bp").addEventListener("change", e => { bk.p = +e.target.value; save(); });
 }
+function lcTxt(d){ if(!d) return ""; const [y,m,dd]=d.split("-").map(Number); return "Checked "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]+" "+dd+(y!==new Date().getFullYear()?", "+y:""); }
 function card(r){
   const p = picks[r.id] || "";
   const where = [r.a, r.h].filter(Boolean).join(" · ");
@@ -254,6 +256,7 @@ function card(r){
     ${r.os?'<div class="osb">Open on Shabbat</div>':""}
     <div class="meta">${st.tab==="near"?`<b class="mi">~${DIST[r.id]<1?"&lt;1":DIST[r.id].toFixed(1)} mi</b> · `:""}${esc(where)}${st.tab==="mine"||st.tab==="near"||ALL?` · ${REG[r.r]}`:""}</div>
     <div class="tags">${r.m?`<span class="k ${esc(r.m)}">${esc(r.m)}</span>`:""}${r.q?`<span>${esc(r.q)}</span>`:""}${r.c?`<span>${esc(r.c)}</span>`:""}${r.k?`<span>${esc(r.k)}</span>`:""}</div>
+    ${r.pp||r.lc?`<div class="pl">${r.pp?`<b>${esc(r.pp)}</b> per person`:""}${r.pp&&r.lc?" · ":""}${r.lc?`<span>${lcTxt(r.lc)}</span>`:""}</div>`:""}
     ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
     <a class="maps" href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || "Find on Google Maps")} ↗</a>
     ${bookHtml(r)}
@@ -312,7 +315,7 @@ function loadLeaflet(){
 function popupHtml(r){
   const p = picks[r.id] || "";
   return `<div class="pp"><h3>${esc(r.n)}${r.s?' <span class="star">★</span>':""}</h3>
-    <div class="meta">${esc([r.h, r.a].filter(Boolean).join(", "))}${r.m?` · ${esc(r.m)}`:""}${r.q?` · ${esc(r.q)}`:""}${r.k?` · ${esc(r.k)}`:""}</div>
+    <div class="meta">${esc([r.h, r.a].filter(Boolean).join(", "))}${r.m?` · ${esc(r.m)}`:""}${r.q?` · ${esc(r.q)}`:""}${r.k?` · ${esc(r.k)}`:""}${r.pp?` · ${esc(r.pp)} pp`:""}</div>
     ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
     <a class="maps" href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || "Google Maps")} ↗</a>
     ${bookHtml(r)}
@@ -374,9 +377,9 @@ async function downloadPicks(){
   const RN = {nyc:"NYC", bergen:"Bergen County", monsey:"Monsey & area", five:"Five Towns", passaic:"Passaic & Clifton", lakewood:"Lakewood", li:"Long Island", westchester:"Westchester", hp:"Highland Park", essex:"West Orange & Livingston", shore:"Jersey Shore"};
   const rows = DATA.filter(r => picks[r.id]).sort((a,b) =>
     (ord[picks[a.id]]-ord[picks[b.id]]) || RN[a.r].localeCompare(RN[b.r]) || (a.a||"").localeCompare(b.a||"") || a.n.localeCompare(b.n));
-  const H = ["Pick","Region","Name","Borough / Town","Neighborhood","Address","Category","M/D/P","Cuisine","Certification","Notes"];
+  const H = ["Pick","Region","Name","Borough / Town","Neighborhood","Address","Category","M/D/P","Cuisine","Certification","Price per person","Last checked","Notes"];
   const esc = v => { v = v==null ? "" : String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
-  const lines = [H.join(",")].concat(rows.map(r => [picks[r.id],RN[r.r],r.n,r.a,r.h,r.ad,r.c,r.m,r.q,r.k,r.no].map(esc).join(",")));
+  const lines = [H.join(",")].concat(rows.map(r => [picks[r.id],RN[r.r],r.n,r.a,r.h,r.ad,r.c,r.m,r.q,r.k,r.pp,r.lc,r.no].map(esc).join(",")));
   const text = "\ufeff"+lines.join("\r\n");
   const fname = "Kosher Wishlist Picks " + new Date().toLocaleDateString("en-CA") + ".csv";
   if(window.claude && window.claude.use){

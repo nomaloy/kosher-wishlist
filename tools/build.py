@@ -17,6 +17,11 @@ os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
 P = lambda *a: os.path.join(HERE, *a)
 
 data = json.load(open(P("restaurants.json")))
+# "last checked" comes from checks.json (queue.py --mark keeps it current)
+CHECKS = json.load(open(P("checks.json")))
+for r in data:
+    r.pop("lc", None)
+    if CHECKS.get(r["id"]): r["lc"] = CHECKS[r["id"]]
 tpl = open(P("app_template.html")).read()
 
 # ---- sanity checks: catch broken edits before anything is published
@@ -100,7 +105,7 @@ for r in data:
     ad = r.get("ad") or ""
     if r["r"] == "nyc" and ad and not re.search(r"\bNY\b", ad): ad = f"{ad}, {r['a']}, NY"
     rec = {"id": r["id"], "reg": r["r"], "n": r["n"], "area": r["a"], "hood": r.get("h"), "ad": ad,
-           "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None, "open_shabbat": bool(r.get("os")),
+           "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None, "open_shabbat": bool(r.get("os")), "price": r.get("pp"), "checked": r.get("lc"),
            "g": [round(g[0], 4), round(g[1], 4)]}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})
 os.makedirs(os.path.join(ROOT, "noshscore", "data"), exist_ok=True)
@@ -112,9 +117,9 @@ rows = {v: {} for v in TAB.values()}
 for r in data:
     star = "★" if r.get("s") else None
     if r["r"] == "nyc":   # columns B:K
-        row = [r["n"], star, r["a"], r.get("h"), r.get("ad"), r.get("c"), r.get("m"), r.get("q"), r.get("k"), r.get("no")]
-    else:                 # columns B:J
-        row = [r["n"], star, r["a"], r.get("ad"), r.get("c"), r.get("m"), r.get("q"), r.get("k"), r.get("no")]
+        row = [r["n"], star, r["a"], r.get("h"), r.get("ad"), r.get("c"), r.get("m"), r.get("q"), r.get("k"), r.get("no"), r.get("pp"), r.get("lc")]
+    else:                 # columns B:J, then K price per person, L last checked
+        row = [r["n"], star, r["a"], r.get("ad"), r.get("c"), r.get("m"), r.get("q"), r.get("k"), r.get("no"), r.get("pp"), r.get("lc")]
     rows[TAB[r["r"]]][r["n"]] = row
 json.dump(rows, open(P("dist", "sheet_rows.json"), "w"), ensure_ascii=False, indent=1)
 
