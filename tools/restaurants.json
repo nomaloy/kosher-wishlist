@@ -658,12 +658,12 @@
   "m": "Meat",
   "q": "Classic Jewish deli",
   "k": "IKC",
-  "no": "Open on Shabbat",
   "s": 0,
   "g": [
    40.7454,
    -73.9795
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-bagel-boss-murray-hill",
@@ -812,12 +812,12 @@
   "m": "Meat",
   "q": "Classic Jewish deli",
   "k": "IKC",
-  "no": "Open on Shabbat",
   "s": 0,
   "g": [
    40.7697,
    -73.9545
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-akimori",
@@ -6806,13 +6806,14 @@
   "m": "Dairy",
   "q": "Açaí & smoothie bowls",
   "k": "NKS (R. Mehlman)",
-  "no": "Added Nov 19; this location only; open Saturdays",
+  "no": "Added Nov 19; this location only",
   "s": 0,
   "h": "FiDi",
   "g": [
    40.7082,
    -74.0048
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-liba",
@@ -6965,12 +6966,13 @@
   "m": "Dairy",
   "q": "Israeli / American dairy",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7929,
    -73.9677
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-effy-s-cafe-patisserie-columbus",
@@ -6983,12 +6985,13 @@
   "m": "Dairy",
   "q": "Cafe & patisserie",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.787,
    -73.9719
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-effy-s-cafe-on-york",
@@ -7001,12 +7004,13 @@
   "m": "Dairy",
   "q": "Israeli / American dairy",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7776,
    -73.9458
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-hummus-place",
@@ -7072,12 +7076,13 @@
   "c": "Restaurant",
   "q": "Mediterranean",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7764,
    -73.9529
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-vegan-grill",
@@ -7090,12 +7095,13 @@
   "m": "Pareve",
   "q": "Vegan",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7802,
    -73.95
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-un-plaza-grill",
@@ -7126,12 +7132,13 @@
   "m": "Dairy",
   "q": "Classic dairy luncheonette (since 1940s)",
   "k": "Rabbi Andre Malek (RAM K-V)",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7284,
    -73.9879
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-fortuna-nyc",
@@ -7143,12 +7150,13 @@
   "c": "Restaurant",
   "q": "Mediterranean",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7325,
    -73.9817
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-anixi",
@@ -7161,12 +7169,13 @@
   "m": "Pareve",
   "q": "Mediterranean vegan",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7463,
    -73.9976
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-le-basque",
@@ -7179,12 +7188,13 @@
   "m": "Pareve",
   "q": "French vegan",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7359,
    -73.9913
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-willow-vegan-bistro",
@@ -7197,12 +7207,13 @@
   "m": "Pareve",
   "q": "Vegan bistro",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7436,
    -73.9998
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-coletta",
@@ -7215,12 +7226,13 @@
   "m": "Pareve",
   "q": "Italian vegan",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.741,
    -73.9815
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-beyond-sushi",
@@ -7233,12 +7245,13 @@
   "m": "Pareve",
   "q": "Vegan sushi",
   "k": "IKC",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7523,
    -73.9881
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-bodhi-kosher-vegetarian",
@@ -7251,12 +7264,13 @@
   "m": "Pareve",
   "q": "Chinese vegetarian / dim sum",
   "k": "Rabbi Israel M. Steinberg",
-  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.7162,
    -73.9992
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "nyc-falafel-crunch",

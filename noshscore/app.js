@@ -125,7 +125,7 @@ function card(r){
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   return `<a class="card" href="#/r/${encodeURIComponent(r.id)}">
     <div class="line"><h3>${esc(r.n)}</h3><span class="lead" aria-hidden="true"></span>${pts(v)}</div>
-    <div class="sub">${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span></div>
+    <div class="sub">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span></div>
     ${!r.cert || n ? `<div class="sub2">${!r.cert?`<span class="warn">Hechsher unconfirmed</span>`:""}${n?`<span>${n} community review${n>1?"s":""}${off!=null?`, averaging ${fmt(com)}`:""}</span>`:""}</div>` : ""}
   </a>`;
 }
@@ -251,7 +251,7 @@ async function viewRestaurant(id){
   <a class="back" href="#/">← All restaurants</a>
   <section class="rhead">
     <div class="info"><h1>${esc(r.n)}</h1>
-      <p class="dek">${kind(r.type)}${esc([r.cuisine, r.cat].filter(Boolean).join(", "))}</p>
+      <p class="dek">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${esc([r.cuisine, r.cat].filter(Boolean).join(", "))}</p>
       <dl class="facts">
         <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)}</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>

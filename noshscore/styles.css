@@ -185,3 +185,5 @@ label.lbl{font-weight:600;font-size:14px;display:block}
 .mainnav a,.authbox .btn{white-space:nowrap}
 .authbox .btn{max-width:140px;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.osb{font:normal 700 12px/1.4 var(--sans);padding:2px 9px;border-radius:999px;background:var(--s-low);color:#fff}

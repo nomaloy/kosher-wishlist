@@ -98,6 +98,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
 .bk a.go{background:var(--band);color:var(--bandink);border-color:transparent}
 .bk a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .bk .wi{font-size:13px;color:var(--mute)}
+.osb{display:inline-block;margin:2px 0 4px;padding:2px 8px;border-radius:6px;background:#fde8e4;color:#9b2c1a;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -250,6 +251,7 @@ function card(r){
   const where = [r.a, r.h].filter(Boolean).join(" · ");
   return `<article class="card" data-s="${p}">
     <div class="nm"><h3>${esc(r.n)}</h3>${r.s?'<span class="star" title="Top buzz">★</span>':""}</div>
+    ${r.os?'<div class="osb">Open on Shabbat</div>':""}
     <div class="meta">${st.tab==="near"?`<b class="mi">~${DIST[r.id]<1?"&lt;1":DIST[r.id].toFixed(1)} mi</b> · `:""}${esc(where)}${st.tab==="mine"||st.tab==="near"||ALL?` · ${REG[r.r]}`:""}</div>
     <div class="tags">${r.m?`<span class="k ${esc(r.m)}">${esc(r.m)}</span>`:""}${r.q?`<span>${esc(r.q)}</span>`:""}${r.c?`<span>${esc(r.c)}</span>`:""}${r.k?`<span>${esc(r.k)}</span>`:""}</div>
     ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
@@ -268,7 +270,7 @@ function renderList(){
     if(st.star && !r.s) return false;
     if(st.area && !ALL && r.a!==st.area) return false;
     if(st.hood && !ALL && st.tab==="nyc" && r.h!==st.hood) return false;
-    if(q && ![r.n,r.a,r.h,r.q,r.c,r.k,r.ad,r.m,r.no,REG[r.r]].join(" ").toLowerCase().includes(q)) return false;
+    if(q && ![r.n,r.a,r.h,r.q,r.c,r.k,r.ad,r.m,r.no,r.os?"open on shabbat":"",REG[r.r]].join(" ").toLowerCase().includes(q)) return false;
     return true;
   });
   if(st.tab!=="near" && st.sort==="name") list = [...list].sort((a,b) => a.n.localeCompare(b.n));

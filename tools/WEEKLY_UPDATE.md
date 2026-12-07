@@ -20,6 +20,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 ## Record format (`restaurants.json`)
 `{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s","g"}`
 - `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
+- `os`: 1 = certified kosher but OPEN ON SHABBAT. Keep these on the list (Noam's rule, Dec 7): they show an "Open on Shabbat" badge. When checking hours, set `os` for any place whose Google hours show it open on Saturday before nightfall; remove `os` if that changes.
 - `r`: `nyc` | `bergen` | `monsey` | `five` | `passaic` | `lakewood` (incl. Toms River, Jackson, Howell) | `li` (Great Neck, West Hempstead, Roslyn, Plainview) | `westchester` | `hp` (Highland Park, New Brunswick) | `essex` (West Orange, Livingston, Roseland) | `shore` (Deal, Oakhurst, Allenhurst, Long Branch)
 - `n` name, `a` borough (NYC) or town, `h` NYC neighborhood (NYC only)
 - `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.

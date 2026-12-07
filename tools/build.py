@@ -100,7 +100,7 @@ for r in data:
     ad = r.get("ad") or ""
     if r["r"] == "nyc" and ad and not re.search(r"\bNY\b", ad): ad = f"{ad}, {r['a']}, NY"
     rec = {"id": r["id"], "reg": r["r"], "n": r["n"], "area": r["a"], "hood": r.get("h"), "ad": ad,
-           "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None,
+           "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None, "open_shabbat": bool(r.get("os")),
            "g": [round(g[0], 4), round(g[1], 4)]}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})
 os.makedirs(os.path.join(ROOT, "noshscore", "data"), exist_ok=True)
