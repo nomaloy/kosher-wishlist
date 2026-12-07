@@ -100,7 +100,11 @@ h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
 .card:focus-within{box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-h)}
 .cover{aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
-.cover .initial,.dcover .initial{font:800 clamp(52px,7vw,72px)/1 var(--head);letter-spacing:-.04em;opacity:.9}
+.cname{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-align:center;font-family:var(--head);font-weight:800;letter-spacing:-.03em;line-height:1.02;padding:0 18px;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.cover .cname{margin-bottom:14px}
+.cname.l1{font-size:34px}.cname.l2{font-size:27px}.cname.l3{font-size:22px}.cname.l4{font-size:18px;-webkit-line-clamp:4}
+.dcover .cname{padding:0 60px}
+.dcover .cname.l1{font-size:52px}.dcover .cname.l2{font-size:42px}.dcover .cname.l3{font-size:34px}.dcover .cname.l4{font-size:27px}
 .cover .cuis{position:absolute;left:12px;bottom:10px;right:12px;font-size:12px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t-meat{background:radial-gradient(120% 90% at 80% 10%,#FFF1F1 0%,var(--meat-bg) 45%,#FCC9C9 100%);color:var(--meat)}
 .t-dairy{background:radial-gradient(120% 90% at 80% 10%,#F2FAFF 0%,var(--dairy-bg) 45%,#BAE3FB 100%);color:var(--dairy)}
@@ -169,7 +173,6 @@ h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
 .grab{display:none}
 .dbody{overflow-y:auto;overscroll-behavior:contain;padding:0 22px 40px;flex:1}
 .dcover{position:relative;aspect-ratio:16/9;margin:0 -22px 0;display:flex;align-items:center;justify-content:center}
-.dcover .initial{font-size:88px}
 .dcover .save{top:auto;bottom:-19px;right:22px;width:44px;height:44px;background:#fff}
 .rhead{padding:18px 0 6px}
 .rhead h1{font:800 clamp(28px,4.6vw,36px)/1.1 var(--head);margin:0 0 4px;letter-spacing:-.025em;padding-right:44px}
@@ -311,7 +314,6 @@ select.inp{appearance:auto}
   .finder{top:calc(58px + env(safe-area-inset-top));margin:0 -16px;padding:10px 16px 8px}
   .hero{padding:26px 0 4px}
   .hero p{font-size:15.5px}
-  .cover .initial{font-size:52px}
   /* bottom sheet */
   .drawer{inset:auto 0 0 0;width:100vw;height:auto;max-height:92dvh;border-radius:22px 22px 0 0;box-shadow:0 -16px 40px rgba(31,41,55,.2)}
   .drawer[open]{animation:sheetup .3s cubic-bezier(.2,.8,.2,1)}

@@ -163,6 +163,7 @@ const ICON = {
   pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
   plate: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M6 8v10M3 8v6a3 3 0 0 0 6 0V8M6 18v22M42 8c-3 2-4 7-4 12h4v20"/></svg>`
 };
+const coverName = r => { const n = r.n.replace(/\s*\((?:formerly|sources|inside)[^)]*\)/i, "").trim(); const L = n.length; return `<span class="cname ${L <= 10 ? "l1" : L <= 18 ? "l2" : L <= 28 ? "l3" : "l4"}">${esc(n)}</span>`; };
 const tcls = t => /^Meat/.test(t||"") ? "meat" : /^Dairy/.test(t||"") ? "dairy" : /^Pareve/.test(t||"") ? "pareve" : "none";
 function pills(r){
   return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
@@ -175,7 +176,7 @@ function card(r){
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   const ft = FEAT[r.id];
   return `<article class="card${ft?" feat":""}">
-    <div class="cover t-${tcls(r.type)}" aria-hidden="true"><span class="initial">${esc((r.n.match(/[A-Za-z0-9]/)||["?"])[0].toUpperCase())}</span>${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}</div>
+    <div class="cover t-${tcls(r.type)}" aria-hidden="true">${coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}</div>
     ${spill(v)}${saveBtn(r)}
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
@@ -349,7 +350,7 @@ async function viewRestaurant(id){
   document.title = `${r.n} · NoshScore`;
   const s = SCORES[r.id] || {};
   body.innerHTML = `
-  <div class="dcover t-${tcls(r.type)}"><span class="initial">${esc((r.n.match(/[A-Za-z0-9]/)||["?"])[0].toUpperCase())}</span>${saveBtn(r)}</div>
+  <div class="dcover t-${tcls(r.type)}"><span aria-hidden="true">${coverName(r)}</span>${saveBtn(r)}</div>
   <section class="rhead">
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}</p>
