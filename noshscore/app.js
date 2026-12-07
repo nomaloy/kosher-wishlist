@@ -58,8 +58,8 @@ async function loadUser(){
 function renderAuth(){
   const box = $("#authbox");
   if(!LIVE){ box.innerHTML = ""; return; }
-  if(!user){ box.innerHTML = `<button class="btn ghost small" id="signin">Sign in</button>`; $("#signin").onclick = signInDialog; return; }
-  box.innerHTML = `<a class="btn ghost small" href="#/me">${esc(profile?.display_name || "My reviews")}</a>`;
+  if(!user){ box.innerHTML = `<button class="btn small" id="signin">Sign in</button>`; $("#signin").onclick = signInDialog; return; }
+  box.innerHTML = `<a class="btn small" href="#/me">${esc(profile?.display_name || "My reviews")}</a>`;
 }
 function dialog(html){ const d = $("#dlg"); $("#dlgbody").innerHTML = html; if(!d.open) d.showModal(); return d; }
 function closeDialog(){ const d = $("#dlg"); if(d.open) d.close(); }
@@ -115,26 +115,33 @@ function filtered(){
   }[st.sort];
   return L.sort(by);
 }
+function pts(n){ return n == null ? `<span class="pts none">not yet scored</span>` : `<span class="pts ${band(n)}" aria-label="Score ${fmt(n)} out of 10">${fmt(n)}</span>`; }
+function kind(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="kind ${c}">${esc(t)}</span>`; }
 function card(r){
   const s = SCORES[r.id] || {};
   const off = s.official_score, com = s.community_score, n = s.community_count || 0;
-  const d = miles(r);
+  const v = off ?? com, d = miles(r);
+  const where = [r.hood, r.area].filter(Boolean).join(", ");
   return `<a class="card" href="#/r/${encodeURIComponent(r.id)}">
-    ${badge(off ?? com, off != null ? "Official" : com != null ? "Community" : "")}
-    <div class="body"><h3>${esc(r.n)}</h3>
-      <div class="meta">${esc([r.hood, r.area].filter(Boolean).join(", "))}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</div>
-      <div class="tags">${typeTag(r.type)}${r.cuisine?`<span class="tag">${esc(r.cuisine)}</span>`:""}${!r.cert?`<span class="tag warn">Hechsher unconfirmed</span>`:""}</div>
-      ${off != null && n ? `<div class="comm">Community ${fmt(com)} · ${n} review${n>1?"s":""}</div>` : (off == null && n ? `<div class="comm">${n} review${n>1?"s":""}</div>` : "")}
-    </div></a>`;
+    <div class="line"><h3>${esc(r.n)}</h3><span class="lead" aria-hidden="true"></span>${pts(v)}</div>
+    <div class="sub">${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span></div>
+    ${!r.cert || n ? `<div class="sub2">${!r.cert?`<span class="warn">Hechsher unconfirmed</span>`:""}${n?`<span>${n} community review${n>1?"s":""}${off!=null?`, averaging ${fmt(com)}`:""}</span>`:""}</div>` : ""}
+  </a>`;
+}
+function picks(){
+  const L = DATA.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,3);
+  if(!L.length) return "";
+  return `<section class="picks" aria-labelledby="pk"><h2 id="pk">The best right now</h2><div class="pickrow">${L.map(r => `<a class="pick" href="#/r/${encodeURIComponent(r.id)}">${badge(SCORES[r.id].official_score, "", true)}<div><h3>${esc(r.n)}</h3><p>${esc([r.cuisine, r.hood || r.area].filter(Boolean).join(", "))}</p></div></a>`).join("")}</div></section>`;
 }
 
 function viewHome(){
   setNav("home");
   const cats = [...new Set(DATA.map(r => r.cat).filter(Boolean))].sort();
   $("#main").innerHTML = `
-  <section class="hero"><h1>Kosher food, scored.</h1>
-    <p>${DATA.length} kosher spots across NYC, Bergen County, Monsey and the Five Towns. Every place gets an official 0–10 score, and anyone can add theirs.</p></section>
-  <div class="searchrow"><input class="search" id="q" type="search" placeholder="Search restaurants, cuisines, neighborhoods, hechshers" aria-label="Search" value="${esc(st.q)}"></div>
+  <section class="hero"><h1>Where to eat kosher,<br>scored out of ten.</h1>
+    <p>${DATA.length} certified restaurants, bakeries and counters across New York City, Bergen County, Monsey and the Five Towns. One official reviewer scores each place, and anyone can add their own.</p></section>
+  ${picks()}
+  <div class="searchrow"><input class="search" id="q" type="search" placeholder="Search by name, food, area or hechsher" aria-label="Search" value="${esc(st.q)}"></div>
   <div class="regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
   <div class="filters">
     <select id="type" aria-label="Meat or dairy"><option value="">Meat, dairy &amp; pareve</option><option>Meat</option><option>Dairy</option><option>Pareve</option></select>
@@ -184,7 +191,7 @@ function drawMap(list){
   setTimeout(() => LMAP.invalidateSize(), 0);
   if(LAYER) LAYER.remove();
   LAYER = L.layerGroup().addTo(LMAP);
-  const C = {"s-hi":"#2f7d4f","s-good":"#6c9a2e","s-mid":"#d08a1e","s-low":"#c2412d","none":"#1f3a2e"};
+  const C = {"s-hi":"#3f6b34","s-good":"#6e7f2b","s-mid":"#b98213","s-low":"#b0432b","none":"#8a1f2d"};
   const pts = [];
   list.forEach(r => {
     if(!r.g) return;
@@ -227,7 +234,7 @@ async function viewRestaurant(id){
   <a class="back" href="#/">← All restaurants</a>
   <section class="rhead">
     <div class="info"><h1>${esc(r.n)}</h1>
-      <div class="tags">${typeTag(r.type)}${r.cuisine?`<span class="tag">${esc(r.cuisine)}</span>`:""}${r.cat?`<span class="tag">${esc(r.cat)}</span>`:""}</div>
+      <p class="dek">${kind(r.type)}${esc([r.cuisine, r.cat].filter(Boolean).join(", "))}</p>
       <dl class="facts">
         <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)}</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
@@ -237,8 +244,8 @@ async function viewRestaurant(id){
       ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button></p>` : ""}
     </div>
     <div class="scores">
-      <div class="scorebox">${badge(s.official_score, "", true)}<div class="lbl">Official</div></div>
-      <div class="scorebox">${badge(s.community_score, "", true)}<div class="lbl">Community${s.community_count?` · ${s.community_count}`:""}</div></div>
+      <div class="scorebox">${badge(s.official_score, "", true)}<div class="lbl">Official score</div></div>
+      <div class="scorebox">${badge(s.community_score, "", true)}<div class="lbl">Community${s.community_count?`, ${s.community_count} review${s.community_count>1?"s":""}`:""}</div></div>
     </div>
   </section>
   <div class="cols">
@@ -254,7 +261,7 @@ async function viewRestaurant(id){
   const {data, error} = await sb.from("review_feed").select("*").eq("restaurant_id", r.id).order("created_at", {ascending:false});
   if(error){ $("#revs").innerHTML = `<div class="empty">Couldn't load reviews. Try again in a moment.</div>`; return; }
   const off = data.find(x => x.is_official), com = data.filter(x => !x.is_official);
-  $("#off").innerHTML = off ? `<h2>The official review</h2><div class="official">${badge(off.score)}<div><div class="who">${esc(off.display_name)} · ${when(off.created_at)}</div>${off.body?`<p>${esc(off.body)}</p>`:""}</div></div>` : "";
+  $("#off").innerHTML = off ? `<h2>The official review</h2><figure class="official">${off.body?`<blockquote>${esc(off.body)}</blockquote>`:""}<figcaption>${esc(off.display_name)}, ${when(off.created_at)}. Scored ${fmt(off.score)} out of 10.</figcaption></figure>` : "";
   $("#revs").innerHTML = com.length ? com.map(rv => reviewHtml(rv)).join("") : `<div class="empty">No community reviews yet. ${user ? "Add the first one." : "Sign in and add the first one."}</div>`;
   const mine = user && data.find(x => x.user_id === user.id);
   renderForm(r, mine || null);
