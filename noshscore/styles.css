@@ -59,6 +59,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .search{flex:1;min-height:54px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;font:400 22px/1 var(--serif);border-radius:0}
 .search::placeholder{color:#9a8d7f;font-style:italic}
 .search:focus-visible{outline:none;border-bottom-color:var(--beet)}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 12px}
+.kchip{min-height:52px;border-radius:14px;border:2px solid var(--rule);background:transparent;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;color:var(--ink)}
+.kchip:hover{border-color:var(--ink)}
+.kchip[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.kchip.meat[aria-pressed="true"]{background:var(--beet);border-color:var(--beet)}
+.kchip.dairy[aria-pressed="true"]{background:var(--dairy);border-color:var(--dairy)}
+.kchip.pareve[aria-pressed="true"]{background:var(--pickle);border-color:var(--pickle)}
+.kchip:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.morewrap{display:flex;justify-content:center;margin:18px 0 8px}
+.morewrap .btn{min-height:48px;padding:0 28px;font-size:16px}
 .regions{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
 .regions::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}

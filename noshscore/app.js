@@ -12,7 +12,8 @@ let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list"};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:10};
+const PAGE = 10;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -143,18 +144,18 @@ function viewHome(){
   <section class="hero"><h1>Where to eat kosher,<br>scored out of ten.</h1>
     <p>${DATA.length} certified restaurants, bakeries and counters across New York City, North and Central Jersey, Rockland, Long Island and Westchester. One official reviewer scores each place, and anyone can add their own.</p></section>
   ${picks()}
+  <div class="kinds" role="group" aria-label="Meat or dairy">${[["","All"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"]].map(([k,l]) => `<button type="button" class="kchip ${k.toLowerCase()||"all"}" data-type="${k}" aria-pressed="${st.type===k}">${l}</button>`).join("")}</div>
   <div class="searchrow"><input class="search" id="q" type="search" placeholder="Search by name, food, area or hechsher" aria-label="Search" value="${esc(st.q)}"></div>
   <div class="regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
   <div class="filters">
-    <select id="type" aria-label="Meat or dairy"><option value="">Meat, dairy &amp; pareve</option><option>Meat</option><option>Dairy</option><option>Pareve</option></select>
     <select id="sub" aria-label="Neighborhood or town" hidden></select>
     <select id="cat" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div>
     <select id="sort" aria-label="Sort"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
-  <div class="grid" id="grid"></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
-  $("#type").value = st.type; $("#cat").value = st.cat; $("#sort").value = st.sort;
+  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
+  $("#cat").value = st.cat; $("#sort").value = st.sort;
   const subs = () => {
     const sel = $("#sub");
     if(st.reg === "all"){ sel.hidden = true; st.sub = ""; return; }
@@ -169,22 +170,32 @@ function viewHome(){
     sel.hidden = false;
   };
   subs();
-  $("#sub").onchange = e => { st.sub = e.target.value; draw(); };
+  $("#sub").onchange = e => { st.sub = e.target.value; st.shown = PAGE; draw(); };
   const draw = () => {
     const L = filtered();
     $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
     const m = st.view === "map";
     $("#grid").hidden = m; $("#mapwrap").hidden = !m;
-    if(m){ drawMap(L); return; }
-    $("#grid").innerHTML = L.length ? L.map(card).join("") : `<div class="empty">Nothing matches. Try another area or a shorter search.</div>`;
+    if(m){ $("#morewrap").hidden = true; drawMap(L); return; }
+    const S = L.slice(0, st.shown);
+    $("#grid").innerHTML = L.length ? S.map(card).join("") : `<div class="empty">Nothing matches. Try another area or a shorter search.</div>`;
+    const left = L.length - S.length;
+    $("#morewrap").hidden = left <= 0;
+    $("#more").textContent = `Show ${Math.min(PAGE, left)} more`;
+    $("#count").textContent = L.length > S.length ? `Showing ${S.length} of ${L.length} places` : `${L.length} place${L.length===1?"":"s"}`;
   };
+  const reset = () => { st.shown = PAGE; draw(); };
+  $("#more").onclick = () => {
+    const first = st.shown; st.shown += PAGE; draw();
+    const c = $("#grid").children[first]; if(c){ c.focus?.(); c.scrollIntoView({behavior:"smooth", block:"start"}); }
+  };
+  document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => { st.type = b.dataset.type; document.querySelectorAll("[data-type]").forEach(x => x.setAttribute("aria-pressed", x === b)); reset(); });
   document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { st.view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
-  $("#q").oninput = e => { st.q = e.target.value; draw(); };
-  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); draw(); });
-  $("#type").onchange = e => { st.type = e.target.value; draw(); };
-  $("#cat").onchange = e => { st.cat = e.target.value; draw(); };
+  $("#q").oninput = e => { st.q = e.target.value; reset(); };
+  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
+  $("#cat").onchange = e => { st.cat = e.target.value; reset(); };
   $("#sort").onchange = e => {
-    st.sort = e.target.value;
+    st.sort = e.target.value; st.shown = PAGE;
     if(st.sort === "near" && !here){
       if(!navigator.geolocation){ alertBox("Your browser can't share its location."); return; }
       $("#count").textContent = "Finding you…";
