@@ -32,8 +32,10 @@ h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
 /* ---------- header ---------- */
 .top{background:rgba(250,249,246,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
 .topbar{display:flex;align-items:center;gap:22px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--head);letter-spacing:-.02em}
-.logo svg{width:34px;height:34px;flex:none}
+.logo{display:flex;align-items:center;text-decoration:none}
+.wm{font:800 26px/1 var(--head);letter-spacing:-.045em;color:var(--ink);display:inline-flex;align-items:baseline;white-space:nowrap}
+.wm b{font-weight:800;color:var(--accent)}
+.wm i{display:inline-block;width:.27em;height:.27em;border-radius:50%;background:var(--accent);margin-left:.1em}
 .mainnav{display:flex;gap:4px}
 .mainnav a{text-decoration:none;padding:8px 12px;font-weight:600;font-size:15px;color:var(--mute);border-radius:999px;white-space:nowrap}
 .mainnav a:hover{color:var(--ink);background:#F3F1EC}
@@ -307,7 +309,7 @@ select.inp{appearance:auto}
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .topbar{gap:8px;min-height:58px}
-  .logo{font-size:19px;gap:8px}.logo svg{width:30px;height:30px}
+  .wm{font-size:23px}
   .mainnav{gap:0}
   .mainnav a{padding:7px 9px;font-size:14px}
   .mainnav{display:none}
@@ -325,5 +327,4 @@ select.inp{appearance:auto}
   .dcover .save{right:16px}
 }
 @media (max-width:420px){.cover{aspect-ratio:16/9}}
-@media (max-width:350px){.logo span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card:hover,.board li a:hover{transform:none}}
