@@ -1,0 +1,354 @@
+(() => {
+"use strict";
+
+const CFG = window.NOSH_CONFIG || {};
+const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
+const sb = LIVE ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+
+const REGIONS = [["all","All areas"],["nyc","NYC"],["bergen","Bergen County"],["monsey","Monsey & Rockland"],["five","Five Towns"]];
+const REGNAME = Object.fromEntries(REGIONS);
+
+let DATA = [], BYID = {};
+let SCORES = {};            // id -> {official_score, community_score, community_count}
+let user = null, profile = null, isAdmin = false;
+let here = null;            // [lat,lng] when the visitor shares location
+const st = {reg:"all", q:"", type:"", cat:"", sort:"score"};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (Math.round(n*10)/10).toFixed(1);
+const band = n => n == null ? "none" : n >= 8 ? "s-hi" : n >= 6.5 ? "s-good" : n >= 5 ? "s-mid" : "s-low";
+const when = d => new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const mapUrl = r => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.n + ", " + (r.ad || r.area));
+function km(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+const miles = r => here && r.g ? km(here, r.g)*0.621371 : null;
+const headScore = id => { const s = SCORES[id]; if(!s) return null; return s.official_score ?? s.community_score ?? null; };
+
+function badge(n, label, big){
+  if(n == null) return `<div class="score none${big?" big":""}" aria-label="Not scored yet">–${label?`<small>${esc(label)}</small>`:""}</div>`;
+  return `<div class="score ${band(n)}${big?" big":""}" aria-label="${esc(label||"Score")} ${fmt(n)} out of 10">${fmt(n)}${label?`<small>${esc(label)}</small>`:""}</div>`;
+}
+function typeTag(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="tag ${c}">${esc(t)}</span>`; }
+
+/* ---------- data ---------- */
+async function loadData(){
+  const r = await fetch("data/restaurants.json"); DATA = await r.json();
+  DATA.forEach(x => BYID[x.id] = x);
+}
+async function loadScores(){
+  if(!LIVE) return;
+  const {data, error} = await sb.from("restaurant_scores").select("*");
+  if(error){ console.warn(error); return; }
+  SCORES = {}; data.forEach(s => SCORES[s.restaurant_id] = s);
+}
+
+/* ---------- auth ---------- */
+async function loadUser(){
+  if(!LIVE) return;
+  const {data:{session}} = await sb.auth.getSession();
+  user = session?.user || null; profile = null; isAdmin = false;
+  if(user){
+    const [{data:p}, {data:a}] = await Promise.all([
+      sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+      sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle()
+    ]);
+    profile = p; isAdmin = !!a;
+  }
+}
+function renderAuth(){
+  const box = $("#authbox");
+  if(!LIVE){ box.innerHTML = ""; return; }
+  if(!user){ box.innerHTML = `<button class="btn ghost small" id="signin">Sign in</button>`; $("#signin").onclick = signInDialog; return; }
+  box.innerHTML = `<a class="btn ghost small" href="#/me">${esc(profile?.display_name || "My reviews")}</a>`;
+}
+function dialog(html){ const d = $("#dlg"); $("#dlgbody").innerHTML = html; if(!d.open) d.showModal(); return d; }
+function closeDialog(){ const d = $("#dlg"); if(d.open) d.close(); }
+$("#dlg").addEventListener("click", e => { if(e.target.id === "dlg") closeDialog(); });
+
+function signInDialog(){
+  dialog(`<h2>Sign in to review</h2>
+    <p class="muted">We'll email you a sign-in link. No password needed.</p>
+    <form id="sf"><label class="lbl" for="em">Email</label>
+    <input id="em" type="email" required autocomplete="email" placeholder="you@example.com">
+    <div class="err" id="serr"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+      <button type="button" class="btn" id="sx">Cancel</button><button class="btn primary">Email me a link</button></div></form>`);
+  $("#sx").onclick = closeDialog;
+  $("#sf").onsubmit = async e => {
+    e.preventDefault();
+    const email = $("#em").value.trim();
+    const {error} = await sb.auth.signInWithOtp({email, options:{emailRedirectTo: location.origin + location.pathname}});
+    if(error){ $("#serr").textContent = error.message; return; }
+    $("#dlgbody").innerHTML = `<h2>Check your email</h2><p>We sent a sign-in link to <b>${esc(email)}</b>. Open it on this device and you'll come back here signed in.</p><div style="text-align:right"><button class="btn" id="sx2">Close</button></div>`;
+    $("#sx2").onclick = closeDialog;
+  };
+}
+function nameDialog(then){
+  dialog(`<h2>Pick a display name</h2><p class="muted">Shown next to your reviews.</p>
+    <form id="nf"><input id="nm" type="text" required minlength="2" maxlength="40" placeholder="e.g. Noam H.">
+    <div class="err" id="nerr"></div>
+    <div style="text-align:right"><button class="btn primary">Save</button></div></form>`);
+  $("#nf").onsubmit = async e => {
+    e.preventDefault();
+    const display_name = $("#nm").value.trim();
+    const {data, error} = await sb.from("profiles").upsert({id:user.id, display_name}).select().single();
+    if(error){ $("#nerr").textContent = error.message; return; }
+    profile = data; closeDialog(); renderAuth(); then && then();
+  };
+}
+
+/* ---------- views ---------- */
+function setNav(k){ document.querySelectorAll(".mainnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === k)); }
+
+function filtered(){
+  const q = st.q.trim().toLowerCase();
+  let L = DATA.filter(r =>
+    (st.reg === "all" || r.reg === st.reg) &&
+    (!st.type || (r.type||"").startsWith(st.type)) &&
+    (!st.cat || r.cat === st.cat) &&
+    (!q || [r.n,r.area,r.hood,r.cuisine,r.cat,r.cert,r.ad].join(" ").toLowerCase().includes(q)));
+  const by = {
+    score: (a,b) => (headScore(b.id) ?? -1) - (headScore(a.id) ?? -1) || a.n.localeCompare(b.n),
+    reviews: (a,b) => (SCORES[b.id]?.community_count||0) - (SCORES[a.id]?.community_count||0) || a.n.localeCompare(b.n),
+    az: (a,b) => a.n.localeCompare(b.n),
+    near: (a,b) => (miles(a) ?? 1e9) - (miles(b) ?? 1e9)
+  }[st.sort];
+  return L.sort(by);
+}
+function card(r){
+  const s = SCORES[r.id] || {};
+  const off = s.official_score, com = s.community_score, n = s.community_count || 0;
+  const d = miles(r);
+  return `<a class="card" href="#/r/${encodeURIComponent(r.id)}">
+    ${badge(off ?? com, off != null ? "Official" : com != null ? "Community" : "")}
+    <div class="body"><h3>${esc(r.n)}</h3>
+      <div class="meta">${esc([r.hood, r.area].filter(Boolean).join(", "))}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</div>
+      <div class="tags">${typeTag(r.type)}${r.cuisine?`<span class="tag">${esc(r.cuisine)}</span>`:""}${!r.cert?`<span class="tag warn">Hechsher unconfirmed</span>`:""}</div>
+      ${off != null && n ? `<div class="comm">Community ${fmt(com)} · ${n} review${n>1?"s":""}</div>` : (off == null && n ? `<div class="comm">${n} review${n>1?"s":""}</div>` : "")}
+    </div></a>`;
+}
+
+function viewHome(){
+  setNav("home");
+  const cats = [...new Set(DATA.map(r => r.cat).filter(Boolean))].sort();
+  $("#main").innerHTML = `
+  <section class="hero"><h1>Kosher food, scored.</h1>
+    <p>${DATA.length} kosher spots across NYC, Bergen County, Monsey and the Five Towns. Every place gets an official 0–10 score, and anyone can add theirs.</p></section>
+  <div class="searchrow"><input class="search" id="q" type="search" placeholder="Search restaurants, cuisines, neighborhoods, hechshers" aria-label="Search" value="${esc(st.q)}"></div>
+  <div class="regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
+  <div class="filters">
+    <select id="type" aria-label="Meat or dairy"><option value="">Meat, dairy &amp; pareve</option><option>Meat</option><option>Dairy</option><option>Pareve</option></select>
+    <select id="cat" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
+    <select id="sort" aria-label="Sort"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>`;
+  $("#type").value = st.type; $("#cat").value = st.cat; $("#sort").value = st.sort;
+  const draw = () => {
+    const L = filtered();
+    $("#count").textContent = `${L.length} place${L.length===1?"":"s"}${st.sort==="near"&&here?" · distances are approximate (by neighborhood)":""}`;
+    $("#grid").innerHTML = L.length ? L.map(card).join("") : `<div class="empty">Nothing matches. Try another area or a shorter search.</div>`;
+  };
+  $("#q").oninput = e => { st.q = e.target.value; draw(); };
+  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  $("#type").onchange = e => { st.type = e.target.value; draw(); };
+  $("#cat").onchange = e => { st.cat = e.target.value; draw(); };
+  $("#sort").onchange = e => {
+    st.sort = e.target.value;
+    if(st.sort === "near" && !here){
+      if(!navigator.geolocation){ alertBox("Your browser can't share its location."); return; }
+      $("#count").textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(p => { here = [p.coords.latitude, p.coords.longitude]; draw(); },
+        () => { st.sort = "score"; $("#sort").value = "score"; draw(); alertBox("Location is off for this site. Allow it in your browser settings to sort by distance."); },
+        {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
+      return;
+    }
+    draw();
+  };
+  draw();
+}
+
+function viewTop(){
+  setNav("top");
+  const regBtns = REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("");
+  $("#main").innerHTML = `<section class="hero"><h1>Top rated</h1><p>The highest official scores. Community scores count once a place has at least 3 reviews.</p></section>
+    <div class="regions" role="group" aria-label="Area">${regBtns}</div><ol class="board" id="board"></ol>`;
+  const draw = () => {
+    const L = DATA.filter(r => st.reg === "all" || r.reg === st.reg).map(r => {
+      const s = SCORES[r.id] || {}; const v = s.official_score ?? (s.community_count >= 3 ? s.community_score : null);
+      return {r, v, lbl: s.official_score != null ? "Official" : "Community"};
+    }).filter(x => x.v != null).sort((a,b) => b.v - a.v).slice(0, 50);
+    $("#board").innerHTML = L.length ? L.map((x,i) => `<li><a href="#/r/${encodeURIComponent(x.r.id)}"><span class="rank">${i+1}</span>${badge(x.v)}<span><b>${esc(x.r.n)}</b><br><span class="muted">${esc([x.r.hood,x.r.area].filter(Boolean).join(", "))} · ${x.lbl}</span></span></a></li>`).join("")
+      : `<li class="empty">No scores yet${LIVE ? ". Be the first to review a place." : ". Reviews open soon."}</li>`;
+  };
+  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  draw();
+}
+
+async function viewRestaurant(id){
+  setNav("");
+  const r = BYID[id];
+  if(!r){ $("#main").innerHTML = `<p class="empty" style="margin:40px 0">That restaurant isn't on NoshScore. <a href="#/">Back to all restaurants</a></p>`; return; }
+  document.title = `${r.n} · NoshScore`;
+  const s = SCORES[r.id] || {};
+  $("#main").innerHTML = `
+  <a class="back" href="#/">← All restaurants</a>
+  <section class="rhead">
+    <div class="info"><h1>${esc(r.n)}</h1>
+      <div class="tags">${typeTag(r.type)}${r.cuisine?`<span class="tag">${esc(r.cuisine)}</span>`:""}${r.cat?`<span class="tag">${esc(r.cat)}</span>`:""}</div>
+      <dl class="facts">
+        <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)}</a></dd>
+        <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
+        <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
+      </dl>
+      ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
+    </div>
+    <div class="scores">
+      <div class="scorebox">${badge(s.official_score, "", true)}<div class="lbl">Official</div></div>
+      <div class="scorebox">${badge(s.community_score, "", true)}<div class="lbl">Community${s.community_count?` · ${s.community_count}`:""}</div></div>
+    </div>
+  </section>
+  <div class="cols">
+    <section><div id="off"></div><h2>Community reviews</h2><div id="revs"><p class="muted">Loading…</p></div></section>
+    <aside><div class="panel" id="form"></div></aside>
+  </div>`;
+  renderForm(r, null);
+  if(!LIVE){
+    $("#revs").innerHTML = `<div class="empty">Reviews open soon.</div>`;
+    return;
+  }
+  const {data, error} = await sb.from("review_feed").select("*").eq("restaurant_id", r.id).order("created_at", {ascending:false});
+  if(error){ $("#revs").innerHTML = `<div class="empty">Couldn't load reviews. Try again in a moment.</div>`; return; }
+  const off = data.find(x => x.is_official), com = data.filter(x => !x.is_official);
+  $("#off").innerHTML = off ? `<h2>The official review</h2><div class="official">${badge(off.score)}<div><div class="who">${esc(off.display_name)} · ${when(off.created_at)}</div>${off.body?`<p>${esc(off.body)}</p>`:""}</div></div>` : "";
+  $("#revs").innerHTML = com.length ? com.map(rv => reviewHtml(rv)).join("") : `<div class="empty">No community reviews yet. ${user ? "Add the first one." : "Sign in and add the first one."}</div>`;
+  const mine = user && data.find(x => x.user_id === user.id);
+  renderForm(r, mine || null);
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if(!confirm("Delete this review? This can't be undone.")) return;
+    const {error} = await sb.from("reviews").delete().eq("id", b.dataset.del);
+    if(error) return alertBox(error.message);
+    await loadScores(); viewRestaurant(id);
+  });
+  document.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => reportDialog(+b.dataset.rep));
+}
+function reviewHtml(rv){
+  const own = user && rv.user_id === user.id;
+  return `<article class="review">${badge(rv.score)}<div style="min-width:0;flex:1">
+    <div class="who">${esc(rv.display_name)}<span class="when">${when(rv.created_at)}</span></div>
+    ${rv.body ? `<p>${esc(rv.body)}</p>` : ""}
+    <div class="acts">${own || isAdmin ? `<button class="linkbtn" data-del="${rv.id}">Delete</button>` : ""}${user && !own ? `<button class="linkbtn" data-rep="${rv.id}">Report</button>` : ""}</div>
+  </div></article>`;
+}
+function reportDialog(reviewId){
+  dialog(`<h2>Report this review</h2><form id="rf"><label class="lbl" for="why">What's wrong with it?</label>
+    <textarea id="why" maxlength="500" placeholder="Spam, offensive, not about this restaurant…"></textarea><div class="err" id="rerr"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="rx">Cancel</button><button class="btn primary">Send report</button></div></form>`);
+  $("#rx").onclick = closeDialog;
+  $("#rf").onsubmit = async e => {
+    e.preventDefault();
+    const {error} = await sb.from("reports").insert({review_id: reviewId, reason: $("#why").value.trim() || null});
+    if(error && !/duplicate/i.test(error.message)){ $("#rerr").textContent = error.message; return; }
+    $("#dlgbody").innerHTML = `<h2>Thanks</h2><p>The site owner will take a look.</p><div style="text-align:right"><button class="btn" id="rx2">Close</button></div>`;
+    $("#rx2").onclick = closeDialog;
+  };
+}
+function renderForm(r, mine){
+  const box = $("#form");
+  if(!LIVE){ box.innerHTML = `<h2>Your score</h2><p class="muted">Reviews open soon. Check back to add your score for ${esc(r.n)}.</p>`; return; }
+  if(!user){ box.innerHTML = `<h2>Been here?</h2><p class="muted">Sign in with your email to give ${esc(r.n)} a score.</p><button class="btn primary" id="go">Sign in to review</button>`; $("#go").onclick = signInDialog; return; }
+  const v = mine ? +mine.score : 7;
+  box.innerHTML = `<h2>${mine ? "Edit your review" : "Your score"}</h2>
+    <form id="rvf"><label class="lbl" for="sc">Score (0 to 10)</label>
+    <div class="slider"><input id="sc" type="range" min="0" max="10" step="0.1" value="${v}"><output id="so" class="${band(v)}" style="background:none;color:inherit">${fmt(v)}</output></div>
+    <label class="lbl" for="bd">Your review <span class="muted">(optional)</span></label>
+    <textarea id="bd" maxlength="2000" placeholder="What did you order? Would you go back?">${esc(mine?.body || "")}</textarea>
+    ${isAdmin ? `<label class="check"><input type="checkbox" id="of" ${mine?.is_official?"checked":""}> Post as the official NoshScore review</label>` : ""}
+    <div class="err" id="ferr"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" style="flex:1">${mine ? "Update review" : "Post review"}</button></div>
+    </form>`;
+  $("#sc").oninput = e => $("#so").textContent = fmt(+e.target.value);
+  $("#rvf").onsubmit = async e => {
+    e.preventDefault();
+    if(!profile) return nameDialog(() => $("#rvf").requestSubmit());
+    const row = {restaurant_id: r.id, user_id: user.id, score: +$("#sc").value, body: $("#bd").value.trim() || null, is_official: isAdmin ? $("#of").checked : false};
+    const {error} = await sb.from("reviews").upsert(row, {onConflict:"restaurant_id,user_id"});
+    if(error){ $("#ferr").textContent = error.message; return; }
+    await loadScores(); viewRestaurant(r.id);
+  };
+}
+
+async function viewMe(){
+  setNav("");
+  if(!LIVE || !user){ location.hash = "#/"; return; }
+  $("#main").innerHTML = `<section class="hero"><h1>${esc(profile?.display_name || "Your reviews")}</h1>
+    <p>${esc(user.email)} · <button class="linkbtn" id="ren">Change display name</button> · <button class="linkbtn" id="out">Sign out</button>${isAdmin ? ` · <a href="#/admin">Reports</a>` : ""}</p></section><div id="mine" style="padding:18px 0 40px"><p class="muted">Loading…</p></div>`;
+  $("#out").onclick = async () => { await sb.auth.signOut(); user = profile = null; isAdmin = false; renderAuth(); location.hash = "#/"; };
+  $("#ren").onclick = () => nameDialog(() => viewMe());
+  const {data} = await sb.from("reviews").select("*").eq("user_id", user.id).order("updated_at", {ascending:false});
+  $("#mine").innerHTML = data?.length ? data.map(rv => { const r = BYID[rv.restaurant_id]; return `<a class="review" style="text-decoration:none" href="#/r/${encodeURIComponent(rv.restaurant_id)}">${badge(+rv.score)}<div><div class="who">${esc(r?.n || rv.restaurant_id)}${rv.is_official?` <span class="tag">Official</span>`:""}<span class="when">${when(rv.updated_at)}</span></div>${rv.body?`<p>${esc(rv.body)}</p>`:""}</div></a>`; }).join("")
+    : `<div class="empty">You haven't reviewed anything yet. <a href="#/">Find a place</a></div>`;
+}
+
+async function viewAdmin(){
+  setNav("");
+  if(!isAdmin){ location.hash = "#/"; return; }
+  $("#main").innerHTML = `<section class="hero"><h1>Reported reviews</h1></section><div id="reps" style="padding:12px 0 40px"><p class="muted">Loading…</p></div>`;
+  const {data:reps} = await sb.from("reports").select("*").order("created_at", {ascending:false});
+  if(!reps?.length){ $("#reps").innerHTML = `<div class="empty">No reports. All quiet.</div>`; return; }
+  const ids = [...new Set(reps.map(x => x.review_id))];
+  const {data:revs} = await sb.from("review_feed").select("*").in("id", ids);
+  const R = Object.fromEntries((revs||[]).map(x => [x.id, x]));
+  $("#reps").innerHTML = reps.map(rp => { const rv = R[rp.review_id]; if(!rv) return ""; const r = BYID[rv.restaurant_id];
+    return `<article class="review">${badge(+rv.score)}<div style="flex:1;min-width:0"><div class="who">${esc(rv.display_name)} on <a href="#/r/${encodeURIComponent(rv.restaurant_id)}">${esc(r?.n||rv.restaurant_id)}</a></div>
+      ${rv.body?`<p>${esc(rv.body)}</p>`:""}<p class="muted">Reported: ${esc(rp.reason||"no reason given")}</p>
+      <div class="acts"><button class="linkbtn" data-kill="${rv.id}">Delete review</button><button class="linkbtn" data-keep="${rp.id}">Keep it, dismiss report</button></div></div></article>`; }).join("");
+  document.querySelectorAll("[data-kill]").forEach(b => b.onclick = async () => { if(!confirm("Delete this review?")) return; await sb.from("reviews").delete().eq("id", b.dataset.kill); await loadScores(); viewAdmin(); });
+  document.querySelectorAll("[data-keep]").forEach(b => b.onclick = async () => { await sb.from("reports").delete().eq("id", b.dataset.keep); viewAdmin(); });
+}
+
+function viewAbout(){
+  setNav("about");
+  $("#main").innerHTML = `<article class="prose"><h1>About NoshScore</h1>
+  <p>NoshScore is a directory of kosher restaurants in NYC, Bergen County, Monsey and Rockland, and the Five Towns, with honest scores from 0 to 10.</p>
+  <p><b>Official score.</b> One reviewer eats, scores and writes up each place. That's the big number on every restaurant.</p>
+  <p><b>Community score.</b> Anyone can sign in with an email and add a score and a review. The community score is the average of those.</p>
+  <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>
+  <p><b>Fair reviews.</b> Review what you ate and how it was. Reviews that are abusive, fake or about something else get removed. Use "Report" on any review that crosses the line.</p></article>`;
+}
+
+function alertBox(msg){ dialog(`<p>${esc(msg)}</p><div style="text-align:right"><button class="btn" id="ax">OK</button></div>`); $("#ax").onclick = closeDialog; }
+
+/* ---------- router ---------- */
+async function route(){
+  const h = location.hash.replace(/^#/, "") || "/";
+  document.title = "NoshScore · Kosher restaurants, scored";
+  window.scrollTo(0, 0);
+  const m = h.match(/^\/r\/(.+)$/);
+  if(m) await viewRestaurant(decodeURIComponent(m[1]));
+  else if(h === "/top") viewTop();
+  else if(h === "/me") await viewMe();
+  else if(h === "/admin") await viewAdmin();
+  else if(h === "/about") viewAbout();
+  else viewHome();
+}
+
+async function start(){
+  if(!LIVE){ const b = $("#banner"); b.hidden = false; b.textContent = "Preview: the directory is live. Scores and reviews open soon."; }
+  await Promise.all([loadData(), loadUser(), loadScores()]);
+  renderAuth();
+  if(LIVE){
+    sb.auth.onAuthStateChange(async (ev) => {
+      if(ev === "SIGNED_IN" || ev === "SIGNED_OUT"){
+        await loadUser(); renderAuth();
+        if(ev === "SIGNED_IN" && !profile) nameDialog(route); else route();
+      }
+    });
+  }
+  // Magic-link redirects can land with tokens instead of a route
+  if(/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#/");
+  window.addEventListener("hashchange", route);
+  route();
+}
+start();
+})();

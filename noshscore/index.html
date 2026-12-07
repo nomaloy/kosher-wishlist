@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoshScore · Kosher restaurants, scored</title>
+<meta name="description" content="Every kosher restaurant in NYC, Bergen County, Rockland and the Five Towns, scored 0 to 10 by an official reviewer and the community.">
+<meta name="theme-color" content="#1f3a2e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="logo" href="#/" aria-label="NoshScore home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M12 25.5c2.2 3 5 4.5 8 4.5s5.8-1.5 8-4.5" stroke="#1f3a2e" stroke-width="3" fill="none" stroke-linecap="round"/><text x="20" y="22" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="13" fill="#1f3a2e">10</text></svg>
+      <span>Nosh<b>Score</b></span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#/" data-nav="home">Explore</a>
+      <a href="#/top" data-nav="top">Top rated</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <div id="authbox" class="authbox"></div>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="foot wrap">
+  <p><b>NoshScore</b> lists kosher restaurants in NYC, Bergen County, Monsey &amp; Rockland, and the Five Towns. Hechshers change: always check the certificate on the wall before you eat.</p>
+  <p class="muted">Scores are opinions of the reviewers who posted them. Use Report on any review that breaks the rules.</p>
+</footer>
+
+<dialog id="dlg" class="dlg"><div id="dlgbody"></div></dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
