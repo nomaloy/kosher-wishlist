@@ -1750,7 +1750,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza (since 1980s)",
-  "k": "Verify",
+  "k": "OU",
   "s": 0,
   "g": [
    40.6355,
@@ -3653,13 +3653,14 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Grill",
-  "k": "Verify",
+  "k": "Rabbi Yisroel Gornish",
   "no": "Address to confirm",
   "s": 0,
   "g": [
    40.61744,
    -73.96431
-  ]
+  ],
+  "ad": "1018 Avenue M"
  },
  {
   "id": "nyc-bison-bourbon",
@@ -3988,7 +3989,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Bukharian",
-  "k": "Verify",
+  "k": "Rabbi Israel M. Steinberg",
   "s": 0,
   "g": [
    40.73349,
@@ -4847,12 +4848,13 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Classic Jewish deli",
-  "k": "Verify",
+  "k": "Self-certified (owner)",
   "s": 1,
   "g": [
    40.8855,
    -73.9097
-  ]
+  ],
+  "no": "No outside agency: owner certifies it himself"
  },
  {
   "id": "nyc-moss-cafe",
@@ -4863,12 +4865,13 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Vegetarian cafe",
-  "k": "Verify",
+  "k": "VHR",
   "s": 0,
   "g": [
    40.88529,
    -73.90995
-  ]
+  ],
+  "ad": "3260 Johnson Ave"
  },
  {
   "id": "nyc-pizza-block",
@@ -5843,7 +5846,8 @@
   "g": [
    41.1076,
    -74.0653
-  ]
+  ],
+  "k": "Rabbi Binyamin Gruber"
  },
  {
   "id": "monsey-primavera-cafe-restaurant",
@@ -5858,7 +5862,8 @@
   "g": [
    41.1074,
    -74.0691
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-the-ridge-steakhouse",
@@ -5889,7 +5894,8 @@
   "g": [
    41.113,
    -74.1389
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-peppercrust-steakhouse",
@@ -5904,7 +5910,8 @@
   "g": [
    41.11137,
    -74.10764
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-montpellier",
@@ -5919,7 +5926,8 @@
   "g": [
    41.0837,
    -74.0573
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-monsey-barbeque",
@@ -5934,7 +5942,8 @@
   "g": [
    41.1073,
    -74.0694
-  ]
+  ],
+  "k": "New Square Kashrus Council"
  },
  {
   "id": "monsey-the-diner",
@@ -5966,7 +5975,8 @@
   "g": [
    41.11,
    -74.0889
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-le-brick",
@@ -6030,7 +6040,8 @@
   "g": [
    41.15836,
    -74.07075
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-kosher-castle",
@@ -6045,7 +6056,8 @@
   "g": [
    41.1078,
    -74.0643
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-chick-n-chuck",
@@ -6140,7 +6152,8 @@
   "g": [
    41.1047,
    -74.0262
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-pita-land",
@@ -6154,7 +6167,8 @@
   "g": [
    41.1109,
    -74.0974
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-glatt-geshmak-pomona",
@@ -6219,7 +6233,8 @@
   "g": [
    41.112,
    -74.0692
-  ]
+  ],
+  "k": "Rabbi Aaron Teitelbaum"
  },
  {
   "id": "monsey-monsey-kosher-take-out",
@@ -6234,7 +6249,8 @@
   "g": [
    41.1111,
    -74.069
-  ]
+  ],
+  "k": "Machon L'Kashrus"
  },
  {
   "id": "monsey-mechels-takeout",
@@ -6265,7 +6281,8 @@
   "g": [
    41.1099,
    -74.0808
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-delicious-by-leil-shishi",
@@ -6279,7 +6296,8 @@
   "g": [
    41.1099,
    -74.0808
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-yanay-dips-salads",
@@ -6371,7 +6389,8 @@
   "g": [
    41.11137,
    -74.10744
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-sheli-s-pizza-town-square",
@@ -6402,7 +6421,8 @@
   "g": [
    41.1077,
    -74.0659
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-chai-pizza",
@@ -6417,7 +6437,8 @@
   "g": [
    41.15845,
    -74.07081
-  ]
+  ],
+  "k": "CRC"
  },
  {
   "id": "monsey-seasons-express",
@@ -6447,7 +6468,8 @@
   "g": [
    41.093,
    -74.0743
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-bravo-pizza",
@@ -6525,7 +6547,8 @@
   "g": [
    41.11003,
    -74.08786
-  ]
+  ],
+  "k": "Tartikov (R. Babad)"
  },
  {
   "id": "monsey-hava-java-town-square",
@@ -6649,7 +6672,8 @@
   "g": [
    41.1174,
    -74.1074
-  ]
+  ],
+  "k": "Rabbi Yechiel Steinmetz"
  },
  {
   "id": "monsey-fresco",
@@ -6678,7 +6702,8 @@
   "g": [
    41.0929,
    -74.0743
-  ]
+  ],
+  "k": "Tarnopol"
  },
  {
   "id": "monsey-rise-juicery",
@@ -6816,7 +6841,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Israeli grill / shawarma",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Nov 19; Beit Yosef meat",
   "s": 0,
   "h": "Gravesend",
@@ -6834,7 +6859,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe, açaí & sandwiches",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Nov 19; opened Mar 2026",
   "s": 0,
   "h": "Midwood",
@@ -6870,7 +6895,7 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Chinese",
-  "k": "Verify",
+  "k": "RCBC",
   "no": "Added Nov 19; mostly takeout & catering",
   "s": 0,
   "g": [
@@ -6904,7 +6929,7 @@
   "c": "Dessert",
   "m": "Pareve",
   "q": "Vegan ice cream",
-  "k": "Verify",
+  "k": "RCBC",
   "no": "Added Nov 19; new",
   "s": 0,
   "g": [
@@ -6921,7 +6946,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Dairy cafe",
-  "k": "Verify",
+  "k": "Mishmeres Hakashrus (MHK)",
   "no": "Added Nov 19; weekdays only",
   "s": 0,
   "g": [
@@ -6939,8 +6964,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Israeli / American dairy",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7929,
@@ -6957,8 +6982,8 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe & patisserie",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.787,
@@ -6975,8 +7000,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Israeli / American dairy",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7776,
@@ -7011,7 +7036,7 @@
   "c": "Bakery",
   "m": "Dairy",
   "q": "Bakery-cafe",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Nov 19 (Maps sweep); Re-added: now on Google Maps at this address",
   "s": 0,
   "g": [
@@ -7029,7 +7054,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Upscale",
-  "k": "Verify",
+  "k": "OK",
   "no": "Added Nov 19 (Maps sweep); Re-added: now on Google Maps at this address",
   "s": 0,
   "g": [
@@ -7046,8 +7071,8 @@
   "ad": "1613 2nd Ave",
   "c": "Restaurant",
   "q": "Mediterranean",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7764,
@@ -7065,7 +7090,7 @@
   "m": "Pareve",
   "q": "Vegan",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7802,
@@ -7100,8 +7125,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Classic dairy luncheonette (since 1940s)",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep); Hechsher unclear, check before going",
+  "k": "Rabbi Andre Malek (RAM K-V)",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7284,
@@ -7117,8 +7142,8 @@
   "ad": "275 1st Ave",
   "c": "Restaurant",
   "q": "Mediterranean",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7325,
@@ -7135,8 +7160,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Mediterranean vegan",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7463,
@@ -7153,8 +7178,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "French vegan",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7359,
@@ -7171,8 +7196,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Vegan bistro",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7436,
@@ -7189,8 +7214,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Italian vegan",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.741,
@@ -7207,8 +7232,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Vegan sushi",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "IKC",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7523,
@@ -7225,8 +7250,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Chinese vegetarian / dim sum",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "Rabbi Israel M. Steinberg",
+  "no": "Added Nov 19 (Maps sweep); Open on Shabbat (Google hours, Dec 2026)",
   "s": 0,
   "g": [
    40.7162,
@@ -7243,7 +7268,7 @@
   "c": "Takeout",
   "m": "Pareve",
   "q": "Falafel",
-  "k": "Verify",
+  "k": "VHR",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7260,7 +7285,7 @@
   "ad": "2919 Avenue J",
   "c": "Restaurant",
   "q": "Israeli",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7276,7 +7301,7 @@
   "h": "Marine Park",
   "ad": "2668 Nostrand Ave",
   "c": "Restaurant",
-  "k": "Verify",
+  "k": "Rabbi Yisroel Gornish",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7294,7 +7319,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Glatt restaurant / events",
-  "k": "Verify",
+  "k": "Vaad Hakashrus of Flatbush",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7312,7 +7337,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "Kehilah",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7348,7 +7373,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "Verify",
+  "k": "Kehilah",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7366,7 +7391,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "Verify",
+  "k": "R. Amram Roth (Karlsburg)",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7401,7 +7426,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Dairy cafe",
-  "k": "Verify",
+  "k": "Kehilah",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7419,7 +7444,7 @@
   "c": "Bakery",
   "m": "Dairy",
   "q": "Bakery",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7437,7 +7462,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "Rabbi Yisroel Gornish",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7453,7 +7478,7 @@
   "h": "Boro Park",
   "ad": "5421 New Utrecht Ave",
   "c": "Cafe",
-  "k": "Verify",
+  "k": "Rabbi Aaron Teitelbaum",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7471,7 +7496,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Russian / Asian",
-  "k": "Verify",
+  "k": "Vaad Hakashrus of New York",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7489,7 +7514,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Chinese",
-  "k": "Verify",
+  "k": "Tartikov",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7525,8 +7550,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Luncheonette",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "Self-certified (owner)",
+  "no": "Added Nov 19 (Maps sweep); No outside agency: owner certifies it himself",
   "s": 0,
   "g": [
    40.6315,
@@ -7543,7 +7568,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7561,7 +7586,7 @@
   "c": "Cafe/Bagels",
   "m": "Dairy",
   "q": "Bagels",
-  "k": "Verify",
+  "k": "Tartikov",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7577,7 +7602,7 @@
   "h": "Boro Park",
   "ad": "5024 13th Ave",
   "c": "Restaurant",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7595,7 +7620,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "Verify",
+  "k": "R. Amram Roth (Karlsburg)",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7613,7 +7638,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7647,7 +7672,7 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Takeout",
-  "k": "Verify",
+  "k": "CHK",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7665,7 +7690,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "Verify",
+  "k": "Rabbi Binyamin Gruber",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7700,7 +7725,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "CHK",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7717,7 +7742,7 @@
   "ad": "595 Bedford Ave",
   "c": "Takeout",
   "q": "Takeout",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7752,7 +7777,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Mediterranean-Italian cafe",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7770,7 +7795,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Pizza & panini",
-  "k": "Verify",
+  "k": "R. Shmiel Berger",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7788,7 +7813,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Sandwiches & soups",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7806,7 +7831,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Sourdough pizza",
-  "k": "Verify",
+  "k": "Tarnopol",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7823,7 +7848,7 @@
   "ad": "159 Lee Ave",
   "c": "Bakery",
   "q": "Bakery",
-  "k": "Verify",
+  "k": "CRC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7841,7 +7866,7 @@
   "c": "Bakery",
   "m": "Dairy",
   "q": "Bagels",
-  "k": "Verify",
+  "k": "Rabbi Newstien",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7929,7 +7954,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe & bakery",
-  "k": "Verify",
+  "k": "VHR",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7963,7 +7988,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Grill",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7981,7 +8006,7 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Dairy restaurant",
-  "k": "Verify",
+  "k": "Vaad of Staten Island",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -7998,8 +8023,8 @@
   "ad": "951 Jewett Ave",
   "c": "Restaurant",
   "q": "Asian fusion",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep); Reviews call it kosher Chinese; confirm hechsher",
+  "k": "Tarnopol",
+  "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.6132,
@@ -8081,7 +8106,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Burgers",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6215,
@@ -8129,7 +8154,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Burgers & chicken",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6227,
@@ -8145,7 +8170,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6238,
@@ -8305,7 +8330,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Latin grill",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6214,
@@ -8401,7 +8426,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "OK",
   "s": 0,
   "g": [
    40.639,
@@ -8434,7 +8459,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Chinese",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6363,
@@ -8595,7 +8620,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Hibachi",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.618,
@@ -8740,7 +8765,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Coffee & brunch",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6316,
@@ -8772,7 +8797,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Grill",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6307,
@@ -8788,7 +8813,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6318,
@@ -8804,7 +8829,7 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Sushi & poke",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.632,
@@ -9840,7 +9865,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Tapas",
-  "k": "Verify",
+  "k": "KCL",
   "no": "Added Dec 7 (new area); hechsher not confirmed yet",
   "s": 0,
   "g": [
@@ -10027,7 +10052,7 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Upscale dairy",
-  "k": "Verify",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Dec 7 (new area); hechsher not confirmed yet",
   "s": 0,
   "g": [
@@ -10061,7 +10086,7 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Fast casual",
-  "k": "Verify",
+  "k": "Tarnopol",
   "no": "Added Dec 7 (new area); hechsher not confirmed yet",
   "s": 0,
   "g": [
@@ -10724,7 +10749,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
+  "k": "Rabbi Shmuel Greenberg",
   "no": "Added Dec 7 (new area); hechsher not confirmed yet",
   "s": 0,
   "g": [
