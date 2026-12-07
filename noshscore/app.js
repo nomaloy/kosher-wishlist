@@ -5,7 +5,7 @@ const CFG = window.NOSH_CONFIG || {};
 const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
 const sb = LIVE ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
 
-const REGIONS = [["all","All areas"],["nyc","NYC"],["bergen","Bergen County"],["monsey","Monsey & Rockland"],["five","Five Towns"]];
+const REGIONS = [["all","All areas"],["nyc","NYC"],["bergen","Bergen County"],["monsey","Monsey & Rockland"],["five","Five Towns"],["passaic","Passaic & Clifton"],["lakewood","Lakewood"],["li","Long Island"],["westchester","Westchester"],["hp","Highland Park"],["essex","West Orange & Livingston"],["shore","Jersey Shore"]];
 const REGNAME = Object.fromEntries(REGIONS);
 
 let DATA = [], BYID = {};
@@ -139,7 +139,7 @@ function viewHome(){
   const cats = [...new Set(DATA.map(r => r.cat).filter(Boolean))].sort();
   $("#main").innerHTML = `
   <section class="hero"><h1>Where to eat kosher,<br>scored out of ten.</h1>
-    <p>${DATA.length} certified restaurants, bakeries and counters across New York City, Bergen County, Monsey and the Five Towns. One official reviewer scores each place, and anyone can add their own.</p></section>
+    <p>${DATA.length} certified restaurants, bakeries and counters across New York City, North and Central Jersey, Rockland, Long Island and Westchester. One official reviewer scores each place, and anyone can add their own.</p></section>
   ${picks()}
   <div class="searchrow"><input class="search" id="q" type="search" placeholder="Search by name, food, area or hechsher" aria-label="Search" value="${esc(st.q)}"></div>
   <div class="regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
@@ -369,7 +369,7 @@ async function viewAdmin(){
 function viewAbout(){
   setNav("about");
   $("#main").innerHTML = `<article class="prose"><h1>About NoshScore</h1>
-  <p>NoshScore is a directory of kosher restaurants in NYC, Bergen County, Monsey and Rockland, and the Five Towns, with honest scores from 0 to 10.</p>
+  <p>NoshScore is a directory of kosher restaurants in NYC, Bergen County, Passaic, Monsey, Lakewood, Long Island, Westchester, Highland Park, West Orange and the Jersey Shore, with honest scores from 0 to 10.</p>
   <p><b>Official score.</b> One reviewer eats, scores and writes up each place. That's the big number on every restaurant.</p>
   <p><b>Community score.</b> Anyone can sign in with an email and add a score and a review. The community score is the average of those.</p>
   <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>

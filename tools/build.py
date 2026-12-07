@@ -20,7 +20,7 @@ data = json.load(open(P("restaurants.json")))
 tpl = open(P("app_template.html")).read()
 
 # ---- sanity checks: catch broken edits before anything is published
-REGS = {"nyc", "bergen", "monsey", "five"}
+REGS = {"nyc", "bergen", "monsey", "five", "passaic", "lakewood", "li", "westchester", "hp", "essex", "shore"}
 ids = set()
 for r in data:
     assert r.get("id") and r["id"] not in ids, f"duplicate or missing id: {r}"
@@ -107,7 +107,7 @@ os.makedirs(os.path.join(ROOT, "noshscore", "data"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "noshscore", "data", "restaurants.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
 # ---- 4. Sheet rows (what each tab's row should say, keyed by name)
-TAB = {"nyc": "NYC Kosher", "bergen": "Bergen County", "monsey": "Monsey & Area", "five": "Five Towns"}
+TAB = {"nyc": "NYC Kosher", "bergen": "Bergen County", "monsey": "Monsey & Area", "five": "Five Towns", "passaic": "Passaic & Clifton", "lakewood": "Lakewood", "li": "Long Island", "westchester": "Westchester", "hp": "Highland Park", "essex": "West Orange & Livingston", "shore": "Jersey Shore"}
 rows = {v: {} for v in TAB.values()}
 for r in data:
     star = "★" if r.get("s") else None

@@ -10,7 +10,8 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 
 ## The rules the list follows
 - Kosher only: a hechsher, and closed on Shabbat. A place open on Shabbat does not go on the list.
-- Areas: NYC (5 boroughs), Bergen County NJ, Monsey & Rockland County, the Five Towns (Lawrence, Cedarhurst, Woodmere, Hewlett, Inwood, plus Atlantic Beach). Skip everything else.
+- Areas: NYC (5 boroughs), Bergen County NJ, Monsey & Rockland County, the Five Towns (Lawrence, Cedarhurst, Woodmere, Hewlett, Inwood, plus Atlantic Beach), Passaic & Clifton NJ, Lakewood NJ (with Toms River, Jackson, Howell), Long Island beyond the Five Towns (Great Neck, West Hempstead, Roslyn, Plainview, Oceanside), Westchester NY, Highland Park & New Brunswick NJ, West Orange / Livingston / Roseland NJ, and the Jersey Shore (Deal, Oakhurst, Allenhurst, Long Branch). Skip everything else.
+- "Verify" in the hechsher field means no certifier was confirmed yet: confirm it (Vaad websites, yeahthatskosher directory, the restaurant's own site) and fill it in.
 - No closed places. Permanently closed on Google Maps, or reported closed by a reliable source: remove it.
 - Must be on Google Maps. A place you can't find on Maps is not added.
 - Temporarily closed: keep it, and set the note to "Temporarily closed on Google Maps (Mon YYYY)". When it reopens, clear that note.
@@ -19,7 +20,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 ## Record format (`restaurants.json`)
 `{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s","g"}`
 - `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
-- `r`: `nyc` | `bergen` | `monsey` | `five`
+- `r`: `nyc` | `bergen` | `monsey` | `five` | `passaic` | `lakewood` (incl. Toms River, Jackson, Howell) | `li` (Great Neck, West Hempstead, Roslyn, Plainview) | `westchester` | `hp` (Highland Park, New Brunswick) | `essex` (West Orange, Livingston, Roseland) | `shore` (Deal, Oakhurst, Allenhurst, Long Branch)
 - `n` name, `a` borough (NYC) or town, `h` NYC neighborhood (NYC only)
 - `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.
 - `c` category: Restaurant, Cafe, Pizza, Takeout, Fast casual, Bakery, Cafe/Bagels, Dessert
@@ -29,9 +30,9 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - Keep records grouped by region and area, the way they are now.
 
 ## Steps
-1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~135 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
+1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~170 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
 2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
-3. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, and the Five Towns. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the Vaads' own lists (rcbc.org for Bergen). Check each lead on Google Maps before adding.
+3. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, the Five Towns, Passaic, Lakewood, Great Neck/West Hempstead, Westchester, Highland Park, West Orange and Deal/Long Branch. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the Vaads' own lists (rcbc.org for Bergen; directory.yeahthatskosher.com searched by town lists each place's certifier). Check each lead on Google Maps before adding.
 4. If `noshscore/config.js` has a Supabase URL and key, read visitor reports:
    `<supabaseUrl>/rest/v1/listing_reports?select=*&order=created_at.desc&apikey=<anonKey>`
    Act on the ones you can confirm. List the rest for Noam.
@@ -39,7 +40,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 6. `python3 tools/queue.py --mark <every id you checked>` then `python3 tools/build.py`.
 7. Commit and push to `main` (message: "Weekly update <date>: +N added, -N removed, N changed").
 8. Claude app: get the artifact's live version, then publish `tools/dist/kosher_app.html` as `index.html` to slug `af35f14d-7dfe-4db2-979a-ece535388e15`.
-9. Sheet (node `6bf6bb84-e3f7`, engine `workbook`, tabs "NYC Kosher", "Bergen County", "Monsey & Area", "Five Towns"). `tools/dist/sheet_rows.json` has the exact row for every place, keyed by tab and name.
+9. Sheet (node `6bf6bb84-e3f7`, engine `workbook`, tabs "NYC Kosher", "Bergen County", "Monsey & Area", "Five Towns", "Passaic & Clifton", "Lakewood", "Long Island", "Westchester", "Highland Park", "West Orange & Livingston", "Jersey Shore"). `tools/dist/sheet_rows.json` has the exact row for every place, keyed by tab and name.
    - Removed place: find its row by name (column B) and delete that row.
    - Added place: write its row after the last filled row (NYC from column B to K, other tabs B to J), and give column A the tab's existing dropdown (read it from `readCells` on column A).
    - Changed place: rewrite columns B onward of its row.

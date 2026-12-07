@@ -5,7 +5,7 @@ Picks every flagged place (notes like "temporarily closed",
 "address to confirm", "coming soon", "no hours"...) plus the places checked
 longest ago, so the whole list is covered about once a month.
 
-  python3 tools/queue.py            # default batch of 135
+  python3 tools/queue.py            # default batch of 170
   python3 tools/queue.py --mark ID1 ID2 ...   # record those as checked today
 """
 import json, os, sys, datetime, hashlib
@@ -23,7 +23,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--mark":
     print("Marked", len(sys.argv) - 2, "as checked", today)
     sys.exit()
 
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 135
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 170
 FLAGS = ("temporarily closed", "address to confirm", "coming soon", "no hours", "check before",
          "call first", "new opening", "opening date", "reopened temporarily", "for sale")
 def flagged(r):
