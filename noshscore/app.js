@@ -202,6 +202,7 @@ async function viewRestaurant(id){
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
       </dl>
       ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
+      ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button></p>` : ""}
     </div>
     <div class="scores">
       <div class="scorebox">${badge(s.official_score, "", true)}<div class="lbl">Official</div></div>
@@ -213,6 +214,7 @@ async function viewRestaurant(id){
     <aside><div class="panel" id="form"></div></aside>
   </div>`;
   renderForm(r, null);
+  if(LIVE) $("#fix").onclick = () => user ? listingDialog(r) : signInDialog();
   if(!LIVE){
     $("#revs").innerHTML = `<div class="empty">Reviews open soon.</div>`;
     return;
@@ -251,6 +253,22 @@ function reportDialog(reviewId){
     if(error && !/duplicate/i.test(error.message)){ $("#rerr").textContent = error.message; return; }
     $("#dlgbody").innerHTML = `<h2>Thanks</h2><p>The site owner will take a look.</p><div style="text-align:right"><button class="btn" id="rx2">Close</button></div>`;
     $("#rx2").onclick = closeDialog;
+  };
+}
+function listingDialog(r){
+  dialog(`<h2>What's wrong with this listing?</h2><form id="lf">
+    ${["Closed for good","Temporarily closed","Moved / wrong address","Hechsher changed","Other"].map((k,i)=>`<label class="check"><input type="radio" name="k" value="${k}" ${i?"":"checked"}> ${k}</label>`).join("")}
+    <label class="lbl" for="lwhy">Details <span class="muted">(optional)</span></label>
+    <textarea id="lwhy" maxlength="500" placeholder="e.g. New address, or the new hechsher"></textarea><div class="err" id="lerr"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="lx">Cancel</button><button class="btn primary">Send</button></div></form>`);
+  $("#lx").onclick = closeDialog;
+  $("#lf").onsubmit = async e => {
+    e.preventDefault();
+    const kind = new FormData(e.target).get("k");
+    const {error} = await sb.from("reports").insert({restaurant_id: r.id, kind, reason: $("#lwhy").value.trim() || null});
+    if(error){ $("#lerr").textContent = error.message; return; }
+    $("#dlgbody").innerHTML = `<h2>Thanks</h2><p>We check listing reports every week.</p><div style="text-align:right"><button class="btn" id="lx2">Close</button></div>`;
+    $("#lx2").onclick = closeDialog;
   };
 }
 function renderForm(r, mine){
@@ -293,13 +311,15 @@ async function viewMe(){
 async function viewAdmin(){
   setNav("");
   if(!isAdmin){ location.hash = "#/"; return; }
-  $("#main").innerHTML = `<section class="hero"><h1>Reported reviews</h1></section><div id="reps" style="padding:12px 0 40px"><p class="muted">Loading…</p></div>`;
+  $("#main").innerHTML = `<section class="hero"><h1>Reports</h1></section><div id="reps" style="padding:12px 0 40px"><p class="muted">Loading…</p></div>`;
   const {data:reps} = await sb.from("reports").select("*").order("created_at", {ascending:false});
   if(!reps?.length){ $("#reps").innerHTML = `<div class="empty">No reports. All quiet.</div>`; return; }
-  const ids = [...new Set(reps.map(x => x.review_id))];
+  const lst = reps.filter(x => x.restaurant_id);
+  const listHtml = lst.length ? `<h2>Listing reports</h2>` + lst.map(rp => `<article class="review"><div style="flex:1"><div class="who"><a href="#/r/${encodeURIComponent(rp.restaurant_id)}">${esc(BYID[rp.restaurant_id]?.n || rp.restaurant_id)}</a><span class="when">${when(rp.created_at)}</span></div><p><b>${esc(rp.kind||"")}</b> ${esc(rp.reason||"")}</p><div class="acts"><button class="linkbtn" data-keep="${rp.id}">Done, remove</button></div></div></article>`).join("") + `<h2 style="margin-top:24px">Reported reviews</h2>` : "";
+  const ids = [...new Set(reps.filter(x => x.review_id).map(x => x.review_id))];
   const {data:revs} = await sb.from("review_feed").select("*").in("id", ids);
   const R = Object.fromEntries((revs||[]).map(x => [x.id, x]));
-  $("#reps").innerHTML = reps.map(rp => { const rv = R[rp.review_id]; if(!rv) return ""; const r = BYID[rv.restaurant_id];
+  $("#reps").innerHTML = listHtml + reps.filter(x => x.review_id).map(rp => { const rv = R[rp.review_id]; if(!rv) return ""; const r = BYID[rv.restaurant_id];
     return `<article class="review">${badge(+rv.score)}<div style="flex:1;min-width:0"><div class="who">${esc(rv.display_name)} on <a href="#/r/${encodeURIComponent(rv.restaurant_id)}">${esc(r?.n||rv.restaurant_id)}</a></div>
       ${rv.body?`<p>${esc(rv.body)}</p>`:""}<p class="muted">Reported: ${esc(rp.reason||"no reason given")}</p>
       <div class="acts"><button class="linkbtn" data-kill="${rv.id}">Delete review</button><button class="linkbtn" data-keep="${rp.id}">Keep it, dismiss report</button></div></div></article>`; }).join("");

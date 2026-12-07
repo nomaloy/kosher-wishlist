@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosher Wishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal tool used on the go, mostly on a phone
+   IDEA a deli order pad: each place is a slip you tick, the counter tallies at the top
+   PICTURE the live list itself, under a paprika band that tallies picks per region
+   COLOUR paprika band, white pad, near-black ink; status colours from the Sheet; saffron star
+   TYPE Archivo 800 for names and title, Inter for text
+   LAYOUT laptop: band with tabs and tally, sticky filter bar, 2-3 columns of slips; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1b1512,#f3ece8);--mute:light-dark(#6b5f58,#b3a69e);--line:light-dark(#e7dfda,#3a2f2a);--card:light-dark(#ffffff,#1f1815);--band:light-dark(#b8321f,#7a2416);--bandink:#fff6f1;--star:#f0b429;--yes:light-dark(#cdeccf,#1f4a27);--yesI:light-dark(#18602a,#bff0c8);--may:light-dark(#fbeaa6,#4d4113);--mayI:light-dark(#6b5200,#ffe68a);--no:light-dark(#e4e1df,#3a3634);--noI:light-dark(#4a4441,#d7d1cd);--been:light-dark(#cfe0fb,#1c3557);--beenI:light-dark(#1b4b8f,#c4dbff);--meat:light-dark(#9c2a1a,#ff9a85);--dairy:light-dark(#1d58a8,#9cc4ff);--pareve:light-dark(#2f6f3a,#9fe0aa)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.band{background:var(--band);color:var(--bandink);padding:22px max(4vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,46px)/1.05 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.sync{font-size:13px;opacity:.85;min-height:20px}
+.dl{margin-top:8px;border:1px solid currentColor;background:transparent;color:var(--bandink);border-radius:10px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}
+.dl:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.tally b{font:800 24px/1 Archivo,sans-serif;display:block}
+.tabs{display:flex;gap:4px;max-width:1240px;margin:18px auto 0;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:0;background:transparent;color:var(--bandink);padding:12px 16px 14px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;min-height:44px;opacity:.85}
+.tab small{font-weight:500;opacity:.8;margin-left:6px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tab:focus-visible,.chip:focus-visible,.st button:focus-visible,input:focus-visible,select:focus-visible,.maps:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.prog{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) 0}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
+.tin{max-width:1240px;margin:0 auto;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 220px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:16px}
+select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-size:15px;max-width:100%}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{font-size:14px;font-weight:600}
+.gm{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--band);color:var(--bandink);text-decoration:none;font-size:14px;font-weight:600}
+.hint{font-size:13px;color:var(--mute);flex-basis:100%}
+.mi{color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+.count{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.grp{font:800 22px/1.1 Archivo,sans-serif;margin:26px 0 12px;grid-column:1/-1}
+.grp:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--edge,var(--line))}
+.card[data-s=Yes]{--edge:#3f9c52}.card[data-s=Maybe]{--edge:#e0b21b}.card[data-s=No]{--edge:#a39b96;opacity:.72}.card[data-s="Been there"]{--edge:#3d7bd6}
+.nm{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.nm h3{font:800 19px/1.2 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.star{color:var(--star);font-size:18px;flex:none}
+.meta{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.tags .k{border-color:currentColor;font-weight:600}
+.k.Meat{color:var(--meat)}.k.Dairy,.k.Dairy\/Fish{color:var(--dairy)}.k.Pareve{color:var(--pareve)}
+.note{font-size:13px;color:var(--mute);font-style:italic}
+.maps{font-size:14px;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+.st button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute);padding:0 4px}
+.st button[aria-pressed=true][data-v=Yes]{background:var(--yes);color:var(--yesI);border-color:transparent}
+.st button[aria-pressed=true][data-v=Maybe]{background:var(--may);color:var(--mayI);border-color:transparent}
+.st button[aria-pressed=true][data-v=No]{background:var(--no);color:var(--noI);border-color:transparent}
+.st button[aria-pressed=true][data-v="Been there"]{background:var(--been);color:var(--beenI);border-color:transparent}
+.empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;transition:transform .25s;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast button{border:0;background:var(--star);color:#1b1512;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;min-height:36px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.tally{gap:14px}.count{margin-left:0;width:100%}.tools{padding-block:10px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div><h1>Kosher wishlist</h1><div class="sync" id="sync">Loading your picks…</div><button class="dl" id="dl" type="button">⬇ Download my picks</button></div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<div class="prog"><div class="bar" id="bar"></div><div class="legend" id="legend"></div></div>
+<div class="tools">
+  <div class="tin">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search all restaurants: name, cuisine, area, hechsher" aria-label="Search">
+      <select id="area" aria-label="Area"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="area">Sort: by area</option>
+        <option value="buzz">Sort: buzz first</option>
+        <option value="name">Sort: A to Z</option>
+      </select>
+    </div>
+    <div class="row" id="nearbox" hidden>
+      <label class="lbl" for="near">I'm near</label>
+      <select id="near"></select>
+      <select id="rad" aria-label="Distance">
+        <option value="2">within 2 mi</option><option value="5">within 5 mi</option><option value="10">within 10 mi</option><option value="20">within 20 mi</option><option value="40">within 40 mi</option>
+      </select>
+      <a class="gm" href="https://www.google.com/maps/search/kosher+restaurants+near+me" target="_blank" rel="noopener">Use my GPS in Google Maps ↗</a>
+      <span class="hint">Distances are straight-line from each neighborhood or town center, so treat them as rough.</span>
+    </div>
+    <div class="row" id="chips"></div>
+  </div>
+</div>
+<main><div class="grid" id="list"></div></main>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+<script>
+{
+const DATA = __DATA__;
+const REG = {nyc:"NYC", bergen:"Bergen County", monsey:"Monsey & area", five:"Five Towns", near:"Near me", mine:"My list"};
+const HOOD = {"Riverdale":[40.89,-73.9126],"Bensonhurst":[40.604,-73.995],"Boro Park":[40.634,-73.994],"Crown Heights":[40.668,-73.942],"DUMBO":[40.7033,-73.989],"Flatbush":[40.605,-73.944],"Gravesend":[40.599,-73.969],"Kensington":[40.64,-73.972],"Manhattan Beach":[40.578,-73.945],"Marine Park":[40.606,-73.944],"Midwood":[40.62,-73.96],"Mill Basin":[40.615,-73.91],"Ocean Parkway":[40.615,-73.97],"Park Slope":[40.671,-73.981],"Prospect Heights":[40.6826,-73.9754],"Red Hook/Carroll Gardens":[40.677,-73.999],"Sheepshead Bay":[40.596,-73.942],"Williamsburg":[40.7,-73.957],"Battery Park City":[40.706,-74.018],"Chelsea/Flatiron":[40.741,-73.995],"Diamond District":[40.757,-73.98],"FiDi":[40.706,-74.009],"Flatiron":[40.743,-73.991],"Garment District":[40.753,-73.989],"Greenwich Village":[40.733,-73.996],"Hudson Yards/Garment":[40.754,-73.995],"Lower East Side":[40.718,-73.988],"Midtown":[40.754,-73.984],"Midtown East":[40.756,-73.972],"Murray Hill":[40.747,-73.979],"NoMad":[40.745,-73.985],"Theater District":[40.759,-73.986],"UES":[40.774,-73.958],"UWS":[40.787,-73.975],"Union Square":[40.735,-73.99],"Washington Heights":[40.852,-73.933],"Forest Hills":[40.72,-73.845],"Fresh Meadows":[40.729,-73.79],"Jamaica Estates":[40.717,-73.783],"Kew Gardens Hills":[40.729,-73.823],"Rego Park":[40.726,-73.862],"Willowbrook":[40.603,-74.138],"Chinatown":[40.7158,-73.997],"East Village":[40.7265,-73.9815],"Gramercy":[40.7368,-73.9845],"Far Rockaway":[40.605,-73.755],"SoHo":[40.7233,-74.003],"Downtown Brooklyn":[40.6913,-73.9826],"Brooklyn Navy Yard":[40.6997,-73.9707],"Cobble Hill":[40.6894,-73.9923],"Greenpoint":[40.7239,-73.951],"Bay Terrace":[40.7787,-73.7785]};
+const TOWN = {"Airmont":[41.101,-74.117],"Bergenfield":[40.9276,-73.9974],"Atlantic Beach":[40.5887,-73.729],"Bogota":[40.8762,-74.0298],"Cedarhurst":[40.6229,-73.7246],"Hewlett":[40.6432,-73.6957],"Lawrence":[40.6157,-73.7296],"Woodmere":[40.6323,-73.7126],"Chestnut Ridge":[41.084,-74.056],"Cliffside Park":[40.8215,-73.9876],"East Rutherford":[40.809,-74.069],"Englewood":[40.8929,-73.9726],"Fair Lawn":[40.9404,-74.1318],"Monsey":[41.1112,-74.0685],"Monsey (Airmont)":[41.1,-74.09],"Montebello":[41.132,-74.118],"Montvale":[41.0468,-74.0229],"New City":[41.1476,-73.9893],"Paramus":[40.9445,-74.0754],"Pomona":[41.167,-74.043],"Spring Valley":[41.1132,-74.0438],"Suffern":[41.1148,-74.1496],"Teaneck":[40.8976,-74.016],"Tenafly":[40.9254,-73.9629],"West Nyack":[41.0965,-73.966]};
+const PLACES = [["home","Home (Paramus)",TOWN.Paramus]].concat(Object.keys(TOWN).filter(k=>!/\(/.test(k)).sort().map(k=>["t:"+k,k+", "+(/Airmont|Chestnut|Monsey|Montebello|New City|Pomona|Spring|Suffern|West Nyack|Atlantic Beach|Cedarhurst|Hewlett|Lawrence|Woodmere/.test(k)?"NY":"NJ"),TOWN[k]])).concat(Object.keys(HOOD).sort().map(k=>["h:"+k,k+" (NYC)",HOOD[k]]));
+const geo = r => r.r==="nyc" ? HOOD[r.h] : TOWN[r.a];
+function miles(a,b){ const R=3958.8,toR=x=>x*Math.PI/180,dLa=toR(b[0]-a[0]),dLo=toR(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(toR(a[0]))*Math.cos(toR(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h)); }
+const ST = ["Yes","Maybe","No","Been there"];
+const COL = {Yes:"#3f9c52",Maybe:"#e0b21b",No:"#a39b96","Been there":"#3d7bd6"};
+const picks = {};
+const st = {tab:"nyc", q:"", area:"", sort:"area", status:"all", kind:"all", star:false, near:"home", rad:10};
+try{ const s = JSON.parse(localStorage.getItem("kw-ui")||"{}"); Object.assign(st, s, {q:""}); }catch(e){}
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db = null, local = false, last = null, tt = 0;
+
+const STATUS_CHIPS = [["all","All"],["Yes","Yes"],["Maybe","Maybe"],["none","Not marked"],["Been there","Been there"],["No","No"]];
+const KIND_CHIPS = [["all","Any type"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"]];
+
+const DIST = {};
+let ALL = false;
+function here(){ return (PLACES.find(p=>p[0]===st.near)||PLACES[0])[2]; }
+function rows(){
+  if(st.tab==="mine") return DATA.filter(r => picks[r.id]==="Yes");
+  if(st.tab==="near"){ const c = here(); const out = []; DATA.forEach(r => { const g = geo(r); if(!g) return; const d = miles(c,g); DIST[r.id]=d; if(d<=st.rad) out.push(r); }); return out.sort((a,b)=>DIST[a.id]-DIST[b.id]); }
+  return DATA.filter(r => r.r===st.tab);
+}
+function saveUi(){ try{ localStorage.setItem("kw-ui", JSON.stringify({tab:st.tab,sort:st.sort,status:st.status,kind:st.kind,star:st.star,area:st.area,near:st.near,rad:st.rad})); }catch(e){} }
+
+function renderTabs(){
+  $("tabs").innerHTML = Object.keys(REG).map(k => {
+    const n = k==="mine" ? DATA.filter(r=>picks[r.id]==="Yes").length : k==="near" ? "" : DATA.filter(r=>r.r===k).length;
+    return `<button class="tab" role="tab" type="button" data-t="${k}" aria-selected="${st.tab===k}">${REG[k]}<small>${n}</small></button>`;
+  }).join("");
+}
+function renderTally(){
+  const base = st.tab==="mine" ? DATA : rows();
+  const c = {Yes:0,Maybe:0,No:0,"Been there":0};
+  base.forEach(r => { const p = picks[r.id]; if(p) c[p]++; });
+  const total = base.length, open = total - c.Yes - c.Maybe - c.No - c["Been there"];
+  $("tally").innerHTML = `<div><b>${c.Yes}</b>want to go</div><div><b>${c.Maybe}</b>maybe</div><div><b>${c["Been there"]}</b>been there</div>`;
+  $("bar").innerHTML = ST.map(s => `<i style="width:${total?c[s]/total*100:0}%;background:${COL[s]}"></i>`).join("");
+  $("legend").innerHTML = ST.map(s => `<span style="--c:${COL[s]}">${s} ${c[s]}</span>`).join("") + `<span style="--c:var(--line)">Not marked ${open}</span>` + (st.tab==="mine" ? `<span style="--c:transparent">All regions</span>` : "");
+}
+function renderNear(){
+  const on = st.tab==="near";
+  $("nearbox").hidden = !on; $("area").hidden = on; $("sort").hidden = on;
+  if(!on) return;
+  $("near").innerHTML = PLACES.map(p => `<option value="${esc(p[0])}" ${p[0]===st.near?"selected":""}>${esc(p[1])}</option>`).join("");
+  $("rad").value = String(st.rad);
+}
+function renderAreas(){
+  const list = [...new Set(rows().map(r => r.a))].sort();
+  if(st.area && !list.includes(st.area)) st.area = "";
+  $("area").innerHTML = `<option value="">${st.tab==="nyc"?"All boroughs":"All towns"}</option>` + list.map(a => `<option ${a===st.area?"selected":""}>${esc(a)}</option>`).join("");
+}
+function renderChips(){
+  const c1 = STATUS_CHIPS.map(([v,l]) => `<button class="chip" type="button" data-g="status" data-v="${v}" aria-pressed="${st.status===v}">${l}</button>`).join("");
+  const c2 = KIND_CHIPS.map(([v,l]) => `<button class="chip" type="button" data-g="kind" data-v="${v}" aria-pressed="${st.kind===v}">${l}</button>`).join("");
+  const c3 = `<button class="chip" type="button" data-g="star" aria-pressed="${st.star}">★ Buzz only</button>`;
+  $("chips").innerHTML = c1 + c2 + c3 + `<span class="count" id="count"></span>`;
+}
+function mapUrl(r){
+  const city = r.r==="nyc" ? `${r.a}, NY` : "";
+  const q = [r.n.replace(/\s*\(.*?\)\s*/g," ").trim(), r.ad && !/sources differ|Barclays/.test(r.ad) ? r.ad : "", city || (r.ad?"":r.a)].filter(Boolean).join(", ");
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+}
+function card(r){
+  const p = picks[r.id] || "";
+  const where = [r.a, r.h].filter(Boolean).join(" · ");
+  return `<article class="card" data-s="${p}">
+    <div class="nm"><h3>${esc(r.n)}</h3>${r.s?'<span class="star" title="Top buzz">★</span>':""}</div>
+    <div class="meta">${st.tab==="near"?`<b class="mi">~${DIST[r.id]<1?"&lt;1":DIST[r.id].toFixed(1)} mi</b> · `:""}${esc(where)}${st.tab==="mine"||st.tab==="near"||ALL?` · ${REG[r.r]}`:""}</div>
+    <div class="tags">${r.m?`<span class="k ${esc(r.m)}">${esc(r.m)}</span>`:""}${r.q?`<span>${esc(r.q)}</span>`:""}${r.c?`<span>${esc(r.c)}</span>`:""}${r.k?`<span>${esc(r.k)}</span>`:""}</div>
+    ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
+    <a class="maps" href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || "Find on Google Maps")} ↗</a>
+    <div class="st" role="group" aria-label="Pick for ${esc(r.n)}">${ST.map(s => `<button type="button" data-id="${r.id}" data-v="${s}" aria-pressed="${p===s}">${s==="Been there"?"Been":s}</button>`).join("")}</div>
+  </article>`;
+}
+function renderList(){
+  const q = st.q.trim().toLowerCase();
+  ALL = !!q && st.tab!=="near" && st.tab!=="mine";
+  let list = (ALL ? DATA : rows()).filter(r => {
+    const p = picks[r.id];
+    if(st.status==="none" ? p : st.status!=="all" && p!==st.status) return false;
+    if(st.kind!=="all" && !(r.m||"").startsWith(st.kind)) return false;
+    if(st.star && !r.s) return false;
+    if(st.area && !ALL && r.a!==st.area) return false;
+    if(q && ![r.n,r.a,r.h,r.q,r.c,r.k,r.ad,r.m,r.no,REG[r.r]].join(" ").toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if(st.tab!=="near" && st.sort==="name") list = [...list].sort((a,b) => a.n.localeCompare(b.n));
+  if(st.tab!=="near" && st.sort==="buzz") list = [...list].sort((a,b) => (b.s||0)-(a.s||0));
+  $("count").textContent = ALL ? `${list.length} match${list.length===1?"":"es"} in all areas` : `${list.length} of ${rows().length} places`;
+  if(!list.length){
+    $("list").innerHTML = `<div class="empty">${st.tab==="mine"?"Nothing marked Yes yet. Tap Yes on any place to add it here.":st.tab==="near"?"Nothing within this distance. Try a wider radius.":ALL?"No restaurant in any area matches that search.":"No places match these filters."}</div>`;
+    return;
+  }
+  let html = "", g = null;
+  const grouped = st.tab!=="near" && (st.sort==="area" || st.tab==="mine" || ALL);
+  list.forEach(r => {
+    const key = (st.tab==="mine" || ALL) ? REG[r.r] : r.a;
+    if(grouped && key!==g){ g = key; html += `<h2 class="grp">${esc(g)}</h2>`; }
+    html += card(r);
+  });
+  $("list").innerHTML = html;
+}
+function renderAll(){ renderTabs(); renderTally(); renderAreas(); renderNear(); renderChips(); renderList(); $("sort").value = st.sort; }
+
+function toast(msg, undo){
+  last = undo; $("tmsg").textContent = msg; $("toast").classList.add("on");
+  clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 5000);
+}
+const busy = {};
+async function write(id, v){
+  if(local){ try{ localStorage.setItem("kw-picks", JSON.stringify(picks)); }catch(e){} return; }
+  if(!db) return;
+  while(busy[id]) await busy[id];
+  const ref = db.doc("picks/" + id);
+  busy[id] = (v ? ref.set({s:v, t:Date.now()}) : ref.delete()).catch(e => {
+    $("sync").textContent = e && e.code==="quota_exceeded" ? "Storage is full; this pick was not saved." : "Couldn't save that pick. Check your connection.";
+  }).finally(() => { busy[id] = null; });
+  await busy[id];
+}
+async function downloadPicks(){
+  const ord = {"Yes":0,"Maybe":1,"Been there":2,"No":3};
+  const RN = {nyc:"NYC", bergen:"Bergen County", monsey:"Monsey & area", five:"Five Towns"};
+  const rows = DATA.filter(r => picks[r.id]).sort((a,b) =>
+    (ord[picks[a.id]]-ord[picks[b.id]]) || RN[a.r].localeCompare(RN[b.r]) || (a.a||"").localeCompare(b.a||"") || a.n.localeCompare(b.n));
+  const H = ["Pick","Region","Name","Borough / Town","Neighborhood","Address","Category","M/D/P","Cuisine","Certification","Notes"];
+  const esc = v => { v = v==null ? "" : String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  const lines = [H.join(",")].concat(rows.map(r => [picks[r.id],RN[r.r],r.n,r.a,r.h,r.ad,r.c,r.m,r.q,r.k,r.no].map(esc).join(",")));
+  const text = "\ufeff"+lines.join("\r\n");
+  const fname = "Kosher Wishlist Picks " + new Date().toLocaleDateString("en-CA") + ".csv";
+  if(window.claude && window.claude.use){
+    const dl = await window.claude.use("downloads");
+    if(dl){
+      try{ await dl.save({filename:fname, data:text}); }
+      catch(e){ if(e && e.code==="rate_limited") document.getElementById("sync").textContent = "Download already open, try again in a moment"; }
+      return;
+    }
+  }
+  const blob = new Blob([text], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+document.getElementById("dl").addEventListener("click", downloadPicks);
+function setPick(id, v){
+  const prev = picks[id] || "";
+  const next = prev===v ? "" : v;
+  if(next) picks[id] = next; else delete picks[id];
+  renderTabs(); renderTally(); renderList();
+  write(id, next);
+  const r = DATA.find(x => x.id===id);
+  toast(next ? `${r.n}: ${next}` : `${r.n}: cleared`, () => setPickRaw(id, prev));
+}
+function setPickRaw(id, v){
+  if(v) picks[id] = v; else delete picks[id];
+  renderTabs(); renderTally(); renderList(); write(id, v);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if(!t) return;
+  if(t.dataset.t){ st.tab = t.dataset.t; st.area = ""; saveUi(); renderAll(); return; }
+  if(t.dataset.g==="status"){ st.status = t.dataset.v; }
+  else if(t.dataset.g==="kind"){ st.kind = t.dataset.v; }
+  else if(t.dataset.g==="star"){ st.star = !st.star; }
+  else if(t.dataset.id){ setPick(t.dataset.id, t.dataset.v); return; }
+  else if(t.id==="undo"){ if(last){ const u = last; last = null; u(); } $("toast").classList.remove("on"); return; }
+  else return;
+  saveUi(); renderChips(); renderList();
+});
+$("q").addEventListener("input", e => { st.q = e.target.value; renderList(); });
+$("area").addEventListener("change", e => { st.area = e.target.value; saveUi(); renderList(); });
+$("sort").addEventListener("change", e => { st.sort = e.target.value; saveUi(); renderList(); });
+$("near").addEventListener("change", e => { st.near = e.target.value; saveUi(); renderTally(); renderList(); });
+$("rad").addEventListener("change", e => { st.rad = +e.target.value; saveUi(); renderTally(); renderList(); });
+
+renderAll();
+
+function useLocal(msg){
+  local = true;
+  try{ Object.assign(picks, JSON.parse(localStorage.getItem("kw-picks")||"{}")); }catch(e){}
+  $("sync").textContent = msg; renderAll();
+}
+(async () => {
+  try{ db = window.claude && await window.claude.use("db"); }catch(e){ db = null; }
+  if(!db){ useLocal("Picks are saved on this device only."); return; }
+  const timer = setTimeout(() => { $("sync").textContent = "Can't reach your saved picks yet. Showing what's loaded."; }, 10000);
+  db.collection("picks").onSnapshot(snap => {
+    for(const k of Object.keys(picks)) delete picks[k];
+    snap.docs.forEach(d => { const v = d.data()?.s; if(ST.includes(v)) picks[d.id] = v; });
+    if(!snap.metadata.fromCache){ clearTimeout(timer); $("sync").textContent = "Picks saved to your account, synced across devices."; }
+    renderTabs(); renderTally(); renderList();
+  }, err => {
+    clearTimeout(timer);
+    $("sync").textContent = err && err.code==="revoked" ? "Picks are read-only right now." : "Couldn't load saved picks.";
+  });
+})();
+}
+</script>
+</body>
+</html>

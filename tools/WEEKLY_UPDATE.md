@@ -1,0 +1,46 @@
+# Weekly restaurant update
+
+One master list, `tools/restaurants.json`, feeds everything:
+- the Kosher Wishlist site (`index.html`, GitHub Pages)
+- NoshScore (`noshscore/data/restaurants.json`)
+- the Claude app (artifact `af35f14d-7dfe-4db2-979a-ece535388e15`)
+- the Sheet (project `09dcc5ad-10ac-4fd3-8af5-f256822b4637`)
+
+Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools/build.py`.
+
+## The rules the list follows
+- Kosher only: a hechsher, and closed on Shabbat. A place open on Shabbat does not go on the list.
+- Areas: NYC (5 boroughs), Bergen County NJ, Monsey & Rockland County, the Five Towns (Lawrence, Cedarhurst, Woodmere, Hewlett, Inwood, plus Atlantic Beach). Skip everything else.
+- No closed places. Permanently closed on Google Maps, or reported closed by a reliable source: remove it.
+- Must be on Google Maps. A place you can't find on Maps is not added.
+- Temporarily closed: keep it, and set the note to "Temporarily closed on Google Maps (Mon YYYY)". When it reopens, clear that note.
+- Unknown hechsher: `"k": "Verify"`.
+
+## Record format (`restaurants.json`)
+`{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s"}`
+- `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
+- `r`: `nyc` | `bergen` | `monsey` | `five`
+- `n` name, `a` borough (NYC) or town, `h` NYC neighborhood (NYC only)
+- `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.
+- `c` category: Restaurant, Cafe, Pizza, Takeout, Fast casual, Bakery, Cafe/Bagels, Dessert
+- `m`: Meat | Dairy | Pareve. `q` cuisine. `k` hechsher. `no` note. `s`: 1 for a buzzy top pick, else 0.
+- A new NYC neighborhood or a new town needs coordinates in `HOOD` / `TOWN` in `tools/app_template.html` (build.py stops and says so).
+- Keep records grouped by region and area, the way they are now.
+
+## Steps
+1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~135 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
+2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
+3. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, and the Five Towns. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the Vaads' own lists (rcbc.org for Bergen). Check each lead on Google Maps before adding.
+4. If `noshscore/config.js` has a Supabase URL and key, read visitor reports:
+   `<supabaseUrl>/rest/v1/listing_reports?select=*&order=created_at.desc&apikey=<anonKey>`
+   Act on the ones you can confirm. List the rest for Noam.
+5. Edit `tools/restaurants.json`. Added places get the note "Added <Mon D> (weekly update)".
+6. `python3 tools/queue.py --mark <every id you checked>` then `python3 tools/build.py`.
+7. Commit and push to `main` (message: "Weekly update <date>: +N added, -N removed, N changed").
+8. Claude app: get the artifact's live version, then publish `tools/dist/kosher_app.html` as `index.html` to slug `af35f14d-7dfe-4db2-979a-ece535388e15`.
+9. Sheet (node `6bf6bb84-e3f7`, engine `workbook`, tabs "NYC Kosher", "Bergen County", "Monsey & Area", "Five Towns"). `tools/dist/sheet_rows.json` has the exact row for every place, keyed by tab and name.
+   - Removed place: find its row by name (column B) and delete that row.
+   - Added place: write its row after the last filled row (NYC from column B to K, other tabs B to J), and give column A the tab's existing dropdown (read it from `readCells` on column A).
+   - Changed place: rewrite columns B onward of its row.
+   - Never change column A: those are Noam's picks.
+10. Report to Noam: what was removed, added and changed (one line each, with the reason), and anything you weren't sure enough to change. If nothing changed, say so in one line.

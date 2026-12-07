@@ -29,13 +29,16 @@ create table public.reviews (
 create index reviews_restaurant_idx on public.reviews (restaurant_id);
 create index reviews_user_idx on public.reviews (user_id);
 
--- 4. Reports of bad reviews, for you to look at
+-- 4. Reports: a bad review (review_id) or a wrong listing (restaurant_id: closed, moved, hechsher changed)
 create table public.reports (
   id bigint generated always as identity primary key,
-  review_id bigint not null references public.reviews on delete cascade,
+  review_id bigint references public.reviews on delete cascade,
+  restaurant_id text check (char_length(restaurant_id) <= 120),
+  kind text,
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
   reason text check (char_length(reason) <= 500),
   created_at timestamptz not null default now(),
+  check (review_id is not null or restaurant_id is not null),
   unique (review_id, user_id)
 );
 
@@ -90,7 +93,12 @@ create view public.restaurant_scores with (security_invoker = true) as
          count(*) filter (where not is_official)            as community_count
   from public.reviews group by restaurant_id;
 
-grant select on public.review_feed, public.restaurant_scores to anon, authenticated;
+-- Listing problems (no names or emails), read by the weekly update job
+create view public.listing_reports as
+  select id, restaurant_id, kind, reason, created_at
+  from public.reports where restaurant_id is not null;
+
+grant select on public.review_feed, public.restaurant_scores, public.listing_reports to anon, authenticated;
 
 -- ============================================================
 -- AFTER you sign in on the site once, run this line by itself,
