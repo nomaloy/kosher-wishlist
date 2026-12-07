@@ -100,6 +100,17 @@ create view public.listing_reports as
 
 grant select on public.review_feed, public.restaurant_scores, public.listing_reports to anon, authenticated;
 
+-- Table permissions (newer Supabase projects don't grant these automatically).
+-- Row-level security above still decides which rows each person can touch.
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.reviews to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
+grant insert, update, delete on public.reviews to authenticated;
+grant select on public.admins to authenticated;
+grant select, insert, delete on public.reports to authenticated;
+grant usage on all sequences in schema public to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- ============================================================
 -- AFTER you sign in on the site once, run this line by itself,
 -- with your own email, to make yourself the official reviewer:
