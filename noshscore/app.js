@@ -10,6 +10,7 @@ const REGNAME = Object.fromEntries(REGIONS);
 
 let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
+let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
 const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:10};
@@ -36,6 +37,38 @@ async function loadData(){
   const r = await fetch("data/restaurants.json"); DATA = await r.json();
   DATA.forEach(x => BYID[x.id] = x);
 }
+async function loadFeatured(){
+  if(!LIVE) return;
+  const {data, error} = await sb.from("featured").select("*");
+  if(error){ console.warn(error); return; }
+  const today = new Date().toISOString().slice(0,10);
+  FEAT = {}; data.filter(f => !f.ends_on || f.ends_on >= today).forEach(f => FEAT[f.restaurant_id] = f);
+}
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function subscribeHtml(src, title){
+  return `<form class="subscribe" data-src="${esc(src)}" novalidate>
+    <div class="subtxt"><h2>${esc(title || "New scores, every week")}</h2><p>One short email with the places we scored and the openings worth a trip. Unsubscribe anytime.</p></div>
+    <div class="subrow"><label class="sr" for="se-${esc(src)}">Email</label>
+      <input id="se-${esc(src)}" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button class="btn primary">Sign me up</button></div>
+    <p class="submsg" role="status" aria-live="polite"></p></form>`;
+}
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("form.subscribe"); if(!f) return;
+  e.preventDefault();
+  const msg = f.querySelector(".submsg"), btn = f.querySelector("button"), email = f.email.value.trim().toLowerCase();
+  if(f.website.value) return;
+  if(!EMAIL_RE.test(email)){ msg.className = "submsg bad"; msg.textContent = "That email doesn't look right. Check it and try again."; f.email.focus(); return; }
+  if(!LIVE){ msg.textContent = "Signups open soon."; return; }
+  btn.disabled = true; btn.textContent = "Signing you up…";
+  const {error} = await sb.from("subscribers").insert({email, source: f.dataset.src});
+  btn.disabled = false; btn.textContent = "Sign me up";
+  if(error && error.code !== "23505"){ msg.className = "submsg bad"; msg.textContent = "Couldn't sign you up just now. Try again in a minute."; return; }
+  f.querySelector(".subrow").hidden = true;
+  msg.className = "submsg ok"; msg.textContent = "You're on the list. The next email comes on the next scoring day.";
+});
+
 async function loadScores(){
   if(!LIVE) return;
   const {data, error} = await sb.from("restaurant_scores").select("*");
@@ -125,7 +158,8 @@ function card(r){
   const off = s.official_score, com = s.community_score, n = s.community_count || 0;
   const v = off ?? com, d = miles(r);
   const where = [r.hood, r.area].filter(Boolean).join(", ");
-  return `<a class="card" href="#/r/${encodeURIComponent(r.id)}">
+  const ft = FEAT[r.id];
+  return `<a class="card${ft?" feat":""}" href="#/r/${encodeURIComponent(r.id)}">${ft?`<span class="ftag">Featured</span>`:""}
     <div class="line"><h3>${esc(r.n)}</h3><span class="lead" aria-hidden="true"></span>${pts(v)}</div>
     <div class="sub">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span>${r.price?`<span>${esc(r.price)} pp</span>`:""}</div>
     ${!r.cert || n ? `<div class="sub2">${!r.cert?`<span class="warn">Hechsher unconfirmed</span>`:""}${n?`<span>${n} community review${n>1?"s":""}${off!=null?`, averaging ${fmt(com)}`:""}</span>`:""}</div>` : ""}
@@ -154,7 +188,7 @@ function viewHome(){
     <select id="sort" aria-label="Sort"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
-  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
+  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div>${subscribeHtml("home")}<div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
   $("#cat").value = st.cat; $("#sort").value = st.sort;
   const subs = () => {
     const sel = $("#sub");
@@ -177,6 +211,7 @@ function viewHome(){
     const m = st.view === "map";
     $("#grid").hidden = m; $("#mapwrap").hidden = !m;
     if(m){ $("#morewrap").hidden = true; drawMap(L); return; }
+    if(st.sort !== "near"){ const F = L.filter(r => FEAT[r.id]); if(F.length){ const ids = new Set(F.map(r => r.id)); L.splice(0, L.length, ...F, ...L.filter(r => !ids.has(r.id))); } }
     const S = L.slice(0, st.shown);
     $("#grid").innerHTML = L.length ? S.map(card).join("") : `<div class="empty">Nothing matches. Try another area or a shorter search.</div>`;
     const left = L.length - S.length;
@@ -272,7 +307,8 @@ async function viewRestaurant(id){
         ${r.checked ? `<dt>Last checked</dt><dd>${checkedTxt(r.checked)}</dd>` : ""}
       </dl>
       ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
-      ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button></p>` : ""}
+      ${FEAT[r.id] ? `<div class="featbox"><span class="ftag">Featured</span>${FEAT[r.id].blurb?`<p>${esc(FEAT[r.id].blurb)}</p>`:""}${FEAT[r.id].link?`<a class="btn small primary" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Visit website")} ↗</a>`:""}<p class="fine">Featured places pay to be listed first. It never changes their score.</p></div>` : ""}
+      ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button> · <a class="linkbtn" href="#/business?r=${encodeURIComponent(r.id)}">Own this restaurant?</a></p>` : ""}
     </div>
     <div class="scores">
       <div class="scorebox">${badge(s.official_score, "", true)}<div class="lbl">Official score</div></div>
@@ -281,9 +317,10 @@ async function viewRestaurant(id){
   </section>
   <div class="cols">
     <section><div id="off"></div><h2>Community reviews</h2><div id="revs"><p class="muted">Loading…</p></div></section>
-    <aside><div class="panel" id="form"></div></aside>
+    <aside><div class="panel" id="form"></div>${isAdmin ? `<div class="panel adminpanel" id="featadmin"></div>` : ""}</aside>
   </div>`;
   renderForm(r, null);
+  if(isAdmin) featAdmin(r);
   if(LIVE) $("#fix").onclick = () => user ? listingDialog(r) : signInDialog();
   if(!LIVE){
     $("#revs").innerHTML = `<div class="empty">Reviews open soon.</div>`;
@@ -366,11 +403,81 @@ function renderForm(r, mine){
   };
 }
 
+function featAdmin(r){
+  const f = FEAT[r.id] || {}, box = $("#featadmin");
+  box.innerHTML = `<h2>Featured listing</h2><p class="muted">Only you see this.${FEAT[r.id] ? " This place is featured now." : ""}</p>
+    <form id="ff"><label class="lbl" for="fb">Line shown on the listing <span class="muted">(optional, 200 characters)</span></label>
+    <textarea id="fb" maxlength="200" style="min-height:70px" placeholder="e.g. New lunch menu, Sun–Thu 12–3">${esc(f.blurb||"")}</textarea>
+    <label class="lbl" for="fl">Button link <span class="muted">(optional, https://)</span></label><input id="fl" class="inp" type="url" value="${esc(f.link||"")}" placeholder="https://">
+    <label class="lbl" for="fx">Button text</label><input id="fx" class="inp" type="text" maxlength="30" value="${esc(f.link_label||"")}" placeholder="Visit website">
+    <label class="lbl" for="fe">Featured until <span class="muted">(blank = no end date)</span></label><input id="fe" class="inp" type="date" value="${esc(f.ends_on||"")}">
+    <div class="err" id="fferr"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" style="flex:1">${FEAT[r.id] ? "Save changes" : "Feature this place"}</button>${FEAT[r.id] ? `<button type="button" class="btn" id="funf">Stop featuring</button>` : ""}</div></form>`;
+  $("#ff").onsubmit = async e => {
+    e.preventDefault();
+    const link = $("#fl").value.trim();
+    if(link && !/^https:\/\//i.test(link)){ $("#fferr").textContent = "The link has to start with https://"; return; }
+    const row = {restaurant_id: r.id, blurb: $("#fb").value.trim() || null, link: link || null, link_label: $("#fx").value.trim() || null, ends_on: $("#fe").value || null};
+    const {error} = await sb.from("featured").upsert(row, {onConflict:"restaurant_id"});
+    if(error){ $("#fferr").textContent = error.message; return; }
+    await loadFeatured(); viewRestaurant(r.id);
+  };
+  if($("#funf")) $("#funf").onclick = async () => { await sb.from("featured").delete().eq("restaurant_id", r.id); await loadFeatured(); viewRestaurant(r.id); };
+}
+
+function viewBusiness(pre){
+  setNav("biz");
+  document.title = "For restaurant owners · NoshScore";
+  const r0 = pre ? BYID[pre] : null;
+  $("#main").innerHTML = `<article class="prose biz">
+  <h1>For restaurant owners</h1>
+  <p>Kosher diners use NoshScore to decide where to eat tonight. Here's how to make sure they find you.</p>
+  <div class="bizgrid">
+    <section><h2>Fix your listing</h2><p>Free. Send us your current hours, address, hechsher, menu link or photos and we'll update the page.</p></section>
+    <section><h2>Get featured</h2><p>Your restaurant shows first in your area, marked Featured, with a short line about you and a button to your menu, ordering or reservations.</p></section>
+    <section><h2>In the weekly email</h2><p>A clearly marked spot in the email that goes out with our new scores.</p></section>
+  </div>
+  <p class="rule"><b>Scores are never for sale.</b> Paying for a featured spot never changes a score, and featured places are always labeled. That's why diners trust the scores, and why being here is worth something.</p>
+  <h2 id="ft">Tell us what you need</h2>
+  <form id="bf" class="bizform" novalidate>
+    <label class="lbl" for="bfr">Restaurant</label>
+    <input id="bfr" class="inp" list="bfl" required maxlength="120" value="${esc(r0 ? r0.n : "")}" placeholder="Start typing the name">
+    <datalist id="bfl">${DATA.map(r => `<option value="${esc(r.n)}">${esc([r.hood, r.area].filter(Boolean).join(", "))}</option>`).join("")}</datalist>
+    <div class="two"><div><label class="lbl" for="bfn">Your name</label><input id="bfn" class="inp" required maxlength="80" autocomplete="name"></div>
+    <div><label class="lbl" for="bfo">Your role <span class="muted">(optional)</span></label><input id="bfo" class="inp" maxlength="60" placeholder="Owner, manager…"></div></div>
+    <div class="two"><div><label class="lbl" for="bfe">Email</label><input id="bfe" class="inp" type="email" required maxlength="200" autocomplete="email"></div>
+    <div><label class="lbl" for="bfp">Phone <span class="muted">(optional)</span></label><input id="bfp" class="inp" type="tel" maxlength="40" autocomplete="tel"></div></div>
+    <label class="lbl" for="bfi">What can we help with?</label>
+    <select id="bfi" class="inp"><option>Update my listing</option><option>Get featured</option><option>The weekly email</option><option>Something else</option></select>
+    <label class="lbl" for="bfm">Message <span class="muted">(optional)</span></label>
+    <textarea id="bfm" maxlength="1000" placeholder="New hours, a new hechsher, what you'd like to promote…"></textarea>
+    <input type="text" name="website" id="bfw" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="err" id="bferr" role="alert"></div>
+    <button class="btn primary" id="bfs">Send</button>
+  </form></article>`;
+  $("#bf").onsubmit = async e => {
+    e.preventDefault();
+    const err = t => { $("#bferr").textContent = t; };
+    if($("#bfw").value) return;
+    const name = $("#bfr").value.trim(), contact = $("#bfn").value.trim(), email = $("#bfe").value.trim().toLowerCase();
+    if(!name) return err("Tell us which restaurant."), $("#bfr").focus();
+    if(contact.length < 2) return err("Add your name."), $("#bfn").focus();
+    if(!EMAIL_RE.test(email)) return err("That email doesn't look right."), $("#bfe").focus();
+    if(!LIVE) return err("The form opens soon. Email hello@noshscore.com meanwhile.");
+    const match = DATA.find(r => r.n.toLowerCase() === name.toLowerCase());
+    $("#bfs").disabled = true; $("#bfs").textContent = "Sending…";
+    const {error} = await sb.from("business_inquiries").insert({restaurant_id: (r0 && r0.n === name ? r0.id : match?.id) || null, restaurant_name: name, contact_name: contact,
+      role: $("#bfo").value.trim() || null, email, phone: $("#bfp").value.trim() || null, interest: $("#bfi").value, message: $("#bfm").value.trim() || null});
+    if(error){ $("#bfs").disabled = false; $("#bfs").textContent = "Send"; return err("Couldn't send just now. Try again in a minute, or email hello@noshscore.com."); }
+    $("#bf").outerHTML = `<div class="sent" role="status"><h3>Thanks, ${esc(contact.split(" ")[0])}.</h3><p>We got your message about ${esc(name)} and will reply to ${esc(email)} within two business days.</p></div>`;
+  };
+}
+
 async function viewMe(){
   setNav("");
   if(!LIVE || !user){ location.hash = "#/"; return; }
   $("#main").innerHTML = `<section class="hero"><h1>${esc(profile?.display_name || "Your reviews")}</h1>
-    <p>${esc(user.email)} · <button class="linkbtn" id="ren">Change display name</button> · <button class="linkbtn" id="out">Sign out</button>${isAdmin ? ` · <a href="#/admin">Reports</a>` : ""}</p></section><div id="mine" style="padding:18px 0 40px"><p class="muted">Loading…</p></div>`;
+    <p>${esc(user.email)} · <button class="linkbtn" id="ren">Change display name</button> · <button class="linkbtn" id="out">Sign out</button>${isAdmin ? ` · <a href="#/admin">Admin</a>` : ""}</p></section><div id="mine" style="padding:18px 0 40px"><p class="muted">Loading…</p></div>`;
   $("#out").onclick = async () => { await sb.auth.signOut(); user = profile = null; isAdmin = false; renderAuth(); location.hash = "#/"; };
   $("#ren").onclick = () => nameDialog(() => viewMe());
   const {data} = await sb.from("reviews").select("*").eq("user_id", user.id).order("updated_at", {ascending:false});
@@ -381,7 +488,28 @@ async function viewMe(){
 async function viewAdmin(){
   setNav("");
   if(!isAdmin){ location.hash = "#/"; return; }
-  $("#main").innerHTML = `<section class="hero"><h1>Reports</h1></section><div id="reps" style="padding:12px 0 40px"><p class="muted">Loading…</p></div>`;
+  $("#main").innerHTML = `<section class="hero"><h1>Admin</h1></section>
+    <div class="adminsum" id="asum"><p class="muted">Loading…</p></div>
+    <h2>Restaurant owners</h2><div id="inq"></div>
+    <h2 style="margin-top:28px">Reports</h2><div id="reps" style="padding:4px 0 40px"><p class="muted">Loading…</p></div>`;
+  const [{data:subs}, {data:inq}, {data:fts}] = await Promise.all([
+    sb.from("subscribers").select("email,source,created_at").order("created_at", {ascending:false}),
+    sb.from("business_inquiries").select("*").order("created_at", {ascending:false}),
+    sb.from("featured").select("*")]);
+  const today = new Date().toISOString().slice(0,10);
+  const live = (fts||[]).filter(f => !f.ends_on || f.ends_on >= today);
+  $("#asum").innerHTML = `<div class="stat"><b>${subs?.length || 0}</b><span>on the email list</span>${subs?.length ? `<button class="linkbtn" id="csv">Download as CSV</button>` : ""}</div>
+    <div class="stat"><b>${inq?.length || 0}</b><span>owner messages</span></div>
+    <div class="stat"><b>${live.length}</b><span>featured now</span>${live.length ? `<span class="muted small">${live.map(f => `<a href="#/r/${encodeURIComponent(f.restaurant_id)}">${esc(BYID[f.restaurant_id]?.n || f.restaurant_id)}</a>${f.ends_on?` until ${when(f.ends_on+"T12:00")}`:""}`).join(", ")}</span>` : `<span class="muted small">Feature a place from its page.</span>`}</div>`;
+  if($("#csv")) $("#csv").onclick = () => {
+    const q = v => /[",\n]/.test(v) ? '"'+String(v).replace(/"/g,'""')+'"' : v;
+    const csv = "email,signed_up,where\n" + subs.map(x => [x.email, x.created_at.slice(0,10), x.source||""].map(q).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = "noshscore-email-list.csv"; a.click();
+  };
+  $("#inq").innerHTML = inq?.length ? inq.map(x => `<article class="review"><div style="flex:1;min-width:0"><div class="who">${x.restaurant_id ? `<a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(x.restaurant_name)}</a>` : esc(x.restaurant_name)}<span class="tag">${esc(x.interest||"")}</span><span class="when">${when(x.created_at)}</span></div>
+    <p><b>${esc(x.contact_name)}</b>${x.role?`, ${esc(x.role)}`:""} · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>${x.phone?` · <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>`:""}</p>
+    ${x.message?`<p>${esc(x.message)}</p>`:""}<div class="acts"><button class="linkbtn" data-inq="${x.id}">Done, remove</button></div></div></article>`).join("") : `<div class="empty">No messages from restaurants yet.</div>`;
+  document.querySelectorAll("[data-inq]").forEach(b => b.onclick = async () => { if(!confirm("Remove this message?")) return; await sb.from("business_inquiries").delete().eq("id", b.dataset.inq); viewAdmin(); });
   const {data:reps} = await sb.from("reports").select("*").order("created_at", {ascending:false});
   if(!reps?.length){ $("#reps").innerHTML = `<div class="empty">No reports. All quiet.</div>`; return; }
   const lst = reps.filter(x => x.restaurant_id);
@@ -404,7 +532,9 @@ function viewAbout(){
   <p><b>Official score.</b> One reviewer eats, scores and writes up each place. That's the big number on every restaurant.</p>
   <p><b>Community score.</b> Anyone can sign in with an email and add a score and a review. The community score is the average of those.</p>
   <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>
-  <p><b>Fair reviews.</b> Review what you ate and how it was. Reviews that are abusive, fake or about something else get removed. Use "Report" on any review that crosses the line.</p></article>`;
+  <p><b>Fair reviews.</b> Review what you ate and how it was. Reviews that are abusive, fake or about something else get removed. Use "Report" on any review that crosses the line.</p>
+  <p><b>Featured places.</b> Restaurants can pay to be listed first in their area. They're always marked Featured, and it never changes a score. <a href="#/business">For restaurant owners</a></p>
+  ${subscribeHtml("about")}</article>`;
 }
 
 function alertBox(msg){ dialog(`<p>${esc(msg)}</p><div style="text-align:right"><button class="btn" id="ax">OK</button></div>`); $("#ax").onclick = closeDialog; }
@@ -420,12 +550,13 @@ async function route(){
   else if(h === "/me") await viewMe();
   else if(h === "/admin") await viewAdmin();
   else if(h === "/about") viewAbout();
+  else if(h.startsWith("/business")) viewBusiness(new URLSearchParams(h.split("?")[1]||"").get("r"));
   else viewHome();
 }
 
 async function start(){
   if(!LIVE){ const b = $("#banner"); b.hidden = false; b.textContent = "Preview: the directory is live. Scores and reviews open soon."; }
-  await Promise.all([loadData(), loadUser(), loadScores()]);
+  await Promise.all([loadData(), loadUser(), loadScores(), loadFeatured()]);
   renderAuth();
   if(LIVE){
     sb.auth.onAuthStateChange(async (ev) => {
