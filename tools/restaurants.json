@@ -668,17 +668,17 @@
   "r": "nyc",
   "n": "Wolf & Lamb Steakhouse",
   "a": "Manhattan",
-  "h": "Midtown East",
-  "ad": "10-16 E 48th St",
+  "h": "Murray Hill",
+  "ad": "114 E 32nd St",
   "c": "Restaurant",
   "m": "Meat",
   "q": "Steakhouse",
-  "k": "OU/OK (sources differ)",
-  "no": "Temporarily closed on Google Maps (Nov 2026)",
+  "k": "OK",
+  "no": "Reopened Dec 7 inside The Marmara Park Avenue (soft opening)",
   "s": 0,
   "g": [
-   40.7571,
-   -73.9779
+   40.7454,
+   -73.981
   ],
   "pp": "$100+"
  },
@@ -3225,7 +3225,7 @@
   "n": "Essen NY Deli",
   "a": "Brooklyn",
   "h": "Midwood",
-  "ad": "1108 Avenue J / 1359 Coney Island Ave (sources differ)",
+  "ad": "1108 Avenue J",
   "c": "Restaurant",
   "m": "Meat",
   "q": "Jewish deli",
@@ -3729,24 +3729,6 @@
   ]
  },
  {
-  "id": "nyc-west-wing",
-  "r": "nyc",
-  "n": "West Wing",
-  "a": "Brooklyn",
-  "h": "Midwood",
-  "ad": "1560 Coney Island Ave",
-  "c": "Restaurant",
-  "m": "Meat",
-  "q": "Wings",
-  "k": "Kehilah",
-  "no": "Temporarily closed on Google Maps (Nov 2026)",
-  "s": 0,
-  "g": [
-   40.6194,
-   -73.9642
-  ]
- },
- {
   "id": "nyc-yakar-kosher-steakhouse",
   "r": "nyc",
   "n": "Yakar Kosher Steakhouse",
@@ -4104,12 +4086,14 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Bukharian",
-  "k": "VHQ",
+  "k": "Verify",
   "s": 0,
   "g": [
    40.72603,
    -73.85101
-  ]
+  ],
+  "ad": "102-11 Queens Blvd",
+  "no": "Lost VHQ certification (Jewish Link, Dec 3 2026), check before going"
  },
  {
   "id": "nyc-mikihana-sushi",
@@ -4125,7 +4109,8 @@
   "g": [
    40.72612,
    -73.85252
-  ]
+  ],
+  "ad": "101-10 Queens Blvd"
  },
  {
   "id": "nyc-pizza-palace",
@@ -4141,7 +4126,8 @@
   "g": [
    40.73327,
    -73.85017
-  ]
+  ],
+  "ad": "63-60 108th St"
  },
  {
   "id": "nyc-rafaelis-palace",
@@ -4193,7 +4179,8 @@
   "g": [
    40.7322,
    -73.8499
-  ]
+  ],
+  "ad": "105-43 64th Rd"
  },
  {
   "id": "nyc-yafa-restaurant",
@@ -4209,7 +4196,8 @@
   "g": [
    40.73408,
    -73.85037
-  ]
+  ],
+  "ad": "63-32 108th St"
  },
  {
   "id": "nyc-benny-s-kosher-pizza-queens",
@@ -4225,7 +4213,8 @@
   "g": [
    40.72725,
    -73.78633
-  ]
+  ],
+  "ad": "181-30 Union Tpke"
  },
  {
   "id": "nyc-cafe-muscat",
@@ -4364,7 +4353,8 @@
   "g": [
    40.72692,
    -73.78755
-  ]
+  ],
+  "ad": "180-10 Union Tpke"
  },
  {
   "id": "nyc-turquoise",
@@ -4380,7 +4370,8 @@
   "g": [
    40.72979,
    -73.77974
-  ]
+  ],
+  "ad": "189-23 Union Tpke"
  },
  {
   "id": "nyc-posh-pizza",
@@ -4396,7 +4387,8 @@
   "g": [
    40.73013,
    -73.7788
-  ]
+  ],
+  "ad": "190-21 Union Tpke"
  },
  {
   "id": "nyc-union-bistro",
@@ -4410,7 +4402,8 @@
   "g": [
    40.73008,
    -73.77898
-  ]
+  ],
+  "ad": "190-11 Union Tpke"
  },
  {
   "id": "nyc-annie-s-kitchen",
@@ -4744,7 +4737,8 @@
   "g": [
    40.723,
    -73.81966
-  ]
+  ],
+  "ad": "75-39 Main St"
  },
  {
   "id": "nyc-the-sandwich-bar",
@@ -4760,7 +4754,8 @@
   "g": [
    40.72697,
    -73.82223
-  ]
+  ],
+  "ad": "71-32 Main St"
  },
  {
   "id": "nyc-the-upper-crust",
@@ -4947,14 +4942,15 @@
   "g": [
    40.73125,
    -73.86002
-  ]
+  ],
+  "ad": "97-26 63rd Rd"
  },
  {
   "id": "nyc-mezze-pizzeria",
   "r": "nyc",
   "n": "Mezze Pizzeria",
   "a": "Queens",
-  "h": "Rego Park",
+  "h": "Forest Hills",
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
@@ -4963,7 +4959,8 @@
   "g": [
    40.72653,
    -73.85342
-  ]
+  ],
+  "ad": "100-18 Queens Blvd"
  },
  {
   "id": "nyc-prestige-restaurant",
@@ -4979,7 +4976,8 @@
   "g": [
    40.7271,
    -73.8646
-  ]
+  ],
+  "ad": "91-33 63rd Dr"
  },
  {
   "id": "nyc-tandoori-bukharian-bakery",
@@ -5013,7 +5011,8 @@
   "g": [
    40.72642,
    -73.87065
-  ]
+  ],
+  "ad": "62-16 Woodhaven Blvd"
  },
  {
   "id": "nyc-carlos-gabby-s-riverdale",
@@ -5889,7 +5888,7 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Mediterranean",
-  "k": "RCBC (verify)",
+  "k": "RCBC",
   "no": "Temporarily closed on Google Maps",
   "s": 0,
   "g": [
@@ -6896,7 +6895,8 @@
   "g": [
    41.1051,
    -74.0309
-  ]
+  ],
+  "no": "Closed for ownership change and renovation; reopening as District Bagel (Dec 2026)"
  },
  {
   "id": "monsey-cafe-chocolat",
@@ -7387,7 +7387,7 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Vegan",
-  "k": "Verify",
+  "k": "IKC",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -8304,24 +8304,6 @@
   "pp": "$30–80"
  },
  {
-  "id": "nyc-meat-up-kosher",
-  "r": "nyc",
-  "n": "Meat Up Kosher",
-  "a": "Staten Island",
-  "h": "Willowbrook",
-  "ad": "2005 Victory Blvd",
-  "c": "Restaurant",
-  "m": "Meat",
-  "q": "Grill",
-  "k": "Tartikov (R. Babad)",
-  "no": "Added Nov 19 (Maps sweep)",
-  "s": 0,
-  "g": [
-   40.6126,
-   -74.1301
-  ]
- },
- {
   "id": "nyc-dairy-palace",
   "r": "nyc",
   "n": "Dairy Palace",
@@ -8379,17 +8361,18 @@
   "id": "five-central-perk-cafe",
   "r": "five",
   "n": "Central Perk Cafe",
-  "a": "Atlantic Beach",
-  "ad": "1845 Ocean Blvd, Atlantic Beach, NY 11509",
+  "a": "Cedarhurst",
+  "ad": "105 Cedarhurst Ave, Cedarhurst, NY 11516",
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe & salads",
   "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
-   40.5869,
-   -73.7292
-  ]
+   40.6243,
+   -73.7268
+  ],
+  "no": "Back at its original Cedarhurst location (Dec 2026)"
  },
  {
   "id": "five-anju",
@@ -10248,7 +10231,7 @@
   "r": "lakewood",
   "n": "Kosher Square Pizza Toms River",
   "a": "Toms River",
-  "ad": "2172 Lakewood Rd, Toms River, NJ 08755",
+  "ad": "2170 Lakewood Rd, Toms River, NJ 08755",
   "c": "Pizza",
   "m": "Dairy",
   "q": "Square pizza",
