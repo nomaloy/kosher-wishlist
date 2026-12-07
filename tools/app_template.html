@@ -88,6 +88,16 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
 .toast button{border:0;background:var(--star);color:#1b1512;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;min-height:36px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){.tally{gap:14px}.count{margin-left:0;width:100%}.tools{padding-block:10px}}
+
+.book{border-bottom:1px solid var(--line);padding:8px max(4vw,16px);background:var(--bg)}
+.book .row{gap:6px}
+.book input[type=date]{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--card);font-size:15px}
+.book select{height:40px}
+.bk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.bk a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.bk a.go{background:var(--band);color:var(--bandink);border-color:transparent}
+.bk a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.bk .wi{font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -123,6 +133,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
     <div class="row" id="chips"></div>
   </div>
 </div>
+<div class="book"><div class="row"><label class="lbl" for="bd">Reserve for</label><input id="bd" type="date" aria-label="Date"><select id="bt" aria-label="Time"></select><select id="bp" aria-label="Party size"></select></div></div>
 <main><div class="grid" id="list"></div><div id="mapwrap" hidden><div id="map" role="region" aria-label="Map of restaurants"></div><p class="maphint" id="maphint"></p></div></main>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
 <script>
@@ -196,6 +207,39 @@ function mapUrl(r){
   const q = [r.n.replace(/\s*\(.*?\)\s*/g," ").trim(), r.ad && !/sources differ|Barclays/.test(r.ad) ? r.ad : "", city || (r.ad?"":r.a)].filter(Boolean).join(", ");
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 }
+const BOOK = {"nyc-casa-tevere":{"p":"ot","s":"casa-tevere-new-york","t":"3473522297"},"nyc-sushi-by-bou-fins-scales":{"p":"ot","s":"fins-and-scales-omakase-new-york"},"nyc-yakar-kosher-steakhouse":{"p":"ot","s":"yakar-steakhouse-brooklyn2"},"nyc-koma-sushi":{"p":"ot","s":"koma-sushi-brooklyn","t":"7187585311"},"nyc-kasbah-restaurant":{"p":"ot","s":"kasbah-grill-new-york-1","t":"2124961500"},"nyc-libbi":{"p":"tock","s":"libbi"},"nyc-polanco-social":{"p":"tock","s":"polanco-social","t":"3472998454"},"bergen-sheinkin":{"p":"web","w":"https://www.sheinkinkitchen.com/","t":"5512374743"},"five-barbacoa-artisanal-burger-house":{"p":"web","w":"https://barbacoany.com/","t":"5162401622"},"nyc-bison-bourbon":{"p":"web","w":"https://bisonandbourbon.com/","t":"7184220801"},"nyc-castell-s":{"p":"web","w":"https://castellsrestaurant.com/","t":"7189080060","n":"Reservations required"},"nyc-un-plaza-grill":{"p":"web","w":"https://www.unplazagrill.com/","t":"2122231801"},"nyc-marani":{"p":"tel","t":"7185690600"},"nyc-akimori":{"p":"tel","t":"6468337848"},"nyc-eshel":{"p":"tel","t":"2122994759"},"nyc-art-of-grill":{"p":"tel","t":"7189977779"},"nyc-cheburechnaya":{"p":"tel","t":"7188979080"},"nyc-sip-sizzle":{"p":"tel","t":"2125353700"},"nyc-the-loft-steakhouse":{"p":"tel","t":"7184755600"},"nyc-tiberias":{"p":"tel","t":"2124814222"},"nyc-amsterdam-burger":{"p":"walk","n":"Pickup and delivery only"},"nyc-bou-ote":{"p":"walk","n":"No reservations, walk in"},"nyc-cattle-smoked-meats-burgers":{"p":"walk","n":"Delivery and pickup only"},"nyc-shmash":{"p":"walk","n":"Pickup and delivery only"},"nyc-bear-s-boomin-bakery":{"p":"walk","n":"Counter service, just walk in"},"nyc-moishe-s-bakery":{"p":"walk","n":"Counter service, just walk in"},"nyc-moshe-s-falafel-truck":{"p":"walk","n":"Counter service, just walk in"},"nyc-mermelstein-takeout":{"p":"walk","n":"Counter service, just walk in"},"nyc-savoury":{"p":"walk","n":"Counter service, just walk in"},"nyc-the-pickle-guys":{"p":"walk","n":"Counter service, just walk in"},"nyc-tandoori-bukharian-bakery":{"p":"walk","n":"Counter service, just walk in"},"nyc-rosie-s-kosher-pizza":{"p":"walk","n":"Counter service, just walk in"},"nyc-viva-la-dough-midtown":{"p":"walk","n":"Counter service, just walk in"},"nyc-falafalafa":{"p":"walk","n":"Counter service, just walk in"},"nyc-moshe-s-falafel-uws":{"p":"walk","n":"Counter service, just walk in"},"nyc-pitabar":{"p":"walk","n":"Counter service, just walk in"},"nyc-sweet-dreams-cafe":{"p":"walk","n":"Counter service, just walk in"},"nyc-le-lis-cafe":{"p":"walk","n":"Counter service, just walk in"},"nyc-mellow-yellow":{"p":"walk","n":"Counter service, just walk in"},"nyc-moss-cafe":{"p":"walk","n":"Counter service, just walk in"}};
+
+const bk = {d:"", t:"19:00", p:2};
+try{ const s = JSON.parse(localStorage.getItem("kw-book")||"{}"); if(s.t) bk.t = s.t; if(s.p) bk.p = +s.p; }catch(e){}
+function today(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+bk.d = today();
+function fmtTel(n){ return "("+n.slice(0,3)+") "+n.slice(3,6)+"-"+n.slice(6); }
+function fmtTime(v){ let [h,m] = v.split(":").map(Number); const ap = h>=12?"pm":"am"; h = h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; }
+function bookHtml(r){
+  const b = BOOK[r.id], q = encodeURIComponent;
+  const call = n => `<a href="tel:+1${n}">Call ${fmtTel(n)}</a>`;
+  if(!b){
+    const where = [r.ad && !/sources differ|Barclays/.test(r.ad) ? r.ad : "", r.a].filter(Boolean).join(" ");
+    return `<div class="bk"><a href="https://www.google.com/search?q=${q(r.n+" "+where+" reservations")}" target="_blank" rel="noopener">Find a table ↗</a></div>`;
+  }
+  const tel = b.t ? call(b.t) : "";
+  const note = b.n ? `<span class="wi">${esc(b.n)}</span>` : "";
+  if(b.p==="ot") return `<div class="bk"><a class="go" href="https://www.opentable.com/r/${b.s}?covers=${bk.p}&dateTime=${bk.d}T${bk.t}" target="_blank" rel="noopener">Reserve on OpenTable ↗</a>${tel}${note}</div>`;
+  if(b.p==="tock") return `<div class="bk"><a class="go" href="https://www.exploretock.com/${b.s}/search?date=${bk.d}&size=${bk.p}&time=${bk.t}" target="_blank" rel="noopener">Reserve on Tock ↗</a>${tel}${note}</div>`;
+  if(b.p==="web") return `<div class="bk"><a class="go" href="${b.w}" target="_blank" rel="noopener">Book on their site ↗</a>${tel}${note}</div>`;
+  if(b.p==="tel") return `<div class="bk"><a class="go" href="tel:+1${b.t}">Call to book · ${fmtTel(b.t)}</a>${note}</div>`;
+  return `<div class="bk">${note}${tel}</div>`;
+}
+function initBook(){
+  const times = []; for(let h=11; h<=23; h++) for(const m of ["00","30"]) times.push(String(h).padStart(2,"0")+":"+m);
+  $("bt").innerHTML = times.map(v => `<option value="${v}" ${v===bk.t?"selected":""}>${fmtTime(v)}</option>`).join("");
+  $("bp").innerHTML = Array.from({length:12},(_,i)=>i+1).map(n => `<option value="${n}" ${n===bk.p?"selected":""}>${n} ${n===1?"person":"people"}</option>`).join("");
+  $("bd").min = today(); $("bd").value = bk.d;
+  const save = () => { try{ localStorage.setItem("kw-book", JSON.stringify({t:bk.t,p:bk.p})); }catch(e){} renderList(); };
+  $("bd").addEventListener("change", e => { bk.d = e.target.value || today(); save(); });
+  $("bt").addEventListener("change", e => { bk.t = e.target.value; save(); });
+  $("bp").addEventListener("change", e => { bk.p = +e.target.value; save(); });
+}
 function card(r){
   const p = picks[r.id] || "";
   const where = [r.a, r.h].filter(Boolean).join(" · ");
@@ -205,6 +249,7 @@ function card(r){
     <div class="tags">${r.m?`<span class="k ${esc(r.m)}">${esc(r.m)}</span>`:""}${r.q?`<span>${esc(r.q)}</span>`:""}${r.c?`<span>${esc(r.c)}</span>`:""}${r.k?`<span>${esc(r.k)}</span>`:""}</div>
     ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
     <a class="maps" href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || "Find on Google Maps")} ↗</a>
+    ${bookHtml(r)}
     <div class="st" role="group" aria-label="Pick for ${esc(r.n)}">${ST.map(s => `<button type="button" data-id="${r.id}" data-v="${s}" aria-pressed="${p===s}">${s==="Been there"?"Been":s}</button>`).join("")}</div>
   </article>`;
 }
@@ -261,6 +306,7 @@ function popupHtml(r){
     <div class="meta">${esc([r.h, r.a].filter(Boolean).join(", "))}${r.m?` · ${esc(r.m)}`:""}${r.q?` · ${esc(r.q)}`:""}${r.k?` · ${esc(r.k)}`:""}</div>
     ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
     <a class="maps" href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || "Google Maps")} ↗</a>
+    ${bookHtml(r)}
     <div class="st">${ST.map(s => `<button type="button" data-id="${r.id}" data-v="${s}" aria-pressed="${p===s}">${s==="Been there"?"Been":s}</button>`).join("")}</div></div>`;
 }
 function drawMap(list){
@@ -372,6 +418,7 @@ $("sort").addEventListener("change", e => { st.sort = e.target.value; saveUi(); 
 $("near").addEventListener("change", e => { st.near = e.target.value; saveUi(); renderTally(); renderList(); });
 $("rad").addEventListener("change", e => { st.rad = +e.target.value; saveUi(); renderTally(); renderList(); });
 
+initBook();
 renderAll();
 
 function useLocal(msg){
