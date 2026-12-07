@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#f4eee2"/>
-  <circle cx="256" cy="256" r="200" fill="#8a1f2d"/>
-  <circle cx="256" cy="256" r="164" fill="none" stroke="#f4eee2" stroke-width="12" stroke-dasharray="18 16"/>
-  <text x="256" y="318" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" font-style="italic" font-weight="700" font-size="180" fill="#f4eee2">10</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#E05A47"/><path d="M20 9.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L20 25.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#fff"/></svg>

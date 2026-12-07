@@ -13,13 +13,16 @@ let SCORES = {};            // id -> {official_score, community_score, community
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:10};
-const PAGE = 10;
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:""};
+const PAGE = 12;
+let SAVED = new Set();
+try{ SAVED = new Set(JSON.parse(localStorage.getItem("ns-saved") || "[]")); }catch(e){}
+const saveSaved = () => { try{ localStorage.setItem("ns-saved", JSON.stringify([...SAVED])); }catch(e){} };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (Math.round(n*10)/10).toFixed(1);
-const band = n => n == null ? "none" : n >= 8 ? "s-hi" : n >= 6.5 ? "s-good" : n >= 5 ? "s-mid" : "s-low";
+const band = n => n == null ? "none" : n >= 8.5 ? "s-hi" : n >= 7 ? "s-mid" : "s-low";
 const when = d => new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 const mapUrl = r => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.n + ", " + (r.ad || r.area));
 function km(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
@@ -27,8 +30,8 @@ const miles = r => here && r.g ? km(here, r.g)*0.621371 : null;
 const headScore = id => { const s = SCORES[id]; if(!s) return null; return s.official_score ?? s.community_score ?? null; };
 
 function badge(n, label, big){
-  if(n == null) return `<div class="score none${big?" big":""}" aria-label="Not scored yet">–${label?`<small>${esc(label)}</small>`:""}</div>`;
-  return `<div class="score ${band(n)}${big?" big":""}" aria-label="${esc(label||"Score")} ${fmt(n)} out of 10">${fmt(n)}${label?`<small>${esc(label)}</small>`:""}</div>`;
+  if(n == null) return `<div class="score none${big?" big":""}" aria-label="Not scored yet"><span>–</span>${label?`<small>${esc(label)}</small>`:""}</div>`;
+  return `<div class="score ${band(n)}${big?" big":""}" aria-label="${esc(label||"Score")} ${fmt(n)} out of 10"><span><i aria-hidden="true">★</i>${fmt(n)}</span>${label?`<small>${esc(label)}</small>`:""}</div>`;
 }
 function typeTag(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="tag ${c}">${esc(t)}</span>`; }
 
@@ -153,34 +156,63 @@ function filtered(){
 function pts(n){ return n == null ? `<span class="pts none">not yet scored</span>` : `<span class="pts ${band(n)}" aria-label="Score ${fmt(n)} out of 10">${fmt(n)}</span>`; }
 function checkedTxt(d){ const [y,m,dd]=d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}); }
 function kind(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="kind ${c}">${esc(t)}</span>`; }
+const ICON = {
+  heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.2 12.6a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+  plate: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M6 8v10M3 8v6a3 3 0 0 0 6 0V8M6 18v22M42 8c-3 2-4 7-4 12h4v20"/></svg>`
+};
+const tcls = t => /^Meat/.test(t||"") ? "meat" : /^Dairy/.test(t||"") ? "dairy" : /^Pareve/.test(t||"") ? "pareve" : "none";
+function pills(r){
+  return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
+}
+function spill(v){ return v == null ? `<span class="spill none">Not yet scored</span>` : `<span class="spill ${band(v)}" aria-label="Score ${fmt(v)} out of 10"><i aria-hidden="true">★</i> ${fmt(v)}</span>`; }
+function saveBtn(r){ const on = SAVED.has(r.id); return `<button type="button" class="save" data-save="${esc(r.id)}" aria-pressed="${on}" aria-label="${on ? "Remove " + esc(r.n) + " from saved" : "Save " + esc(r.n)}">${ICON.heart}</button>`; }
 function card(r){
   const s = SCORES[r.id] || {};
-  const off = s.official_score, com = s.community_score, n = s.community_count || 0;
-  const v = off ?? com, d = miles(r);
+  const v = s.official_score ?? s.community_score ?? null, d = miles(r), n = s.community_count || 0;
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   const ft = FEAT[r.id];
-  return `<a class="card${ft?" feat":""}" href="#/r/${encodeURIComponent(r.id)}">${ft?`<span class="ftag">Featured</span>`:""}
-    <div class="line"><h3>${esc(r.n)}</h3><span class="lead" aria-hidden="true"></span>${pts(v)}</div>
-    <div class="sub">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${r.cuisine && r.cuisine !== r.type ? `<i>${esc(r.cuisine)}</i>` : ""}<span>${esc(where)}${d!=null?`, ${d<10?d.toFixed(1):Math.round(d)} mi`:""}</span>${r.price?`<span>${esc(r.price)} pp</span>`:""}</div>
-    ${!r.cert || n ? `<div class="sub2">${!r.cert?`<span class="warn">Hechsher unconfirmed</span>`:""}${n?`<span>${n} community review${n>1?"s":""}${off!=null?`, averaging ${fmt(com)}`:""}</span>`:""}</div>` : ""}
-  </a>`;
+  return `<article class="card${ft?" feat":""}">
+    <div class="cover t-${tcls(r.type)}" aria-hidden="true"><span class="initial">${esc((r.n.match(/[A-Za-z0-9]/)||["?"])[0].toUpperCase())}</span>${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}</div>
+    ${spill(v)}${saveBtn(r)}
+    <div class="cbody">
+      ${ft?`<span class="ftag">Featured</span>`:""}
+      <h3><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.n)}</a></h3>
+      <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi`:""}${r.price?` · <span class="num">${esc(r.price)}</span>`:""}</p>
+      <div class="pills">${pills(r)}</div>
+      ${n ? `<p class="revn">${n} community review${n>1?"s":""}</p>` : ""}
+    </div>
+  </article>`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-save]"); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.save, on = !SAVED.has(id);
+  on ? SAVED.add(id) : SAVED.delete(id); saveSaved();
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", (on ? "Remove " : "Save ") + (BYID[id]?.n || "") + (on ? " from saved" : "")); x.classList.remove("pop"); void x.offsetWidth; x.classList.add("pop"); });
+  if(st.chip === "saved" && !on && typeof window.__drawHome === "function") window.__drawHome();
+});
 function picks(){
-  const L = DATA.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,3);
+  const L = DATA.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,8);
   if(!L.length) return "";
-  return `<section class="picks" aria-labelledby="pk"><h2 id="pk">The best right now</h2><div class="pickrow">${L.map(r => `<a class="pick" href="#/r/${encodeURIComponent(r.id)}">${badge(SCORES[r.id].official_score, "", true)}<div><h3>${esc(r.n)}</h3><p>${esc([r.cuisine, r.hood || r.area].filter(Boolean).join(", "))}</p></div></a>`).join("")}</div></section>`;
+  return `<section class="picks" aria-labelledby="pk"><div class="sechead"><h2 id="pk">The best right now</h2><a href="#/top">See all top rated</a></div><div class="pickrow">${L.map(card).join("")}</div></section>`;
 }
 
 function viewHome(){
   setNav("home");
   const cats = [...new Set(DATA.map(r => r.cat).filter(Boolean))].sort();
   $("#main").innerHTML = `
-  <section class="hero"><h1>Where to eat kosher,<br>scored out of ten.</h1>
-    <p>${DATA.length} certified restaurants, bakeries and counters across New York City, North and Central Jersey, Rockland, Long Island and Westchester. One official reviewer scores each place, and anyone can add their own.</p></section>
+  <section class="hero"><h1>Where to eat kosher, scored out of ten.</h1>
+    <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></section>
+  <div class="finder" id="finder">
+    <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off"></label>
+    <div class="chips" role="group" aria-label="Quick filters">${[["","All"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:""}${l}</button>`).join("")}</div>
+  </div>
   ${picks()}
-  <div class="kinds" role="group" aria-label="Meat or dairy">${[["","All"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"]].map(([k,l]) => `<button type="button" class="kchip ${k.toLowerCase()||"all"}" data-type="${k}" aria-pressed="${st.type===k}">${l}</button>`).join("")}</div>
-  <div class="searchrow"><input class="search" id="q" type="search" placeholder="Search by name, food, area or hechsher" aria-label="Search" value="${esc(st.q)}"></div>
-  <div class="regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
+  <div class="sechead" id="allhead"><h2>All places</h2></div>
+  <div class="chips regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
   <div class="filters">
     <select id="sub" aria-label="Neighborhood or town" hidden></select>
     <select id="cat" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
@@ -206,25 +238,46 @@ function viewHome(){
   subs();
   $("#sub").onchange = e => { st.sub = e.target.value; st.shown = PAGE; draw(); };
   const draw = () => {
-    const L = filtered();
+    let L = filtered();
+    if(st.chip === "saved") L = L.filter(r => SAVED.has(r.id));
+    if(st.chip === "top") L = L.filter(r => headScore(r.id) != null);
     $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
     const m = st.view === "map";
     $("#grid").hidden = m; $("#mapwrap").hidden = !m;
     if(m){ $("#morewrap").hidden = true; drawMap(L); return; }
     if(st.sort !== "near"){ const F = L.filter(r => FEAT[r.id]); if(F.length){ const ids = new Set(F.map(r => r.id)); L.splice(0, L.length, ...F, ...L.filter(r => !ids.has(r.id))); } }
     const S = L.slice(0, st.shown);
-    $("#grid").innerHTML = L.length ? S.map(card).join("") : `<div class="empty">Nothing matches. Try another area or a shorter search.</div>`;
+    $("#grid").innerHTML = L.length ? S.map(card).join("") : emptyState();
     const left = L.length - S.length;
     $("#morewrap").hidden = left <= 0;
     $("#more").textContent = `Show ${Math.min(PAGE, left)} more`;
     $("#count").textContent = L.length > S.length ? `Showing ${S.length} of ${L.length} places` : `${L.length} place${L.length===1?"":"s"}`;
   };
   const reset = () => { st.shown = PAGE; draw(); };
+  window.__drawHome = draw;
+  const emptyState = () => st.chip === "saved" && !SAVED.size
+    ? `<div class="emptybox">${ICON.heart}<h3>Nothing saved yet</h3><p>Tap the heart on any place to keep it here for later. Saved places stay on this phone or computer.</p><button type="button" class="btn primary" data-go="top">Explore top rated</button></div>`
+    : st.chip === "top" && !Object.keys(SCORES).length
+    ? `<div class="emptybox">${ICON.plate}<h3>No scores yet</h3><p>Scores are on their way. Meanwhile, browse every place and add your own score.</p><button type="button" class="btn primary" data-go="">Browse all places</button></div>`
+    : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
+  $("#grid").addEventListener("click", e => {
+    const g = e.target.closest("[data-go]"); if(!g) return;
+    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; viewHome(); return; }
+    setChip(g.dataset.go);
+  });
+  const setChip = k => {
+    st.chip = k; st.type = ["Meat","Dairy","Pareve"].includes(k) ? k : "";
+    if(k === "top") st.sort = "score";
+    document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === k));
+    $("#sort").value = st.sort; reset();
+    $("#allhead").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  };
+  document.querySelectorAll("[data-chip]").forEach(b => b.onclick = () => setChip(b.dataset.chip));
   $("#more").onclick = () => {
     const first = st.shown; st.shown += PAGE; draw();
-    const c = $("#grid").children[first]; if(c){ c.focus?.(); c.scrollIntoView({behavior:"smooth", block:"start"}); }
+    const c = $("#grid").children[first]?.querySelector("h3 a"); if(c) c.focus({preventScroll:false});
   };
-  document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => { st.type = b.dataset.type; document.querySelectorAll("[data-type]").forEach(x => x.setAttribute("aria-pressed", x === b)); reset(); });
+
   document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { st.view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
   $("#q").oninput = e => { st.q = e.target.value; reset(); };
   document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
@@ -289,18 +342,20 @@ function viewTop(){
 }
 
 async function viewRestaurant(id){
-  setNav("");
   const r = BYID[id];
-  if(!r){ $("#main").innerHTML = `<p class="empty" style="margin:40px 0">That restaurant isn't on NoshScore. <a href="#/">Back to all restaurants</a></p>`; return; }
+  const D = $("#drawer"), body = $("#dbody");
+  if(!D.open){ D.showModal(); document.body.classList.add("locked"); }
+  if(!r){ body.innerHTML = `<div class="emptybox">${ICON.search}<h3>That place isn't on NoshScore</h3><p>It may have closed or moved.</p><button type="button" class="btn primary" data-close>Back to all places</button></div>`; return; }
   document.title = `${r.n} · NoshScore`;
   const s = SCORES[r.id] || {};
-  $("#main").innerHTML = `
-  <a class="back" href="#/">← All restaurants</a>
+  body.innerHTML = `
+  <div class="dcover t-${tcls(r.type)}"><span class="initial">${esc((r.n.match(/[A-Za-z0-9]/)||["?"])[0].toUpperCase())}</span>${saveBtn(r)}</div>
   <section class="rhead">
-    <div class="info"><h1>${esc(r.n)}</h1>
-      <p class="dek">${r.open_shabbat?`<span class="osb">Open on Shabbat</span>`:""}${kind(r.type)}${esc([r.cuisine, r.cat].filter(Boolean).join(", "))}</p>
+    <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
+      <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}</p>
+      <div class="pills">${pills(r)}</div>
       <dl class="facts">
-        <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)}</a></dd>
+        <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
         ${r.price ? `<dt>Price</dt><dd>${esc(r.price)} per person</dd>` : ""}
@@ -315,10 +370,11 @@ async function viewRestaurant(id){
       <div class="scorebox">${badge(s.community_score, "", true)}<div class="lbl">Community${s.community_count?`, ${s.community_count} review${s.community_count>1?"s":""}`:""}</div></div>
     </div>
   </section>
-  <div class="cols">
-    <section><div id="off"></div><h2>Community reviews</h2><div id="revs"><p class="muted">Loading…</p></div></section>
-    <aside><div class="panel" id="form"></div>${isAdmin ? `<div class="panel adminpanel" id="featadmin"></div>` : ""}</aside>
-  </div>`;
+  <div id="off"></div>
+  <div class="panel" id="form"></div>
+  <h2 class="revh">Community reviews</h2><div id="revs"><p class="muted">Loading…</p></div>
+  ${isAdmin ? `<div class="panel adminpanel" id="featadmin"></div>` : ""}`;
+  $("#dclose").focus({preventScroll:true});
   renderForm(r, null);
   if(isAdmin) featAdmin(r);
   if(LIVE) $("#fix").onclick = () => user ? listingDialog(r) : signInDialog();
@@ -463,12 +519,12 @@ function viewBusiness(pre){
     if(!name) return err("Tell us which restaurant."), $("#bfr").focus();
     if(contact.length < 2) return err("Add your name."), $("#bfn").focus();
     if(!EMAIL_RE.test(email)) return err("That email doesn't look right."), $("#bfe").focus();
-    if(!LIVE) return err("The form opens soon. Email hello@noshscore.com meanwhile.");
+    if(!LIVE) return err("The form opens soon. Please try again later.");
     const match = DATA.find(r => r.n.toLowerCase() === name.toLowerCase());
     $("#bfs").disabled = true; $("#bfs").textContent = "Sending…";
     const {error} = await sb.from("business_inquiries").insert({restaurant_id: (r0 && r0.n === name ? r0.id : match?.id) || null, restaurant_name: name, contact_name: contact,
       role: $("#bfo").value.trim() || null, email, phone: $("#bfp").value.trim() || null, interest: $("#bfi").value, message: $("#bfm").value.trim() || null});
-    if(error){ $("#bfs").disabled = false; $("#bfs").textContent = "Send"; return err("Couldn't send just now. Try again in a minute, or email hello@noshscore.com."); }
+    if(error){ $("#bfs").disabled = false; $("#bfs").textContent = "Send"; return err("Couldn't send just now. Check your connection and try again in a minute."); }
     $("#bf").outerHTML = `<div class="sent" role="status"><h3>Thanks, ${esc(contact.split(" ")[0])}.</h3><p>We got your message about ${esc(name)} and will reply to ${esc(email)} within two business days.</p></div>`;
   };
 }
@@ -540,13 +596,26 @@ function viewAbout(){
 function alertBox(msg){ dialog(`<p>${esc(msg)}</p><div style="text-align:right"><button class="btn" id="ax">OK</button></div>`); $("#ax").onclick = closeDialog; }
 
 /* ---------- router ---------- */
+let BASE = null;   // the page under the drawer
+function closeDrawer(){
+  const D = $("#drawer"); if(D.open) D.close();
+  document.body.classList.remove("locked");
+}
 async function route(){
   const h = location.hash.replace(/^#/, "") || "/";
-  document.title = "NoshScore · Kosher restaurants, scored";
-  window.scrollTo(0, 0);
   const m = h.match(/^\/r\/(.+)$/);
-  if(m) await viewRestaurant(decodeURIComponent(m[1]));
-  else if(h === "/top") viewTop();
+  if(m){
+    if(BASE === null){ BASE = "/"; viewHome(); }
+    await viewRestaurant(decodeURIComponent(m[1]));
+    return;
+  }
+  const wasOpen = $("#drawer").open;
+  closeDrawer();
+  document.title = "NoshScore · Kosher restaurants, scored";
+  if(wasOpen && h === BASE){ await loadScores(); if(h === "/" && window.__drawHome) window.__drawHome(); return; }
+  BASE = h;
+  window.scrollTo(0, 0);
+  if(h === "/top") viewTop();
   else if(h === "/me") await viewMe();
   else if(h === "/admin") await viewAdmin();
   else if(h === "/about") viewAbout();
@@ -569,6 +638,11 @@ async function start(){
   // Magic-link redirects can land with tokens instead of a route
   if(/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#/");
   window.addEventListener("hashchange", route);
+  const D = $("#drawer");
+  const leave = () => { if(/^#\/r\//.test(location.hash)) location.hash = "#" + (BASE || "/"); };
+  D.addEventListener("cancel", e => { e.preventDefault(); leave(); });
+  D.addEventListener("click", e => { if(e.target === D || e.target.closest("[data-close]")) leave(); });
+  $("#dclose").onclick = leave;
   route();
 }
 start();
