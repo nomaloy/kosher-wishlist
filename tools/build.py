@@ -34,15 +34,16 @@ def obj(name):
     m = re.search(r"const " + name + r"\s*=\s*(\{.*?\});", tpl, re.S)
     return json.loads(m.group(1))
 HOOD, TOWN = obj("HOOD"), obj("TOWN")
-missing = [r["id"] for r in data if not (HOOD.get(r.get("h")) if r["r"] == "nyc" else TOWN.get(r["a"]))]
+missing = [r["id"] for r in data if not (r.get("g") or (HOOD.get(r.get("h")) if r["r"] == "nyc" else TOWN.get(r["a"])))]
 if missing:
     sys.exit("No map coordinates for: " + ", ".join(missing) +
              "\nAdd the neighborhood to HOOD or the town to TOWN in tools/app_template.html.")
 
 data_js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-# ---- 1. Claude app
-open(P("dist", "kosher_app.html"), "w").write(tpl.replace("__DATA__", data_js))
+# ---- 1. Claude app (map tiles are blocked in the Claude sandbox: draw county outlines instead)
+outlines = open(P("outlines.json")).read()
+open(P("dist", "kosher_app.html"), "w").write(tpl.replace("__DATA__", data_js).replace("__MAPTILES__", "false").replace("__OUTLINES__", outlines))
 
 # ---- 2. Kosher Wishlist GitHub site (picks in localStorage, GPS, no Claude-only code)
 t = tpl
@@ -76,8 +77,6 @@ rep('$("near").addEventListener("change"', '''$("locate").addEventListener("clic
   }, () => { $("locate").textContent = "Use my location"; $("sync").textContent = "Location was blocked. Allow it for this site in your browser settings, or pick a place from the list."; }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
 });
 $("near").addEventListener("change"''')
-rep('<span class="hint">Distances are straight-line from each neighborhood or town center, so treat them as rough.</span>',
-    '<span class="hint">Distances are straight-line to each neighborhood or town center, so treat them as rough.</span>')
 rep('.gm{display:inline-flex;', '.gm{border:0;cursor:pointer;display:inline-flex;')
 rep('try{ const s = JSON.parse(localStorage.getItem("kw-ui")||"{}"); Object.assign(st, s, {q:""}); }catch(e){}',
     'try{ const s = JSON.parse(localStorage.getItem("kw-ui")||"{}"); Object.assign(st, s, {q:""}); if(st.near==="gps") st.near="home"; }catch(e){}')
@@ -85,14 +84,14 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="#b8321f">\n' + open(P("head_icons.txt")).read().rstrip("\n"))
 t2 = re.sub(r'  if\(window\.claude && window\.claude\.use\)\{.*?\n    \}\n  \}\n', '', t, count=1, flags=re.S)
 assert t2 != t; t = t2
-t = t.replace("__DATA__", data_js).replace("__SEED__", open(P("seed.json")).read())
+t = t.replace("__DATA__", data_js).replace("__SEED__", open(P("seed.json")).read()).replace("__MAPTILES__", "true").replace("__OUTLINES__", "null")
 assert "claude.use" not in t
 open(os.path.join(ROOT, "index.html"), "w").write(t)
 
 # ---- 3. NoshScore public directory (no personal picks, internal notes cleaned)
 out = []
 for r in data:
-    g = HOOD.get(r.get("h")) if r["r"] == "nyc" else TOWN.get(r["a"])
+    g = r.get("g") or (HOOD.get(r.get("h")) if r["r"] == "nyc" else TOWN.get(r["a"]))
     no = r.get("no") or ""
     no = re.sub(r"Added \w+ \d+ \((Maps sweep|weekly update)\);?\s*", "", no)
     no = re.sub(r"Re-added: now on Google Maps at this address;?\s*", "", no).strip(" ;")

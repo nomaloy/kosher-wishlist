@@ -17,12 +17,13 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - Unknown hechsher: `"k": "Verify"`.
 
 ## Record format (`restaurants.json`)
-`{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s"}`
+`{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s","g"}`
 - `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
 - `r`: `nyc` | `bergen` | `monsey` | `five`
 - `n` name, `a` borough (NYC) or town, `h` NYC neighborhood (NYC only)
 - `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.
 - `c` category: Restaurant, Cafe, Pizza, Takeout, Fast casual, Bakery, Cafe/Bagels, Dessert
+- `g`: `[lat, lng]` of the restaurant itself, from Google Maps (places_search gives it). Needed for the maps and "near me".
 - `m`: Meat | Dairy | Pareve. `q` cuisine. `k` hechsher. `no` note. `s`: 1 for a buzzy top pick, else 0.
 - A new NYC neighborhood or a new town needs coordinates in `HOOD` / `TOWN` in `tools/app_template.html` (build.py stops and says so).
 - Keep records grouped by region and area, the way they are now.

@@ -52,6 +52,15 @@ select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10p
 [hidden]{display:none!important}
 .count{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
 main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.seg button{border:0;background:var(--card);color:var(--ink);min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#map{height:max(420px,calc(100vh - 300px));border-radius:16px;border:1px solid var(--line);background:#cfe0ea;z-index:0}
+#map .leaflet-popup-content{margin:12px 14px;min-width:220px;font:14px/1.4 inherit}
+#map .pp h3{margin:0 0 2px;font-size:16px}#map .pp .meta{margin:0 0 6px}
+#map .pp .st{margin-top:8px}#map .pp .st button{min-height:36px;padding:0 8px}
+.leaflet-tooltip.cty{background:none;border:0;box-shadow:none;color:#8a7d68;font-weight:700;font-size:12px}
+.maphint{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .grp{font:800 22px/1.1 Archivo,sans-serif;margin:26px 0 12px;grid-column:1/-1}
 .grp:first-child{margin-top:4px}
@@ -95,6 +104,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
     <div class="row">
       <input id="q" type="search" placeholder="Search all restaurants: name, cuisine, area, hechsher" aria-label="Search">
       <select id="area" aria-label="Area"></select>
+      <div class="seg" role="group" aria-label="View"><button type="button" data-view="list">List</button><button type="button" data-view="map">Map</button></div>
       <select id="sort" aria-label="Sort">
         <option value="area">Sort: by area</option>
         <option value="buzz">Sort: buzz first</option>
@@ -108,12 +118,12 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
         <option value="2">within 2 mi</option><option value="5">within 5 mi</option><option value="10">within 10 mi</option><option value="20">within 20 mi</option><option value="40">within 40 mi</option>
       </select>
       <a class="gm" href="https://www.google.com/maps/search/kosher+restaurants+near+me" target="_blank" rel="noopener">Use my GPS in Google Maps ↗</a>
-      <span class="hint">Distances are straight-line from each neighborhood or town center, so treat them as rough.</span>
+      <span class="hint">Distances are straight-line, so allow for real driving routes.</span>
     </div>
     <div class="row" id="chips"></div>
   </div>
 </div>
-<main><div class="grid" id="list"></div></main>
+<main><div class="grid" id="list"></div><div id="mapwrap" hidden><div id="map" role="region" aria-label="Map of restaurants"></div><p class="maphint" id="maphint"></p></div></main>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
 <script>
 {
@@ -122,12 +132,14 @@ const REG = {nyc:"NYC", bergen:"Bergen County", monsey:"Monsey & area", five:"Fi
 const HOOD = {"Riverdale":[40.89,-73.9126],"Bensonhurst":[40.604,-73.995],"Boro Park":[40.634,-73.994],"Crown Heights":[40.668,-73.942],"DUMBO":[40.7033,-73.989],"Flatbush":[40.605,-73.944],"Gravesend":[40.599,-73.969],"Kensington":[40.64,-73.972],"Manhattan Beach":[40.578,-73.945],"Marine Park":[40.606,-73.944],"Midwood":[40.62,-73.96],"Mill Basin":[40.615,-73.91],"Ocean Parkway":[40.615,-73.97],"Park Slope":[40.671,-73.981],"Prospect Heights":[40.6826,-73.9754],"Red Hook/Carroll Gardens":[40.677,-73.999],"Sheepshead Bay":[40.596,-73.942],"Williamsburg":[40.7,-73.957],"Battery Park City":[40.706,-74.018],"Chelsea/Flatiron":[40.741,-73.995],"Diamond District":[40.757,-73.98],"FiDi":[40.706,-74.009],"Flatiron":[40.743,-73.991],"Garment District":[40.753,-73.989],"Greenwich Village":[40.733,-73.996],"Hudson Yards/Garment":[40.754,-73.995],"Lower East Side":[40.718,-73.988],"Midtown":[40.754,-73.984],"Midtown East":[40.756,-73.972],"Murray Hill":[40.747,-73.979],"NoMad":[40.745,-73.985],"Theater District":[40.759,-73.986],"UES":[40.774,-73.958],"UWS":[40.787,-73.975],"Union Square":[40.735,-73.99],"Washington Heights":[40.852,-73.933],"Forest Hills":[40.72,-73.845],"Fresh Meadows":[40.729,-73.79],"Jamaica Estates":[40.717,-73.783],"Kew Gardens Hills":[40.729,-73.823],"Rego Park":[40.726,-73.862],"Willowbrook":[40.603,-74.138],"Chinatown":[40.7158,-73.997],"East Village":[40.7265,-73.9815],"Gramercy":[40.7368,-73.9845],"Far Rockaway":[40.605,-73.755],"SoHo":[40.7233,-74.003],"Downtown Brooklyn":[40.6913,-73.9826],"Brooklyn Navy Yard":[40.6997,-73.9707],"Cobble Hill":[40.6894,-73.9923],"Greenpoint":[40.7239,-73.951],"Bay Terrace":[40.7787,-73.7785]};
 const TOWN = {"Airmont":[41.101,-74.117],"Bergenfield":[40.9276,-73.9974],"Atlantic Beach":[40.5887,-73.729],"Bogota":[40.8762,-74.0298],"Cedarhurst":[40.6229,-73.7246],"Hewlett":[40.6432,-73.6957],"Lawrence":[40.6157,-73.7296],"Woodmere":[40.6323,-73.7126],"Chestnut Ridge":[41.084,-74.056],"Cliffside Park":[40.8215,-73.9876],"East Rutherford":[40.809,-74.069],"Englewood":[40.8929,-73.9726],"Fair Lawn":[40.9404,-74.1318],"Monsey":[41.1112,-74.0685],"Monsey (Airmont)":[41.1,-74.09],"Montebello":[41.132,-74.118],"Montvale":[41.0468,-74.0229],"New City":[41.1476,-73.9893],"Paramus":[40.9445,-74.0754],"Pomona":[41.167,-74.043],"Spring Valley":[41.1132,-74.0438],"Suffern":[41.1148,-74.1496],"Teaneck":[40.8976,-74.016],"Tenafly":[40.9254,-73.9629],"West Nyack":[41.0965,-73.966]};
 const PLACES = [["home","Home (Paramus)",TOWN.Paramus]].concat(Object.keys(TOWN).filter(k=>!/\(/.test(k)).sort().map(k=>["t:"+k,k+", "+(/Airmont|Chestnut|Monsey|Montebello|New City|Pomona|Spring|Suffern|West Nyack|Atlantic Beach|Cedarhurst|Hewlett|Lawrence|Woodmere/.test(k)?"NY":"NJ"),TOWN[k]])).concat(Object.keys(HOOD).sort().map(k=>["h:"+k,k+" (NYC)",HOOD[k]]));
-const geo = r => r.r==="nyc" ? HOOD[r.h] : TOWN[r.a];
+const geo = r => r.g || (r.r==="nyc" ? HOOD[r.h] : TOWN[r.a]);
+const MAPTILES = __MAPTILES__;
+const OUTLINES = __OUTLINES__;
 function miles(a,b){ const R=3958.8,toR=x=>x*Math.PI/180,dLa=toR(b[0]-a[0]),dLo=toR(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(toR(a[0]))*Math.cos(toR(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h)); }
 const ST = ["Yes","Maybe","No","Been there"];
 const COL = {Yes:"#3f9c52",Maybe:"#e0b21b",No:"#a39b96","Been there":"#3d7bd6"};
 const picks = {};
-const st = {tab:"nyc", q:"", area:"", sort:"area", status:"all", kind:"all", star:false, near:"home", rad:10};
+const st = {tab:"nyc", q:"", area:"", sort:"area", status:"all", kind:"all", star:false, near:"home", rad:10, view:"list"};
 try{ const s = JSON.parse(localStorage.getItem("kw-ui")||"{}"); Object.assign(st, s, {q:""}); }catch(e){}
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -144,7 +156,7 @@ function rows(){
   if(st.tab==="near"){ const c = here(); const out = []; DATA.forEach(r => { const g = geo(r); if(!g) return; const d = miles(c,g); DIST[r.id]=d; if(d<=st.rad) out.push(r); }); return out.sort((a,b)=>DIST[a.id]-DIST[b.id]); }
   return DATA.filter(r => r.r===st.tab);
 }
-function saveUi(){ try{ localStorage.setItem("kw-ui", JSON.stringify({tab:st.tab,sort:st.sort,status:st.status,kind:st.kind,star:st.star,area:st.area,near:st.near,rad:st.rad})); }catch(e){} }
+function saveUi(){ try{ localStorage.setItem("kw-ui", JSON.stringify({tab:st.tab,view:st.view,sort:st.sort,status:st.status,kind:st.kind,star:st.star,area:st.area,near:st.near,rad:st.rad})); }catch(e){} }
 
 function renderTabs(){
   $("tabs").innerHTML = Object.keys(REG).map(k => {
@@ -210,7 +222,9 @@ function renderList(){
   });
   if(st.tab!=="near" && st.sort==="name") list = [...list].sort((a,b) => a.n.localeCompare(b.n));
   if(st.tab!=="near" && st.sort==="buzz") list = [...list].sort((a,b) => (b.s||0)-(a.s||0));
+  showView(list);
   $("count").textContent = ALL ? `${list.length} match${list.length===1?"":"es"} in all areas` : `${list.length} of ${rows().length} places`;
+  if(st.view==="map") return;
   if(!list.length){
     $("list").innerHTML = `<div class="empty">${st.tab==="mine"?"Nothing marked Yes yet. Tap Yes on any place to add it here.":st.tab==="near"?"Nothing within this distance. Try a wider radius.":ALL?"No restaurant in any area matches that search.":"No places match these filters."}</div>`;
     return;
@@ -223,6 +237,65 @@ function renderList(){
     html += card(r);
   });
   $("list").innerHTML = html;
+}
+let LMAP = null, LAYER = null, OPEN = null, FITKEY = "";
+function showView(list){
+  const m = st.view==="map";
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view===st.view));
+  $("list").hidden = m; $("mapwrap").hidden = !m;
+  if(m) loadLeaflet().then(() => drawMap(list)).catch(() => { $("maphint").textContent = "The map couldn't load. Check your connection and try again."; });
+}
+let LL = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(LL) return LL;
+  LL = new Promise((ok, bad) => {
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(c);
+    const j = document.createElement("script"); j.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; j.onload = ok; j.onerror = bad; document.head.appendChild(j);
+  });
+  return LL;
+}
+function popupHtml(r){
+  const p = picks[r.id] || "";
+  return `<div class="pp"><h3>${esc(r.n)}${r.s?' <span class="star">★</span>':""}</h3>
+    <div class="meta">${esc([r.h, r.a].filter(Boolean).join(", "))}${r.m?` · ${esc(r.m)}`:""}${r.q?` · ${esc(r.q)}`:""}${r.k?` · ${esc(r.k)}`:""}</div>
+    ${r.no?`<div class="note">${esc(r.no)}</div>`:""}
+    <a class="maps" href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || "Google Maps")} ↗</a>
+    <div class="st">${ST.map(s => `<button type="button" data-id="${r.id}" data-v="${s}" aria-pressed="${p===s}">${s==="Been there"?"Been":s}</button>`).join("")}</div></div>`;
+}
+function drawMap(list){
+  if(!LMAP){
+    LMAP = L.map("map", {zoomControl:true, preferCanvas:true, minZoom:8, maxZoom:18});
+    if(MAPTILES){
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {subdomains:"abcd", maxZoom:19,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LMAP);
+    } else if(OUTLINES){
+      L.geoJSON(OUTLINES, {interactive:false, style:{color:"#b9ab95", weight:1, fillColor:"#f4eee3", fillOpacity:1}}).addTo(LMAP);
+      L.geoJSON(OUTLINES, {interactive:false, style:{stroke:false, fill:false},
+        onEachFeature:(f, l) => l.bindTooltip(f.properties.n, {permanent:true, direction:"center", className:"cty"})}).addTo(LMAP);
+    }
+    LMAP.on("popupopen", e => OPEN = e.popup._source && e.popup._source._rid);
+    LMAP.on("popupclose", () => OPEN = null);
+  }
+  setTimeout(() => LMAP.invalidateSize(), 0);
+  if(LAYER) LAYER.remove();
+  LAYER = L.layerGroup().addTo(LMAP);
+  const pts = []; let reopen = null;
+  list.forEach(r => {
+    const g = geo(r); if(!g) return;
+    const p = picks[r.id];
+    const mk = L.circleMarker(g, {radius: r.s ? 8 : 6.5, weight:2, color:"#fff", fillColor: p ? COL[p] : "#b8321f", fillOpacity:.95});
+    mk._rid = r.id; mk.bindPopup(() => popupHtml(r), {maxWidth:280}); mk.bindTooltip(r.n, {direction:"top", offset:[0,-6]});
+    mk.addTo(LAYER); pts.push(g);
+    if(r.id === OPEN) reopen = mk;
+  });
+  if(st.tab==="near"){ const c = here(); L.circleMarker(c, {radius:9, weight:3, color:"#1d4ed8", fillColor:"#60a5fa", fillOpacity:1}).bindTooltip("You").addTo(LAYER); pts.push(c); }
+  const key = [st.tab, st.area, st.status, st.kind, st.star, st.q, st.near, st.rad].join("|");
+  if(key !== FITKEY || !reopen){
+    if(key !== FITKEY){ FITKEY = key; if(pts.length) LMAP.fitBounds(pts, {padding:[30,30], maxZoom:15}); else LMAP.setView(here(), 11); }
+  }
+  if(reopen) reopen.openPopup();
+  $("maphint").textContent = pts.length ? `${pts.length} places on the map. Red = not marked yet; colors match your picks. Tap a dot for details.` : "No places match these filters.";
 }
 function renderAll(){ renderTabs(); renderTally(); renderAreas(); renderNear(); renderChips(); renderList(); $("sort").value = st.sort; }
 
@@ -284,6 +357,7 @@ function setPickRaw(id, v){
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return;
   if(t.dataset.t){ st.tab = t.dataset.t; st.area = ""; saveUi(); renderAll(); return; }
+  if(t.dataset.view){ st.view = t.dataset.view; saveUi(); renderList(); return; }
   if(t.dataset.g==="status"){ st.status = t.dataset.v; }
   else if(t.dataset.g==="kind"){ st.kind = t.dataset.v; }
   else if(t.dataset.g==="star"){ st.star = !st.star; }

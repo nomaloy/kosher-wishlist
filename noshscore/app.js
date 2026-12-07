@@ -12,7 +12,7 @@ let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", q:"", type:"", cat:"", sort:"score"};
+const st = {reg:"all", q:"", type:"", cat:"", sort:"score", view:"list"};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -139,16 +139,21 @@ function viewHome(){
   <div class="filters">
     <select id="type" aria-label="Meat or dairy"><option value="">Meat, dairy &amp; pareve</option><option>Meat</option><option>Dairy</option><option>Pareve</option></select>
     <select id="cat" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
+    <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div>
     <select id="sort" aria-label="Sort"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
-  <div class="grid" id="grid"></div>`;
+  <div class="grid" id="grid"></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
   $("#type").value = st.type; $("#cat").value = st.cat; $("#sort").value = st.sort;
   const draw = () => {
     const L = filtered();
-    $("#count").textContent = `${L.length} place${L.length===1?"":"s"}${st.sort==="near"&&here?" · distances are approximate (by neighborhood)":""}`;
+    $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
+    const m = st.view === "map";
+    $("#grid").hidden = m; $("#mapwrap").hidden = !m;
+    if(m){ drawMap(L); return; }
     $("#grid").innerHTML = L.length ? L.map(card).join("") : `<div class="empty">Nothing matches. Try another area or a shorter search.</div>`;
   };
+  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { st.view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
   $("#q").oninput = e => { st.q = e.target.value; draw(); };
   document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
   $("#type").onchange = e => { st.type = e.target.value; draw(); };
@@ -166,6 +171,33 @@ function viewHome(){
     draw();
   };
   draw();
+}
+
+let LMAP = null, LAYER = null, FIT = "";
+function drawMap(list){
+  if(!window.L){ $("#count").textContent += " · map unavailable right now"; return; }
+  if(!LMAP || !document.body.contains(LMAP.getContainer())){
+    LMAP = L.map("nsmap", {preferCanvas:true, minZoom:8, maxZoom:18}); FIT = "";
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {subdomains:"abcd", maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LMAP);
+  }
+  setTimeout(() => LMAP.invalidateSize(), 0);
+  if(LAYER) LAYER.remove();
+  LAYER = L.layerGroup().addTo(LMAP);
+  const C = {"s-hi":"#2f7d4f","s-good":"#6c9a2e","s-mid":"#d08a1e","s-low":"#c2412d","none":"#1f3a2e"};
+  const pts = [];
+  list.forEach(r => {
+    if(!r.g) return;
+    const v = headScore(r.id);
+    const mk = L.circleMarker(r.g, {radius: v != null ? 8 : 6, weight:2, color:"#fff", fillColor: C[band(v)], fillOpacity:.95});
+    mk.bindTooltip(`${esc(r.n)}${v!=null?` · ${fmt(v)}`:""}`, {direction:"top", offset:[0,-6]});
+    mk.bindPopup(`<div class="pp"><b>${esc(r.n)}</b><br><span class="muted">${esc([r.hood, r.area].filter(Boolean).join(", "))}${r.type?` · ${esc(r.type)}`:""}</span>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px">${badge(v, v!=null ? (SCORES[r.id]?.official_score!=null?"Official":"Community") : "")}<a class="btn small primary" href="#/r/${encodeURIComponent(r.id)}">Open</a></div></div>`, {maxWidth:260});
+    mk.addTo(LAYER); pts.push(r.g);
+  });
+  if(here){ L.circleMarker(here, {radius:9, weight:3, color:"#1d4ed8", fillColor:"#60a5fa", fillOpacity:1}).bindTooltip("You").addTo(LAYER); }
+  const key = [st.reg, st.q, st.type, st.cat].join("|");
+  if(key !== FIT){ FIT = key; if(pts.length) LMAP.fitBounds(pts, {padding:[30,30], maxZoom:15}); }
 }
 
 function viewTop(){
