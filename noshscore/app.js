@@ -178,8 +178,8 @@ function drawMap(list){
   if(!window.L){ $("#count").textContent += " · map unavailable right now"; return; }
   if(!LMAP || !document.body.contains(LMAP.getContainer())){
     LMAP = L.map("nsmap", {preferCanvas:true, minZoom:8, maxZoom:18}); FIT = "";
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {subdomains:"abcd", maxZoom:19,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LMAP);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMAP);
   }
   setTimeout(() => LMAP.invalidateSize(), 0);
   if(LAYER) LAYER.remove();
