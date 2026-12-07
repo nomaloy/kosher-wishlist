@@ -4854,7 +4854,8 @@
    40.8855,
    -73.9097
   ],
-  "no": "No outside agency: owner certifies it himself"
+  "no": "No outside agency: owner certifies it himself",
+  "os": 1
  },
  {
   "id": "nyc-moss-cafe",
@@ -11637,5 +11638,668 @@
    40.2358,
    -74.00681
   ]
+ },
+ {
+  "id": "li-bagel-boss",
+  "r": "li",
+  "n": "Bagel Boss",
+  "a": "New Hyde Park",
+  "ad": "1564 Union Tpke, New Hyde Park, NY 11040",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.75393,
+   -73.69052
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-bagel-boss-roslyn-heights",
+  "r": "li",
+  "n": "Bagel Boss",
+  "a": "Roslyn Heights",
+  "ad": "400 Willis Ave, Roslyn Heights, NY 11577",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.77822,
+   -73.64989
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-bagel-boss-carle-place",
+  "r": "li",
+  "n": "Bagel Boss",
+  "a": "Carle Place",
+  "ad": "43 Old Country Rd, Carle Place, NY 11514",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.74306,
+   -73.62028
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-bagel-boss-cafe",
+  "r": "li",
+  "n": "Bagel Boss Cafe",
+  "a": "Oceanside",
+  "ad": "405 Merrick Rd, Oceanside, NY 11572",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels & cafe",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.6538,
+   -73.62594
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-bagel-boss-hicksville",
+  "r": "li",
+  "n": "Bagel Boss",
+  "a": "Hicksville",
+  "ad": "432 S Oyster Bay Rd, Hicksville, NY 11801",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.78069,
+   -73.50365
+  ],
+  "os": 1
+ },
+ {
+  "id": "five-bagel-boss-cafe",
+  "r": "five",
+  "n": "Bagel Boss Cafe",
+  "a": "Hewlett",
+  "ad": "1352 Peninsula Blvd, Hewlett, NY 11557",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels & cafe",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.6447,
+   -73.70304
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-sobol",
+  "r": "li",
+  "n": "SoBol",
+  "a": "Franklin Square",
+  "ad": "704 Dogwood Ave, Franklin Square, NY 11010",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.68847,
+   -73.66896
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-sobol-great-neck",
+  "r": "li",
+  "n": "SoBol",
+  "a": "Great Neck",
+  "ad": "501 Great Neck Rd, Great Neck, NY 11021",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.77476,
+   -73.73276
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-chennai-dosas",
+  "r": "li",
+  "n": "Chennai Dosas",
+  "a": "Hicksville",
+  "ad": "128 S Broadway, Hicksville, NY 11801",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "South Indian vegetarian",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.76576,
+   -73.52245
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-la-pizzeria",
+  "r": "li",
+  "n": "La Pizzeria",
+  "a": "Great Neck",
+  "ad": "114 Middle Neck Rd, Great Neck, NY 11021",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "VHQ",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.78961,
+   -73.73044
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-baya-bar",
+  "r": "li",
+  "n": "Baya Bar",
+  "a": "Oceanside",
+  "ad": "3131 Lawson Blvd, Oceanside, NY 11572",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Vaad of Oceanside",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.63494,
+   -73.65374
+  ],
+  "os": 1
+ },
+ {
+  "id": "westchester-sammy-s-new-york-bagels",
+  "r": "westchester",
+  "n": "Sammy's New York Bagels",
+  "a": "Scarsdale",
+  "ad": "1461 Weaver St, Scarsdale, NY 10583",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Va'ad Hakashruth of Westchester",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.98029,
+   -73.77652
+  ],
+  "os": 1
+ },
+ {
+  "id": "westchester-bagel-power",
+  "r": "westchester",
+  "n": "Bagel Power",
+  "a": "Scarsdale",
+  "ad": "1078 Wilmot Rd, Scarsdale, NY 10583",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Young Israel of Scarsdale",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.98455,
+   -73.77765
+  ],
+  "os": 1
+ },
+ {
+  "id": "westchester-scarsdale-pastry-center",
+  "r": "westchester",
+  "n": "Scarsdale Pastry Center",
+  "a": "Scarsdale",
+  "ad": "1487 Weaver St, Scarsdale, NY 10583",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Bakery",
+  "k": "Rabbi Shmuel Greenberg",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.98133,
+   -73.77647
+  ],
+  "os": 1
+ },
+ {
+  "id": "westchester-white-plains-bake-shoppe",
+  "r": "westchester",
+  "n": "White Plains Bake Shoppe",
+  "a": "White Plains",
+  "ad": "466 Mamaroneck Ave, White Plains, NY 10605",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Bakery",
+  "k": "Rabbi Chaim Marder",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   41.02257,
+   -73.76014
+  ],
+  "os": 1
+ },
+ {
+  "id": "westchester-the-bagel-emporium",
+  "r": "westchester",
+  "n": "The Bagel Emporium",
+  "a": "Scarsdale",
+  "ad": "16 Chase Rd, Scarsdale, NY 10583",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.98904,
+   -73.80655
+  ],
+  "os": 1
+ },
+ {
+  "id": "shore-hot-bagel-bakery",
+  "r": "shore",
+  "n": "Hot Bagel Bakery",
+  "a": "Oakhurst",
+  "ad": "67 Monmouth Rd #2, Oakhurst, NJ 07755",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "JSOR",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.27037,
+   -74.01519
+  ],
+  "os": 1
+ },
+ {
+  "id": "essex-sweet-kneads-by-ridhima",
+  "r": "essex",
+  "n": "Sweet Kneads by Ridhima",
+  "a": "Livingston",
+  "ad": "38 S Livingston Ave, Livingston, NJ 07039",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Vegan bakery",
+  "k": "Vaad of MetroWest",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.79448,
+   -74.31529
+  ],
+  "os": 1
+ },
+ {
+  "id": "lakewood-rosemary-artisanal-bagelry",
+  "r": "lakewood",
+  "n": "Rosemary Artisanal Bagelry",
+  "a": "Jackson",
+  "ad": "1135 E Veterans Hwy Bldg 1 Unit 9, Jackson, NJ 08527",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.08467,
+   -74.26441
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-pongal",
+  "r": "nyc",
+  "n": "Pongal",
+  "a": "Manhattan",
+  "h": "Murray Hill",
+  "ad": "103 Lexington Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "South Indian vegetarian",
+  "k": "Verify",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.7423,
+   -73.9829
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-luanne-s-wild-ginger",
+  "r": "nyc",
+  "n": "LuAnne's Wild Ginger",
+  "a": "Manhattan",
+  "h": "SoHo",
+  "ad": "380 Broome St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Pan-Asian vegan",
+  "k": "IKC",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.72063,
+   -73.99639
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-nish-nush",
+  "r": "nyc",
+  "n": "Nish Nush",
+  "a": "Manhattan",
+  "h": "Tribeca",
+  "ad": "88 Reade St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Falafel & hummus",
+  "k": "Rabbi Israel M. Steinberg",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.71562,
+   -74.00765
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-pastrami-queen",
+  "r": "nyc",
+  "n": "Pastrami Queen",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "138 W 72nd St",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Classic Jewish deli",
+  "k": "Self-certified (owner)",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.77783,
+   -73.98027
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-soom-soom",
+  "r": "nyc",
+  "n": "Soom Soom",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1108 Lexington Ave",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Falafel & sabich",
+  "k": "IKC",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.77399,
+   -73.95978
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-hummus-kitchen-murray-hill",
+  "r": "nyc",
+  "n": "Hummus Kitchen",
+  "a": "Manhattan",
+  "h": "Murray Hill",
+  "ad": "444 3rd Ave",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Mediterranean",
+  "k": "IKC",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.74371,
+   -73.97987
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-hummus-kitchen-hell-s-kitchen",
+  "r": "nyc",
+  "n": "Hummus Kitchen",
+  "a": "Manhattan",
+  "h": "Hell's Kitchen",
+  "ad": "768 9th Ave",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Mediterranean",
+  "k": "IKC",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.76428,
+   -73.98799
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-urban-vegan-kitchen",
+  "r": "nyc",
+  "n": "Urban Vegan Kitchen",
+  "a": "Manhattan",
+  "h": "Chelsea/Flatiron",
+  "ad": "265 W 23rd St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan comfort food",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.7452,
+   -73.99768
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-annapurna-bhavan",
+  "r": "nyc",
+  "n": "Annapurna Bhavan",
+  "a": "Manhattan",
+  "h": "Hell's Kitchen",
+  "ad": "615 9th Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Indian vegetarian",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.75956,
+   -73.99214
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-saravanaa-bhavan",
+  "r": "nyc",
+  "n": "Saravanaa Bhavan",
+  "a": "Manhattan",
+  "h": "Murray Hill",
+  "ad": "81 Lexington Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "South Indian vegetarian",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.74142,
+   -73.98308
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-saravanaa-bhavan-uws",
+  "r": "nyc",
+  "n": "Saravanaa Bhavan",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "413 Amsterdam Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "South Indian vegetarian",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.78355,
+   -73.97773
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-tsion-cafe",
+  "r": "nyc",
+  "n": "Tsion Cafe",
+  "a": "Manhattan",
+  "h": "Hamilton Heights",
+  "ad": "763 St Nicholas Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Ethiopian-Israeli",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.82632,
+   -73.9434
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-peacefood",
+  "r": "nyc",
+  "n": "Peacefood",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "460 Amsterdam Ave",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Vegan cafe",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.78528,
+   -73.97701
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-himalaya-vegan-organic",
+  "r": "nyc",
+  "n": "Himalaya Vegan & Organic",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1425 York Ave",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.76926,
+   -73.95251
+  ],
+  "os": 1
+ },
+ {
+  "id": "nyc-may-kaidee",
+  "r": "nyc",
+  "n": "May Kaidee",
+  "a": "Manhattan",
+  "h": "Lower East Side",
+  "ad": "215 E Broadway",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Thai vegan",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.71411,
+   -73.98748
+  ],
+  "os": 1
+ },
+ {
+  "id": "shore-slices",
+  "r": "shore",
+  "n": "Slices",
+  "a": "Oakhurst",
+  "ad": "250 Norwood Ave, Oakhurst, NJ 07755",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "JSOR",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.25984,
+   -74.00019
+  ],
+  "os": 1
+ },
+ {
+  "id": "lakewood-sushi-k-by-kalamata",
+  "r": "lakewood",
+  "n": "Sushi K by Kalamata",
+  "a": "Jackson",
+  "ad": "21 S Hope Chapel Rd, Jackson, NJ 08527",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Verify",
+  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "s": 0,
+  "g": [
+   40.08191,
+   -74.26571
+  ],
+  "os": 1
  }
 ]
