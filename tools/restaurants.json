@@ -6777,7 +6777,8 @@
    41.1172,
    -74.0499
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "k": "R. Shlomo Breslauer"
  },
  {
   "id": "monsey-pies-n-fries-airmont",
@@ -7201,8 +7202,8 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Vegetarian cafe",
-  "k": "Verify",
-  "no": "Added Nov 19; very new",
+  "k": "RCBC",
+  "no": "Added Nov 19",
   "s": 0,
   "g": [
    40.9008,
@@ -7395,24 +7396,6 @@
    -73.95
   ],
   "os": 1
- },
- {
-  "id": "nyc-un-plaza-grill",
-  "r": "nyc",
-  "n": "UN Plaza Grill",
-  "a": "Manhattan",
-  "h": "Midtown East",
-  "ad": "845 United Nations Plaza",
-  "c": "Restaurant",
-  "m": "Meat",
-  "q": "Upscale grill",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
-  "s": 0,
-  "g": [
-   40.75256,
-   -73.96782
-  ]
  },
  {
   "id": "nyc-b-h-dairy",
@@ -8022,7 +8005,7 @@
   "ad": "420 Troy Ave",
   "c": "Restaurant",
   "q": "Bar & grill",
-  "k": "Verify",
+  "k": "OK",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -12020,8 +12003,8 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Omakase",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "JSOR",
+  "no": "Added Dec 7 (new area); seasonal (mostly summer)",
   "s": 0,
   "g": [
    40.29918,
@@ -12443,7 +12426,7 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "South Indian vegetarian",
-  "k": "Verify",
+  "k": "Rabbi Israel M. Steinberg",
   "no": "Added Dec 7 (open-on-Shabbat sweep)",
   "s": 0,
   "g": [
@@ -12468,25 +12451,6 @@
   "g": [
    40.72063,
    -73.99639
-  ],
-  "os": 1
- },
- {
-  "id": "nyc-nish-nush",
-  "r": "nyc",
-  "n": "Nish Nush",
-  "a": "Manhattan",
-  "h": "Tribeca",
-  "ad": "88 Reade St",
-  "c": "Restaurant",
-  "m": "Pareve",
-  "q": "Falafel & hummus",
-  "k": "Rabbi Israel M. Steinberg",
-  "no": "Added Dec 7 (open-on-Shabbat sweep)",
-  "s": 0,
-  "g": [
-   40.71562,
-   -74.00765
   ],
   "os": 1
  },
