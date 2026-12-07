@@ -12,7 +12,7 @@ let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", q:"", type:"", cat:"", sort:"score", view:"list"};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list"};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -104,6 +104,7 @@ function filtered(){
   const q = st.q.trim().toLowerCase();
   let L = DATA.filter(r =>
     (st.reg === "all" || r.reg === st.reg) &&
+    (!st.sub || (r.reg === "nyc" ? (r.hood === st.sub || r.area === st.sub) : r.area === st.sub)) &&
     (!st.type || (r.type||"").startsWith(st.type)) &&
     (!st.cat || r.cat === st.cat) &&
     (!q || [r.n,r.area,r.hood,r.cuisine,r.cat,r.cert,r.ad].join(" ").toLowerCase().includes(q)));
@@ -145,6 +146,7 @@ function viewHome(){
   <div class="regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
   <div class="filters">
     <select id="type" aria-label="Meat or dairy"><option value="">Meat, dairy &amp; pareve</option><option>Meat</option><option>Dairy</option><option>Pareve</option></select>
+    <select id="sub" aria-label="Neighborhood or town" hidden></select>
     <select id="cat" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div>
     <select id="sort" aria-label="Sort"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select>
@@ -152,6 +154,21 @@ function viewHome(){
   <div class="count" id="count" aria-live="polite"></div>
   <div class="grid" id="grid"></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
   $("#type").value = st.type; $("#cat").value = st.cat; $("#sort").value = st.sort;
+  const subs = () => {
+    const sel = $("#sub");
+    if(st.reg === "all"){ sel.hidden = true; st.sub = ""; return; }
+    const R = DATA.filter(r => r.reg === st.reg);
+    let html;
+    if(st.reg === "nyc"){
+      const B = [...new Set(R.map(r => r.area))].sort();
+      html = B.map(b => `<option value="${esc(b)}">All of ${esc(b)}</option><optgroup label="${esc(b)}">${[...new Set(R.filter(r => r.area === b).map(r => r.hood).filter(Boolean))].sort().map(h => `<option>${esc(h)}</option>`).join("")}</optgroup>`).join("");
+    } else html = [...new Set(R.map(r => r.area))].sort().map(t => `<option>${esc(t)}</option>`).join("");
+    sel.innerHTML = `<option value="">${st.reg === "nyc" ? "All neighborhoods" : "All towns"}</option>` + html;
+    sel.value = st.sub; if(sel.value !== st.sub) st.sub = "";
+    sel.hidden = false;
+  };
+  subs();
+  $("#sub").onchange = e => { st.sub = e.target.value; draw(); };
   const draw = () => {
     const L = filtered();
     $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
@@ -162,7 +179,7 @@ function viewHome(){
   };
   document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { st.view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
   $("#q").oninput = e => { st.q = e.target.value; draw(); };
-  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); draw(); });
   $("#type").onchange = e => { st.type = e.target.value; draw(); };
   $("#cat").onchange = e => { st.cat = e.target.value; draw(); };
   $("#sort").onchange = e => {
@@ -203,7 +220,7 @@ function drawMap(list){
     mk.addTo(LAYER); pts.push(r.g);
   });
   if(here){ L.circleMarker(here, {radius:9, weight:3, color:"#1d4ed8", fillColor:"#60a5fa", fillOpacity:1}).bindTooltip("You").addTo(LAYER); }
-  const key = [st.reg, st.q, st.type, st.cat].join("|");
+  const key = [st.reg, st.sub, st.q, st.type, st.cat].join("|");
   if(key !== FIT){ FIT = key; if(pts.length) LMAP.fitBounds(pts, {padding:[30,30], maxZoom:15}); }
 }
 

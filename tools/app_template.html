@@ -114,6 +114,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 80px}
     <div class="row">
       <input id="q" type="search" placeholder="Search all restaurants: name, cuisine, area, hechsher" aria-label="Search">
       <select id="area" aria-label="Area"></select>
+      <select id="hood" aria-label="Neighborhood" hidden></select>
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="list">List</button><button type="button" data-view="map">Map</button></div>
       <select id="sort" aria-label="Sort">
         <option value="area">Sort: by area</option>
@@ -150,7 +151,7 @@ function miles(a,b){ const R=3958.8,toR=x=>x*Math.PI/180,dLa=toR(b[0]-a[0]),dLo=
 const ST = ["Yes","Maybe","No","Been there"];
 const COL = {Yes:"#3f9c52",Maybe:"#e0b21b",No:"#a39b96","Been there":"#3d7bd6"};
 const picks = {};
-const st = {tab:"nyc", q:"", area:"", sort:"area", status:"all", kind:"all", star:false, near:"home", rad:10, view:"list"};
+const st = {tab:"nyc", q:"", area:"", hood:"", sort:"area", status:"all", kind:"all", star:false, near:"home", rad:10, view:"list"};
 try{ const s = JSON.parse(localStorage.getItem("kw-ui")||"{}"); Object.assign(st, s, {q:""}); }catch(e){}
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -167,7 +168,7 @@ function rows(){
   if(st.tab==="near"){ const c = here(); const out = []; DATA.forEach(r => { const g = geo(r); if(!g) return; const d = miles(c,g); DIST[r.id]=d; if(d<=st.rad) out.push(r); }); return out.sort((a,b)=>DIST[a.id]-DIST[b.id]); }
   return DATA.filter(r => r.r===st.tab);
 }
-function saveUi(){ try{ localStorage.setItem("kw-ui", JSON.stringify({tab:st.tab,view:st.view,sort:st.sort,status:st.status,kind:st.kind,star:st.star,area:st.area,near:st.near,rad:st.rad})); }catch(e){} }
+function saveUi(){ try{ localStorage.setItem("kw-ui", JSON.stringify({tab:st.tab,view:st.view,sort:st.sort,status:st.status,kind:st.kind,star:st.star,area:st.area,hood:st.hood,near:st.near,rad:st.rad})); }catch(e){} }
 
 function renderTabs(){
   $("tabs").innerHTML = Object.keys(REG).map(k => {
@@ -186,7 +187,7 @@ function renderTally(){
 }
 function renderNear(){
   const on = st.tab==="near";
-  $("nearbox").hidden = !on; $("area").hidden = on; $("sort").hidden = on;
+  $("nearbox").hidden = !on; $("area").hidden = on; if(on) $("hood").hidden = true; $("sort").hidden = on;
   if(!on) return;
   $("near").innerHTML = PLACES.map(p => `<option value="${esc(p[0])}" ${p[0]===st.near?"selected":""}>${esc(p[1])}</option>`).join("");
   $("rad").value = String(st.rad);
@@ -195,6 +196,10 @@ function renderAreas(){
   const list = [...new Set(rows().map(r => r.a))].sort();
   if(st.area && !list.includes(st.area)) st.area = "";
   $("area").innerHTML = `<option value="">${st.tab==="nyc"?"All boroughs":"All towns"}</option>` + list.map(a => `<option ${a===st.area?"selected":""}>${esc(a)}</option>`).join("");
+  const hl = st.tab==="nyc" ? [...new Set(rows().filter(r => !st.area || r.a===st.area).map(r => r.h).filter(Boolean))].sort() : [];
+  if(st.hood && !hl.includes(st.hood)) st.hood = "";
+  $("hood").hidden = !hl.length || st.tab==="near";
+  $("hood").innerHTML = `<option value="">All neighborhoods</option>` + hl.map(h => `<option ${h===st.hood?"selected":""}>${esc(h)}</option>`).join("");
 }
 function renderChips(){
   const c1 = STATUS_CHIPS.map(([v,l]) => `<button class="chip" type="button" data-g="status" data-v="${v}" aria-pressed="${st.status===v}">${l}</button>`).join("");
@@ -262,10 +267,12 @@ function renderList(){
     if(st.kind!=="all" && !(r.m||"").startsWith(st.kind)) return false;
     if(st.star && !r.s) return false;
     if(st.area && !ALL && r.a!==st.area) return false;
+    if(st.hood && !ALL && st.tab==="nyc" && r.h!==st.hood) return false;
     if(q && ![r.n,r.a,r.h,r.q,r.c,r.k,r.ad,r.m,r.no,REG[r.r]].join(" ").toLowerCase().includes(q)) return false;
     return true;
   });
   if(st.tab!=="near" && st.sort==="name") list = [...list].sort((a,b) => a.n.localeCompare(b.n));
+  else if(st.tab==="nyc" && st.area && st.sort==="area") list = [...list].sort((a,b) => (a.h||"").localeCompare(b.h||""));
   if(st.tab!=="near" && st.sort==="buzz") list = [...list].sort((a,b) => (b.s||0)-(a.s||0));
   showView(list);
   $("count").textContent = ALL ? `${list.length} match${list.length===1?"":"es"} in all areas` : `${list.length} of ${rows().length} places`;
@@ -277,7 +284,7 @@ function renderList(){
   let html = "", g = null;
   const grouped = st.tab!=="near" && (st.sort==="area" || st.tab==="mine" || ALL);
   list.forEach(r => {
-    const key = (st.tab==="mine" || ALL) ? REG[r.r] : r.a;
+    const key = (st.tab==="mine" || ALL) ? REG[r.r] : (st.tab==="nyc" && st.area && r.h ? r.h : r.a);
     if(grouped && key!==g){ g = key; html += `<h2 class="grp">${esc(g)}</h2>`; }
     html += card(r);
   });
@@ -402,7 +409,7 @@ function setPickRaw(id, v){
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return;
-  if(t.dataset.t){ st.tab = t.dataset.t; st.area = ""; saveUi(); renderAll(); return; }
+  if(t.dataset.t){ st.tab = t.dataset.t; st.area = ""; st.hood = ""; saveUi(); renderAll(); return; }
   if(t.dataset.view){ st.view = t.dataset.view; saveUi(); renderList(); return; }
   if(t.dataset.g==="status"){ st.status = t.dataset.v; }
   else if(t.dataset.g==="kind"){ st.kind = t.dataset.v; }
@@ -413,7 +420,8 @@ document.addEventListener("click", e => {
   saveUi(); renderChips(); renderList();
 });
 $("q").addEventListener("input", e => { st.q = e.target.value; renderList(); });
-$("area").addEventListener("change", e => { st.area = e.target.value; saveUi(); renderList(); });
+$("area").addEventListener("change", e => { st.area = e.target.value; st.hood = ""; saveUi(); renderAreas(); renderList(); });
+$("hood").addEventListener("change", e => { st.hood = e.target.value; saveUi(); renderList(); });
 $("sort").addEventListener("change", e => { st.sort = e.target.value; saveUi(); renderList(); });
 $("near").addEventListener("change", e => { st.near = e.target.value; saveUi(); renderTally(); renderList(); });
 $("rad").addEventListener("change", e => { st.rad = +e.target.value; saveUi(); renderTally(); renderList(); });
