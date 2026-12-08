@@ -388,3 +388,27 @@ select.inp{appearance:auto}
 .locsteps{margin:12px 0 4px 0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45}
 .dlg .small{font-size:14px}
 @media (max-width:480px){.dlgacts .btn{flex:1}}
+
+/* themed lists */
+.savesheet .muted{margin-top:2px}
+.lrows{display:grid;gap:6px;margin:14px 0 6px}
+.lrow{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:#fff}
+.lrow:has(input:checked){border-color:var(--accent);background:#FFF6F4}
+.lrow input{width:20px;height:20px;accent-color:var(--accent-d);margin:0}
+.lname{flex:1;font-weight:600}
+.lcount{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.lnew{margin-top:14px}
+.lnew label{font-weight:600;font-size:14px}
+.lnewrow{display:flex;gap:8px;align-items:center}
+.lnewrow input{flex:1;margin:6px 0!important}
+.lsugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.lsugg .chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+.listbar{margin:6px 0 16px}
+.lchips .n{color:var(--mute);font-weight:500;margin-left:2px;font-variant-numeric:tabular-nums}
+.lchips [aria-pressed="true"] .n{color:inherit;opacity:.75}
+.lchips .addl{border-style:dashed}
+.lacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.lacts .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;margin-right:6px;vertical-align:-3px}
+.lacts .btn[disabled]{opacity:.5;cursor:not-allowed}
+.hero.shared .btn{margin-top:14px}
+.hero.shared .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;margin-right:6px;vertical-align:-3px}

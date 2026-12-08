@@ -13,12 +13,23 @@ let SCORES = {};            // id -> {official_score, community_score, community
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:""};
 const tier = r => { const m = String(r.price||"").match(/(\d+)\D*$/); if(!m) return 0; if(/\+/.test(r.price)) return 4; const hi = +m[1]; return hi <= 20 ? 1 : hi <= 40 ? 2 : hi <= 80 ? 3 : 4; };
 const PAGE = 12;
-let SAVED = new Set();
-try{ SAVED = new Set(JSON.parse(localStorage.getItem("ns-saved") || "[]")); }catch(e){}
-const saveSaved = () => { try{ localStorage.setItem("ns-saved", JSON.stringify([...SAVED])); }catch(e){} };
+let SAVED = new Set(), LISTS = [];
+try{ LISTS = JSON.parse(localStorage.getItem("ns-lists") || "null"); }catch(e){ LISTS = null; }
+if(!Array.isArray(LISTS)){
+  LISTS = []; let old = []; try{ old = JSON.parse(localStorage.getItem("ns-saved") || "[]"); }catch(e){}
+  if(old.length) LISTS.push({id:"l" + Date.now().toString(36), name:"Saved", ids:old});
+}
+const saveLists = () => { SAVED = new Set(LISTS.flatMap(l => l.ids)); try{ localStorage.setItem("ns-lists", JSON.stringify(LISTS)); }catch(e){} };
+saveLists();
+const newList = (name, ids = []) => {
+  name = name.trim().slice(0, 40); if(!name) return null;
+  const ex = LISTS.find(l => l.name.toLowerCase() === name.toLowerCase());
+  if(ex){ ids.forEach(i => ex.ids.includes(i) || ex.ids.push(i)); saveLists(); return ex; }
+  const l = {id:"l" + Date.now().toString(36) + Math.random().toString(36).slice(2,5), name, ids:[...ids]}; LISTS.push(l); saveLists(); return l;
+};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -161,6 +172,8 @@ function pts(n){ return n == null ? `<span class="pts none">not yet scored</span
 function checkedTxt(d){ const [y,m,dd]=d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}); }
 function kind(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="kind ${c}">${esc(t)}</span>`; }
 const ICON = {
+  share: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
   heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.2 12.6a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></svg>`,
   search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>`,
   x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
@@ -176,7 +189,7 @@ function pills(r){
   return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
 }
 function spill(v){ return v == null ? `<span class="spill none">Not yet scored</span>` : `<span class="spill ${band(v)}" aria-label="Score ${fmt(v)} out of 10"><i aria-hidden="true">★</i> ${fmt(v)}</span>`; }
-function saveBtn(r){ const on = SAVED.has(r.id); return `<button type="button" class="save" data-save="${esc(r.id)}" aria-pressed="${on}" aria-label="${on ? "Remove " + esc(r.n) + " from saved" : "Save " + esc(r.n)}">${ICON.heart}</button>`; }
+function saveBtn(r){ const on = SAVED.has(r.id); return `<button type="button" class="save" data-save="${esc(r.id)}" aria-pressed="${on}" aria-label="${on ? esc(r.n) + " is saved. Change lists" : "Save " + esc(r.n) + " to a list"}" aria-haspopup="dialog">${ICON.heart}</button>`; }
 function card(r){
   const s = SCORES[r.id] || {};
   const v = s.official_score ?? s.community_score ?? null, d = miles(r), n = s.community_count || 0;
@@ -197,11 +210,59 @@ function card(r){
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-save]"); if(!b) return;
   e.preventDefault(); e.stopPropagation();
-  const id = b.dataset.save, on = !SAVED.has(id);
-  on ? SAVED.add(id) : SAVED.delete(id); saveSaved();
-  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", (on ? "Remove " : "Save ") + (BYID[id]?.n || "") + (on ? " from saved" : "")); x.classList.remove("pop"); void x.offsetWidth; x.classList.add("pop"); });
-  if(st.chip === "saved" && !on && typeof window.__drawHome === "function") window.__drawHome();
+  saveSheet(b.dataset.save);
 });
+function refreshHeart(id){
+  const on = SAVED.has(id), n = BYID[id]?.n || "";
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(x => {
+    const was = x.getAttribute("aria-pressed") === "true";
+    x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", on ? n + " is saved. Change lists" : "Save " + n + " to a list");
+    if(on && !was){ x.classList.remove("pop"); void x.offsetWidth; x.classList.add("pop"); }
+  });
+}
+const SUGG = ["Want to try", "Date night", "Family dinner", "Quick lunch"];
+function saveSheet(id){
+  const r = BYID[id]; if(!r) return;
+  const render = () => {
+    const d = dialog(`<div class="savesheet"><h2>Save to a list</h2><p class="muted">${esc(r.n)}</p>
+      ${LISTS.length ? `<div class="lrows">${LISTS.map(l => `<label class="lrow"><input type="checkbox" data-l="${l.id}"${l.ids.includes(id) ? " checked" : ""}><span class="lname">${esc(l.name)}</span><span class="lcount" data-lc="${l.id}">${l.ids.length}</span></label>`).join("")}</div>` : ""}
+      <form class="lnew" id="lnew"><label for="lnewq">${LISTS.length ? "Or start a new list" : "Start your first list"}</label><div class="lnewrow"><input type="text" id="lnewq" maxlength="40" placeholder="e.g. Ski trip, Aldi's birthday" autocomplete="off"><button class="btn" type="submit">Create</button></div></form>
+      <div class="lsugg">${SUGG.filter(x => !LISTS.some(l => l.name.toLowerCase() === x.toLowerCase())).map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${ICON.plus || "+"} ${esc(x)}</button>`).join("")}</div>
+      <p class="muted small">Lists stay on this phone or computer. Share one from the Saved tab.</p>
+      <div class="dlgacts"><button class="btn primary" id="ldone">Done</button></div></div>`);
+    d.querySelectorAll("[data-l]").forEach(c => c.onchange = () => {
+      const l = LISTS.find(x => x.id === c.dataset.l); if(!l) return;
+      c.checked ? (l.ids.includes(id) || l.ids.push(id)) : (l.ids = l.ids.filter(x => x !== id));
+      saveLists(); d.querySelector(`[data-lc="${l.id}"]`).textContent = l.ids.length;
+    });
+    $("#lnew").onsubmit = e => { e.preventDefault(); if(newList($("#lnewq").value, [id])) render(); else $("#lnewq").focus(); };
+    d.querySelectorAll("[data-sugg]").forEach(b => b.onclick = () => { newList(b.dataset.sugg, [id]); render(); });
+    $("#ldone").onclick = closeDialog;
+    return d;
+  };
+  const d = render();
+  d.addEventListener("close", () => { refreshHeart(id); if(st.chip === "saved" && typeof window.__drawHome === "function") window.__drawHome(); }, {once:true});
+}
+async function shareList(l){
+  const url = location.origin + location.pathname + "#/list?n=" + encodeURIComponent(l.name) + "&p=" + l.ids.map(encodeURIComponent).join(",");
+  if(navigator.share){ try{ await navigator.share({title: l.name + " · NoshScore", text: `My kosher list "${l.name}" on NoshScore`, url}); return; }catch(e){ if(e && e.name === "AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); alertBox(`Link copied. Anyone who opens it sees "${l.name}" and can save their own copy.`); }
+  catch(e){ dialog(`<h2>Share "${esc(l.name)}"</h2><p class="muted">Copy this link:</p><input type="text" readonly value="${esc(url)}" onclick="this.select()"><div class="dlgacts"><button class="btn primary" id="ax">Done</button></div>`); $("#ax").onclick = closeDialog; }
+}
+function viewShared(q){
+  setNav("home");
+  const name = (q.get("n") || "Shared list").slice(0, 40), ids = (q.get("p") || "").split(",").map(decodeURIComponent).filter(i => BYID[i]);
+  document.title = name + " · NoshScore";
+  $("#main").innerHTML = `<section class="hero shared"><p class="muted">A list shared on NoshScore</p><h1>${esc(name)}</h1><p>${ids.length} place${ids.length === 1 ? "" : "s"}</p>
+    ${ids.length ? `<button type="button" class="btn primary" id="keep">${ICON.heart}Save to my lists</button>` : ""}</section>
+    <div class="grid">${ids.length ? ids.map(i => card(BYID[i])).join("") : `<div class="emptybox">${ICON.search}<h3>This list is empty</h3><p>The places in this link aren't on NoshScore anymore.</p><a class="btn primary" href="#/">Browse all places</a></div>`}</div>`;
+  if($("#keep")) $("#keep").onclick = () => {
+    let n = name; if(LISTS.some(l => l.name.toLowerCase() === n.toLowerCase())) n = name + " (shared)";
+    const l = newList(n, ids); ids.forEach(refreshHeart);
+    st.chip = "saved"; st.list = l.id; st.type = ""; location.hash = "#/";
+  };
+}
+
 function picks(list){
   const L = list.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,8);
   if(L.length < 2) return "";
@@ -222,7 +283,7 @@ function viewHome(){
   <section class="picks" id="picks" aria-labelledby="pk"></section>
   <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div></div>
-  <div class="activef" id="activef"></div>
+  <div class="activef" id="activef"></div><div class="listbar" id="listbar" hidden></div>
   <dialog class="dlg fsheet" id="fdlg" aria-labelledby="fdt"><form method="dialog" id="fform">
     <div class="fhead"><h2 id="fdt">Filters</h2><button type="button" class="iconbtn" id="fx" aria-label="Close filters">${ICON.x}</button></div>
     <div class="fbody">
@@ -272,7 +333,12 @@ function viewHome(){
   };
   const draw = () => {
     let L = filtered();
-    if(st.chip === "saved") L = L.filter(r => SAVED.has(r.id));
+    if(st.chip === "saved"){
+      if(st.list && !LISTS.some(l => l.id === st.list)) st.list = "";
+      const cur = LISTS.find(l => l.id === st.list);
+      L = L.filter(r => cur ? cur.ids.includes(r.id) : SAVED.has(r.id));
+    }
+    drawLists();
     if(st.chip === "top") L = L.filter(r => headScore(r.id) != null);
     const P = !st.q.trim() && !st.pin && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
     $("#picks").innerHTML = P; $("#picks").hidden = !P;
@@ -293,8 +359,36 @@ function viewHome(){
   };
   const reset = () => { st.shown = PAGE; draw(); };
   window.__drawHome = draw;
-  const emptyState = () => st.chip === "saved" && !SAVED.size
-    ? `<div class="emptybox">${ICON.heart}<h3>Nothing saved yet</h3><p>Tap the heart on any place to keep it here for later. Saved places stay on this phone or computer.</p><button type="button" class="btn primary" data-go="top">Explore top rated</button></div>`
+  const drawLists = () => {
+    const lb = $("#listbar");
+    if(st.chip !== "saved" || !LISTS.length){ lb.hidden = true; return; }
+    const cur = LISTS.find(l => l.id === st.list);
+    lb.hidden = false;
+    lb.innerHTML = `<div class="chips lchips" role="group" aria-label="Your lists"><button type="button" class="chip" data-list="" aria-pressed="${!cur}">All saved <span class="n">${SAVED.size}</span></button>${LISTS.map(l => `<button type="button" class="chip" data-list="${l.id}" aria-pressed="${cur === l}">${esc(l.name)} <span class="n">${l.ids.length}</span></button>`).join("")}<button type="button" class="chip addl" id="addl">+ New list</button></div>
+      ${cur ? `<div class="lacts"><button type="button" class="btn primary" id="lshare"${cur.ids.length ? "" : " disabled"}>${ICON.share || ""}Share list</button><button type="button" class="btn" id="lren">Rename</button><button type="button" class="linkbtn" id="ldel">Delete list</button></div>` : ""}`;
+  };
+  $("#listbar").onclick = e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const cur = LISTS.find(l => l.id === st.list);
+    if(b.dataset.list !== undefined){ st.list = b.dataset.list; reset(); return; }
+    if(b.id === "addl" || b.id === "lren"){
+      const ren = b.id === "lren";
+      dialog(`<h2>${ren ? "Rename list" : "New list"}</h2><form id="lnf"><input type="text" id="lnq" maxlength="40" value="${ren ? esc(cur.name) : ""}" placeholder="e.g. Ski trip" aria-label="List name" autocomplete="off"><div class="dlgacts"><button type="button" class="btn" id="lnx">Cancel</button><button class="btn primary" type="submit">${ren ? "Save" : "Create"}</button></div></form>`);
+      $("#lnq").focus(); $("#lnx").onclick = closeDialog;
+      $("#lnf").onsubmit = ev => { ev.preventDefault(); const v = $("#lnq").value.trim().slice(0, 40); if(!v) return $("#lnq").focus();
+        if(ren){ cur.name = v; saveLists(); } else { const l = newList(v); st.list = l.id; }
+        closeDialog(); reset(); };
+      return;
+    }
+    if(b.id === "lshare" && cur) return shareList(cur);
+    if(b.id === "ldel" && cur){
+      dialog(`<h2>Delete "${esc(cur.name)}"?</h2><p class="muted">The ${cur.ids.length} place${cur.ids.length === 1 ? "" : "s"} stay in any other lists they're in.</p><div class="dlgacts"><button class="btn" id="lnx">Cancel</button><button class="btn primary" id="lok">Delete list</button></div>`);
+      $("#lnx").onclick = closeDialog;
+      $("#lok").onclick = () => { const ids = cur.ids; LISTS = LISTS.filter(l => l !== cur); saveLists(); ids.forEach(refreshHeart); st.list = ""; closeDialog(); reset(); };
+    }
+  };
+  const emptyState = () => st.chip === "saved" && (!SAVED.size || st.list)
+    ? `<div class="emptybox">${ICON.heart}<h3>${st.list ? "This list is empty" : "Nothing saved yet"}</h3><p>Tap the heart on any place to add it to a list, like "Ski trip" or "Date night". Lists stay on this phone or computer.</p><button type="button" class="btn primary" data-go="top">Explore top rated</button></div>`
     : st.chip === "top" && !Object.keys(SCORES).length
     ? `<div class="emptybox">${ICON.plate}<h3>No scores yet</h3><p>Scores are on their way. Meanwhile, browse every place and add your own score.</p><button type="button" class="btn primary" data-go="">Browse all places</button></div>`
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
@@ -729,6 +823,7 @@ async function route(){
   else if(h === "/me") await viewMe();
   else if(h === "/admin") await viewAdmin();
   else if(h === "/about") viewAbout();
+  else if(h.startsWith("/list")) viewShared(new URLSearchParams(h.split("?")[1]||""));
   else if(h.startsWith("/business")) viewBusiness(new URLSearchParams(h.split("?")[1]||"").get("r"));
   else viewHome();
 }
