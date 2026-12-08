@@ -173,7 +173,7 @@ function signInDialog(){
 }
 function nameDialog(then){
   dialog(`<h2>Pick a display name</h2><p class="muted">Shown next to your reviews.</p>
-    <form id="nf"><input id="nm" type="text" required minlength="2" maxlength="40" placeholder="e.g. Dana K.">
+    <form id="nf"><input id="nm" type="text" required minlength="2" maxlength="40" placeholder="e.g. Moshe Cohen">
     <div class="err" id="nerr"></div>
     <div style="text-align:right"><button class="btn primary">Save</button></div></form>`);
   $("#nf").onsubmit = async e => {
