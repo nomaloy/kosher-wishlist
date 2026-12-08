@@ -226,7 +226,7 @@ function saveSheet(id){
   const render = () => {
     const d = dialog(`<div class="savesheet"><h2>Save to a list</h2><p class="muted">${esc(r.n)}</p>
       ${LISTS.length ? `<div class="lrows">${LISTS.map(l => `<label class="lrow"><input type="checkbox" data-l="${l.id}"${l.ids.includes(id) ? " checked" : ""}><span class="lname">${esc(l.name)}</span><span class="lcount" data-lc="${l.id}">${l.ids.length}</span></label>`).join("")}</div>` : ""}
-      <form class="lnew" id="lnew"><label for="lnewq">${LISTS.length ? "Or start a new list" : "Start your first list"}</label><div class="lnewrow"><input type="text" id="lnewq" maxlength="40" placeholder="e.g. Ski trip, Aldi's birthday" autocomplete="off"><button class="btn" type="submit">Create</button></div></form>
+      <form class="lnew" id="lnew"><label for="lnewq">${LISTS.length ? "Or start a new list" : "Start your first list"}</label><div class="lnewrow"><input type="text" id="lnewq" maxlength="40" placeholder="e.g. Ski trip, L.D.'s birthday" autocomplete="off"><button class="btn" type="submit">Create</button></div></form>
       <div class="lsugg">${SUGG.filter(x => !LISTS.some(l => l.name.toLowerCase() === x.toLowerCase())).map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${ICON.plus || "+"} ${esc(x)}</button>`).join("")}</div>
       <p class="muted small">Lists stay on this phone or computer. Share one from the Saved tab.</p>
       <div class="dlgacts"><button class="btn primary" id="ldone">Done</button></div></div>`);
