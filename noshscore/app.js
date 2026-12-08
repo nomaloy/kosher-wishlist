@@ -13,7 +13,7 @@ let SCORES = {};            // id -> {official_score, community_score, community
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:""};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:"", open:false};
 const tier = r => { const m = String(r.price||"").match(/(\d+)\D*$/); if(!m) return 0; if(/\+/.test(r.price)) return 4; const hi = +m[1]; return hi <= 20 ? 1 : hi <= 40 ? 2 : hi <= 80 ? 3 : 4; };
 const PAGE = 12;
 let SAVED = new Set(), LISTS = [];
@@ -188,6 +188,63 @@ function nameDialog(then){
 /* ---------- views ---------- */
 function setNav(k){ document.querySelectorAll(".mainnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === k)); }
 
+/* ---------- opening hours (times are New York time) ---------- */
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const NYF = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", year:"numeric", month:"numeric", day:"numeric", weekday:"short", hour:"numeric", minute:"numeric", hourCycle:"h23"});
+const nyParts = t => Object.fromEntries(NYF.formatToParts(t).map(x => [x.type, x.value]));
+function nyNow(){
+  const p = nyParts(new Date());
+  return {d: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), m: (+p.hour % 24) * 60 + +p.minute, ymd: [+p.year, +p.month, +p.day]};
+}
+const addDays = ([y,m,d], k) => { const t = new Date(Date.UTC(y, m-1, d + k)); return [t.getUTCFullYear(), t.getUTCMonth()+1, t.getUTCDate()]; };
+// NOAA sunset, in minutes after New York midnight
+const SUN = {};
+function sunsetNY(lat, lon, y, mo, d){
+  const key = `${lat.toFixed(2)},${lon.toFixed(2)},${y}-${mo}-${d}`; if(SUN[key] != null) return SUN[key];
+  const rad = Math.PI/180, J = Date.UTC(y, mo-1, d, 12) / 86400000 + 2440587.5, n = Math.round(J - 2451545 + 0.0008);
+  const Js = n - lon/360, M = (357.5291 + 0.98560028*Js) % 360, C = 1.9148*Math.sin(M*rad) + 0.02*Math.sin(2*M*rad) + 0.0003*Math.sin(3*M*rad);
+  const L = (M + C + 180 + 102.9372) % 360, Jt = 2451545 + Js + 0.0053*Math.sin(M*rad) - 0.0069*Math.sin(2*L*rad);
+  const dec = Math.asin(Math.sin(L*rad)*Math.sin(23.4397*rad)), cw = (Math.sin(-0.833*rad) - Math.sin(lat*rad)*Math.sin(dec)) / (Math.cos(lat*rad)*Math.cos(dec));
+  const p = nyParts(new Date((Jt + Math.acos(cw)/rad/360 - 2440587.5) * 86400000));
+  return SUN[key] = (+p.hour % 24)*60 + +p.minute;
+}
+// a day's intervals as plain minutes, with sunset rules worked out for that date
+// Places that keep Shabbat: Friday ends by candle lighting (18 min before sunset), Saturday starts after Shabbat ends (about 50 min after sunset)
+function dayIv(r, dow, ymd, raw){
+  const ss = () => sunsetNY(r.g[0], r.g[1], ...ymd);
+  let iv = (r.hours.w[dow] || []).map(x => x.map(t => typeof t === "number" ? t : ss() + +t.slice(1)));
+  if(!r.open_shabbat && !raw){
+    if(dow === 5) iv = iv.map(([a,b]) => [a, Math.min(b, ss() - 18)]);
+    if(dow === 6) iv = iv.map(([a,b]) => [Math.max(a, ss() + 50), b]);
+    iv = iv.filter(([a,b]) => b > a);
+  }
+  return iv;
+}
+const hasSun = (r, dow) => (r.hours.w[dow] || []).some(iv => iv.some(t => typeof t !== "number"));
+const hm = m => { m = ((m % 1440) + 1440) % 1440; if(m === 0) return "midnight"; if(m === 720) return "noon";
+  const h = Math.floor(m / 60), mi = m % 60; return `${h % 12 || 12}${mi ? ":" + String(mi).padStart(2,"0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+function openState(r){
+  if(!r.hours?.w || !r.g) return null;
+  const {d, m, ymd} = nyNow(), yd = addDays(ymd, -1);
+  let cur = dayIv(r, d, ymd).find(([a,b]) => a <= m && m < b);
+  if(!cur){ const iv = dayIv(r, (d + 6) % 7, yd).find(([a,b]) => b > 1440 && m < b - 1440); if(iv) cur = [iv[0] - 1440, iv[1] - 1440]; }
+  if(cur){ const left = cur[1] - m; return {open:true, soon:left <= 60, txt: left <= 60 ? `Closes soon · ${hm(cur[1])}` : `Open until ${hm(cur[1])}`}; }
+  for(let k = 0; k < 7; k++){
+    const dd = (d + k) % 7, nx = dayIv(r, dd, addDays(ymd, k)).filter(([a]) => k > 0 || a > m).sort((a,b) => a[0] - b[0])[0];
+    if(nx) return {open:false, txt: `Closed · opens ${k === 0 ? "" : k === 1 ? "tomorrow " : DAYS[dd].slice(0,3) + " "}${hasSun(r, dd) ? "about " : ""}${hm(nx[0])}`};
+  }
+  return {open:false, txt:"Closed"};
+}
+function hoursTable(r){
+  const {d, ymd} = nyNow(), o = openState(r);
+  const rows = [0,1,2,3,4,5,6].map(i => { const k = (i - d + 7) % 7, iv = dayIv(r, i, addDays(ymd, k)), cut = JSON.stringify(iv) !== JSON.stringify(dayIv(r, i, addDays(ymd, k), true)), sun = hasSun(r, i) || cut;
+    const txt = iv.length ? iv.map(([a,b]) => b - a >= 1440 ? "Open 24 hours" : `${hm(a)} – ${hm(b)}`).join(", ") : "Closed";
+    return `<tr${i === d ? ' class="today"' : ""}><th scope="row">${DAYS[i]}</th><td>${esc(txt)}${sun ? ` <span class="muted small">(${cut ? (i === 5 ? "closes for Shabbat" : "opens after Shabbat") : "set by sunset"})</span>` : ""}</td></tr>`; }).join("");
+  const osm = r.hours.osm ? `https://www.openstreetmap.org/${{n:"node",w:"way",r:"relation"}[r.hours.osm[0]]}/${r.hours.osm.slice(1)}` : "https://www.openstreetmap.org/copyright";
+  return `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p><table class="htable">${rows}</table>
+    <p class="muted small">Hours from <a href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>${r.hours.cd ? `, last confirmed there ${checkedTxt(r.hours.cd)}` : ""}. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>`;
+}
+
 function filtered(){
   const q = st.q.trim().toLowerCase();
   let L = DATA.filter(r =>
@@ -197,6 +254,7 @@ function filtered(){
     (!st.cat || r.cat === st.cat) &&
     (!st.price.size || st.price.has(tier(r))) &&
     (!st.pin || (r.g && km(st.pin, r.g)*0.621371 <= st.radius)) &&
+    (!st.open || openState(r)?.open) &&
     (!q || [r.n,r.area,r.hood,r.cuisine,r.cat,r.cert,r.ad].join(" ").toLowerCase().includes(q)));
   const by = {
     score: (a,b) => (headScore(b.id) ?? -1) - (headScore(a.id) ?? -1) || a.n.localeCompare(b.n),
@@ -210,6 +268,7 @@ function pts(n){ return n == null ? `<span class="pts none">not yet scored</span
 function checkedTxt(d){ const [y,m,dd]=d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}); }
 function kind(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/.test(t)?"dairy":/^Pareve/.test(t)?"pareve":""; return `<span class="kind ${c}">${esc(t)}</span>`; }
 const ICON = {
+  clock: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
   share: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`,
   plus: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
   heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.2 12.6a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></svg>`,
@@ -240,6 +299,7 @@ function card(r){
       ${ft?`<span class="ftag">Featured</span>`:""}
       <h3><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.n)}</a></h3>
       <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi${st.pin?" from pin":""}`:""}${r.price?` · <span class="num">${esc(r.price)}</span>`:""}</p>
+      ${(() => { const o = openState(r); return o ? `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p>` : ""; })()}
       <div class="pills">${pills(r)}</div>
       ${n ? `<p class="revn">${n} community review${n>1?"s":""}</p>` : ""}
     </div>
@@ -316,7 +376,7 @@ function viewHome(){
     <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></section>
   <div class="finder" id="finder">
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off"></label>
-    <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>`).join("")}</div>
+    <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
   <section class="picks" id="picks" aria-labelledby="pk"></section>
   <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
@@ -353,17 +413,17 @@ function viewHome(){
   };
   subs();
   $("#sub").onchange = e => { st.sub = e.target.value; st.shown = PAGE; draw(); };
-  const nFilters = () => (st.reg !== "all") + !!st.sub + st.price.size + !!st.cat;
+  const nFilters = () => (st.reg !== "all") + !!st.sub + st.price.size + !!st.cat + st.open;
   const summary = () => {
     const n = nFilters(); $("#fnum").hidden = !n; $("#fnum").textContent = n;
-    const tags = [st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
+    const tags = [st.open ? "Open now" : "", st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
     const pin = st.pin ? `<span class="pinbar">${ICON.pin}Within <select id="rad" aria-label="Distance from pin">${[0.5,1,2,5,10].map(m => `<option value="${m}"${st.radius===m?" selected":""}>${m} mi</option>`).join("")}</select> of your pin<button type="button" class="linkbtn" id="unpin">Remove pin</button></span>` : "";
     $("#activef").innerHTML = pin + (tags.length ? tags.map(t => `<span class="pill">${esc(t)}</span>`).join("") + `<button type="button" class="linkbtn" id="aclear">Clear filters</button>` : "");
     if($("#aclear")) $("#aclear").onclick = clearAll;
     if($("#rad")) $("#rad").onchange = e => { st.radius = +e.target.value; FIT = ""; reset(); };
     if($("#unpin")) $("#unpin").onclick = () => { st.pin = null; reset(); };
   };
-  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; syncSheet(); subs(); reset(); };
+  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
   const syncSheet = () => {
     document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
     document.querySelectorAll("[data-price]").forEach(x => x.setAttribute("aria-pressed", st.price.has(+x.dataset.price)));
@@ -429,10 +489,11 @@ function viewHome(){
     ? `<div class="emptybox">${ICON.heart}<h3>${st.list ? "This list is empty" : "Nothing saved yet"}</h3><p>Tap the heart on any place to add it to a list, like "Ski trip" or "Date night". ${user ? "Your lists follow you to every device you sign in on." : "Sign in to keep them on all your devices."}</p><button type="button" class="btn primary" data-go="top">Explore top rated</button></div>`
     : st.chip === "top" && !Object.keys(SCORES).length
     ? `<div class="emptybox">${ICON.plate}<h3>No scores yet</h3><p>Scores are on their way. Meanwhile, browse every place and add your own score.</p><button type="button" class="btn primary" data-go="">Browse all places</button></div>`
+    : st.open ? `<div class="emptybox">${ICON.clock}<h3>Nothing open right now</h3><p>No place that matches has listed hours saying it's open now. Hours are still being added, so some open places may be missing.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
   $("#grid").addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if(!g) return;
-    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; viewHome(); return; }
+    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; st.open = false; viewHome(); return; }
     setChip(g.dataset.go);
   });
   const setChip = k => {
@@ -444,6 +505,7 @@ function viewHome(){
     (st.view === "list" && $("#picks").innerHTML ? $("#picks") : $("#allhead")).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
   };
   document.querySelectorAll("[data-chip]").forEach(b => b.onclick = () => setChip(b.dataset.chip));
+  $("#openchip").onclick = () => { st.open = !st.open; $("#openchip").setAttribute("aria-pressed", st.open); reset(); };
   $("#more").onclick = () => {
     const first = st.shown; st.shown += PAGE; draw();
     const c = $("#grid").children[first]?.querySelector("h3 a"); if(c) c.focus({preventScroll:false});
@@ -600,6 +662,7 @@ async function viewRestaurant(id){
         <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
+        <dt>Hours</dt><dd>${r.hours ? hoursTable(r) : `<span class="muted">Not listed yet.</span>`}</dd>
         ${r.price ? `<dt>Price</dt><dd>${esc(r.price)} per person</dd>` : ""}
         ${r.checked ? `<dt>Last checked</dt><dd>${checkedTxt(r.checked)}</dd>` : ""}
       </dl>
@@ -662,7 +725,7 @@ function reportDialog(reviewId){
 }
 function listingDialog(r){
   dialog(`<h2>What's wrong with this listing?</h2><form id="lf">
-    ${["Closed for good","Temporarily closed","Moved / wrong address","Hechsher changed","Other"].map((k,i)=>`<label class="check"><input type="radio" name="k" value="${k}" ${i?"":"checked"}> ${k}</label>`).join("")}
+    ${["Closed for good","Temporarily closed","Wrong hours","Moved / wrong address","Hechsher changed","Other"].map((k,i)=>`<label class="check"><input type="radio" name="k" value="${k}" ${i?"":"checked"}> ${k}</label>`).join("")}
     <label class="lbl" for="lwhy">Details <span class="muted">(optional)</span></label>
     <textarea id="lwhy" maxlength="500" placeholder="e.g. New address, or the new hechsher"></textarea><div class="err" id="lerr"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="lx">Cancel</button><button class="btn primary">Send</button></div></form>`);

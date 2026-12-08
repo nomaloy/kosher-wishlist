@@ -412,3 +412,13 @@ select.inp{appearance:auto}
 .lacts .btn[disabled]{opacity:.5;cursor:not-allowed}
 .hero.shared .btn{margin-top:14px}
 .hero.shared .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;margin-right:6px;vertical-align:-3px}
+
+/* opening hours */
+.hrs{margin:0;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.hrs::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.hrs.open{color:#047857}.hrs.soon{color:#B45309}.hrs.shut{color:var(--mute)}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.htable{border-collapse:collapse;margin:8px 0 6px;font-size:14px;font-variant-numeric:tabular-nums}
+.htable th{text-align:left;font-weight:500;color:var(--mute);padding:3px 16px 3px 0;white-space:nowrap;vertical-align:top}
+.htable td{padding:3px 0}
+.htable tr.today th,.htable tr.today td{color:var(--ink);font-weight:700}

@@ -50,3 +50,10 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
    - Every place you checked: update its "Last checked" cell (NYC column M, other tabs L) and price (NYC L, others K).
    - Never change column A: those are Noam's picks.
 10. Report to Noam: what was removed, added and changed (one line each, with the reason), and anything you weren't sure enough to change. If nothing changed, say so in one line.
+
+## Opening hours (tools/hours.json)
+- Source today: OpenStreetMap `opening_hours` (open data, ODbL — the site credits "© OpenStreetMap contributors"). Do NOT copy Google hours onto the site; Google's terms don't allow it.
+- Refresh: run the Overpass query (amenity restaurant/cafe/fast_food/ice_cream/bar + food shops with opening_hours) around our places, match by name within 250 m, write `id|opening_hours|check_date` lines, then `node tools/hours_osm.js raw.txt osm_ids.txt YYYY-MM-DD` and rebuild.
+- Format: `w` = 7 day lists (Sunday first) of [start, end] minutes; end > 1440 runs past midnight; "s+60" / "s-120" = minutes from sunset (worked out in the browser).
+- The site caps Friday at candle lighting and starts Saturday after Shabbat for any place not flagged `os:1`.
+- Entries with src other than "osm" (owner or website hours, added by hand) are never overwritten by an OSM refresh.

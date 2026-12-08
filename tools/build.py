@@ -19,6 +19,8 @@ P = lambda *a: os.path.join(HERE, *a)
 data = json.load(open(P("restaurants.json")))
 # "last checked" comes from checks.json (queue.py --mark keeps it current)
 CHECKS = json.load(open(P("checks.json")))
+# opening hours (hours.json: OpenStreetMap now; owner/website hours later) — see hours_osm.js
+HOURS = json.load(open(P("hours.json"))) if os.path.exists(P("hours.json")) else {}
 for r in data:
     r.pop("lc", None)
     if CHECKS.get(r["id"]): r["lc"] = CHECKS[r["id"]]
@@ -107,6 +109,8 @@ for r in data:
     rec = {"id": r["id"], "reg": r["r"], "n": r["n"], "area": r["a"], "hood": r.get("h"), "ad": ad,
            "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None, "open_shabbat": bool(r.get("os")), "price": r.get("pp"), "checked": r.get("lc"),
            "g": [round(g[0], 4), round(g[1], 4)]}
+    h = HOURS.get(r["id"])
+    if h: rec["hours"] = {x: h[x] for x in ("w", "src", "osm", "cd") if h.get(x)}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})
 os.makedirs(os.path.join(ROOT, "noshscore", "data"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "noshscore", "data", "restaurants.json"), "w"), ensure_ascii=False, separators=(",", ":"))
