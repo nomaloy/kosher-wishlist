@@ -333,6 +333,13 @@ const ICON = {
   plate: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M6 8v10M3 8v6a3 3 0 0 0 6 0V8M6 18v22M42 8c-3 2-4 7-4 12h4v20"/></svg>`
 };
 const coverName = r => { const n = r.n.replace(/\s*\((?:formerly|sources|inside)[^)]*\)/i, "").trim(); const L = n.length; return `<span class="cname ${L <= 10 ? "l1" : L <= 18 ? "l2" : L <= 28 ? "l3" : "l4"}">${esc(n)}</span>`; };
+// small line icons for the covers: meat = flame, dairy = cup, pareve = leaf
+const TICON = {
+  meat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 3.2 4.5 5.2 4.5 9.7A4.5 4.5 0 0 1 12 17.2a4.5 4.5 0 0 1-4.5-4.5c0-2.2 1.2-3.6 2.4-4.6.1 1.6.9 2.7 2 3.1-.8-2.6-.4-5.3.1-8.2z"/><path d="M6 21h12"/></svg>`,
+  dairy: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v4.5A5.5 5.5 0 0 1 10.5 19h0A5.5 5.5 0 0 1 5 13.5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.9.6 1.6 0 2.5M12 3.5c-.6.9.6 1.6 0 2.5"/></svg>`,
+  pareve: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14-.5 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>`,
+  none: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 0-3 2.4-3 5.5S14.3 13 16 13v8"/></svg>`,
+};
 const tcls = t => /^Meat/.test(t||"") ? "meat" : /^Dairy/.test(t||"") ? "dairy" : /^Pareve/.test(t||"") ? "pareve" : "none";
 function pills(r){
   return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
@@ -345,7 +352,7 @@ function card(r){
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   const ft = FEAT[r.id];
   return `<article class="card${ft?" feat":""}">
-    <div class="cover t-${tcls(r.type)}" aria-hidden="true">${coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}</div>
+    <div class="cover t-${tcls(r.type)}" aria-hidden="true">${coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}<span class="cico">${TICON[tcls(r.type)]}</span></div>
     ${spill(v)}${saveBtn(r)}
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
@@ -704,7 +711,7 @@ async function viewRestaurant(id){
   document.title = `${r.n} · NoshScore`;
   const s = SCORES[r.id] || {};
   body.innerHTML = `
-  <div class="dcover t-${tcls(r.type)}"><span aria-hidden="true">${coverName(r)}</span>${saveBtn(r)}</div>
+  <div class="dcover t-${tcls(r.type)}"><span aria-hidden="true">${coverName(r)}</span><span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
   <section class="rhead">
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}</p>
