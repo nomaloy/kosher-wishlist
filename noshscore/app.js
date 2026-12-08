@@ -334,15 +334,42 @@ function viewHome(){
   const setSort = v => {
     st.sort = v; st.shown = PAGE; $("#sort").value = v;
     if(v !== "near" && st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); }
-    if(st.sort === "near" && !here){
-      if(!navigator.geolocation){ alertBox("Your browser can't share its location."); return; }
-      $("#count").textContent = "Finding you…";
-      navigator.geolocation.getCurrentPosition(p => { here = [p.coords.latitude, p.coords.longitude]; draw(); },
-        () => { st.sort = "score"; $("#sort").value = "score"; if(st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); } draw(); alertBox("Location is off for this site. Allow it in your browser settings to see places near you."); },
-        {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
-      return;
-    }
+    if(st.sort === "near" && !here){ askLocation(); return; }
     draw();
+  };
+  const offNear = () => { st.sort = "score"; $("#sort").value = "score"; if(st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); } draw(); };
+  const useAddress = () => { closeDialog(); st.view = "map"; document.querySelectorAll(".seg [data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === "map")); draw(); setTimeout(() => { $("#allhead").scrollIntoView({block:"start"}); $("#geoq") && $("#geoq").focus(); }, 300); };
+  const locate = () => {
+    $("#count").textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(p => { closeDialog(); here = [p.coords.latitude, p.coords.longitude]; try{ localStorage.setItem("ns-loc", "1"); }catch(e){} draw(); },
+      err => { offNear(); locHelp(err && err.code === 1); },
+      {enableHighAccuracy:false, timeout:12000, maximumAge:300000});
+  };
+  const locHelp = denied => {
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document), android = /Android/.test(ua);
+    const steps = !denied ? "" : ios ? `<ol class="locsteps"><li>In Safari, tap the <b>page menu</b> next to the address bar (the lines or <b>aA</b> icon), then <b>Website Settings</b>, and set <b>Location</b> to <b>Ask</b> or <b>Allow</b>.</li><li>If it still doesn't ask: open the iPhone <b>Settings</b> app, go to <b>Privacy &amp; Security</b>, <b>Location Services</b>, <b>Safari Websites</b>, and choose <b>While Using the App</b>.</li><li>Come back here and tap <b>Try again</b>.</li></ol>`
+      : android ? `<ol class="locsteps"><li>Tap the <b>settings icon</b> on the left of the address bar, then <b>Permissions</b>, and turn <b>Location</b> on.</li><li>Make sure location is on in your phone's quick settings.</li><li>Tap <b>Try again</b>.</li></ol>`
+      : `<ol class="locsteps"><li>Click the <b>settings icon</b> on the left of the address bar and allow <b>Location</b> for noshscore.com.</li><li>Click <b>Try again</b>.</li></ol>`;
+    dialog(`<h2>${denied ? "Location is blocked for this site" : "We couldn't find your location"}</h2>
+      <p class="muted">${denied ? "Your phone is set to not share your location with noshscore.com, so it can't ask you again from here. To turn it on:" : "Your phone didn't return a location. Check that location is on and try again."}</p>${steps}
+      <p class="muted">Or skip it and search a street or town to see what's around it.</p>
+      <div class="dlgacts"><button class="btn ghost" id="lnah">Search address</button><button class="btn primary" id="lretry">Try again</button></div>`);
+    $("#lnah").onclick = useAddress;
+    $("#lretry").onclick = () => { closeDialog(); st.sort = "near"; $("#sort").value = "near"; locate(); };
+  };
+  const askLocation = async () => {
+    if(!navigator.geolocation){ alertBox("This browser can't share its location. Search an address on the map instead."); offNear(); return; }
+    let state = "";
+    try{ state = (await navigator.permissions.query({name:"geolocation"})).state; }catch(e){}
+    let ok = false; try{ ok = localStorage.getItem("ns-loc") === "1"; }catch(e){}
+    if(state === "granted" || (ok && state !== "denied")) return locate();
+    if(state === "denied") return locHelp(true);
+    dialog(`<div class="locask"><span class="locico">${ICON.pin}</span><h2>See places near you?</h2>
+      <p class="muted">NoshScore uses your location to sort places by distance. It stays on your phone and is never saved or shared.</p>
+      <p class="muted small">Next, your phone will ask. Tap <b>Allow</b>.</p></div>
+      <div class="dlgacts"><button class="btn ghost" id="lno">Not now</button><button class="btn primary" id="lyes">Allow location</button></div>`);
+    $("#lno").onclick = () => { closeDialog(); offNear(); };
+    $("#lyes").onclick = () => { closeDialog(); locate(); };
   };
   $("#sort").onchange = e => setSort(e.target.value);
   $("#geo").onsubmit = async e => {
