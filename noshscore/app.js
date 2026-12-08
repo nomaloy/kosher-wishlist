@@ -22,13 +22,51 @@ if(!Array.isArray(LISTS)){
   LISTS = []; let old = []; try{ old = JSON.parse(localStorage.getItem("ns-saved") || "[]"); }catch(e){}
   if(old.length) LISTS.push({id:"l" + Date.now().toString(36), name:"Saved", ids:old});
 }
-const saveLists = () => { SAVED = new Set(LISTS.flatMap(l => l.ids)); try{ localStorage.setItem("ns-lists", JSON.stringify(LISTS)); }catch(e){} };
-saveLists();
+const isUuid = v => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+let SRV = new Set(), PUSHT = null;
+const writeLocal = () => { SAVED = new Set(LISTS.flatMap(l => l.ids)); try{ localStorage.setItem("ns-lists", JSON.stringify(LISTS)); }catch(e){} };
+const saveLists = () => { if(user) LISTS.forEach(l => { if(isUuid(l.id)) l.p = 1; }); writeLocal(); if(user){ clearTimeout(PUSHT); PUSHT = setTimeout(pushLists, 700); } };
+async function pushLists(){
+  if(!LIVE || !user) return;
+  const rows = LISTS.filter(l => isUuid(l.id) && l.p).map(l => ({id:l.id, user_id:user.id, name:l.name, place_ids:l.ids, updated_at:new Date().toISOString()}));
+  const gone = [...SRV].filter(id => !LISTS.some(l => l.id === id));
+  try{
+    if(rows.length){ const {error} = await sb.from("lists").upsert(rows); if(error) throw error; }
+    if(gone.length){ const {error} = await sb.from("lists").delete().in("id", gone); if(error) throw error; }
+    const sent = new Set(rows.map(r => r.id)); LISTS.forEach(l => { if(sent.has(l.id)) delete l.p; });
+    SRV = new Set(LISTS.filter(l => isUuid(l.id)).map(l => l.id)); writeLocal();
+  }catch(e){ console.warn("lists sync", e); }
+}
+let SYNCED = 0, SYNCING = null;
+function syncLists(){ return SYNCING || (SYNCING = doSync().finally(() => { SYNCING = null; })); }
+async function doSync(){
+  if(!LIVE || !user) return;
+  const {data, error} = await sb.from("lists").select("id,name,place_ids").order("created_at");
+  if(error){ console.warn("lists sync", error); return; }
+  SYNCED = Date.now();
+  const S = data.map(r => ({id:r.id, name:r.name, ids:r.place_ids || []}));
+  const byId = new Map(S.map(l => [l.id, l]));
+  let dirty = false;
+  for(const l of LISTS){
+    if(isUuid(l.id) && byId.has(l.id)){ if(l.p){ Object.assign(byId.get(l.id), {name:l.name, ids:l.ids, p:1}); dirty = true; } continue; }
+    if(isUuid(l.id) && !l.p) continue;            // deleted on another device
+    const same = S.find(x => x.name.toLowerCase() === l.name.toLowerCase());
+    if(same){ l.ids.forEach(i => same.ids.includes(i) || same.ids.push(i)); same.p = 1; }
+    else { if(!isUuid(l.id)){ const old = l.id; l.id = crypto.randomUUID(); if(st.list === old) st.list = l.id; } S.push({id:l.id, name:l.name, ids:l.ids, p:1}); }
+    dirty = true;
+  }
+  if(st.list && !S.some(l => l.id === st.list)) st.list = "";
+  LISTS = S; SRV = new Set(data.map(r => r.id)); writeLocal();
+  if(dirty) await pushLists();
+  document.querySelectorAll("[data-save]").forEach(x => refreshHeart(x.dataset.save));
+  if(st.chip === "saved" && typeof window.__drawHome === "function") window.__drawHome();
+}
+writeLocal();
 const newList = (name, ids = []) => {
   name = name.trim().slice(0, 40); if(!name) return null;
   const ex = LISTS.find(l => l.name.toLowerCase() === name.toLowerCase());
   if(ex){ ids.forEach(i => ex.ids.includes(i) || ex.ids.push(i)); saveLists(); return ex; }
-  const l = {id:"l" + Date.now().toString(36) + Math.random().toString(36).slice(2,5), name, ids:[...ids]}; LISTS.push(l); saveLists(); return l;
+  const l = {id: user && crypto.randomUUID ? crypto.randomUUID() : "l" + Date.now().toString(36) + Math.random().toString(36).slice(2,5), name, ids:[...ids]}; LISTS.push(l); saveLists(); return l;
 };
 
 const $ = s => document.querySelector(s);
@@ -228,7 +266,7 @@ function saveSheet(id){
       ${LISTS.length ? `<div class="lrows">${LISTS.map(l => `<label class="lrow"><input type="checkbox" data-l="${l.id}"${l.ids.includes(id) ? " checked" : ""}><span class="lname">${esc(l.name)}</span><span class="lcount" data-lc="${l.id}">${l.ids.length}</span></label>`).join("")}</div>` : ""}
       <form class="lnew" id="lnew"><label for="lnewq">${LISTS.length ? "Or start a new list" : "Start your first list"}</label><div class="lnewrow"><input type="text" id="lnewq" maxlength="40" placeholder="e.g. Ski trip, L.D.'s birthday" autocomplete="off"><button class="btn" type="submit">Create</button></div></form>
       <div class="lsugg">${SUGG.filter(x => !LISTS.some(l => l.name.toLowerCase() === x.toLowerCase())).map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${ICON.plus || "+"} ${esc(x)}</button>`).join("")}</div>
-      <p class="muted small">Lists stay on this phone or computer. Share one from the Saved tab.</p>
+      <p class="muted small">${user ? "Your lists are saved to your account and show up on every device you sign in on." : "Lists stay on this phone or computer. Sign in to have them on all your devices."}</p>
       <div class="dlgacts"><button class="btn primary" id="ldone">Done</button></div></div>`);
     d.querySelectorAll("[data-l]").forEach(c => c.onchange = () => {
       const l = LISTS.find(x => x.id === c.dataset.l); if(!l) return;
@@ -388,7 +426,7 @@ function viewHome(){
     }
   };
   const emptyState = () => st.chip === "saved" && (!SAVED.size || st.list)
-    ? `<div class="emptybox">${ICON.heart}<h3>${st.list ? "This list is empty" : "Nothing saved yet"}</h3><p>Tap the heart on any place to add it to a list, like "Ski trip" or "Date night". Lists stay on this phone or computer.</p><button type="button" class="btn primary" data-go="top">Explore top rated</button></div>`
+    ? `<div class="emptybox">${ICON.heart}<h3>${st.list ? "This list is empty" : "Nothing saved yet"}</h3><p>Tap the heart on any place to add it to a list, like "Ski trip" or "Date night". ${user ? "Your lists follow you to every device you sign in on." : "Sign in to keep them on all your devices."}</p><button type="button" class="btn primary" data-go="top">Explore top rated</button></div>`
     : st.chip === "top" && !Object.keys(SCORES).length
     ? `<div class="emptybox">${ICON.plate}<h3>No scores yet</h3><p>Scores are on their way. Meanwhile, browse every place and add your own score.</p><button type="button" class="btn primary" data-go="">Browse all places</button></div>`
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
@@ -832,10 +870,14 @@ async function start(){
   if(!LIVE){ const b = $("#banner"); b.hidden = false; b.textContent = "Preview: the directory is live. Scores and reviews open soon."; }
   await Promise.all([loadData(), loadUser(), loadScores(), loadFeatured()]);
   renderAuth();
+  syncLists();
+  document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && user && Date.now() - SYNCED > 60000) syncLists(); });
   if(LIVE){
     sb.auth.onAuthStateChange(async (ev) => {
       if(ev === "SIGNED_IN" || ev === "SIGNED_OUT"){
         await loadUser(); renderAuth();
+        if(ev === "SIGNED_IN") await syncLists();
+        if(ev === "SIGNED_OUT"){ LISTS = []; SRV = new Set(); writeLocal(); }
         if(ev === "SIGNED_IN" && !profile) nameDialog(route); else route();
       }
     });
