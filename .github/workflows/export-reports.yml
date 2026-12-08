@@ -1,0 +1,35 @@
+# Copies NoshScore visitor reports ("this place closed / moved / wrong info")
+# from Supabase into noshscore/data/listing_reports.json, so the weekly update
+# can read them from the repo. Runs Sunday ~6pm New York time, before the
+# weekly update, and can be run by hand from the Actions tab.
+name: Export NoshScore listing reports
+
+on:
+  schedule:
+    - cron: "5 23 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch reports
+        run: |
+          url=$(grep -o 'supabaseUrl: *"[^"]*"' noshscore/config.js | sed 's/.*"\(.*\)"/\1/')
+          key=$(grep -o 'supabaseAnonKey: *"[^"]*"' noshscore/config.js | sed 's/.*"\(.*\)"/\1/')
+          if [ -z "$url" ] || [ -z "$key" ]; then echo "Supabase not configured"; exit 0; fi
+          curl -sf "$url/rest/v1/listing_reports?select=*&order=created_at.desc" \
+            -H "apikey: $key" -H "Authorization: Bearer $key" -o /tmp/reports.json
+          jq . /tmp/reports.json > noshscore/data/listing_reports.json
+          echo "$(jq length noshscore/data/listing_reports.json) reports"
+      - name: Commit if changed
+        run: |
+          git add noshscore/data/listing_reports.json
+          if git diff --cached --quiet; then echo "No new reports"; exit 0; fi
+          git -c user.name="NoshScore bot" -c user.email="nomaloy@users.noreply.github.com" \
+            commit -m "NoshScore: export listing reports"
+          git push

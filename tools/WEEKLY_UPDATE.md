@@ -16,6 +16,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - Must be on Google Maps. A place you can't find on Maps is not added.
 - Temporarily closed: keep it, and set the note to "Temporarily closed on Google Maps (Mon YYYY)". When it reopens, clear that note.
 - Unknown hechsher: `"k": "Verify"`.
+- Pastrami Queen stays on the list (Noam, Dec 8), even though it is self-certified and open on Shabbat. Don't flag it.
 
 ## Record format (`restaurants.json`)
 `{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s","g"}`
@@ -36,9 +37,11 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~170 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
 2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Note its price per person for `pp`. Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
 3. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, the Five Towns, Passaic, Lakewood, Great Neck/West Hempstead, Westchester, Highland Park, West Orange and Deal/Long Branch. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the Vaads' own lists (rcbc.org for Bergen; directory.yeahthatskosher.com searched by town lists each place's certifier). Check each lead on Google Maps before adding.
-4. If `noshscore/config.js` has a Supabase URL and key, read visitor reports:
-   `<supabaseUrl>/rest/v1/listing_reports?select=*&order=created_at.desc&apikey=<anonKey>`
-   Act on the ones you can confirm. List the rest for Noam.
+4. Visitor reports: read `noshscore/data/listing_reports.json` (pull main first). A GitHub Action
+   (`.github/workflows/export-reports.yml`) copies them there from Supabase every Sunday before this run,
+   because the cloud session can't reach Supabase itself. Skip report ids already in `tools/reports_done.json`.
+   Act on the ones you can confirm, list the rest for Noam, and add every id you looked at to `tools/reports_done.json`.
+   If the file is missing or its last commit is over 8 days old, tell Noam the export isn't running.
 5. Edit `tools/restaurants.json`. Added places get the note "Added <Mon D> (weekly update)".
 6. `python3 tools/queue.py --mark <every id you checked>` then `python3 tools/build.py`.
 7. Commit and push to `main` (message: "Weekly update <date>: +N added, -N removed, N changed").
