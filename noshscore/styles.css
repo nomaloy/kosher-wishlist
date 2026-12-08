@@ -433,3 +433,20 @@ select.inp{appearance:auto}
 
 .didyou{margin:-2px 0 14px;font-size:14px;color:var(--mute)}
 .didyou .linkbtn{font-weight:700;color:var(--accent-d)}
+
+/* contact, privacy, rules */
+.prose h2{font:800 22px/1.25 var(--head);margin:30px 0 8px;letter-spacing:-.01em}
+.prose ul{padding-left:20px;margin:8px 0 14px}.prose li{margin:6px 0}
+.legal{font-size:16px;line-height:1.65}
+.tips{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:16px 18px 16px 34px!important;font-size:15.5px}
+.cform{display:grid;gap:2px;max-width:560px;margin:20px 0 10px}
+.cform textarea{min-height:140px}
+.cform .btn{justify-self:start;margin-top:8px;min-height:46px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sent{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:20px 22px;margin:20px 0}
+.sent h2{margin-top:0}
+.footnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 6px;font-weight:600}
+.footnav a{color:var(--ink);text-decoration:none}.footnav a:hover{text-decoration:underline}
+.danger{margin:36px 0 50px;padding:18px 20px;border:1px solid #F3C4BD;border-radius:16px;background:#FFF8F6}
+.danger h2{margin:0 0 4px;font-size:18px}
+.danger .btn{margin-top:8px;color:var(--accent-d);border-color:#F3C4BD}

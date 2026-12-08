@@ -151,11 +151,11 @@ function renderAuth(){
 }
 function dialog(html){ const d = $("#dlg"); $("#dlgbody").innerHTML = html; if(!d.open) d.showModal(); return d; }
 function closeDialog(){ const d = $("#dlg"); if(d.open) d.close(); }
-$("#dlg").addEventListener("click", e => { if(e.target.id === "dlg") closeDialog(); });
+$("#dlg").addEventListener("click", e => { if(e.target.id === "dlg" || e.target.closest('a[href^="#/"]')) closeDialog(); });
 
 function signInDialog(){
   dialog(`<h2>Sign in to review</h2>
-    <p class="muted">We'll email you a sign-in link. No password needed.</p>
+    <p class="muted">We'll email you a sign-in link. No password needed. See how we use your email in the <a href="#/privacy">privacy policy</a>.</p>
     <form id="sf"><label class="lbl" for="em">Email</label>
     <input id="em" type="email" required autocomplete="email" placeholder="you@example.com">
     <div class="err" id="serr"></div>
@@ -813,6 +813,7 @@ function renderForm(r, mine){
     <textarea id="bd" maxlength="2000" placeholder="What did you order? Would you go back?">${esc(mine?.body || "")}</textarea>
     ${isAdmin ? `<label class="check"><input type="checkbox" id="of" ${mine?.is_official?"checked":""}> Post as the official NoshScore review</label>` : ""}
     <div class="err" id="ferr"></div>
+    <p class="muted small" style="margin:8px 0 0">By posting you agree to the <a href="#/rules">review rules</a>. Your display name and review are public.</p>
     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" id="rvgo" style="flex:1"${v == null ? " disabled" : ""}>${v == null ? "Pick a score to post" : mine ? "Update review" : "Post review"}</button></div>
     </form>`;
   let picked = v;
@@ -921,6 +922,24 @@ async function viewMe(){
     <p>${esc(user.email)} · <button class="linkbtn" id="ren">Change display name</button> · <button class="linkbtn" id="out">Sign out</button>${isAdmin ? ` · <a href="#/admin">Admin</a>` : ""}</p></section><div id="mine" style="padding:18px 0 40px"><p class="muted">Loading…</p></div>`;
   $("#out").onclick = async () => { await sb.auth.signOut(); user = profile = null; isAdmin = false; renderAuth(); location.hash = "#/"; };
   $("#ren").onclick = () => nameDialog(() => viewMe());
+  $("#main").insertAdjacentHTML("beforeend", `<section class="danger"><h2>Delete my account</h2><p class="muted">This deletes your account, display name, reviews, scores, saved lists and reports right away. It can't be undone.</p><button class="btn" id="delacc">Delete my account</button></section>`);
+  $("#delacc").onclick = () => {
+    dialog(`<h2>Delete your account?</h2><p>Your account (${esc(user.email)}), display name, reviews, scores, saved lists and reports will be deleted for good. This can't be undone.</p>
+      <label class="lbl" for="dconf">Type <b>DELETE</b> to confirm</label><input id="dconf" class="inp" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      <div class="err" id="derr"></div>
+      <div class="dlgacts"><button class="btn" id="dno">Keep my account</button><button class="btn primary" id="dyes" disabled>Delete my account</button></div>`);
+    $("#dconf").oninput = e => { $("#dyes").disabled = e.target.value.trim().toUpperCase() !== "DELETE"; };
+    $("#dno").onclick = closeDialog;
+    $("#dyes").onclick = async () => {
+      $("#dyes").disabled = true; $("#dyes").textContent = "Deleting…";
+      const {error} = await sb.rpc("delete_my_account");
+      if(error){ $("#derr").textContent = "That didn't work. Try again, or contact us and we'll delete it for you."; $("#dyes").disabled = false; $("#dyes").textContent = "Delete my account"; return; }
+      try{ await sb.auth.signOut({scope: "local"}); }catch(e){}
+      user = profile = null; isAdmin = false; LISTS = []; writeLocal(); renderAuth();
+      dialog(`<h2>Your account is deleted</h2><p>Your reviews, scores and lists are gone. Thanks for being part of NoshScore.</p><div class="dlgacts"><button class="btn primary" id="dok">OK</button></div>`);
+      $("#dok").onclick = () => { closeDialog(); location.hash = "#/"; };
+    };
+  };
   const {data} = await sb.from("reviews").select("*").eq("user_id", user.id).order("updated_at", {ascending:false});
   $("#mine").innerHTML = data?.length ? data.map(rv => { const r = BYID[rv.restaurant_id]; return `<a class="review" style="text-decoration:none" href="#/r/${encodeURIComponent(rv.restaurant_id)}">${badge(+rv.score)}<div><div class="who">${esc(r?.n || rv.restaurant_id)}${rv.is_official?` <span class="tag">Official</span>`:""}<span class="when">${when(rv.updated_at)}</span></div>${rv.body?`<p>${esc(rv.body)}</p>`:""}</div></a>`; }).join("")
     : `<div class="empty">You haven't reviewed anything yet. <a href="#/">Find a place</a></div>`;
@@ -931,12 +950,19 @@ async function viewAdmin(){
   if(!isAdmin){ location.hash = "#/"; return; }
   $("#main").innerHTML = `<section class="hero"><h1>Admin</h1></section>
     <div class="adminsum" id="asum"><p class="muted">Loading…</p></div>
-    <h2>Restaurant owners</h2><div id="inq"></div>
+    <h2>Messages</h2><div id="msgs"></div>
+    <h2 style="margin-top:28px">Restaurant owners</h2><div id="inq"></div>
     <h2 style="margin-top:28px">Reports</h2><div id="reps" style="padding:4px 0 40px"><p class="muted">Loading…</p></div>`;
   const [{data:subs}, {data:inq}, {data:fts}] = await Promise.all([
     sb.from("subscribers").select("email,source,created_at").order("created_at", {ascending:false}),
     sb.from("business_inquiries").select("*").order("created_at", {ascending:false}),
     sb.from("featured").select("*")]);
+  const {data:msgs} = await sb.from("contact_messages").select("*").order("created_at", {ascending:false});
+  const TL = Object.fromEntries(TOPICS);
+  $("#msgs").innerHTML = msgs?.length ? msgs.map(x => `<article class="review"><div style="flex:1;min-width:0"><div class="who">${esc(TL[x.topic] || x.topic)}<span class="when">${when(x.created_at)}</span></div>
+    <p><b>${esc(x.name || "No name")}</b> · <a href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Re: your message to NoshScore")}">${esc(x.email)}</a>${x.user_id ? ` · <span class="muted small">signed-in user</span>` : ""}</p>
+    <p style="white-space:pre-wrap">${esc(x.message)}</p><div class="acts"><button class="linkbtn" data-msg="${x.id}">Done, delete</button></div></div></article>`).join("") : `<div class="empty">No messages.</div>`;
+  document.querySelectorAll("[data-msg]").forEach(b => b.onclick = async () => { await sb.from("contact_messages").delete().eq("id", b.dataset.msg); viewAdmin(); });
   const today = new Date().toISOString().slice(0,10);
   const live = (fts||[]).filter(f => !f.ends_on || f.ends_on >= today);
   $("#asum").innerHTML = `<div class="stat"><b>${subs?.length || 0}</b><span>on the email list</span>${subs?.length ? `<button class="linkbtn" id="csv">Download as CSV</button>` : ""}</div>
@@ -975,7 +1001,121 @@ function viewAbout(){
   <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>
   <p><b>Fair reviews.</b> Review what you ate and how it was. Reviews that are abusive, fake or about something else get removed. Use "Report" on any review that crosses the line.</p>
   <p><b>Featured places.</b> Restaurants can pay to be listed first in their area. They're always marked Featured, and it never changes a score. <a href="#/business">For restaurant owners</a></p>
+  <h2>Who runs NoshScore</h2>
+  <p>NoshScore is an independent site run from New Jersey. It isn't owned by or connected to any restaurant, kashrus agency or delivery app. Its only income is Featured listings, which are always labeled and never change a score or a review.</p>
+  <p>Questions, a problem with your account, or a review you think breaks the rules? <a href="#/contact">Contact us</a>. Read how we handle your information in the <a href="#/privacy">privacy policy</a>, and what's allowed in reviews in the <a href="#/rules">review rules</a>.</p>
   ${subscribeHtml("about")}</article>`;
+}
+
+/* ---------- contact, privacy, review rules ---------- */
+const TOPICS = [["general","A question or suggestion"],["account","My account or deleting it"],["privacy","My personal information"],["review","A review on the site"],["listing","Wrong details on a listing"],["press","Press or partnerships"],["other","Something else"]];
+function viewContact(pre){
+  setNav("");
+  const mail = window.NOSH_CONFIG?.contactEmail;
+  $("#main").innerHTML = `<article class="prose"><h1>Contact us</h1>
+  <p>Send us a message and we'll reply by email, usually within a few days.${mail ? ` You can also email <a href="mailto:${esc(mail)}">${esc(mail)}</a>.` : ""}</p>
+  <ul class="tips">
+    <li><b>Own a restaurant?</b> To update your listing or get Featured, use the <a href="#/business">restaurant owners form</a>.</li>
+    <li><b>Want to delete your account?</b> Sign in, tap your name at the top of the page, then <b>Delete my account</b> at the bottom. It's instant. If you can't sign in, pick "My account or deleting it" below.</li>
+    <li><b>A review breaks the rules?</b> Tap <b>Report</b> under it, or tell us here.</li>
+  </ul>
+  <form id="cf" class="cform" novalidate>
+    <label class="lbl" for="ct">What's it about?</label>
+    <select id="ct" class="inp">${TOPICS.map(([k,l]) => `<option value="${k}"${k === pre ? " selected" : ""}>${l}</option>`).join("")}</select>
+    <label class="lbl" for="cn">Your name <span class="muted">(optional)</span></label>
+    <input id="cn" class="inp" type="text" maxlength="80" autocomplete="name">
+    <label class="lbl" for="ce">Your email</label>
+    <input id="ce" class="inp" type="email" required maxlength="200" autocomplete="email" value="${esc(user?.email || "")}" placeholder="you@example.com">
+    <label class="lbl" for="cm">Message</label>
+    <textarea id="cm" required maxlength="4000" placeholder="How can we help?"></textarea>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input id="cw" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div class="err" id="cerr"></div>
+    <button class="btn primary" id="cgo">Send message</button>
+  </form>
+  <p class="muted small">We use what you send only to answer you. See the <a href="#/privacy">privacy policy</a>.</p></article>`;
+  $("#cf").onsubmit = async e => {
+    e.preventDefault(); const err = $("#cerr"); err.textContent = "";
+    if($("#cw").value) return;                                     // bots fill hidden fields
+    const email = $("#ce").value.trim(), message = $("#cm").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = "Enter an email address so we can reply."; $("#ce").focus(); return; }
+    if(message.length < 5){ err.textContent = "Write a short message first."; $("#cm").focus(); return; }
+    if(!LIVE){ err.textContent = "Messages aren't open yet. Please try again soon."; return; }
+    $("#cgo").disabled = true; $("#cgo").textContent = "Sending…";
+    const {error} = await sb.from("contact_messages").insert({topic: $("#ct").value, name: $("#cn").value.trim() || null, email, message});
+    if(error){ $("#cgo").disabled = false; $("#cgo").textContent = "Send message"; err.textContent = "That didn't send. Check your connection and try again."; return; }
+    $("#cf").outerHTML = `<div class="sent"><h2>Message sent</h2><p>Thanks. We'll reply to ${esc(email)}.</p></div>`;
+  };
+}
+function viewPrivacy(){
+  setNav("");
+  $("#main").innerHTML = `<article class="prose legal"><h1>Privacy policy</h1>
+  <p class="muted">Last updated December 8, 2026</p>
+  <p>NoshScore (noshscore.com) is an independent kosher restaurant guide run from New Jersey. This page explains what we collect, why, who helps us run the site, and how to delete your information. Questions: <a href="#/contact?t=privacy">contact us</a>.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><b>If you sign in:</b> your email address (to send sign-in links), the display name you choose, your scores and reviews, the places you save to lists, and any reviews or listings you report.</li>
+    <li><b>If you join the email list:</b> your email address and the page you signed up from.</li>
+    <li><b>If you write to us:</b> through the contact form or the restaurant owners form, what you send: your name, email, phone if you give it, and your message.</li>
+    <li><b>We don't collect:</b> passwords (there are none), payment details, or your location (see below). We don't use advertising trackers or analytics.</li>
+  </ul>
+  <h2>What's public</h2>
+  <p>Your display name, your scores and reviews, and their dates are shown on the site to everyone. Your email address is never shown. Pick a display name you're comfortable sharing.</p>
+  <h2>Your location</h2>
+  <p>When you tap <b>Near me</b>, your browser asks whether to share your location. If you allow it, your location is used only inside your browser to sort places by distance. It is never sent to NoshScore or saved. When you search an address on the map, the text you type is sent to OpenStreetMap's address search to find it.</p>
+  <h2>Saved on your device</h2>
+  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), and a note that you allowed location, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
+  <h2>Who helps us run the site</h2>
+  <p>We don't sell or rent your information, and we don't share it with advertisers. These services handle data on our behalf so the site can work:</p>
+  <ul>
+    <li><b>Supabase:</b> stores accounts, reviews, lists and messages, and handles sign-in.</li>
+    <li><b>Resend:</b> sends sign-in emails.</li>
+    <li><b>GitHub Pages:</b> hosts the website.</li>
+    <li><b>OpenStreetMap:</b> map images, address search and opening hours.</li>
+    <li><b>Google Fonts, jsDelivr and cdnjs:</b> deliver the site's fonts and code libraries.</li>
+  </ul>
+  <p>Like any website, these services receive your IP address and browser details when your browser connects to them.</p>
+  <h2>How long we keep it</h2>
+  <p>Account information, reviews and lists stay until you delete them or your account. Messages are deleted after we've handled them. You stay on the email list until you ask to be removed.</p>
+  <h2>Your choices</h2>
+  <ul>
+    <li><b>Delete your account:</b> sign in, tap your name at the top of the page, then <b>Delete my account</b>. Your account, display name, reviews, scores, saved lists and reports are deleted right away and can't be recovered.</li>
+    <li><b>Change things:</b> edit any of your reviews on the restaurant's page, or change your display name from the page with your name.</li>
+    <li><b>Anything else:</b> to get a copy of your information, remove one review, leave the email list, or delete a message you sent, <a href="#/contact?t=privacy">contact us</a>. We'll reply within 30 days.</li>
+  </ul>
+  <h2>Children</h2>
+  <p>NoshScore isn't meant for children under 13, and we don't knowingly collect their information. If you think a child has signed up, <a href="#/contact?t=account">tell us</a> and we'll delete the account.</p>
+  <h2>Changes</h2>
+  <p>If we change this policy, we'll update this page and the date at the top. Big changes will also be announced on the site.</p></article>`;
+}
+function viewRules(){
+  setNav("");
+  $("#main").innerHTML = `<article class="prose legal"><h1>Review rules</h1>
+  <p>NoshScore works when scores are honest. By posting a score or review you agree to these rules.</p>
+  <h2>What a review should be</h2>
+  <ul>
+    <li><b>Your own visit.</b> Review places you actually ate at or ordered from, based on your own experience.</li>
+    <li><b>One per place.</b> You get one score and review per place. If things change, edit it.</li>
+    <li><b>About the experience.</b> Food, service, value, cleanliness, atmosphere, waiting times. Tell people what you ordered.</li>
+  </ul>
+  <h2>What's not allowed</h2>
+  <ul>
+    <li><b>Conflicts of interest.</b> Don't review a place you own, work at or have a stake in, its competitors, or a place owned by family or close friends.</li>
+    <li><b>Paid or traded reviews.</b> No reviews in exchange for money, free food, discounts or other favors, and no asking others to post them.</li>
+    <li><b>Attacks on people.</b> No hate, threats, harassment or insults, and no naming or describing staff members in a hurtful way.</li>
+    <li><b>Private information.</b> No phone numbers, addresses or other personal details about anyone.</li>
+    <li><b>Kashrus accusations.</b> We don't rule on kashrus. If you have a kashrus concern, take it to the certifying agency. To tell us a listing's hechsher is out of date, use <b>Closed, moved or wrong info?</b> on the listing.</li>
+    <li><b>Spam.</b> No ads, links, copied text or reviews that aren't about the place.</li>
+  </ul>
+  <h2>How we moderate</h2>
+  <ul>
+    <li>Anyone can tap <b>Report</b> under a review. We check reports every week.</li>
+    <li>We remove reviews that break these rules, and may remove accounts that keep breaking them.</li>
+    <li>We don't remove reviews because they're negative, or because a restaurant asks us to.</li>
+    <li>No one can pay to post, change, hide or remove a review or a score. Featured listings are always labeled and never change scores.</li>
+  </ul>
+  <h2>Official scores</h2>
+  <p>The big score on each listing comes from NoshScore's own reviewer, who follows the same rules. The community score is the average of everyone else's scores.</p>
+  <p>Questions about a review? <a href="#/contact?t=review">Contact us</a>.</p></article>`;
 }
 
 function alertBox(msg){ dialog(`<p>${esc(msg)}</p><div style="text-align:right"><button class="btn" id="ax">OK</button></div>`); $("#ax").onclick = closeDialog; }
@@ -1004,6 +1144,9 @@ async function route(){
   else if(h === "/me") await viewMe();
   else if(h === "/admin") await viewAdmin();
   else if(h === "/about") viewAbout();
+  else if(h.startsWith("/contact")) viewContact(new URLSearchParams(h.split("?")[1]||"").get("t") || "general");
+  else if(h === "/privacy") viewPrivacy();
+  else if(h === "/rules") viewRules();
   else if(h.startsWith("/list")) viewShared(new URLSearchParams(h.split("?")[1]||""));
   else if(h.startsWith("/business")) viewBusiness(new URLSearchParams(h.split("?")[1]||"").get("r"));
   else viewHome();
