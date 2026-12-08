@@ -1050,7 +1050,7 @@ function viewPrivacy(){
   setNav("");
   $("#main").innerHTML = `<article class="prose legal"><h1>Privacy policy</h1>
   <p class="muted">Last updated December 8, 2026</p>
-  <p>NoshScore (noshscore.com) is an independent kosher restaurant guide run from New Jersey. This page explains what we collect, why, who helps us run the site, and how to delete your information. Questions: <a href="#/contact?t=privacy">contact us</a>.</p>
+  <p>NoshScore (noshscore.com) is an independent kosher restaurant guide run from New Jersey. This page explains what we collect, why, who helps us run the site, and how to delete your information. Questions: <a href="#/contact?t=privacy">contact us</a> or email <a href="mailto:hello@noshscore.com">hello@noshscore.com</a>.</p>
   <h2>What we collect</h2>
   <ul>
     <li><b>If you sign in:</b> your email address (to send sign-in links), the display name you choose, your scores and reviews, the places you save to lists, and any reviews or listings you report.</li>
