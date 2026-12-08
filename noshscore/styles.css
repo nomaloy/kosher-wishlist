@@ -422,3 +422,6 @@ select.inp{appearance:auto}
 .htable th{text-align:left;font-weight:500;color:var(--mute);padding:3px 16px 3px 0;white-space:nowrap;vertical-align:top}
 .htable td{padding:3px 0}
 .htable tr.today th,.htable tr.today td{color:var(--ink);font-weight:700}
+
+.didyou{margin:-2px 0 14px;font-size:14px;color:var(--mute)}
+.didyou .linkbtn{font-weight:700;color:var(--accent-d)}

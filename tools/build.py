@@ -109,6 +109,7 @@ for r in data:
     rec = {"id": r["id"], "reg": r["r"], "n": r["n"], "area": r["a"], "hood": r.get("h"), "ad": ad,
            "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None, "open_shabbat": bool(r.get("os")), "price": r.get("pp"), "checked": r.get("lc"),
            "g": [round(g[0], 4), round(g[1], 4)]}
+    if r.get("aka"): rec["aka"] = r["aka"]          # other names people search for (spellings, Hebrew, old names)
     h = HOURS.get(r["id"])
     if h: rec["hours"] = {x: h[x] for x in ("w", "src", "osm", "cd") if h.get(x)}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})

@@ -245,17 +245,69 @@ function hoursTable(r){
     <p class="muted small">Hours from <a href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>${r.hours.cd ? `, last confirmed there ${checkedTxt(r.hours.cd)}` : ""}. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>`;
 }
 
+/* ---------- search: forgiving about spelling, accents and other names ---------- */
+const norm = v => (v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’‘`´.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9\u0590-\u05ff]+/g, " ").trim();
+function idx(r){
+  if(!r._t){ r._t = norm([r.n, (r.aka||[]).join(" "), r.area, r.hood, r.cuisine, r.cat, r.cert, r.ad].join(" ")); r._tok = [...new Set(r._t.split(" "))];
+    r._nm = [r.n, ...(r.aka||[])].map(x => norm(x).replace(/ /g, "")); }
+  return r;
+}
+function edits(a, b, max){ // spelling distance (swaps count as one), stops early past max
+  if(Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = null, p = Array.from({length:b.length+1}, (_, j) => j);
+  for(let i = 1; i <= a.length; i++){
+    const c = [i]; let lo = i;
+    for(let j = 1; j <= b.length; j++){
+      c[j] = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if(p2 && i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) c[j] = Math.min(c[j], p2[j-2] + 1);
+      lo = Math.min(lo, c[j]);
+    }
+    if(lo > max) return max + 1; p2 = p; p = c;
+  }
+  return p[b.length];
+}
+const exactHit = (r, qn) => { idx(r); const qs = qn.replace(/ /g, ""); return qn.split(" ").every(w => r._t.includes(w)) || (qs.length > 2 && r._nm.some(n => n.includes(qs))); };
+function fuzzyCost(r, qn){
+  idx(r);
+  if(!r._ntok) r._ntok = [...new Set(norm([r.n, ...(r.aka||[])].join(" ")).split(" "))].filter(t => t.length > 1);
+  let cost = 0;
+  const near = (w, toks, max) => { let b = max + 1, pre = 0;
+    for(const t of toks){ if(t.length < 3) continue;
+      const d = Math.min(edits(w, t, max), t.length > w.length + 1 ? edits(w, t.slice(0, w.length), max) + 0.25 : max + 1);
+      if(d < b || (d === b && t[0] === w[0])){ b = d; pre = t[0] === w[0] && t[1] === w[1] ? 0 : 0.3; } }
+    return b > max ? null : b + pre; };
+  for(const w of qn.split(" ")){
+    if(r._ntok.some(t => t.includes(w))) continue;
+    if(r._t.includes(w)){ cost += 0.2; continue; }
+    if(w.length < 3) return null;
+    const max = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3;
+    const inName = near(w, r._ntok, max), whole = Math.min(...r._nm.map(n => edits(w, n, max)));
+    const other = near(w, r._tok, max);
+    const c = Math.min(inName ?? 99, whole <= max ? whole : 99, other != null ? other + 1 : 99);
+    if(c >= 99) return null; cost += c;
+  }
+  return cost;
+}
+let FUZZY = null; // {q, names:[...]} when the search had to guess
+
 function filtered(){
-  const q = st.q.trim().toLowerCase();
-  let L = DATA.filter(r =>
+  const qn = norm(st.q);
+  const base = r =>
     (st.reg === "all" || r.reg === st.reg) &&
     (!st.sub || (r.reg === "nyc" ? (r.hood === st.sub || r.area === st.sub) : r.area === st.sub)) &&
     (!st.type || (r.type||"").startsWith(st.type)) &&
     (!st.cat || r.cat === st.cat) &&
     (!st.price.size || st.price.has(tier(r))) &&
     (!st.pin || (r.g && km(st.pin, r.g)*0.621371 <= st.radius)) &&
-    (!st.open || openState(r)?.open) &&
-    (!q || [r.n,r.area,r.hood,r.cuisine,r.cat,r.cert,r.ad].join(" ").toLowerCase().includes(q)));
+    (!st.open || openState(r)?.open);
+  let L = DATA.filter(r => base(r) && (!qn || exactHit(r, qn)));
+  FUZZY = null;
+  if(qn && !L.length){
+    const C = DATA.filter(base).map(r => [r, fuzzyCost(r, qn)]).filter(x => x[1] != null).sort((a,b) => a[1] - b[1] || a[0].n.localeCompare(b[0].n));
+    if(C.length){ const top = C[0][1]; L = C.filter(x => x[1] <= top + 0.5).map(x => x[0]);
+      FUZZY = {q: st.q.trim(), names: [...new Set(C.filter(x => x[1] === top).slice(0, 6).map(x => x[0].n.replace(/\s*\(.*?\)\s*/g, "")))].slice(0, 2)};
+      return L; }
+  }
   const by = {
     score: (a,b) => (headScore(b.id) ?? -1) - (headScore(a.id) ?? -1) || a.n.localeCompare(b.n),
     reviews: (a,b) => (SCORES[b.id]?.community_count||0) - (SCORES[a.id]?.community_count||0) || a.n.localeCompare(b.n),
@@ -375,13 +427,13 @@ function viewHome(){
   <section class="hero"><h1>Where to eat kosher, scored out of ten.</h1>
     <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></section>
   <div class="finder" id="finder">
-    <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off"></label>
+    <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
   <section class="picks" id="picks" aria-labelledby="pk"></section>
   <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div></div>
-  <div class="activef" id="activef"></div><div class="listbar" id="listbar" hidden></div>
+  <div class="activef" id="activef"></div><p class="didyou" id="didyou" hidden></p><div class="listbar" id="listbar" hidden></div>
   <dialog class="dlg fsheet" id="fdlg" aria-labelledby="fdt"><form method="dialog" id="fform">
     <div class="fhead"><h2 id="fdt">Filters</h2><button type="button" class="iconbtn" id="fx" aria-label="Close filters">${ICON.x}</button></div>
     <div class="fbody">
@@ -394,7 +446,7 @@ function viewHome(){
     <div class="ffoot"><button type="button" class="linkbtn" id="fclear">Clear all</button><button type="button" class="btn primary" id="fgo">Show places</button></div>
   </form></dialog>
   <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div><div id="mapwrap" hidden>
-    <form class="mapbar" id="geo" role="search"><label class="sr" for="geoq">Search an address or town</label><input id="geoq" type="search" placeholder="Search an address or town" autocomplete="off"><button class="btn small primary">Go</button></form>
+    <form class="mapbar" id="geo" role="search"><label class="sr" for="geoq">Search an address or town</label><input id="geoq" type="search" placeholder="Search an address or town" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="btn small primary">Go</button></form>
     <p class="maphint" id="maphint">${ICON.pin}Tap the map to drop a pin and see places around it</p>
     <div id="nsmap" role="region" aria-label="Map of restaurants. Tap the map to drop a pin."></div><button type="button" class="btn maplist" data-view="list">${ICON.list}Show list</button></div><div id="subwrap">${subscribeHtml("home")}</div>`;
   $("#cat").value = st.cat; $("#sort").value = st.sort;
@@ -444,6 +496,9 @@ function viewHome(){
     const nm = filtered().length; $("#fgo").textContent = `Show ${nm} place${nm===1?"":"s"}`;
     $("#maphint").innerHTML = st.pin ? `${ICON.pin}Drag the pin or tap somewhere else to move it` : `${ICON.pin}Tap the map to drop a pin and see places around it`;
     $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
+    const dy = $("#didyou");
+    if(FUZZY){ dy.hidden = false; dy.innerHTML = `No exact match for “${esc(FUZZY.q)}”. Did you mean ${FUZZY.names.map(n => `<button type="button" class="linkbtn" data-q="${esc(n)}">${esc(n)}</button>`).join(" or ")}? Showing close matches.`; }
+    else dy.hidden = true;
     const m = st.view === "map";
     $("#grid").hidden = m; $("#mapwrap").hidden = !m; $("#subwrap").hidden = m;
     if(m){ $("#morewrap").hidden = true; drawMap(L, p => { st.pin = p; reset(); }); return; }
@@ -523,6 +578,7 @@ function viewHome(){
   $("#fclear").onclick = clearAll;
   document.querySelectorAll("[data-price]").forEach(b => b.onclick = () => { const p = +b.dataset.price; st.price.has(p) ? st.price.delete(p) : st.price.add(p); b.setAttribute("aria-pressed", st.price.has(p)); reset(); });
   $("#q").oninput = e => { st.q = e.target.value; reset(); };
+  $("#didyou").onclick = e => { const b = e.target.closest("[data-q]"); if(!b) return; st.q = b.dataset.q; $("#q").value = st.q; reset(); };
   document.querySelectorAll("#fdlg [data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
   $("#cat").onchange = e => { st.cat = e.target.value; reset(); };
   const setSort = v => {
