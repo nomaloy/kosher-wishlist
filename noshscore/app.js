@@ -13,7 +13,8 @@ let SCORES = {};            // id -> {official_score, community_score, community
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:""};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set()};
+const tier = r => { const m = String(r.price||"").match(/(\d+)\D*$/); if(!m) return 0; if(/\+/.test(r.price)) return 4; const hi = +m[1]; return hi <= 20 ? 1 : hi <= 40 ? 2 : hi <= 80 ? 3 : 4; };
 const PAGE = 12;
 let SAVED = new Set();
 try{ SAVED = new Set(JSON.parse(localStorage.getItem("ns-saved") || "[]")); }catch(e){}
@@ -144,6 +145,7 @@ function filtered(){
     (!st.sub || (r.reg === "nyc" ? (r.hood === st.sub || r.area === st.sub) : r.area === st.sub)) &&
     (!st.type || (r.type||"").startsWith(st.type)) &&
     (!st.cat || r.cat === st.cat) &&
+    (!st.price.size || st.price.has(tier(r))) &&
     (!q || [r.n,r.area,r.hood,r.cuisine,r.cat,r.cert,r.ad].join(" ").toLowerCase().includes(q)));
   const by = {
     score: (a,b) => (headScore(b.id) ?? -1) - (headScore(a.id) ?? -1) || a.n.localeCompare(b.n),
@@ -160,6 +162,9 @@ const ICON = {
   heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.2 12.6a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></svg>`,
   search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>`,
   x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+  sliders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>`,
+  list: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>`,
+  nav: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
   plate: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M6 8v10M3 8v6a3 3 0 0 0 6 0V8M6 18v22M42 8c-3 2-4 7-4 12h4v20"/></svg>`
 };
@@ -195,10 +200,11 @@ document.addEventListener("click", e => {
   document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", (on ? "Remove " : "Save ") + (BYID[id]?.n || "") + (on ? " from saved" : "")); x.classList.remove("pop"); void x.offsetWidth; x.classList.add("pop"); });
   if(st.chip === "saved" && !on && typeof window.__drawHome === "function") window.__drawHome();
 });
-function picks(){
-  const L = DATA.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,8);
-  if(!L.length) return "";
-  return `<section class="picks" aria-labelledby="pk"><div class="sechead"><h2 id="pk">The best right now</h2><a href="#/top">See all top rated</a></div><div class="pickrow">${L.map(card).join("")}</div></section>`;
+function picks(list){
+  const L = list.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,8);
+  if(L.length < 2) return "";
+  const ctx = [st.type, st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub].filter(Boolean).join(" · ");
+  return `<div class="sechead"><h2 id="pk">The best right now${ctx ? `<span class="ctx">${esc(ctx)}</span>` : ""}</h2><a href="#/top">See all top rated</a></div><div class="pickrow">${L.map(card).join("")}</div>`;
 }
 
 function viewHome(){
@@ -209,19 +215,24 @@ function viewHome(){
     <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></section>
   <div class="finder" id="finder">
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off"></label>
-    <div class="chips" role="group" aria-label="Quick filters">${[["","All"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:""}${l}</button>`).join("")}</div>
+    <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>`).join("")}</div>
   </div>
-  ${picks()}
-  <div class="sechead" id="allhead"><h2>All places</h2></div>
-  <div class="chips regions" role="group" aria-label="Area">${REGIONS.map(([k,l]) => `<button class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
-  <div class="filters">
-    <select id="sub" aria-label="Neighborhood or town" hidden></select>
-    <select id="cat" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
-    <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div>
-    <select id="sort" aria-label="Sort"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select>
-  </div>
-  <div class="count" id="count" aria-live="polite"></div>
-  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div>${subscribeHtml("home")}<div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div></div>`;
+  <section class="picks" id="picks" aria-labelledby="pk"></section>
+  <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
+    <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div></div>
+  <div class="activef" id="activef"></div>
+  <dialog class="dlg fsheet" id="fdlg" aria-labelledby="fdt"><form method="dialog" id="fform">
+    <div class="fhead"><h2 id="fdt">Filters</h2><button type="button" class="iconbtn" id="fx" aria-label="Close filters">${ICON.x}</button></div>
+    <div class="fbody">
+      <fieldset><legend>Area</legend><div class="chips wrap">${REGIONS.map(([k,l]) => `<button type="button" class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
+        <select id="sub" class="inp" aria-label="Neighborhood or town" hidden></select></fieldset>
+      <fieldset><legend>Price per person</legend><div class="chips wrap">${[[1,"$","under $20"],[2,"$$","$20–40"],[3,"$$$","$40–80"],[4,"$$$$","$80+"]].map(([k,l,h]) => `<button type="button" class="chip pchip" data-price="${k}" aria-pressed="${st.price.has(k)}"><b>${l}</b><small>${h}</small></button>`).join("")}</div></fieldset>
+      <fieldset><legend>Kind of place</legend><select id="cat" class="inp"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select></fieldset>
+      <fieldset><legend>Sort by</legend><select id="sort" class="inp"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select></fieldset>
+    </div>
+    <div class="ffoot"><button type="button" class="linkbtn" id="fclear">Clear all</button><button type="button" class="btn primary" id="fgo">Show places</button></div>
+  </form></dialog>
+  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div><button type="button" class="btn maplist" data-view="list">${ICON.list}Show list</button></div><div id="subwrap">${subscribeHtml("home")}</div>`;
   $("#cat").value = st.cat; $("#sort").value = st.sort;
   const subs = () => {
     const sel = $("#sub");
@@ -238,13 +249,30 @@ function viewHome(){
   };
   subs();
   $("#sub").onchange = e => { st.sub = e.target.value; st.shown = PAGE; draw(); };
+  const nFilters = () => (st.reg !== "all") + !!st.sub + st.price.size + !!st.cat;
+  const summary = () => {
+    const n = nFilters(); $("#fnum").hidden = !n; $("#fnum").textContent = n;
+    const tags = [st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
+    $("#activef").innerHTML = tags.length ? tags.map(t => `<span class="pill">${esc(t)}</span>`).join("") + `<button type="button" class="linkbtn" id="aclear">Clear filters</button>` : "";
+    if($("#aclear")) $("#aclear").onclick = clearAll;
+  };
+  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; syncSheet(); subs(); reset(); };
+  const syncSheet = () => {
+    document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
+    document.querySelectorAll("[data-price]").forEach(x => x.setAttribute("aria-pressed", st.price.has(+x.dataset.price)));
+    $("#cat").value = st.cat; $("#sort").value = st.sort;
+  };
   const draw = () => {
     let L = filtered();
     if(st.chip === "saved") L = L.filter(r => SAVED.has(r.id));
     if(st.chip === "top") L = L.filter(r => headScore(r.id) != null);
+    const P = !st.q.trim() && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
+    $("#picks").innerHTML = P; $("#picks").hidden = !P;
+    summary();
+    const nm = filtered().length; $("#fgo").textContent = `Show ${nm} place${nm===1?"":"s"}`;
     $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
     const m = st.view === "map";
-    $("#grid").hidden = m; $("#mapwrap").hidden = !m;
+    $("#grid").hidden = m; $("#mapwrap").hidden = !m; $("#subwrap").hidden = m;
     if(m){ $("#morewrap").hidden = true; drawMap(L); return; }
     if(st.sort !== "near"){ const F = L.filter(r => FEAT[r.id]); if(F.length){ const ids = new Set(F.map(r => r.id)); L.splice(0, L.length, ...F, ...L.filter(r => !ids.has(r.id))); } }
     const S = L.slice(0, st.shown);
@@ -263,15 +291,16 @@ function viewHome(){
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
   $("#grid").addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if(!g) return;
-    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; viewHome(); return; }
+    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); viewHome(); return; }
     setChip(g.dataset.go);
   });
   const setChip = k => {
+    if(k === "near"){ document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === k)); st.chip = "near"; st.type = ""; setSort("near"); return; }
     st.chip = k; st.type = ["Meat","Dairy","Pareve"].includes(k) ? k : "";
-    if(k === "top") st.sort = "score";
+    if(k === "top" || (st.sort === "near" && k === "")) st.sort = "score";
     document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === k));
     $("#sort").value = st.sort; reset();
-    $("#allhead").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    (st.view === "list" && $("#picks").innerHTML ? $("#picks") : $("#allhead")).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
   };
   document.querySelectorAll("[data-chip]").forEach(b => b.onclick = () => setChip(b.dataset.chip));
   $("#more").onclick = () => {
@@ -279,22 +308,34 @@ function viewHome(){
     const c = $("#grid").children[first]?.querySelector("h3 a"); if(c) c.focus({preventScroll:false});
   };
 
-  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { st.view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+    st.view = b.dataset.view; document.querySelectorAll(".seg [data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === st.view)); draw();
+    if(st.view === "list") $("#allhead").scrollIntoView({block:"start"});
+  });
+  const F = $("#fdlg");
+  $("#fopen").onclick = () => { syncSheet(); F.showModal(); };
+  $("#fx").onclick = $("#fgo").onclick = () => F.close();
+  F.addEventListener("click", e => { if(e.target === F) F.close(); });
+  F.addEventListener("close", () => $("#allhead").scrollIntoView({block:"start"}));
+  $("#fclear").onclick = clearAll;
+  document.querySelectorAll("[data-price]").forEach(b => b.onclick = () => { const p = +b.dataset.price; st.price.has(p) ? st.price.delete(p) : st.price.add(p); b.setAttribute("aria-pressed", st.price.has(p)); reset(); });
   $("#q").oninput = e => { st.q = e.target.value; reset(); };
-  document.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("[data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
+  document.querySelectorAll("#fdlg [data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
   $("#cat").onchange = e => { st.cat = e.target.value; reset(); };
-  $("#sort").onchange = e => {
-    st.sort = e.target.value; st.shown = PAGE;
+  const setSort = v => {
+    st.sort = v; st.shown = PAGE; $("#sort").value = v;
+    if(v !== "near" && st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); }
     if(st.sort === "near" && !here){
       if(!navigator.geolocation){ alertBox("Your browser can't share its location."); return; }
       $("#count").textContent = "Finding you…";
       navigator.geolocation.getCurrentPosition(p => { here = [p.coords.latitude, p.coords.longitude]; draw(); },
-        () => { st.sort = "score"; $("#sort").value = "score"; draw(); alertBox("Location is off for this site. Allow it in your browser settings to sort by distance."); },
+        () => { st.sort = "score"; $("#sort").value = "score"; if(st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); } draw(); alertBox("Location is off for this site. Allow it in your browser settings to see places near you."); },
         {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
       return;
     }
     draw();
   };
+  $("#sort").onchange = e => setSort(e.target.value);
   draw();
 }
 
@@ -302,14 +343,16 @@ let LMAP = null, LAYER = null, FIT = "";
 function drawMap(list){
   if(!window.L){ $("#count").textContent += " · map unavailable right now"; return; }
   if(!LMAP || !document.body.contains(LMAP.getContainer())){
-    LMAP = L.map("nsmap", {preferCanvas:true, minZoom:8, maxZoom:18}); FIT = "";
+    LMAP = L.map("nsmap", {preferCanvas:true, minZoom:8, maxZoom:18, scrollWheelZoom:false}); FIT = "";
+    LMAP.on("focus click", () => LMAP.scrollWheelZoom.enable());
+    LMAP.on("mouseout", () => LMAP.scrollWheelZoom.disable());
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19,
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMAP);
   }
   setTimeout(() => LMAP.invalidateSize(), 0);
   if(LAYER) LAYER.remove();
   LAYER = L.layerGroup().addTo(LMAP);
-  const C = {"s-hi":"#3f6b34","s-good":"#6e7f2b","s-mid":"#b98213","s-low":"#b0432b","none":"#8a1f2d"};
+  const C = {"s-hi":"#047857","s-mid":"#F59E0B","s-low":"#6B7280","none":"#E05A47"};
   const pts = [];
   list.forEach(r => {
     if(!r.g) return;
@@ -355,6 +398,11 @@ async function viewRestaurant(id){
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}</p>
       <div class="pills">${pills(r)}</div>
+      <div class="acts2">
+        <a class="btn small" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([r.n, r.ad || r.area].join(", "))}" target="_blank" rel="noopener">${ICON.nav}Google Maps</a>
+        ${r.g ? `<a class="btn small" href="https://waze.com/ul?ll=${r.g[0]},${r.g[1]}&navigate=yes" target="_blank" rel="noopener">${ICON.nav}Waze</a>` : ""}
+        ${FEAT[r.id]?.link ? `<a class="btn small" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Website")}</a>` : ""}
+      </div>
       <dl class="facts">
         <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
