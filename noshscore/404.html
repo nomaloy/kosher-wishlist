@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>NoshScore</title>
+<script>
+// Old or typed links like noshscore.com/about or /r/some-place go to the right page of the app.
+(function(){
+  var p = location.pathname.replace(/\/+$/, "") || "/";
+  var known = /^\/(top|about|contact|privacy|rules|business|me|admin|list|r\/[a-z0-9-]+)$/i;
+  location.replace("/#" + (known.test(p) ? p : "/") + location.search);
+})();
+</script></head>
+<body style="font-family:Arial,sans-serif;background:#FAF9F6;color:#1F2937;padding:40px">
+<p>Taking you to <a href="/">NoshScore</a>…</p>
+</body></html>

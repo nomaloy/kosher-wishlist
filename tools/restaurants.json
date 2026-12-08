@@ -81,7 +81,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "R. Asher Schechter",
+  "k": "Rabbi Asher Schechter",
   "s": 0,
   "g": [
    40.7572,
@@ -475,7 +475,7 @@
   "c": "Specialty",
   "m": "Pareve",
   "q": "Pickles",
-  "k": "R. Fishelis",
+  "k": "R. Fischelis",
   "s": 0,
   "g": [
    40.7167,
@@ -711,7 +711,7 @@
   "c": "Cafe/Bagels",
   "m": "Dairy",
   "q": "Bagels",
-  "k": "R. Asher Schechter",
+  "k": "Rabbi Asher Schechter",
   "s": 0,
   "g": [
    40.7471,
@@ -1034,7 +1034,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe",
-  "k": "R. Asher Schechter",
+  "k": "Rabbi Asher Schechter",
   "s": 0,
   "g": [
    40.7792,
@@ -3924,7 +3924,7 @@
  {
   "id": "nyc-grill-on-lee-formerly-listed-as-kosher-grill",
   "r": "nyc",
-  "n": "Grill On Lee (formerly listed as Kosher Grill)",
+  "n": "Grill On Lee",
   "a": "Brooklyn",
   "h": "Williamsburg",
   "ad": "868 Bedford Ave",
@@ -3937,7 +3937,10 @@
    40.6951,
    -73.9563
   ],
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "aka": [
+   "Kosher Grill"
+  ]
  },
  {
   "id": "nyc-noribar-bedford-ave",
@@ -5134,7 +5137,7 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Takeout",
-  "k": "Kahal Tarnipol",
+  "k": "Tarnopol",
   "s": 0,
   "g": [
    40.6031,
@@ -6277,7 +6280,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Chinese / Asian",
-  "k": "Rabbi Y. Steinmetz",
+  "k": "Rabbi Yechiel Steinmetz",
   "s": 0,
   "g": [
    41.1555,
@@ -6637,7 +6640,7 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Italian / pizza",
-  "k": "Rabbi Y. Steinmetz",
+  "k": "Rabbi Yechiel Steinmetz",
   "s": 0,
   "g": [
    41.1555,
@@ -9309,7 +9312,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Steakhouse",
-  "k": "Rabbi Babad (Tartikov)",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -9416,7 +9419,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Steakhouse",
-  "k": "Rabbi Babad (Tartikov)",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -9434,7 +9437,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Coffee & brunch",
-  "k": "Rabbi Babad (Tartikov)",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -9968,7 +9971,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza & dairy dining",
-  "k": "Rabbi Babad (Tartikov)",
+  "k": "Tartikov (R. Babad)",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -10537,7 +10540,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Healthy cafe",
-  "k": "Kehilah Kashrus",
+  "k": "Kehilah",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -11493,7 +11496,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Coffee & matcha",
-  "k": "Vaad Kashrus Mehadrin (VKM)",
+  "k": "VKM",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [

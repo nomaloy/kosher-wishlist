@@ -447,8 +447,8 @@ function viewHome(){
       <fieldset><legend>Area</legend><div class="chips wrap">${REGIONS.map(([k,l]) => `<button type="button" class="chip" data-reg="${k}" aria-pressed="${st.reg===k}">${l}</button>`).join("")}</div>
         <select id="sub" class="inp" aria-label="Neighborhood or town" hidden></select></fieldset>
       <fieldset><legend>Price per person</legend><div class="chips wrap">${[[1,"$","under $20"],[2,"$$","$20–40"],[3,"$$$","$40–80"],[4,"$$$$","$80+"]].map(([k,l,h]) => `<button type="button" class="chip pchip" data-price="${k}" aria-pressed="${st.price.has(k)}"><b>${l}</b><small>${h}</small></button>`).join("")}</div></fieldset>
-      <fieldset><legend>Kind of place</legend><select id="cat" class="inp"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select></fieldset>
-      <fieldset><legend>Sort by</legend><select id="sort" class="inp"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select></fieldset>
+      <fieldset><legend>Kind of place</legend><select id="cat" class="inp" aria-label="Kind of place"><option value="">All kinds</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select></fieldset>
+      <fieldset><legend>Sort by</legend><select id="sort" class="inp" aria-label="Sort by"><option value="score">Highest score</option><option value="reviews">Most reviewed</option><option value="az">A to Z</option><option value="near">Nearest to me</option></select></fieldset>
     </div>
     <div class="ffoot"><button type="button" class="linkbtn" id="fclear">Clear all</button><button type="button" class="btn primary" id="fgo">Show places</button></div>
   </form></dialog>
@@ -662,11 +662,14 @@ function drawMap(list, onPin){
   if(LAYER) LAYER.remove();
   LAYER = L.layerGroup().addTo(LMAP);
   const C = {"s-hi":"#047857","s-mid":"#F59E0B","s-low":"#6B7280","none":"#E05A47"};
-  const pts = [];
+  const pts = [], seen = {};
   list.forEach(r => {
     if(!r.g) return;
     const v = headScore(r.id);
-    const mk = L.circleMarker(r.g, {radius: v != null ? 8 : 6, weight:2, color:"#fff", fillColor: C[band(v)], fillOpacity:.95});
+    // places at the exact same point (same building, next-door shops) are fanned out a few meters so each can be tapped
+    const key = r.g.join(","), k = seen[key] = (seen[key] || 0) + 1;
+    const at = k === 1 ? r.g : [r.g[0] + 0.00009 * Math.sin(k * 2.1), r.g[1] + 0.00012 * Math.cos(k * 2.1)];
+    const mk = L.circleMarker(at, {radius: v != null ? 8 : 6, weight:2, color:"#fff", fillColor: C[band(v)], fillOpacity:.95});
     mk.bindTooltip(`${esc(r.n)}${v!=null?` · ${fmt(v)}`:""}`, {direction:"top", offset:[0,-6]});
     mk.bindPopup(`<div class="pp"><b>${esc(r.n)}</b><br><span class="muted">${esc([r.hood, r.area].filter(Boolean).join(", "))}${r.type?` · ${esc(r.type)}`:""}</span>
       <div style="display:flex;gap:10px;align-items:center;margin-top:8px">${badge(v, v!=null ? (SCORES[r.id]?.official_score!=null?"Official":"Community") : "")}<a class="btn small primary" href="#/r/${encodeURIComponent(r.id)}">Open</a></div></div>`, {maxWidth:260});
@@ -1024,7 +1027,7 @@ function viewContact(pre){
   <ul class="tips">
     <li><b>Own a restaurant?</b> To update your listing or get Featured, use the <a href="#/business">restaurant owners form</a>.</li>
     <li><b>Want to delete your account?</b> Sign in, tap your name at the top of the page, then <b>Delete my account</b> at the bottom. It's instant. If you can't sign in, pick "My account or deleting it" below.</li>
-    <li><b>A review breaks the rules?</b> Tap <b>Report</b> under it, or tell us here.</li>
+    <li><b>A review breaks the rules?</b> If you're signed in, tap <b>Report</b> under it. Or tell us here.</li>
   </ul>
   <form id="cf" class="cform" novalidate>
     <label class="lbl" for="ct">What's it about?</label>
@@ -1087,8 +1090,8 @@ function viewPrivacy(){
   <h2>Your choices</h2>
   <ul>
     <li><b>Delete your account:</b> sign in, tap your name at the top of the page, then <b>Delete my account</b>. Your account, display name, reviews, scores, saved lists and reports are deleted right away and can't be recovered.</li>
-    <li><b>Change things:</b> edit any of your reviews on the restaurant's page, or change your display name from the page with your name.</li>
-    <li><b>Anything else:</b> to get a copy of your information, remove one review, leave the email list, or delete a message you sent, <a href="#/contact?t=privacy">contact us</a>. We'll reply within 30 days.</li>
+    <li><b>Change things:</b> edit or delete any of your reviews on the restaurant's page, or change your display name from the page with your name.</li>
+    <li><b>Anything else:</b> to get a copy of your information, leave the email list, or delete a message you sent, <a href="#/contact?t=privacy">contact us</a>. We'll reply within 30 days.</li>
   </ul>
   <h2>Children</h2>
   <p>NoshScore isn't meant for children under 13, and we don't knowingly collect their information. If you think a child has signed up, <a href="#/contact?t=account">tell us</a> and we'll delete the account.</p>
@@ -1116,7 +1119,7 @@ function viewRules(){
   </ul>
   <h2>How we moderate</h2>
   <ul>
-    <li>Anyone can tap <b>Report</b> under a review. We check reports every week.</li>
+    <li>Signed-in users can tap <b>Report</b> under a review, and anyone can <a href="#/contact?t=review">tell us</a> about one. We check reports every week.</li>
     <li>We remove reviews that break these rules, and may remove accounts that keep breaking them.</li>
     <li>We don't remove reviews because they're negative, or because a restaurant asks us to.</li>
     <li>No one can pay to post, change, hide or remove a review or a score. Featured listings are always labeled and never change scores.</li>
@@ -1148,13 +1151,14 @@ async function route(){
   if(wasOpen && h === BASE){ await loadScores(); if(h === "/" && window.__drawHome) window.__drawHome(); return; }
   BASE = h;
   window.scrollTo(0, 0);
-  if(h === "/top") viewTop();
+  const T = t => { document.title = t + " · NoshScore"; };
+  if(h === "/top"){ viewTop(); T("Top rated kosher restaurants"); }
   else if(h === "/me") await viewMe();
   else if(h === "/admin") await viewAdmin();
-  else if(h === "/about") viewAbout();
-  else if(h.startsWith("/contact")) viewContact(new URLSearchParams(h.split("?")[1]||"").get("t") || "general");
-  else if(h === "/privacy") viewPrivacy();
-  else if(h === "/rules") viewRules();
+  else if(h === "/about"){ viewAbout(); T("About"); }
+  else if(h.startsWith("/contact") && (T("Contact us"), true)) viewContact(new URLSearchParams(h.split("?")[1]||"").get("t") || "general");
+  else if(h === "/privacy"){ viewPrivacy(); T("Privacy policy"); }
+  else if(h === "/rules"){ viewRules(); T("Review rules"); }
   else if(h.startsWith("/list")) viewShared(new URLSearchParams(h.split("?")[1]||""));
   else if(h.startsWith("/business")) viewBusiness(new URLSearchParams(h.split("?")[1]||"").get("r"));
   else viewHome();
