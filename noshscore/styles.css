@@ -220,7 +220,15 @@ h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
 .adminpanel{box-shadow:0 0 0 1.5px #D1D5DB inset}
 .slider{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
 .slider input{flex:1;accent-color:var(--accent-d);height:28px}
-.slider output{font:800 28px/1 var(--head);min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
+.scnum{width:84px!important;flex:none;text-align:center;font:800 22px/1 var(--head)!important;font-variant-numeric:tabular-nums;padding:8px 6px!important;margin:0!important}
+.slider .scnum{flex:0 0 84px}
+.slider.unset input[type=range]{accent-color:#9CA3AF;opacity:.4;filter:grayscale(1)}
+.slider.unset input[type=range]::-webkit-slider-thumb{opacity:0}
+.slider.unset input[type=range]::-moz-range-thumb{opacity:0}
+.scale{margin:2px 0 4px;line-height:1.45}
+.scword{margin:-4px 0 12px;font-weight:700;font-size:14px;color:var(--mute)}
+.scword.s-hi{color:#047857}.scword.s-mid{color:#B45309}.scword.s-low{color:var(--ink)}
+#rvgo[disabled]{opacity:.55;cursor:not-allowed}
 label.lbl{font-weight:600;font-size:14px;display:block;margin-top:8px}
 textarea,.inp{width:100%;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;font-size:16px}
 textarea{min-height:110px;padding:10px 12px;resize:vertical;line-height:1.5}

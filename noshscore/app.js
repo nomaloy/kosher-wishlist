@@ -795,25 +795,49 @@ function listingDialog(r){
     $("#lx2").onclick = closeDialog;
   };
 }
+const scoreWord = n => n >= 9.5 ? "Among the best" : n >= 8.5 ? "Great" : n >= 7 ? "Good" : n >= 5 ? "Okay" : "Wouldn't go back";
 function renderForm(r, mine){
   const box = $("#form");
   if(!LIVE){ box.innerHTML = `<h2>Your score</h2><p class="muted">Reviews open soon. Check back to add your score for ${esc(r.n)}.</p>`; return; }
   if(!user){ box.innerHTML = `<h2>Been here?</h2><p class="muted">Sign in with your email to give ${esc(r.n)} a score.</p><button class="btn primary" id="go">Sign in to review</button>`; $("#go").onclick = signInDialog; return; }
-  const v = mine ? +mine.score : 7;
+  const v = mine ? +mine.score : null;   // new reviews start with no score: the reviewer has to pick one
   box.innerHTML = `<h2>${mine ? "Edit your review" : "Your score"}</h2>
-    <form id="rvf"><label class="lbl" for="sc">Score (0 to 10)</label>
-    <div class="slider"><input id="sc" type="range" min="0" max="10" step="0.1" value="${v}"><output id="so" class="${band(v)}" style="background:none;color:inherit">${fmt(v)}</output></div>
+    <form id="rvf" novalidate><label class="lbl" for="sn" id="sclbl">Score from 0 to 10</label>
+    <p class="muted small scale" id="scale">Under 5: wouldn't go back · 5 to 6.9: okay · 7 to 8.4: good · 8.5 to 9.4: great · 9.5 and up: among the best of its kind</p>
+    <div class="slider${v == null ? " unset" : ""}">
+      <input id="sc" type="range" min="0" max="10" step="0.1" value="${v ?? 0}" aria-labelledby="sclbl" aria-describedby="scale"${v == null ? ' aria-valuetext="No score picked yet"' : ""}>
+      <input id="sn" class="inp scnum" type="text" inputmode="decimal" autocomplete="off" maxlength="4" placeholder="–" value="${v == null ? "" : v}" aria-labelledby="sclbl" aria-describedby="scale">
+    </div>
+    <p class="scword" id="sw" aria-live="polite">${v == null ? "Slide or type a score" : scoreWord(v)}</p>
     <label class="lbl" for="bd">Your review <span class="muted">(optional)</span></label>
     <textarea id="bd" maxlength="2000" placeholder="What did you order? Would you go back?">${esc(mine?.body || "")}</textarea>
     ${isAdmin ? `<label class="check"><input type="checkbox" id="of" ${mine?.is_official?"checked":""}> Post as the official NoshScore review</label>` : ""}
     <div class="err" id="ferr"></div>
-    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" style="flex:1">${mine ? "Update review" : "Post review"}</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" id="rvgo" style="flex:1"${v == null ? " disabled" : ""}>${v == null ? "Pick a score to post" : mine ? "Update review" : "Post review"}</button></div>
     </form>`;
-  $("#sc").oninput = e => $("#so").textContent = fmt(+e.target.value);
+  let picked = v;
+  const show = n => {
+    picked = n; const sl = $("#sc"), wrap = sl.parentElement;
+    wrap.classList.toggle("unset", n == null);
+    if(n == null){ sl.setAttribute("aria-valuetext", "No score picked yet"); $("#sw").textContent = "Slide or type a score"; $("#sw").className = "scword"; }
+    else { sl.removeAttribute("aria-valuetext"); $("#sw").textContent = `${fmt(n)} · ${scoreWord(n)}`; $("#sw").className = "scword " + band(n); }
+    $("#rvgo").disabled = n == null; $("#rvgo").textContent = n == null ? "Pick a score to post" : mine ? "Update review" : "Post review";
+    $("#ferr").textContent = "";
+  };
+  $("#sc").oninput = e => { const n = Math.round(+e.target.value * 10) / 10; $("#sn").value = n; show(n); };
+  $("#sn").oninput = e => {
+    const t = e.target.value.trim().replace(",", ".");
+    if(t === ""){ show(null); return; }
+    const n = +t;
+    if(!Number.isFinite(n) || n < 0 || n > 10){ show(null); $("#ferr").textContent = "Scores go from 0 to 10."; return; }
+    const r1 = Math.round(n * 10) / 10; $("#sc").value = r1; show(r1);
+  };
+  $("#sn").onblur = e => { if(picked != null) e.target.value = picked; };
   $("#rvf").onsubmit = async e => {
     e.preventDefault();
+    if(picked == null){ $("#ferr").textContent = "Pick a score first: slide the bar or type a number from 0 to 10."; $("#sn").focus(); return; }
     if(!profile) return nameDialog(() => $("#rvf").requestSubmit());
-    const row = {restaurant_id: r.id, user_id: user.id, score: +$("#sc").value, body: $("#bd").value.trim() || null, is_official: isAdmin ? $("#of").checked : false};
+    const row = {restaurant_id: r.id, user_id: user.id, score: picked, body: $("#bd").value.trim() || null, is_official: isAdmin ? $("#of").checked : false};
     const {error} = await sb.from("reviews").upsert(row, {onConflict:"restaurant_id,user_id"});
     if(error){ $("#ferr").textContent = error.message; return; }
     await loadScores(); viewRestaurant(r.id);
