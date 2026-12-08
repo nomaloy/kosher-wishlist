@@ -173,7 +173,7 @@ function signInDialog(){
 }
 function nameDialog(then){
   dialog(`<h2>Pick a display name</h2><p class="muted">Shown next to your reviews.</p>
-    <form id="nf"><input id="nm" type="text" required minlength="2" maxlength="40" placeholder="e.g. Noam H.">
+    <form id="nf"><input id="nm" type="text" required minlength="2" maxlength="40" placeholder="e.g. Dana K.">
     <div class="err" id="nerr"></div>
     <div style="text-align:right"><button class="btn primary">Save</button></div></form>`);
   $("#nf").onsubmit = async e => {
@@ -746,7 +746,7 @@ async function viewRestaurant(id){
   const {data, error} = await sb.from("review_feed").select("*").eq("restaurant_id", r.id).order("created_at", {ascending:false});
   if(error){ $("#revs").innerHTML = `<div class="empty">Couldn't load reviews. Try again in a moment.</div>`; return; }
   const off = data.find(x => x.is_official), com = data.filter(x => !x.is_official);
-  $("#off").innerHTML = off ? `<h2>The official review</h2><figure class="official">${off.body?`<blockquote>${esc(off.body)}</blockquote>`:""}<figcaption>${esc(off.display_name)}, ${when(off.created_at)}. Scored ${fmt(off.score)} out of 10.</figcaption></figure>` : "";
+  $("#off").innerHTML = off ? `<h2>The official review</h2><figure class="official">${off.body?`<blockquote>${esc(off.body)}</blockquote>`:""}<figcaption>NoshScore, ${when(off.created_at)}. Scored ${fmt(off.score)} out of 10.</figcaption></figure>` : "";
   $("#revs").innerHTML = com.length ? com.map(rv => reviewHtml(rv)).join("") : `<div class="empty">No community reviews yet. ${user ? "Add the first one." : "Sign in and add the first one."}</div>`;
   const mine = user && data.find(x => x.user_id === user.id);
   renderForm(r, mine || null);
