@@ -13,7 +13,7 @@ let SCORES = {};            // id -> {official_score, community_score, community
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set()};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1};
 const tier = r => { const m = String(r.price||"").match(/(\d+)\D*$/); if(!m) return 0; if(/\+/.test(r.price)) return 4; const hi = +m[1]; return hi <= 20 ? 1 : hi <= 40 ? 2 : hi <= 80 ? 3 : 4; };
 const PAGE = 12;
 let SAVED = new Set();
@@ -27,7 +27,8 @@ const band = n => n == null ? "none" : n >= 8.5 ? "s-hi" : n >= 7 ? "s-mid" : "s
 const when = d => new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 const mapUrl = r => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.n + ", " + (r.ad || r.area));
 function km(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
-const miles = r => here && r.g ? km(here, r.g)*0.621371 : null;
+const origin = () => st.pin || here;
+const miles = r => origin() && r.g ? km(origin(), r.g)*0.621371 : null;
 const headScore = id => { const s = SCORES[id]; if(!s) return null; return s.official_score ?? s.community_score ?? null; };
 
 function badge(n, label, big){
@@ -146,13 +147,14 @@ function filtered(){
     (!st.type || (r.type||"").startsWith(st.type)) &&
     (!st.cat || r.cat === st.cat) &&
     (!st.price.size || st.price.has(tier(r))) &&
+    (!st.pin || (r.g && km(st.pin, r.g)*0.621371 <= st.radius)) &&
     (!q || [r.n,r.area,r.hood,r.cuisine,r.cat,r.cert,r.ad].join(" ").toLowerCase().includes(q)));
   const by = {
     score: (a,b) => (headScore(b.id) ?? -1) - (headScore(a.id) ?? -1) || a.n.localeCompare(b.n),
     reviews: (a,b) => (SCORES[b.id]?.community_count||0) - (SCORES[a.id]?.community_count||0) || a.n.localeCompare(b.n),
     az: (a,b) => a.n.localeCompare(b.n),
     near: (a,b) => (miles(a) ?? 1e9) - (miles(b) ?? 1e9)
-  }[st.sort];
+  }[st.pin ? "near" : st.sort];
   return L.sort(by);
 }
 function pts(n){ return n == null ? `<span class="pts none">not yet scored</span>` : `<span class="pts ${band(n)}" aria-label="Score ${fmt(n)} out of 10">${fmt(n)}</span>`; }
@@ -186,7 +188,7 @@ function card(r){
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
       <h3><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.n)}</a></h3>
-      <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi`:""}${r.price?` · <span class="num">${esc(r.price)}</span>`:""}</p>
+      <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi${st.pin?" from pin":""}`:""}${r.price?` · <span class="num">${esc(r.price)}</span>`:""}</p>
       <div class="pills">${pills(r)}</div>
       ${n ? `<p class="revn">${n} community review${n>1?"s":""}</p>` : ""}
     </div>
@@ -232,7 +234,10 @@ function viewHome(){
     </div>
     <div class="ffoot"><button type="button" class="linkbtn" id="fclear">Clear all</button><button type="button" class="btn primary" id="fgo">Show places</button></div>
   </form></dialog>
-  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div><div id="mapwrap" hidden><div id="nsmap" role="region" aria-label="Map of restaurants"></div><button type="button" class="btn maplist" data-view="list">${ICON.list}Show list</button></div><div id="subwrap">${subscribeHtml("home")}</div>`;
+  <div class="grid" id="grid"></div><div class="morewrap" id="morewrap" hidden><button type="button" class="btn" id="more"></button></div><div id="mapwrap" hidden>
+    <form class="mapbar" id="geo" role="search"><label class="sr" for="geoq">Search an address or town</label><input id="geoq" type="search" placeholder="Search an address or town" autocomplete="off"><button class="btn small primary">Go</button></form>
+    <p class="maphint" id="maphint">${ICON.pin}Tap the map to drop a pin and see places around it</p>
+    <div id="nsmap" role="region" aria-label="Map of restaurants. Tap the map to drop a pin."></div><button type="button" class="btn maplist" data-view="list">${ICON.list}Show list</button></div><div id="subwrap">${subscribeHtml("home")}</div>`;
   $("#cat").value = st.cat; $("#sort").value = st.sort;
   const subs = () => {
     const sel = $("#sub");
@@ -253,10 +258,13 @@ function viewHome(){
   const summary = () => {
     const n = nFilters(); $("#fnum").hidden = !n; $("#fnum").textContent = n;
     const tags = [st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
-    $("#activef").innerHTML = tags.length ? tags.map(t => `<span class="pill">${esc(t)}</span>`).join("") + `<button type="button" class="linkbtn" id="aclear">Clear filters</button>` : "";
+    const pin = st.pin ? `<span class="pinbar">${ICON.pin}Within <select id="rad" aria-label="Distance from pin">${[0.5,1,2,5,10].map(m => `<option value="${m}"${st.radius===m?" selected":""}>${m} mi</option>`).join("")}</select> of your pin<button type="button" class="linkbtn" id="unpin">Remove pin</button></span>` : "";
+    $("#activef").innerHTML = pin + (tags.length ? tags.map(t => `<span class="pill">${esc(t)}</span>`).join("") + `<button type="button" class="linkbtn" id="aclear">Clear filters</button>` : "");
     if($("#aclear")) $("#aclear").onclick = clearAll;
+    if($("#rad")) $("#rad").onchange = e => { st.radius = +e.target.value; FIT = ""; reset(); };
+    if($("#unpin")) $("#unpin").onclick = () => { st.pin = null; reset(); };
   };
-  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; syncSheet(); subs(); reset(); };
+  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; syncSheet(); subs(); reset(); };
   const syncSheet = () => {
     document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
     document.querySelectorAll("[data-price]").forEach(x => x.setAttribute("aria-pressed", st.price.has(+x.dataset.price)));
@@ -266,14 +274,15 @@ function viewHome(){
     let L = filtered();
     if(st.chip === "saved") L = L.filter(r => SAVED.has(r.id));
     if(st.chip === "top") L = L.filter(r => headScore(r.id) != null);
-    const P = !st.q.trim() && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
+    const P = !st.q.trim() && !st.pin && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
     $("#picks").innerHTML = P; $("#picks").hidden = !P;
     summary();
     const nm = filtered().length; $("#fgo").textContent = `Show ${nm} place${nm===1?"":"s"}`;
+    $("#maphint").innerHTML = st.pin ? `${ICON.pin}Drag the pin or tap somewhere else to move it` : `${ICON.pin}Tap the map to drop a pin and see places around it`;
     $("#count").textContent = `${L.length} place${L.length===1?"":"s"}`;
     const m = st.view === "map";
     $("#grid").hidden = m; $("#mapwrap").hidden = !m; $("#subwrap").hidden = m;
-    if(m){ $("#morewrap").hidden = true; drawMap(L); return; }
+    if(m){ $("#morewrap").hidden = true; drawMap(L, p => { st.pin = p; reset(); }); return; }
     if(st.sort !== "near"){ const F = L.filter(r => FEAT[r.id]); if(F.length){ const ids = new Set(F.map(r => r.id)); L.splice(0, L.length, ...F, ...L.filter(r => !ids.has(r.id))); } }
     const S = L.slice(0, st.shown);
     $("#grid").innerHTML = L.length ? S.map(card).join("") : emptyState();
@@ -291,7 +300,7 @@ function viewHome(){
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
   $("#grid").addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if(!g) return;
-    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); viewHome(); return; }
+    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; viewHome(); return; }
     setChip(g.dataset.go);
   });
   const setChip = k => {
@@ -336,15 +345,31 @@ function viewHome(){
     draw();
   };
   $("#sort").onchange = e => setSort(e.target.value);
+  $("#geo").onsubmit = async e => {
+    e.preventDefault();
+    const q = $("#geoq").value.trim(); if(!q) return;
+    const b = $("#geo button"); b.disabled = true; b.textContent = "…";
+    try{
+      const u = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-75.2,41.6,-72.6,39.9&bounded=1&q=" + encodeURIComponent(q);
+      const [hit] = await fetch(u, {headers:{"Accept-Language":"en"}}).then(r => r.json());
+      if(!hit){ alertBox("Couldn't find that place. Try a street address or a town name."); }
+      else { st.pin = [+hit.lat, +hit.lon]; FIT = ""; reset(); }
+    }catch(err){ alertBox("Address search isn't working right now. Tap the map to drop a pin instead."); }
+    b.disabled = false; b.textContent = "Go";
+  };
   draw();
 }
 
 let LMAP = null, LAYER = null, FIT = "";
-function drawMap(list){
+let PIN = null, RING = null, ONPIN = null;
+function drawMap(list, onPin){
+  ONPIN = onPin;
   if(!window.L){ $("#count").textContent += " · map unavailable right now"; return; }
   if(!LMAP || !document.body.contains(LMAP.getContainer())){
     LMAP = L.map("nsmap", {preferCanvas:true, minZoom:8, maxZoom:18, scrollWheelZoom:false}); FIT = "";
     LMAP.on("focus click", () => LMAP.scrollWheelZoom.enable());
+    LMAP.on("click", e => { FIT = "pinned"; ONPIN && ONPIN([e.latlng.lat, e.latlng.lng]); });
+    PIN = RING = null;
     LMAP.on("mouseout", () => LMAP.scrollWheelZoom.disable());
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19,
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMAP);
@@ -364,8 +389,17 @@ function drawMap(list){
     mk.addTo(LAYER); pts.push(r.g);
   });
   if(here){ L.circleMarker(here, {radius:9, weight:3, color:"#1d4ed8", fillColor:"#60a5fa", fillOpacity:1}).bindTooltip("You").addTo(LAYER); }
-  const key = [st.reg, st.sub, st.q, st.type, st.cat].join("|");
-  if(key !== FIT){ FIT = key; if(pts.length) LMAP.fitBounds(pts, {padding:[30,30], maxZoom:15}); }
+  if(st.pin){
+    const icon = L.divIcon({className:"pinicon", html:`<svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 41S3 25.5 3 15.5a13 13 0 0 1 26 0C29 25.5 16 41 16 41z"/><circle cx="16" cy="15.5" r="5"/></svg>`, iconSize:[32,42], iconAnchor:[16,41]});
+    if(!PIN){ PIN = L.marker(st.pin, {icon, draggable:true, keyboard:true, title:"Your pin", zIndexOffset:1000}).addTo(LMAP);
+      PIN.on("dragend", () => { const p = PIN.getLatLng(); FIT = "pinned"; ONPIN && ONPIN([p.lat, p.lng]); }); }
+    else PIN.setLatLng(st.pin);
+    if(!RING) RING = L.circle(st.pin, {radius: st.radius*1609.34, color:"#E05A47", weight:1.5, fillColor:"#E05A47", fillOpacity:.07, interactive:false}).addTo(LMAP);
+    else { RING.setLatLng(st.pin); RING.setRadius(st.radius*1609.34); }
+  } else { if(PIN){ PIN.remove(); PIN = null; } if(RING){ RING.remove(); RING = null; } }
+  const key = st.pin ? "pin|" + st.radius + "|" + st.pin.join(",") : [st.reg, st.sub, st.q, st.type, st.cat].join("|");
+  if(FIT === "pinned"){ FIT = key; }
+  else if(key !== FIT){ FIT = key; if(st.pin) LMAP.fitBounds(RING.getBounds(), {padding:[20,20]}); else if(pts.length) LMAP.fitBounds(pts, {padding:[30,30], maxZoom:15}); }
 }
 
 function viewTop(){
