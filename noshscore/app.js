@@ -1068,7 +1068,8 @@ function viewPrivacy(){
   <p>We don't sell or rent your information, and we don't share it with advertisers. These services handle data on our behalf so the site can work:</p>
   <ul>
     <li><b>Supabase:</b> stores accounts, reviews, lists and messages, and handles sign-in.</li>
-    <li><b>Resend:</b> sends sign-in emails.</li>
+    <li><b>Resend:</b> sends sign-in emails, and sends us a copy of each contact-form message.</li>
+    <li><b>ImprovMX:</b> forwards email sent to our noshscore.com addresses to our inbox.</li>
     <li><b>GitHub Pages:</b> hosts the website.</li>
     <li><b>OpenStreetMap:</b> map images, address search and opening hours.</li>
     <li><b>Google Fonts, jsDelivr and cdnjs:</b> deliver the site's fonts and code libraries.</li>
