@@ -344,6 +344,13 @@ const tcls = t => /^Meat/.test(t||"") ? "meat" : /^Dairy/.test(t||"") ? "dairy" 
 function pills(r){
   return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
 }
+// community badge on a card: people icon, average, and how many reviews it's from
+const PEOPLE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14c2.4-.3 4.3 1.2 4.7 4.2"/></svg>`;
+function cpill(s){
+  const c = s.community_score, n = s.community_count || 0;
+  if(c == null || !n) return "";
+  return `<span class="cpill ${band(c)}" aria-label="Community score ${fmt(c)} out of 10 from ${n} review${n > 1 ? "s" : ""}">${PEOPLE}<b>${fmt(c)}</b><small>(${n})</small></span>`;
+}
 function spill(v){ return v == null ? `<span class="spill none">Not yet scored</span>` : `<span class="spill ${band(v)}" aria-label="Score ${fmt(v)} out of 10"><i aria-hidden="true">★</i> ${fmt(v)}</span>`; }
 function saveBtn(r){ const on = SAVED.has(r.id); return `<button type="button" class="save" data-save="${esc(r.id)}" aria-pressed="${on}" aria-label="${on ? esc(r.n) + " is saved. Change lists" : "Save " + esc(r.n) + " to a list"}" aria-haspopup="dialog">${ICON.heart}</button>`; }
 function card(r){
@@ -353,14 +360,13 @@ function card(r){
   const ft = FEAT[r.id];
   return `<article class="card${ft?" feat":""}">
     <div class="cover t-${tcls(r.type)}" aria-hidden="true">${coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}<span class="cico">${TICON[tcls(r.type)]}</span></div>
-    ${spill(v)}${saveBtn(r)}
+    <div class="pillrow">${s.official_score != null ? spill(s.official_score) + cpill(s) : s.community_count ? cpill(s) : spill(null)}</div>${saveBtn(r)}
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
       <h3><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.n)}</a></h3>
       <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi${st.pin?" from pin":""}`:""}${r.price?` · <span class="num">${esc(r.price)}</span>`:""}</p>
       ${(() => { const o = openState(r); return o ? `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p>` : ""; })()}
       <div class="pills">${pills(r)}</div>
-      ${n ? `<p class="revn">${n} community review${n>1?"s":""}</p>` : ""}
     </div>
   </article>`;
 }
