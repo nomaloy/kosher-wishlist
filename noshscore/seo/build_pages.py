@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Build plain HTML pages that search engines can read: one per restaurant
+(/r/<id>/), one per region and area (/kosher/...), plus sitemap.xml.
+
+The app itself lives at / and works from the #/ routes; these pages carry the
+same facts as static HTML and link into the app for the map, reviews and lists.
+
+Usage: python3 build_pages.py <restaurants.json> <site dir> [scores.json]
+Scores come from the public restaurant_scores view. If scores.json is not
+given, the script asks Supabase directly; if that fails, pages show no scores.
+"""
+import html, json, os, re, sys, urllib.request
+from collections import defaultdict
+from datetime import date
+
+BASE = "https://noshscore.com"
+SB_URL = "https://emocjlbhxfzzumfyyqjo.supabase.co"
+SB_KEY = "sb_publishable_SODEs2A_OoFDXVaZV8YOAg_cONO5jpy"   # public, read-only
+
+REGIONS = [("nyc", "New York City", "NY"), ("bergen", "Bergen County", "NJ"), ("monsey", "Monsey & Rockland", "NY"),
+           ("five", "the Five Towns", "NY"), ("passaic", "Passaic & Clifton", "NJ"), ("lakewood", "Lakewood", "NJ"),
+           ("li", "Long Island", "NY"), ("westchester", "Westchester", "NY"), ("hp", "Highland Park", "NJ"),
+           ("essex", "West Orange & Livingston", "NJ"), ("shore", "the Jersey Shore", "NJ")]
+REG = {k: (n, s) for k, n, s in REGIONS}
+REGSLUG = {"nyc": "nyc", "bergen": "bergen-county", "monsey": "monsey-rockland", "five": "five-towns",
+           "passaic": "passaic-clifton", "lakewood": "lakewood", "li": "long-island", "westchester": "westchester",
+           "hp": "highland-park", "essex": "west-orange-livingston", "shore": "jersey-shore"}
+DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+MIN_AREA = 3          # an area page needs at least this many places, so no page is nearly empty
+
+e = lambda s: html.escape(str(s or ""), quote=True)
+slug = lambda s: re.sub(r"[^a-z0-9]+", "-", (s or "").lower().replace("&", "and").replace("'", "")).strip("-")
+
+
+def tier(price):
+    m = re.search(r"(\d+)\D*$", price or "")
+    if not m: return 0
+    if "+" in price: return 4
+    hi = int(m.group(1))
+    return 1 if hi <= 20 else 2 if hi <= 40 else 3 if hi <= 80 else 4
+
+
+def fmt(n): return f"{round(n * 10) / 10:.1f}"
+
+
+def clock(m):
+    if isinstance(m, str):
+        n = int(m[1:])
+        if n == -18: return "candle lighting"
+        if n == 0: return "sunset"
+        return f"{abs(n)} min {'before' if n < 0 else 'after'} sunset"
+    m %= 1440
+    if m == 0: return "midnight"
+    if m == 720: return "noon"
+    h, mi = divmod(m, 60)
+    return f"{(h % 12) or 12}{':%02d' % mi if mi else ''} {'AM' if h < 12 else 'PM'}"
+
+
+def hours_rows(h):
+    rows = []
+    for i, ivs in enumerate(h.get("w") or []):
+        txt = ", ".join(f"{clock(a)} – {clock(b)}" for a, b in ivs) if ivs else "Closed"
+        rows.append((DAYS[i], txt))
+    return rows
+
+
+def where(r):
+    st = REG[r["reg"]][1]
+    return ", ".join(x for x in ([r.get("hood"), r["area"]] if r["reg"] == "nyc" else [r["area"], st]) if x)
+
+
+def kind(r):
+    """'kosher dairy pizza place' style phrase."""
+    t = (r.get("type") or "").lower()
+    c = (r.get("cat") or "restaurant").lower()
+    c = {"cafe/bagels": "cafe and bagel shop", "fast casual": "fast-casual spot", "takeout": "takeout spot",
+         "pizza": "pizza place"}.get(c, c)
+    return " ".join(x for x in ["kosher", t if t in ("meat", "dairy", "pareve") else "", c] if x)
+
+
+def fetch_scores():
+    try:
+        req = urllib.request.Request(f"{SB_URL}/rest/v1/restaurant_scores?select=*",
+                                     headers={"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"})
+        with urllib.request.urlopen(req, timeout=20) as f:
+            return {s["restaurant_id"]: s for s in json.load(f)}
+    except Exception as ex:
+        print("scores not loaded:", ex, file=sys.stderr)
+        return {}
+
+
+CSS = """
+:root{--bg:#FAF9F6;--card:#fff;--ink:#1F2937;--mute:#6B7280;--line:#ECE8E1;--accent:#E05A47;--accent-d:#C2412F;--accent-soft:#FDECEA;
+--meat-bg:#FEE2E2;--meat:#991B1B;--dairy-bg:#E0F2FE;--dairy:#075985;--pareve-bg:#DCFCE7;--pareve:#166534;--hi:#047857;--mid:#B45309;
+--head:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:var(--accent-d)}a:hover{color:var(--ink)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--bg)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wm{font:800 24px/1 var(--head);letter-spacing:-.045em;color:var(--ink);text-decoration:none}.wm b{color:var(--accent)}
+.wm i{display:inline-block;width:.27em;height:.27em;border-radius:50%;background:var(--accent);margin-left:.1em}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;text-decoration:none;font-size:15px}
+.btn.primary{background:var(--accent-d);border-color:var(--accent-d);color:#fff}.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.crumbs{font-size:14px;color:var(--mute);margin:24px 0 8px}.crumbs a{color:var(--mute)}
+h1{font:800 clamp(30px,5vw,42px)/1.1 var(--head);letter-spacing:-.03em;margin:0 0 8px}
+h2{font:700 21px/1.3 var(--head);margin:36px 0 12px}
+.lede{color:var(--mute);margin:0 0 16px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F3F4F6}
+.tags .meat{background:var(--meat-bg);color:var(--meat)}.tags .dairy{background:var(--dairy-bg);color:var(--dairy)}.tags .pareve{background:var(--pareve-bg);color:var(--pareve)}
+.tags .shab{background:#FEF3C7;color:#92400E}.tags .warn{background:#FEF3C7;color:#92400E}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:20px 0}
+dl{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin:0}dt{color:var(--mute)}dd{margin:0}
+.scores{display:flex;gap:28px;flex-wrap:wrap}.score b{display:block;font:800 34px/1 var(--head)}.score span{color:var(--mute);font-size:14px}
+.s-hi{color:var(--hi)}.s-mid{color:var(--mid)}
+.ptier{font-weight:700;letter-spacing:.5px}.ptier i{font-style:normal;color:#D1D5DB}
+table{border-collapse:collapse}td{padding:2px 18px 2px 0;vertical-align:top}
+.fine{font-size:13px;color:var(--mute)}
+.list{list-style:none;padding:0;margin:0;columns:2;column-gap:28px}.list li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
+.list a{font-weight:600;text-decoration:none;color:var(--ink)}.list a:hover{color:var(--accent-d)}.list small{display:block;color:var(--mute);font-size:13px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.areas a{display:block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.areas a:hover{border-color:var(--accent);color:var(--accent-d)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:14px;color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px}
+@media (max-width:600px){.list{columns:1}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+"""
+
+
+def page(path, title, desc, body, crumbs, jsonld=None):
+    canon = f"{BASE}{path}"
+    cr = " › ".join(f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs)
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": t, **({"item": BASE + u} if u else {})} for i, (t, u) in enumerate(crumbs)]}
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>{ld}
+</head><body>
+<header><div class="wrap"><a class="wm" href="/" aria-label="NoshScore home">nosh<b>score</b><i></i></a><a class="btn" href="/#/">Search all places</a></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
+{body}
+</main>
+<footer><div class="wrap"><nav aria-label="Site"><a href="/">NoshScore</a><a href="/kosher/">Kosher restaurants by area</a><a href="/#/about">About</a><a href="/#/rules">Review rules</a><a href="/#/contact">Contact us</a><a href="/#/privacy">Privacy</a></nav>
+<p>Scores are never for sale. Featured places are always labeled. Hours © OpenStreetMap contributors.</p></div></footer>
+</body></html>
+"""
+
+
+def write(site, path, text):
+    p = os.path.join(site, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(site, path.strip("/"))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w").write(text)
+
+
+def main():
+    data_path, site = sys.argv[1], sys.argv[2]
+    data = json.load(open(data_path))
+    scores = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else fetch_scores()
+    if isinstance(scores, list): scores = {s["restaurant_id"]: s for s in scores}
+    open(os.path.join(site, "seo.css"), "w").write(CSS.strip() + "\n")
+
+    def headscore(r):
+        s = scores.get(r["id"]) or {}
+        return s.get("official_score") if s.get("official_score") is not None else (
+            s.get("community_score") if (s.get("community_count") or 0) >= 3 else None)
+
+    def sortkey(r):
+        v = headscore(r)
+        return (v is None, -(v or 0), r["n"].lower())
+
+    # area pages: region -> area (borough/town); NYC also neighborhoods
+    by_reg = defaultdict(list); by_area = defaultdict(list); by_hood = defaultdict(list)
+    for r in data:
+        by_reg[r["reg"]].append(r); by_area[(r["reg"], r["area"])].append(r)
+        if r["reg"] == "nyc" and r.get("hood"): by_hood[r["hood"]].append(r)
+    reg_url = lambda k: f"/kosher/{REGSLUG[k]}/"
+    multi_area = {k for k in REG if len({r["area"] for r in by_reg[k]}) > 1}
+
+    def area_url(reg, area):
+        if reg not in multi_area or len(by_area[(reg, area)]) < MIN_AREA: return reg_url(reg)
+        return f"{reg_url(reg)}{slug(area)}/"
+
+    def hood_url(h):
+        return f"/kosher/nyc/{slug(h)}/" if h and len(by_hood[h]) >= MIN_AREA else None
+
+    def item(r, sub=None):
+        v = headscore(r)
+        sc = f' · <span class="{ "s-hi" if v >= 8.5 else "s-mid" if v >= 7 else ""}">★ {fmt(v)}</span>' if v is not None else ""
+        bits = [x for x in [r.get("type"), r.get("cuisine") if r.get("cuisine") != r.get("type") else None, sub] if x]
+        return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(" · ".join(bits))}{sc}</small></li>'
+
+    urls = [("/", None), ("/kosher/", None)]
+
+    # ---- restaurant pages
+    for r in data:
+        s = scores.get(r["id"]) or {}
+        off, com, cnt = s.get("official_score"), s.get("community_score"), s.get("community_count") or 0
+        loc = where(r)
+        t = tier(r.get("price"))
+        tl = (r.get("type") or "").lower()
+        tags = [f'<li class="{tl}">{e(r["type"])}</li>' if tl in ("meat", "dairy", "pareve") else "",
+                f'<li>{e(r["cuisine"])}</li>' if r.get("cuisine") and r["cuisine"] not in (r.get("cat"), r.get("type")) else "", f'<li>{e(r["cat"])}</li>' if r.get("cat") else "",
+                f'<li>{e(r["cert"])}</li>' if r.get("cert") else '<li class="warn">Hechsher not confirmed yet</li>',
+                '<li class="shab">Open on Shabbat</li>' if r.get("open_shabbat") else ""]
+        price = f'<span class="ptier" aria-label="Price {t} of 4">{"$" * t}<i aria-hidden="true">{"$" * (4 - t)}</i></span> {e(r["price"])} per person' if t else ""
+        maps = f"https://www.google.com/maps/search/?api=1&query={urllib.request.quote(r['n'] + ', ' + (r.get('ad') or r['area']))}"
+        au = area_url(r["reg"], r["area"]); hu = hood_url(r.get("hood"))
+        area_links = " · ".join(x for x in [f'<a href="{hu}">{e(r["hood"])}</a>' if hu else e(r.get("hood") or ""),
+                                            f'<a href="{au}">{e(r["area"])}</a>', f'<a href="{reg_url(r["reg"])}">{e(REG[r["reg"]][0])}</a>'] if x)
+        facts = [("Address", f'<a href="{maps}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
+                 ("Area", area_links),
+                 ("Hechsher", e(r["cert"]) if r.get("cert") else "Not confirmed yet"),
+                 ("Price", price) if price else None,
+                 ("Last checked", e(date.fromisoformat(r["checked"]).strftime("%B %-d, %Y"))) if r.get("checked") else None]
+        facts = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in [f for f in facts if f])
+        hrs = ""
+        if r.get("hours"):
+            rows = "".join(f"<tr><td>{d}</td><td>{e(x)}</td></tr>" for d, x in hours_rows(r["hours"]))
+            hrs = f'<h2>Hours</h2><table>{rows}</table><p class="fine">Hours from OpenStreetMap. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>'
+        sc = []
+        if off is not None: sc.append(f'<div class="score"><b class="{"s-hi" if off >= 8.5 else "s-mid" if off >= 7 else ""}">{fmt(off)}</b><span>NoshScore official review</span></div>')
+        if cnt: sc.append(f'<div class="score"><b>{fmt(com)}</b><span>Community, {cnt} rating{"s" if cnt != 1 else ""}</span></div>')
+        scorebox = (f'<div class="card"><div class="scores">{"".join(sc)}</div></div>' if sc else
+                    f'<div class="card"><p style="margin:0">Not scored yet. Been there? <a href="/#/r/{r["id"]}">Be the first to rate {e(r["n"])}</a>.</p></div>')
+        note = f'<p><strong>{e(r["note"])}</strong></p>' if r.get("note") else ""
+        near = sorted([x for x in by_area[(r["reg"], r["area"])] if x["id"] != r["id"]], key=lambda x: (x.get("hood") != r.get("hood"), sortkey(x)))[:10]
+        nearhtml = f'<h2>More kosher places in {e(r.get("hood") or r["area"])}</h2><ul class="list">{"".join(item(x) for x in near)}</ul>' if near else ""
+        cuis = r.get("cuisine")
+        body = f"""<h1>{e(r["n"])}</h1>
+<p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
+<ul class="tags">{"".join(tags)}</ul>{note}
+<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a></div>
+{scorebox}
+<div class="card"><dl>{facts}</dl></div>
+{hrs}{nearhtml}"""
+        desc = f'{r["n"]} is a {kind(r)} in {loc}' + (f', certified by {r["cert"]}' if r.get("cert") else "") + \
+               (f'. NoshScore {fmt(off)}/10' if off is not None else "") + (f'. {r["price"]} per person' if r.get("price") else "") + \
+               ". Address, hours and ratings."
+        ld = {"@context": "https://schema.org", "@type": "Restaurant", "name": r["n"], "url": f"{BASE}/r/{r['id']}/",
+              "address": {"@type": "PostalAddress", "streetAddress": (r.get("ad") or "").split(",")[0], "addressLocality": r.get("hood") or r["area"],
+                          "addressRegion": REG[r["reg"]][1], "addressCountry": "US"},
+              "geo": {"@type": "GeoCoordinates", "latitude": r["g"][0], "longitude": r["g"][1]},
+              "servesCuisine": [x for x in ["Kosher", r.get("cuisine")] if x]}
+        if r.get("price"): ld["priceRange"] = r["price"]
+        if cnt: ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": fmt(com), "bestRating": "10", "worstRating": "0", "ratingCount": cnt}
+        title = f'{r["n"]} · Kosher {r.get("cuisine") or r.get("cat") or "restaurant"} in {r.get("hood") or r["area"]} | NoshScore'
+        crumbs = [("NoshScore", "/"), (re.sub(r"^the ", "", REG[r["reg"]][0]), reg_url(r["reg"]))]
+        if au != reg_url(r["reg"]): crumbs.append((r["area"], au))
+        crumbs.append((r["n"], None))
+        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld]))
+        urls.append((f"/r/{r['id']}/", r.get("checked")))
+
+    # ---- area pages
+    def listing(path, name, places, crumbs, sub_links="", intro=""):
+        places = sorted(places, key=sortkey)
+        scored = [x for x in places if headscore(x) is not None]
+        types = defaultdict(int)
+        for x in places: types[x.get("type") or "Other"] += 1
+        mix = ", ".join(f'{n} {t.lower()}' for t, n in sorted(types.items(), key=lambda kv: -kv[1]) if t in ("Meat", "Dairy", "Pareve"))
+        top = f' The highest scored right now is <a href="/r/{scored[0]["id"]}/">{e(scored[0]["n"])}</a> at {fmt(headscore(scored[0]))}.' if scored else ""
+        sub = lambda x: x.get("hood") if x["reg"] == "nyc" and x.get("hood") != name else (x["area"] if x["area"] != name else None)
+        body = f"""<h1>Kosher restaurants in {e(name)}</h1>
+<p class="lede">{len(places)} certified kosher places{f" ({mix})" if mix else ""}, with hechsher, prices, hours and scores.{top}</p>{intro}
+<div class="acts"><a class="btn primary" href="/#/">Search and map them on NoshScore</a></div>
+{sub_links}<h2>All {len(places)} places{", best scored first" if scored else ""}</h2><ul class="list">{"".join(item(x, sub(x)) for x in places)}</ul>"""
+        desc = f"{len(places)} kosher restaurants in {name}: meat, dairy and pareve, with hechsher, prices, hours and scores out of ten."
+        write(site, path, page(path, f"Kosher restaurants in {name} · scores, hours & hechsher | NoshScore", desc, body, crumbs))
+        urls.append((path, max((x.get("checked") or "") for x in places) or None))
+
+    reg_links = []
+    for k, name, st in REGIONS:
+        places = by_reg[k]
+        if not places: continue
+        pretty = name[4:] if name.startswith("the ") else name
+        subs = ""
+        if k in multi_area:
+            areas = sorted({r["area"] for r in places}, key=lambda a: (-len(by_area[(k, a)]), a))
+            links = [f'<li><a href="{area_url(k, a)}">{e(a)} <span class="fine">{len(by_area[(k, a)])}</span></a></li>' for a in areas if area_url(k, a) != reg_url(k)]
+            if k == "nyc":
+                hoods = sorted([h for h in by_hood if hood_url(h)], key=lambda h: (-len(by_hood[h]), h))
+                links_h = [f'<li><a href="{hood_url(h)}">{e(h)} <span class="fine">{len(by_hood[h])}</span></a></li>' for h in hoods]
+                subs = f'<h2>By borough</h2><ul class="areas">{"".join(links)}</ul><h2>By neighborhood</h2><ul class="areas">{"".join(links_h)}</ul>'
+            elif links:
+                subs = f'<h2>By town</h2><ul class="areas">{"".join(links)}</ul>'
+        listing(reg_url(k), pretty, places, [("NoshScore", "/"), ("By area", "/kosher/"), (pretty, None)], subs)
+        reg_links.append(f'<li><a href="{reg_url(k)}">{e(pretty)} <span class="fine">{len(places)}</span></a></li>')
+        for a in {r["area"] for r in places}:
+            u = area_url(k, a)
+            if u != reg_url(k):
+                label = a if k == "nyc" else f"{a}, {st}"
+                listing(u, label, by_area[(k, a)], [("NoshScore", "/"), (pretty, reg_url(k)), (a, None)])
+    for h in by_hood:
+        u = hood_url(h)
+        if not u: continue
+        boro = by_hood[h][0]["area"]
+        crumbs = [("NoshScore", "/"), ("New York City", reg_url("nyc"))] + ([(boro, area_url("nyc", boro))] if area_url("nyc", boro) != reg_url("nyc") else []) + [(h, None)]
+        listing(u, f"{h}, {boro}" if h != boro else h, by_hood[h], crumbs)
+
+    body = f"""<h1>Kosher restaurants by area</h1>
+<p class="lede">{len(data)} certified kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher, price, hours and an honest score out of ten.</p>
+<ul class="areas">{"".join(reg_links)}</ul>
+<div class="acts" style="margin-top:24px"><a class="btn primary" href="/#/">Search and map all places</a><a class="btn" href="/#/top">Top rated</a></div>"""
+    write(site, "/kosher/", page("/kosher/", "Kosher restaurants in NYC, NJ, Rockland & Long Island | NoshScore",
+                                 f"Browse {len(data)} kosher restaurants by area, with hechsher, prices, hours and scores out of ten.", body,
+                                 [("NoshScore", "/"), ("By area", None)]))
+
+    # ---- sitemap + robots
+    sm = "".join(f"<url><loc>{BASE}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
+    open(os.path.join(site, "sitemap.xml"), "w").write(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
+    open(os.path.join(site, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    print(f"pages: {len(urls)} ({len(data)} restaurants), scores for {len(scores)} places")
+
+
+if __name__ == "__main__":
+    main()
