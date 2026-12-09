@@ -1100,7 +1100,8 @@ function viewPrivacy(){
     <li><b>If you sign in:</b> your email address (to send sign-in links), the display name you choose, your scores and reviews, the places you save to lists, and any reviews or listings you report.</li>
     <li><b>If you join the email list:</b> your email address and the page you signed up from.</li>
     <li><b>If you write to us:</b> through the contact form or the restaurant owners form, what you send: your name, email, phone if you give it, and your message.</li>
-    <li><b>We don't collect:</b> passwords (there are none), payment details, or your location (see below). We don't use advertising trackers or analytics.</li>
+    <li><b>We don't collect:</b> passwords (there are none), payment details, or your location (see below). We don't use advertising trackers.</li>
+    <li><b>Visit counts:</b> we use Cloudflare Web Analytics to count visits: which pages are viewed, which site you came from, your country, and your type of device and browser. It sets no cookies, doesn't follow you to other sites, and doesn't tell us who you are.</li>
   </ul>
   <h2>What's public</h2>
   <p>Your display name, your scores and reviews, and their dates are shown on the site to everyone. Your email address is never shown. Pick a display name you're comfortable sharing.</p>
@@ -1115,6 +1116,7 @@ function viewPrivacy(){
     <li><b>Resend:</b> sends sign-in emails, and sends us a copy of each contact-form message.</li>
     <li><b>ImprovMX:</b> forwards email sent to our noshscore.com addresses to our inbox.</li>
     <li><b>GitHub Pages:</b> hosts the website.</li>
+    <li><b>Cloudflare Web Analytics:</b> counts visits (see above).</li>
     <li><b>OpenStreetMap:</b> map images, address search and opening hours.</li>
     <li><b>Google Fonts, jsDelivr and cdnjs:</b> deliver the site's fonts and code libraries.</li>
   </ul>
