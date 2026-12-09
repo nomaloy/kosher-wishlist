@@ -250,24 +250,6 @@
   "pp": "$100+"
  },
  {
-  "id": "nyc-pitmaster",
-  "r": "nyc",
-  "n": "Pitmaster",
-  "a": "Manhattan",
-  "h": "Flatiron",
-  "ad": "27 W 24th St",
-  "c": "Restaurant",
-  "m": "Meat",
-  "q": "Israeli BBQ",
-  "k": "OU",
-  "no": "COMING SOON – opening date unclear (2026–2027)",
-  "s": 0,
-  "g": [
-   40.7427,
-   -73.9901
-  ]
- },
- {
   "id": "nyc-just-by-julie",
   "r": "nyc",
   "n": "Just By Julie",
@@ -3233,15 +3215,15 @@
   "n": "Essen NY Deli",
   "a": "Brooklyn",
   "h": "Midwood",
-  "ad": "1108 Avenue J",
+  "ad": "1359 Coney Island Ave",
   "c": "Restaurant",
   "m": "Meat",
   "q": "Jewish deli",
   "k": "Kehilah",
   "s": 0,
   "g": [
-   40.6245,
-   -73.965
+   40.6247,
+   -73.9647447
   ],
   "pp": "$30–40"
  },
@@ -3526,7 +3508,7 @@
   "m": "Dairy",
   "q": "Pizza",
   "k": "Kehilah",
-  "no": "Temporarily closed on Google Maps (Nov 2026)",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Temporarily closed on Google Maps (Nov 2026)",
   "s": 0,
   "g": [
    40.6099,
@@ -3854,23 +3836,6 @@
    -73.9902
   ],
   "pp": "$100+"
- },
- {
-  "id": "nyc-smash-house-burgers-barclays-center",
-  "r": "nyc",
-  "n": "Smash House Burgers (Barclays Center)",
-  "a": "Brooklyn",
-  "h": "Prospect Heights",
-  "ad": "Barclays Center",
-  "c": "Stadium",
-  "m": "Meat",
-  "q": "Burgers (games & concerts)",
-  "k": "Verify",
-  "s": 0,
-  "g": [
-   40.68265,
-   -73.97542
-  ]
  },
  {
   "id": "nyc-bass-bourbon",
@@ -5178,23 +5143,6 @@
   "pp": "$20–30"
  },
  {
-  "id": "nyc-kosher-express",
-  "r": "nyc",
-  "n": "Kosher Express",
-  "a": "Staten Island",
-  "h": "Willowbrook",
-  "ad": "326 Bradley Ave",
-  "c": "Takeout",
-  "m": "Meat",
-  "q": "Takeout",
-  "k": "Tarnopol",
-  "s": 0,
-  "g": [
-   40.6031,
-   -74.1316
-  ]
- },
- {
   "id": "bergen-sheinkin",
   "r": "bergen",
   "n": "Sheinkin",
@@ -6132,7 +6080,8 @@
   "g": [
    40.81088,
    -74.06709
-  ]
+  ],
+  "os": 1
  },
  {
   "id": "monsey-churrasko-grill-house",
@@ -7164,7 +7113,7 @@
   "a": "Monsey",
   "ad": "51 Main St, Monsey, NY 10952",
   "c": "Restaurant",
-  "no": "Temporarily closed on Google Maps",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Temporarily closed on Google Maps",
   "s": 0,
   "g": [
    41.11171,
@@ -7397,7 +7346,8 @@
    40.7801,
    -73.9805
   ],
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "os": 1
  },
  {
   "id": "nyc-patis-bakery-uws",
@@ -8043,7 +7993,8 @@
    40.6379,
    -73.982
   ],
-  "pp": "$1–10"
+  "pp": "$1–10",
+  "os": 1
  },
  {
   "id": "nyc-angela-restaurant",
@@ -8054,7 +8005,7 @@
   "ad": "4012 13th Ave",
   "c": "Restaurant",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
    40.64,
@@ -8339,7 +8290,8 @@
    40.73204,
    -73.857
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "os": 1
  },
  {
   "id": "nyc-yumze-food",
@@ -8357,7 +8309,8 @@
    40.60058,
    -73.75395
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "os": 1
  },
  {
   "id": "nyc-corner-cafe-bakery",
@@ -8454,16 +8407,16 @@
   "id": "five-central-perk-cafe",
   "r": "five",
   "n": "Central Perk Cafe",
-  "a": "Cedarhurst",
-  "ad": "105 Cedarhurst Ave, Cedarhurst, NY 11516",
+  "a": "Atlantic Beach",
+  "ad": "1845 Ocean Blvd, Atlantic Beach, NY 11509",
   "c": "Cafe",
   "m": "Dairy",
   "q": "Cafe & salads",
   "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
-   40.6243,
-   -73.7268
+   40.5865699,
+   -73.7298894
   ],
   "no": "Back at its original Cedarhurst location (Dec 2026)"
  },
@@ -11875,7 +11828,7 @@
   "m": "Dairy",
   "q": "Juice bar",
   "k": "JSOR",
-  "no": "Added Dec 7 (new area)",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.23654,
@@ -12624,25 +12577,6 @@
   ],
   "os": 1,
   "pp": "$10–20"
- },
- {
-  "id": "nyc-hummus-kitchen-murray-hill",
-  "r": "nyc",
-  "n": "Hummus Kitchen",
-  "a": "Manhattan",
-  "h": "Murray Hill",
-  "ad": "444 3rd Ave",
-  "c": "Restaurant",
-  "m": "Pareve",
-  "q": "Mediterranean",
-  "k": "IKC",
-  "no": "Added Dec 7 (open-on-Shabbat sweep)",
-  "s": 0,
-  "g": [
-   40.74371,
-   -73.97987
-  ],
-  "os": 1
  },
  {
   "id": "nyc-hummus-kitchen-hell-s-kitchen",
