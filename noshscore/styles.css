@@ -462,3 +462,6 @@ select.inp{appearance:auto}
 .cpill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 .cpill small{font:600 11px/1 var(--body);color:var(--mute)}
 .cpill.s-hi svg,.cpill.s-hi b{color:#047857}.cpill.s-mid svg,.cpill.s-mid b{color:#B45309}.cpill.s-low svg,.cpill.s-low b{color:#4B5563}
+
+.ptier{font-weight:700;color:var(--ink,#111827);letter-spacing:.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptier i{font-style:normal;font-weight:600;color:#D1D5DB}

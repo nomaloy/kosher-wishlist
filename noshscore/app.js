@@ -352,6 +352,8 @@ function cpill(s){
   return `<span class="cpill ${band(c)}" aria-label="Community score ${fmt(c)} out of 10 from ${n} review${n > 1 ? "s" : ""}">${PEOPLE}<b>${fmt(c)}</b><small>(${n})</small></span>`;
 }
 function spill(v){ return v == null ? `<span class="spill none">Not yet scored</span>` : `<span class="spill ${band(v)}" aria-label="Score ${fmt(v)} out of 10"><i aria-hidden="true">★</i> ${fmt(v)}</span>`; }
+const PNAME = ["","under $20","$20–40","$40–80","$80+"];
+const ptier = r => { const t = tier(r); return t ? `<span class="ptier" title="${PNAME[t]} per person" aria-label="Price ${t} of 4, ${PNAME[t]} per person">${"$".repeat(t)}<i aria-hidden="true">${"$".repeat(4-t)}</i></span>` : ""; };
 function saveBtn(r){ const on = SAVED.has(r.id); return `<button type="button" class="save" data-save="${esc(r.id)}" aria-pressed="${on}" aria-label="${on ? esc(r.n) + " is saved. Change lists" : "Save " + esc(r.n) + " to a list"}" aria-haspopup="dialog">${ICON.heart}</button>`; }
 function card(r){
   const s = SCORES[r.id] || {};
@@ -364,7 +366,7 @@ function card(r){
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
       <h3><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.n)}</a></h3>
-      <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi${st.pin?" from pin":""}`:""}${r.price?` · <span class="num">${esc(r.price)}</span>`:""}</p>
+      <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi${st.pin?" from pin":""}`:""}${tier(r)?` · ${ptier(r)}`:""}</p>
       ${(() => { const o = openState(r); return o ? `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p>` : ""; })()}
       <div class="pills">${pills(r)}</div>
     </div>
@@ -723,7 +725,7 @@ async function viewRestaurant(id){
   <div class="dcover t-${tcls(r.type)}"><span aria-hidden="true">${coverName(r)}</span><span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
   <section class="rhead">
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
-      <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}</p>
+      <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}${tier(r) ? `${r.cuisine || r.cat ? " · " : ""}${ptier(r)}` : ""}</p>
       <div class="pills">${pills(r)}</div>
       <div class="acts2">
         <a class="btn small" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([r.n, r.ad || r.area].join(", "))}" target="_blank" rel="noopener">${ICON.nav}Google Maps</a>
@@ -735,7 +737,7 @@ async function viewRestaurant(id){
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
         <dt>Hours</dt><dd>${r.hours ? hoursTable(r) : `<span class="muted">Not listed yet.</span>`}</dd>
-        ${r.price ? `<dt>Price</dt><dd>${esc(r.price)} per person</dd>` : ""}
+        ${r.price ? `<dt>Price</dt><dd>${ptier(r)} <span class="num">${esc(r.price)}</span> per person</dd>` : ""}
         ${r.checked ? `<dt>Last checked</dt><dd>${checkedTxt(r.checked)}</dd>` : ""}
       </dl>
       ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
