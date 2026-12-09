@@ -968,13 +968,15 @@ async function viewAdmin(){
   if(!isAdmin){ location.hash = "#/"; return; }
   $("#main").innerHTML = `<section class="hero"><h1>Admin</h1></section>
     <div class="adminsum" id="asum"><p class="muted">Loading…</p></div>
-    <h2>Messages</h2><div id="msgs"></div>
+    <h2>New community reviews</h2><div id="newrevs"><p class="muted">Loading…</p></div>
+    <h2 style="margin-top:28px">Messages</h2><div id="msgs"></div>
     <h2 style="margin-top:28px">Restaurant owners</h2><div id="inq"></div>
     <h2 style="margin-top:28px">Reports</h2><div id="reps" style="padding:4px 0 40px"><p class="muted">Loading…</p></div>`;
   const [{data:subs}, {data:inq}, {data:fts}] = await Promise.all([
     sb.from("subscribers").select("email,source,created_at").order("created_at", {ascending:false}),
     sb.from("business_inquiries").select("*").order("created_at", {ascending:false}),
     sb.from("featured").select("*")]);
+  loadNewReviews(0);
   const {data:msgs} = await sb.from("contact_messages").select("*").order("created_at", {ascending:false});
   const TL = Object.fromEntries(TOPICS);
   $("#msgs").innerHTML = msgs?.length ? msgs.map(x => `<article class="review"><div style="flex:1;min-width:0"><div class="who">${esc(TL[x.topic] || x.topic)}<span class="when">${when(x.created_at)}</span></div>
@@ -1008,6 +1010,30 @@ async function viewAdmin(){
       <div class="acts"><button class="linkbtn" data-kill="${rv.id}">Delete review</button><button class="linkbtn" data-keep="${rp.id}">Keep it, dismiss report</button></div></div></article>`; }).join("");
   document.querySelectorAll("[data-kill]").forEach(b => b.onclick = async () => { if(!confirm("Delete this review?")) return; await sb.from("reviews").delete().eq("id", b.dataset.kill); await loadScores(); viewAdmin(); });
   document.querySelectorAll("[data-keep]").forEach(b => b.onclick = async () => { await sb.from("reports").delete().eq("id", b.dataset.keep); viewAdmin(); });
+}
+
+// Admin: newest community reviews first. "New" marks ones posted since the admin last looked.
+async function loadNewReviews(from){
+  const box = $("#newrevs"); if(!box) return;
+  const PAGE = 25;
+  let seen = ""; try { seen = localStorage.getItem("ns-admin-seen") || ""; } catch(e){}
+  const {data, error} = await sb.from("review_feed").select("*").eq("is_official", false).order("created_at", {ascending:false}).range(from, from + PAGE - 1);
+  if(error){ box.innerHTML = `<div class="empty">Couldn't load reviews. Try again in a moment.</div>`; return; }
+  if(!from && !data.length){ box.innerHTML = `<div class="empty">No community reviews yet.</div>`; return; }
+  const html = data.map(rv => { const r = BYID[rv.restaurant_id], fresh = seen && rv.created_at > seen;
+    return `<article class="review">${badge(+rv.score)}<div style="flex:1;min-width:0"><div class="who">${esc(rv.display_name)} on <a href="#/r/${encodeURIComponent(rv.restaurant_id)}">${esc(r?.n || rv.restaurant_id)}</a>${fresh ? `<span class="tag">New</span>` : ""}<span class="when">${when(rv.created_at)}</span></div>
+      ${rv.body ? `<p>${esc(rv.body)}</p>` : `<p class="muted small">Score only, no text.</p>`}
+      <div class="acts"><button class="linkbtn" data-killrev="${rv.id}">Delete review</button></div></div></article>`; }).join("");
+  const more = data.length === PAGE ? `<p><button class="btn small" id="morerevs">Show older reviews</button></p>` : "";
+  if(!from) box.innerHTML = html + more; else { $("#morerevs")?.parentElement.remove(); box.insertAdjacentHTML("beforeend", html + more); }
+  if(!from && data[0]) try { localStorage.setItem("ns-admin-seen", data[0].created_at); } catch(e){}
+  if($("#morerevs")) $("#morerevs").onclick = () => loadNewReviews(from + PAGE);
+  box.querySelectorAll("[data-killrev]").forEach(b => b.onclick = async () => {
+    if(!confirm("Delete this review? This can't be undone.")) return;
+    const {error} = await sb.from("reviews").delete().eq("id", b.dataset.killrev);
+    if(error) return alertBox(error.message);
+    await loadScores(); b.closest("article").remove();
+  });
 }
 
 function viewAbout(){
