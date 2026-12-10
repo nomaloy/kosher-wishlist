@@ -96,7 +96,23 @@ def scan_site(site):
     return {"emails": emails[:3], "instagram": igs[0] if igs else None, "site_ok": bool(html)}
 
 
+def scan_urls(urls_f, out):
+    """--urls mode: id<TAB>url per line -> CSV id,email,other_emails,instagram,site_ok."""
+    from concurrent.futures import ThreadPoolExecutor
+    items = [l.rstrip("\n").split("\t") for l in open(urls_f) if "\t" in l]
+    with ThreadPoolExecutor(12) as ex:
+        res = list(ex.map(lambda it: scan_site(it[1]), items))
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["id", "email", "other_emails", "instagram", "site_ok"])
+        for (i, _), r in zip(items, res):
+            em = r.get("emails") or []
+            w.writerow([i, em[0] if em else "", ";".join(em[1:]),
+                        f"https://instagram.com/{r['instagram']}" if r.get("instagram") else "", r.get("site_ok")])
+
+
 def main():
+    if sys.argv[1] == "--urls":
+        return scan_urls(sys.argv[2], sys.argv[3])
     rest_f, osm_f, out = sys.argv[1:4]
     places = json.load(open(rest_f))
     feats = []
