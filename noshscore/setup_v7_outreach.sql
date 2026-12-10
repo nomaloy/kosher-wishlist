@@ -18,3 +18,5 @@ revoke all on public.outreach_emails from anon, authenticated;
 
 grant select, insert, update on public.outreach_emails to service_role;
 grant usage, select on sequence public.outreach_emails_id_seq to service_role;
+
+alter table public.outreach_emails add column if not exists send_after timestamptz;

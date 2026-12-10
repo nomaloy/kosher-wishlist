@@ -1,6 +1,6 @@
 // NoshScore: sends queued outreach emails (restaurant photo requests) through Resend.
 // It never trusts the request body. It only sends rows already in public.outreach_emails with
-// status 'queued' (which only the database owner can add), at most 25 per call, and marks each
+// status 'queued' whose send_after time has passed (which only the database owner can add), at most 25 per call, and marks each
 // one sent or failed, so calling it again can't send anything twice or send anything made up.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -15,7 +15,8 @@ Deno.serve(async () => {
   if (!admin) return new Response("No server key available", { status: 500 });
   const db = createClient(Deno.env.get("SUPABASE_URL")!, admin, { auth: { persistSession: false } });
   const { data: rows, error } = await db.from("outreach_emails").select("*")
-    .eq("status", "queued").order("id").limit(25);
+    .eq("status", "queued").or(`send_after.is.null,send_after.lte.${new Date().toISOString()}`)
+    .order("id").limit(25);
   if (error) return new Response(error.message, { status: 500 });
   let sent = 0, failed = 0;
   for (const m of rows ?? []) {
