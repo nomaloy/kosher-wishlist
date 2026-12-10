@@ -5,7 +5,7 @@
 // Old or typed links like noshscore.com/about or /r/some-place go to the right page of the app.
 (function(){
   var p = location.pathname.replace(/\/+$/, "") || "/";
-  var known = /^\/(top|about|contact|privacy|rules|business|me|admin|list|r\/[a-z0-9-]+)$/i;
+  var known = /^\/(top|about|contact|privacy|rules|business|me|admin|list|photos\/[a-z0-9-]+|r\/[a-z0-9-]+)$/i;
   location.replace("/#" + (known.test(p) ? p : "/") + location.search);
 })();
 </script></head>

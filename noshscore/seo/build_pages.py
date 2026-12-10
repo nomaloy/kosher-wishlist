@@ -78,6 +78,21 @@ def kind(r):
     return " ".join(x for x in ["kosher", t if t in ("meat", "dairy", "pareve") else "", c] if x)
 
 
+def fetch_photos():
+    """Approved photos, oldest first: {restaurant_id: [{url, credit}]}"""
+    try:
+        req = urllib.request.Request(f"{SB_URL}/rest/v1/restaurant_photos?select=*&order=created_at",
+                                     headers={"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"})
+        with urllib.request.urlopen(req, timeout=20) as f:
+            out = defaultdict(list)
+            for p in json.load(f):
+                out[p["restaurant_id"]].append({"url": f"{SB_URL}/storage/v1/object/public/photos/{p['public_path']}", "credit": p.get("credit")})
+            return out
+    except Exception as ex:
+        print("photos not loaded:", ex, file=sys.stderr)
+        return {}
+
+
 def fetch_scores():
     try:
         req = urllib.request.Request(f"{SB_URL}/rest/v1/restaurant_scores?select=*",
@@ -117,6 +132,9 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin:0}dt{color:
 .ptier{font-weight:700;letter-spacing:.5px}.ptier i{font-style:normal;color:#D1D5DB}
 table{border-collapse:collapse}td{padding:2px 18px 2px 0;vertical-align:top}
 .fine{font-size:13px;color:var(--mute)}
+.hero-img{margin:0 0 18px;border-radius:16px;overflow:hidden;position:relative}.hero-img img{display:block;width:100%;max-height:420px;object-fit:cover}
+.hero-img figcaption{position:absolute;left:12px;bottom:8px;color:#fff;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pics{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.pics img{height:140px;border-radius:12px;object-fit:cover}
 .list{list-style:none;padding:0;margin:0;columns:2;column-gap:28px}.list li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
 .list a{font-weight:600;text-decoration:none;color:var(--ink)}.list a:hover{color:var(--accent-d)}.list small{display:block;color:var(--mute);font-size:13px}
 .areas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.areas a{display:block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
@@ -126,7 +144,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font
 """
 
 
-def page(path, title, desc, body, crumbs, jsonld=None):
+def page(path, title, desc, body, crumbs, jsonld=None, image=None):
     canon = f"{BASE}{path}"
     cr = " › ".join(f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
@@ -140,7 +158,7 @@ def page(path, title, desc, body, crumbs, jsonld=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/og.png">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +189,7 @@ def main():
     data = json.load(open(data_path))
     scores = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else fetch_scores()
     if isinstance(scores, list): scores = {s["restaurant_id"]: s for s in scores}
+    photos = fetch_photos()
     open(os.path.join(site, "seo.css"), "w").write(CSS.strip() + "\n")
 
     def headscore(r):
@@ -240,13 +259,18 @@ def main():
         near = sorted([x for x in by_area[(r["reg"], r["area"])] if x["id"] != r["id"]], key=lambda x: (x.get("hood") != r.get("hood"), sortkey(x)))[:10]
         nearhtml = f'<h2>More kosher places in {e(r.get("hood") or r["area"])}</h2><ul class="list">{"".join(item(x) for x in near)}</ul>' if near else ""
         cuis = r.get("cuisine")
-        body = f"""<h1>{e(r["n"])}</h1>
+        ph = photos.get(r["id"], [])
+        hero = (f'<figure class="hero-img"><img src="{e(ph[0]["url"])}" alt="{e(r["n"])}">' +
+                (f'<figcaption>{e(ph[0]["credit"])}</figcaption>' if ph[0].get("credit") else "") + "</figure>") if ph else ""
+        more = f'<h2>Photos</h2><div class="pics">{"".join(f"""<img src="{e(x["url"])}" alt="{e(r["n"])}" loading="lazy">""" for x in ph[1:])}</div>' if len(ph) > 1 else ""
+        body = f"""{hero}<h1>{e(r["n"])}</h1>
 <p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
 <ul class="tags">{"".join(tags)}</ul>{note}
 <div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a></div>
 {scorebox}
 <div class="card"><dl>{facts}</dl></div>
-{hrs}{nearhtml}"""
+{more}{hrs}{nearhtml}
+<p class="fine">Have a photo of {e(r["n"])}? <a href="/#/photos/{r["id"]}">Add it here</a>.</p>"""
         desc = f'{r["n"]} is a {kind(r)} in {loc}' + (f', certified by {r["cert"]}' if r.get("cert") else "") + \
                (f'. NoshScore {fmt(off)}/10' if off is not None else "") + (f'. {r["price"]} per person' if r.get("price") else "") + \
                ". Address, hours and ratings."
@@ -256,12 +280,13 @@ def main():
               "geo": {"@type": "GeoCoordinates", "latitude": r["g"][0], "longitude": r["g"][1]},
               "servesCuisine": [x for x in ["Kosher", r.get("cuisine")] if x]}
         if r.get("price"): ld["priceRange"] = r["price"]
+        if ph: ld["image"] = [x["url"] for x in ph[:5]]
         if cnt: ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": fmt(com), "bestRating": "10", "worstRating": "0", "ratingCount": cnt}
         title = f'{r["n"]} · Kosher {r.get("cuisine") or r.get("cat") or "restaurant"} in {r.get("hood") or r["area"]} | NoshScore'
         crumbs = [("NoshScore", "/"), (re.sub(r"^the ", "", REG[r["reg"]][0]), reg_url(r["reg"]))]
         if au != reg_url(r["reg"]): crumbs.append((r["area"], au))
         crumbs.append((r["n"], None))
-        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld]))
+        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld], ph[0]["url"] if ph else None))
         urls.append((f"/r/{r['id']}/", r.get("checked")))
 
     # ---- area pages

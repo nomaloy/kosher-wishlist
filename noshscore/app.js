@@ -10,6 +10,7 @@ const REGNAME = Object.fromEntries(REGIONS);
 
 let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
+let PHOTOS = {};            // id -> [{id, public_path, credit, url}] approved photos, oldest first
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
@@ -91,6 +92,15 @@ async function loadData(){
   const r = await fetch("data/restaurants.json"); DATA = await r.json();
   DATA.forEach(x => BYID[x.id] = x);
 }
+async function loadPhotos(){
+  if(!LIVE) return;
+  const {data, error} = await sb.from("restaurant_photos").select("*").order("created_at");
+  if(error){ console.warn(error); return; }
+  PHOTOS = {};
+  data.forEach(p => (PHOTOS[p.restaurant_id] ||= []).push({...p, url: sb.storage.from("photos").getPublicUrl(p.public_path).data.publicUrl}));
+}
+const photo1 = r => (PHOTOS[r.id] || [])[0];
+
 async function loadFeatured(){
   if(!LIVE) return;
   const {data, error} = await sb.from("featured").select("*");
@@ -361,7 +371,7 @@ function card(r){
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   const ft = FEAT[r.id];
   return `<article class="card${ft?" feat":""}">
-    <div class="cover t-${tcls(r.type)}" aria-hidden="true">${coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}<span class="cico">${TICON[tcls(r.type)]}</span></div>
+    <div class="cover t-${tcls(r.type)}${photo1(r)?" hasph":""}" aria-hidden="true">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="" loading="lazy" decoding="async">` : coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}<span class="cico">${TICON[tcls(r.type)]}</span></div>
     <div class="pillrow">${s.official_score != null ? spill(s.official_score) + cpill(s) : s.community_count ? cpill(s) : spill(null)}</div>${saveBtn(r)}
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
@@ -722,7 +732,7 @@ async function viewRestaurant(id){
   document.title = `${r.n} · NoshScore`;
   const s = SCORES[r.id] || {};
   body.innerHTML = `
-  <div class="dcover t-${tcls(r.type)}"><span aria-hidden="true">${coverName(r)}</span><span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
+  <div class="dcover t-${tcls(r.type)}${photo1(r)?" hasph":""}">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="${esc(r.n)}">${photo1(r).credit?`<span class="credit">${esc(photo1(r).credit)}</span>`:""}` : `<span aria-hidden="true">${coverName(r)}</span>`}<span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
   <section class="rhead">
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}${tier(r) ? `${r.cuisine || r.cat ? " · " : ""}${ptier(r)}` : ""}</p>
@@ -742,13 +752,14 @@ async function viewRestaurant(id){
       </dl>
       ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
       ${FEAT[r.id] ? `<div class="featbox"><span class="ftag">Featured</span>${FEAT[r.id].blurb?`<p>${esc(FEAT[r.id].blurb)}</p>`:""}${FEAT[r.id].link?`<a class="btn small primary" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Visit website")} ↗</a>`:""}<p class="fine">Featured places pay to be listed first. It never changes their score.</p></div>` : ""}
-      ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button> · <a class="linkbtn" href="#/business?r=${encodeURIComponent(r.id)}">Own this restaurant?</a></p>` : ""}
+      ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button> · <a class="linkbtn" href="#/business?r=${encodeURIComponent(r.id)}">Own this restaurant?</a> · <a class="linkbtn" href="#/photos/${encodeURIComponent(r.id)}">${PHOTOS[r.id]?.length ? "Add photos" : "Add the first photo"}</a></p>` : ""}
     </div>
     <div class="scores">
       <div class="scorebox">${badge(s.official_score, "", true)}<div class="lbl">Official score</div></div>
       <div class="scorebox">${badge(s.community_score, "", true)}<div class="lbl">Community${s.community_count?`, ${s.community_count} review${s.community_count>1?"s":""}`:""}</div></div>
     </div>
   </section>
+  ${gallery(r)}
   <div id="off"></div>
   <div class="panel" id="form"></div>
   <h2 class="revh">Community reviews</h2><div id="revs"><p class="muted">Loading…</p></div>
@@ -756,6 +767,14 @@ async function viewRestaurant(id){
   $("#dclose").focus({preventScroll:true});
   renderForm(r, null);
   if(isAdmin) featAdmin(r);
+  document.querySelectorAll("[data-unphoto]").forEach(b => b.onclick = async () => {
+    if(!confirm("Take this photo off the site?")) return;
+    const p = PHOTOS[r.id].find(x => x.id === b.dataset.unphoto);
+    await sb.storage.from("photos").remove([p.public_path]);
+    const {error} = await sb.from("photo_submissions").update({status: "rejected", reviewed_at: new Date().toISOString()}).eq("id", p.id);
+    if(error) return alertBox(error.message);
+    await loadPhotos(); viewRestaurant(r.id);
+  });
   if(LIVE) $("#fix").onclick = () => user ? listingDialog(r) : signInDialog();
   if(!LIVE){
     $("#revs").innerHTML = `<div class="empty">Reviews open soon.</div>`;
@@ -885,6 +904,129 @@ function featAdmin(r){
   if($("#funf")) $("#funf").onclick = async () => { await sb.from("featured").delete().eq("restaurant_id", r.id); await loadFeatured(); viewRestaurant(r.id); };
 }
 
+function gallery(r){
+  const ps = PHOTOS[r.id] || [];
+  if(ps.length < 2 && !isAdmin) return "";
+  if(!ps.length) return "";
+  return `<section class="gallery" aria-label="Photos of ${esc(r.n)}">${ps.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(r.n)}" loading="lazy" decoding="async"></a>${p.credit?`<figcaption>${esc(p.credit)}</figcaption>`:""}${isAdmin?`<button class="linkbtn" data-unphoto="${esc(p.id)}">Remove</button>`:""}</figure>`).join("")}</section>`;
+}
+
+// Shrink to at most 1600px and re-encode as JPEG. This also drops hidden photo data such as GPS location.
+function shrink(file){
+  return new Promise((ok, bad) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob(b => b ? ok(b) : bad(new Error("Couldn't read that photo")), "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); bad(new Error(`${file.name} isn't a photo we can read. Try a JPEG or PNG.`)); };
+    img.src = u;
+  });
+}
+
+function viewPhotos(id){
+  setNav("");
+  const r = BYID[id];
+  if(!r){
+    $("#main").innerHTML = `<section class="hero"><h1>Add photos</h1><p class="lede">Open the restaurant's page on NoshScore and tap <b>Add photos</b> under its details.</p><p><a class="btn primary" href="#/">Find the restaurant</a></p></section>`;
+    return;
+  }
+  document.title = `Add photos of ${r.n} · NoshScore`;
+  const have = (PHOTOS[r.id] || []).length;
+  $("#main").innerHTML = `<section class="hero narrow"><h1>Add photos of ${esc(r.n)}</h1>
+    <p class="lede">Photos help people choose where to eat. Send up to 5: the storefront, the inside, and your best dishes work well. ${have ? `${have} photo${have>1?"s are":" is"} already on its page.` : "It doesn't have any photos yet."}</p></section>
+    <form class="panel cform" id="pf" novalidate>
+      <label class="lbl" for="pfiles">Photos (up to 5)</label>
+      <input type="file" id="pfiles" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
+      <div class="pthumbs" id="pthumbs"></div>
+      <label class="lbl" for="prole">You are</label>
+      <select id="prole"><option value="owner">The owner or manager</option><option value="staff">On the staff</option><option value="customer">A customer</option></select>
+      <label class="lbl" for="pname">Your name <span class="muted">(optional)</span></label>
+      <input id="pname" maxlength="120" autocomplete="name">
+      <label class="lbl" for="pemail">Your email <span class="muted">(optional, so we can tell you when they're up)</span></label>
+      <input id="pemail" type="email" maxlength="200" autocomplete="email">
+      <fieldset class="pcredit"><legend class="lbl">Credit under the photos</legend>
+        <label><input type="radio" name="pc" value="place" checked> ${esc(r.n)}</label>
+        <label><input type="radio" name="pc" value="name"> My name</label>
+        <label><input type="radio" name="pc" value="none"> No credit</label>
+      </fieldset>
+      <label class="consent"><input type="checkbox" id="pok"> I took these photos or have the right to share them, and I give NoshScore permission to show them on its website and in its listings. People in the photos have agreed to be shown.</label>
+      <div class="err" id="perr" role="alert"></div>
+      <button class="btn primary" id="pgo">Send photos</button>
+      <p class="fine">We review every photo before it goes up, usually within a few days. We may crop photos or choose not to use some. Need a photo removed later? <a href="#/contact?t=listing">Tell us</a>.</p>
+    </form>`;
+  let files = [];
+  $("#pfiles").onchange = e => {
+    files = [...e.target.files].slice(0, 5);
+    $("#perr").textContent = e.target.files.length > 5 ? "Only the first 5 photos will be sent." : "";
+    $("#pthumbs").innerHTML = files.map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join("");
+  };
+  $("#pf").onsubmit = async e => {
+    e.preventDefault();
+    const err = $("#perr"), go = $("#pgo");
+    if(!files.length) return err.textContent = "Choose at least one photo.";
+    if(!$("#pok").checked) return err.textContent = "Please tick the box to confirm you can share these photos.";
+    const name = $("#pname").value.trim(), email = $("#pemail").value.trim(), pc = $("#pf").querySelector("[name=pc]:checked").value;
+    if(pc === "name" && !name) return err.textContent = "Add your name, or choose a different credit.";
+    if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err.textContent = "Check the email address.";
+    const credit = pc === "place" ? `Photo: ${r.n}` : pc === "name" ? `Photo: ${name}` : null;
+    err.textContent = ""; go.disabled = true;
+    let sent = 0;
+    try {
+      for(const f of files){
+        go.textContent = `Sending ${sent + 1} of ${files.length}…`;
+        const blob = await shrink(f);
+        const path = `${r.id}/${crypto.randomUUID()}.jpg`;
+        const up = await sb.storage.from("photo-uploads").upload(path, blob, {contentType: "image/jpeg"});
+        if(up.error) throw up.error;
+        const {error} = await sb.from("photo_submissions").insert({restaurant_id: r.id, upload_path: path, name: name || null, email: email || null, role: $("#prole").value, credit, consent: true});
+        if(error) throw error;
+        sent++;
+      }
+      $("#pf").outerHTML = `<div class="panel"><h2 style="margin-top:0">Thank you!</h2><p>We got ${sent} photo${sent>1?"s":""} of ${esc(r.n)}. We'll review ${sent>1?"them":"it"} and add ${sent>1?"them":"it"} to the page${email ? `, then email you at ${esc(email)}` : ""}.</p><p><a class="btn" href="#/r/${encodeURIComponent(r.id)}">Back to ${esc(r.n)}</a></p></div>`;
+    } catch(x){
+      go.disabled = false; go.textContent = "Send photos";
+      err.textContent = (sent ? `${sent} photo${sent>1?"s were":" was"} sent. ` : "") + (x.message?.includes("exceeded") ? "One photo is too large." : "Something went wrong sending the photos. Try again, or email them to hello@noshscore.com.");
+    }
+  };
+}
+
+async function loadPhotoQueue(){
+  const box = $("#pq"); if(!box) return;
+  const {data, error} = await sb.from("photo_submissions").select("*").eq("status", "pending").order("created_at");
+  if(error){ box.innerHTML = `<div class="empty">Couldn't load photos.</div>`; return; }
+  if(!data.length){ box.innerHTML = `<div class="empty">No photos waiting.</div>`; return; }
+  const {data:signed} = await sb.storage.from("photo-uploads").createSignedUrls(data.map(x => x.upload_path), 3600);
+  const U = Object.fromEntries((signed||[]).map(x => [x.path, x.signedUrl]));
+  const ROLE = {owner: "Owner or manager", staff: "Staff", customer: "Customer"};
+  box.innerHTML = `<div class="pqueue">${data.map(x => `<article class="pqi"><a href="${esc(U[x.upload_path]||"")}" target="_blank" rel="noopener"><img src="${esc(U[x.upload_path]||"")}" alt=""></a>
+    <div><b><a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(BYID[x.restaurant_id]?.n || x.restaurant_id)}</a></b>
+    <p class="small">${esc(ROLE[x.role] || x.role || "")}${x.name ? ` · ${esc(x.name)}` : ""}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ""}<br>${x.credit ? esc(x.credit) : "No credit"} · ${when(x.created_at)}</p>
+    <div class="acts"><button class="btn small primary" data-pok="${x.id}">Approve</button><button class="linkbtn" data-pno="${x.id}">Reject</button></div></div></article>`).join("")}</div>`;
+  const row = id => data.find(x => x.id === id);
+  box.querySelectorAll("[data-pok]").forEach(b => b.onclick = async () => {
+    const x = row(b.dataset.pok); b.disabled = true; b.textContent = "Approving…";
+    const dl = await sb.storage.from("photo-uploads").download(x.upload_path);
+    if(dl.error){ b.disabled = false; b.textContent = "Approve"; return alertBox(dl.error.message); }
+    const up = await sb.storage.from("photos").upload(x.upload_path, dl.data, {contentType: "image/jpeg", upsert: true});
+    if(up.error){ b.disabled = false; b.textContent = "Approve"; return alertBox(up.error.message); }
+    const {error} = await sb.from("photo_submissions").update({status: "approved", public_path: x.upload_path, reviewed_at: new Date().toISOString()}).eq("id", x.id);
+    if(error) return alertBox(error.message);
+    await sb.storage.from("photo-uploads").remove([x.upload_path]);
+    await loadPhotos(); loadPhotoQueue();
+  });
+  box.querySelectorAll("[data-pno]").forEach(b => b.onclick = async () => {
+    const x = row(b.dataset.pno);
+    await sb.storage.from("photo-uploads").remove([x.upload_path]);
+    await sb.from("photo_submissions").update({status: "rejected", reviewed_at: new Date().toISOString()}).eq("id", x.id);
+    loadPhotoQueue();
+  });
+}
+
 function viewBusiness(pre){
   setNav("biz");
   document.title = "For restaurant owners · NoshScore";
@@ -968,7 +1110,8 @@ async function viewAdmin(){
   if(!isAdmin){ location.hash = "#/"; return; }
   $("#main").innerHTML = `<section class="hero"><h1>Admin</h1></section>
     <div class="adminsum" id="asum"><p class="muted">Loading…</p></div>
-    <h2>New community reviews</h2><div id="newrevs"><p class="muted">Loading…</p></div>
+    <h2>Photos waiting for approval</h2><div id="pq"><p class="muted">Loading…</p></div>
+    <h2 style="margin-top:28px">New community reviews</h2><div id="newrevs"><p class="muted">Loading…</p></div>
     <h2 style="margin-top:28px">Messages</h2><div id="msgs"></div>
     <h2 style="margin-top:28px">Restaurant owners</h2><div id="inq"></div>
     <h2 style="margin-top:28px">Reports</h2><div id="reps" style="padding:4px 0 40px"><p class="muted">Loading…</p></div>`;
@@ -976,7 +1119,7 @@ async function viewAdmin(){
     sb.from("subscribers").select("email,source,created_at").order("created_at", {ascending:false}),
     sb.from("business_inquiries").select("*").order("created_at", {ascending:false}),
     sb.from("featured").select("*")]);
-  loadNewReviews(0);
+  loadNewReviews(0); loadPhotoQueue();
   const {data:msgs} = await sb.from("contact_messages").select("*").order("created_at", {ascending:false});
   const TL = Object.fromEntries(TOPICS);
   $("#msgs").innerHTML = msgs?.length ? msgs.map(x => `<article class="review"><div style="flex:1;min-width:0"><div class="who">${esc(TL[x.topic] || x.topic)}<span class="when">${when(x.created_at)}</span></div>
@@ -1196,13 +1339,14 @@ async function route(){
   else if(h === "/privacy"){ viewPrivacy(); T("Privacy policy"); }
   else if(h === "/rules"){ viewRules(); T("Review rules"); }
   else if(h.startsWith("/list")) viewShared(new URLSearchParams(h.split("?")[1]||""));
+  else if(h.startsWith("/photos")){ viewPhotos(decodeURIComponent(h.split("/")[2] || "")); }
   else if(h.startsWith("/business")) viewBusiness(new URLSearchParams(h.split("?")[1]||"").get("r"));
   else viewHome();
 }
 
 async function start(){
   if(!LIVE){ const b = $("#banner"); b.hidden = false; b.textContent = "Preview: the directory is live. Scores and reviews open soon."; }
-  await Promise.all([loadData(), loadUser(), loadScores(), loadFeatured()]);
+  await Promise.all([loadData(), loadUser(), loadScores(), loadFeatured(), loadPhotos()]);
   renderAuth();
   syncLists();
   document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && user && Date.now() - SYNCED > 60000) syncLists(); });
