@@ -662,11 +662,27 @@ function viewHome(){
   draw();
 }
 
+let LEAFLET = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  return LEAFLET ||= new Promise((ok, fail) => {
+    const base = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = base + "leaflet.min.css"; document.head.append(css);
+    const js = document.createElement("script"); js.src = base + "leaflet.min.js";
+    js.onload = () => ok(); js.onerror = () => { LEAFLET = null; js.remove(); fail(); };
+    document.head.append(js);
+  });
+}
 let LMAP = null, LAYER = null, FIT = "";
 let PIN = null, RING = null, ONPIN = null;
 function drawMap(list, onPin){
   ONPIN = onPin;
-  if(!window.L){ $("#count").textContent += " · map unavailable right now"; return; }
+  if(!window.L){
+    // The map library loads only when someone opens the map.
+    loadLeaflet().then(() => { if(document.getElementById("nsmap")) drawMap(list, onPin); })
+      .catch(() => { $("#count").textContent += " · map unavailable right now"; });
+    return;
+  }
   if(!LMAP || !document.body.contains(LMAP.getContainer())){
     LMAP = L.map("nsmap", {preferCanvas:true, minZoom:8, maxZoom:18, scrollWheelZoom:false}); FIT = "";
     LMAP.on("focus click", () => LMAP.scrollWheelZoom.enable());
@@ -1344,9 +1360,42 @@ async function route(){
   else viewHome();
 }
 
+/* Scores, Featured and photos from the last visit, so a returning visitor sees them at once. */
+const CACHE_KEY = "ns-cache-v1";
+function readCache(){
+  try{
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if(!c) return false;
+    const today = new Date().toISOString().slice(0,10);
+    SCORES = c.s || {}; PHOTOS = c.p || {};
+    FEAT = Object.fromEntries(Object.entries(c.f || {}).filter(([, f]) => !f.ends_on || f.ends_on >= today));
+    return true;
+  }catch(e){ return false; }
+}
+function writeCache(){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify({s:SCORES, f:FEAT, p:PHOTOS})); }catch(e){} }
+
 async function start(){
   if(!LIVE){ const b = $("#banner"); b.hidden = false; b.textContent = "Preview: the directory is live. Scores and reviews open soon."; }
-  await Promise.all([loadData(), loadUser(), loadScores(), loadFeatured(), loadPhotos()]);
+  // Magic-link redirects can land with tokens instead of a route
+  if(/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#/");
+  window.addEventListener("hashchange", route);
+  const D = $("#drawer");
+  const leave = () => { if(/^#\/r\//.test(location.hash)) location.hash = "#" + (BASE || "/"); };
+  D.addEventListener("cancel", e => { e.preventDefault(); leave(); });
+  D.addEventListener("click", e => { if(e.target === D || e.target.closest("[data-close]")) leave(); });
+  $("#dclose").onclick = leave;
+
+  // The page's headline is already in index.html, so it shows before any code runs.
+  // On a return visit the homepage draws straight away from the restaurant list plus
+  // the scores saved last time, and fresh scores, photos, Featured and sign-in fill
+  // in when they arrive. A first visit waits for the scores, so the list doesn't jump.
+  const cached = readCache();
+  const rest = Promise.all([loadUser(), loadScores(), loadFeatured(), loadPhotos()]);
+  await loadData();
+  const curPath = () => location.hash.replace(/^#/, "") || "/";
+  const early = cached && curPath() === "/";
+  if(early){ route(); $("#main").classList.remove("booting"); }
+  await rest;
+  writeCache();
   renderAuth();
   syncLists();
   document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && user && Date.now() - SYNCED > 60000) syncLists(); });
@@ -1360,15 +1409,9 @@ async function start(){
       }
     });
   }
-  // Magic-link redirects can land with tokens instead of a route
-  if(/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#/");
-  window.addEventListener("hashchange", route);
-  const D = $("#drawer");
-  const leave = () => { if(/^#\/r\//.test(location.hash)) location.hash = "#" + (BASE || "/"); };
-  D.addEventListener("cancel", e => { e.preventDefault(); leave(); });
-  D.addEventListener("click", e => { if(e.target === D || e.target.closest("[data-close]")) leave(); });
-  $("#dclose").onclick = leave;
-  route();
+  if(early && curPath() === "/" && BASE === "/" && window.__drawHome) window.__drawHome();
+  else await route();
+  $("#main").classList.remove("booting");
 }
 start();
 })();

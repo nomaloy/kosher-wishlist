@@ -1,3 +1,11 @@
+/* Fonts are served from noshscore.com itself, so the page doesn't wait on another site. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/jakarta-600.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/jakarta-700.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/jakarta-800.woff2) format('woff2')}
 /* NoshScore — warm, appetizing, quick to scan on a phone.
    Warm off-white canvas, white cards, one coral accent, semantic meat/dairy/pareve colors. */
 :root{
@@ -484,3 +492,6 @@ select.inp{appearance:auto}
 .pqi>div{padding:10px 12px}.pqi p{margin:4px 0 8px}
 .cform input[type=file]{font:inherit;padding:10px;border:1px dashed var(--line);border-radius:12px;width:100%;background:var(--bg)}
 .pcredit legend{font-weight:600}
+
+/* Until the page is drawn, keep the footer below the fold so it does not jump down. */
+#main.booting{min-height:100vh}

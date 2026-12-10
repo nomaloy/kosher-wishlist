@@ -24,10 +24,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NoshScore","url":"https://noshscore.com/","logo":"https://noshscore.com/icon-512.png"}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preload" href="data/restaurants.json" as="fetch" crossorigin>
+<link rel="preload" href="/fonts/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://emocjlbhxfzzumfyyqjo.supabase.co" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -45,7 +45,10 @@
   </div>
 </header>
 <div id="banner" class="banner" hidden></div>
-<main id="main" class="wrap" tabindex="-1"></main>
+<main id="main" class="wrap booting" tabindex="-1">
+  <section class="hero"><h1>Where to eat kosher, scored out of ten.</h1>
+    <p>700+ certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></section>
+</main>
 <footer class="foot wrap">
   <p><b>NoshScore</b> lists kosher restaurants across NYC, New Jersey, Rockland, Long Island and Westchester. Hechshers change: always check the certificate on the wall before you eat.</p>
   <p class="muted">Scores are opinions of the reviewers who posted them. Use Report on any review that breaks the rules. Own a restaurant? <a href="#/business">Update your listing or get featured</a>.</p>
@@ -59,10 +62,9 @@
 </dialog>
 <dialog id="dlg" class="dlg"><div id="dlgbody"></div></dialog>
 
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js"></script>
+<script defer src="config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer src="app.js"></script>
 <!-- Cloudflare Web Analytics: visit counts only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cb005e76929d4cefbeaec810d453b9dd", "spa": true}'></script>
 </body>
 </html>
