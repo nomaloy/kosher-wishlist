@@ -78,3 +78,10 @@ end $$;
 drop trigger if exists photo_upload_notice on public.photo_submissions;
 create trigger photo_upload_notice after insert on public.photo_submissions
   for each row execute function public.photo_upload_notice();
+-- Admins can also see and replace files in the public photos bucket (needed to re-approve a photo).
+drop policy if exists "photos: admins read" on storage.objects;
+create policy "photos: admins read" on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and public.is_admin());
+drop policy if exists "photos: admins replace" on storage.objects;
+create policy "photos: admins replace" on storage.objects for update to authenticated
+  using (bucket_id = 'photos' and public.is_admin()) with check (bucket_id = 'photos' and public.is_admin());

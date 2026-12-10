@@ -1012,8 +1012,8 @@ async function loadPhotoQueue(){
     const x = row(b.dataset.pok); b.disabled = true; b.textContent = "Approving…";
     const dl = await sb.storage.from("photo-uploads").download(x.upload_path);
     if(dl.error){ b.disabled = false; b.textContent = "Approve"; return alertBox(dl.error.message); }
-    const up = await sb.storage.from("photos").upload(x.upload_path, dl.data, {contentType: "image/jpeg", upsert: true});
-    if(up.error){ b.disabled = false; b.textContent = "Approve"; return alertBox(up.error.message); }
+    const up = await sb.storage.from("photos").upload(x.upload_path, dl.data, {contentType: "image/jpeg"});
+    if(up.error && !/exists|duplicate/i.test(up.error.message)){ b.disabled = false; b.textContent = "Approve"; return alertBox(up.error.message); }
     const {error} = await sb.from("photo_submissions").update({status: "approved", public_path: x.upload_path, reviewed_at: new Date().toISOString()}).eq("id", x.id);
     if(error) return alertBox(error.message);
     await sb.storage.from("photo-uploads").remove([x.upload_path]);
