@@ -14,7 +14,42 @@ let PHOTOS = {};            // id -> [{id, public_path, credit, url}] approved p
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:"", open:false};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:"", open:false, grp:"", occ:""};
+/* "What are you craving?" tiles: groups built from each place's kind and cuisine. */
+const GROUPS = [
+  ["pizza", "Pizza", "A slice of heaven", /pizza/i],
+  ["burgers", "Burgers", "Burger me up", /burger/i],
+  ["sushi", "Sushi", "Let's roll", /sushi|omakase|poke|japanese/i],
+  ["steak", "Steak & grill", "Meat your match", /steak|grill|bbq|\bmeat\b|smokehouse/i],
+  ["bagels", "Bagels & bakery", "Hole lotta love", /bagel|bakery|pastr|patisserie|donut/i],
+  ["cafe", "Cafés", "Coffee first", /caf[eé]|coffee|juice|bowls|dairy restaurant/i],
+  ["deli", "Delis", "A taste of home", /deli|sandwich|appetizing/i],
+  ["israeli", "Israeli & Middle Eastern", "Pita perfect", /israeli|falafel|shawarma|middle eastern|mediterranean|persian|bukharian|yemen|moroccan|schnitzel/i],
+  ["asian", "Chinese & Asian", "Wok this way", /chinese|asian|thai|indian|korean/i]
+];
+const heroArt = n => `<div class="heroart" aria-hidden="true"><img class="ha ha1" src="img/hero-challah.webp" alt="" width="360" height="360"><img class="ha ha2" src="img/hero-steak.webp" alt="" width="360" height="360"><img class="ha ha3" src="img/hero-salmon.webp" alt="" width="360" height="360"><span class="hnote">real places,<br>honest scores</span><span class="badge717"><b>${n}</b>kosher places</span></div>`;
+const kindOf = r => `${r.cat || ""} ${r.cuisine || ""}`;
+const priceLo = r => { const m = (r.price || "").match(/\d+/); return m ? +m[0] : null; };
+const priceHi = r => { const m = (r.price || "").match(/\d+/g); return m ? +m[m.length - 1] + ((r.price || "").includes("+") ? 1000 : 0) : null; };
+/* Occasions: a rough guide from kind of place and price. */
+const OCCASIONS = [
+  ["date", "Date night", r => (priceLo(r) ?? 0) >= 40 || (/steak|omakase|fine|bistro|wine/i.test(kindOf(r)) && (priceLo(r) ?? 0) >= 20)],
+  ["cheap", "Cheap eats", r => priceHi(r) != null && priceHi(r) <= 20],
+  ["quick", "Quick bite", r => /pizza|bagel|falafel|shawarma|takeout|sandwich|coffee|bakery|fried chicken|juice|burger|donut/i.test(kindOf(r))],
+  ["family", "Family dinner", r => /pizza|burger|chinese|grill|schnitzel|fried chicken|bbq|mexican|italian|restaurant/i.test(kindOf(r)) && (priceHi(r) == null || priceHi(r) <= 60)],
+  ["shabbat", "Shabbat takeout", r => /bakery|takeout|cater|deli|prepared|appetizing/i.test(kindOf(r) + " " + r.n)]
+];
+const GICON = {
+  pizza: '<svg viewBox="0 0 48 48"><path d="M8 12c10-5 22-5 32 0L24 42z" fill="#F6C453"/><path d="M8 12c10-5 22-5 32 0" stroke-width="5" stroke="#C9772E"/><path d="M8 12c10-5 22-5 32 0L24 42z"/><circle cx="20" cy="19" r="3" fill="#D9452B"/><circle cx="28" cy="25" r="3" fill="#D9452B"/><circle cx="23" cy="31" r="2.5" fill="#D9452B"/></svg>',
+  burgers: '<svg viewBox="0 0 48 48"><path d="M8 22c0-8 7-12 16-12s16 4 16 12z" fill="#E9A75A"/><rect x="7" y="25" width="34" height="6" rx="3" fill="#7A4A2A"/><path d="M8 27h32" stroke="#6CA56B" stroke-width="3"/><path d="M9 34h30c0 3-2 5-5 5H14c-3 0-5-2-5-5z" fill="#E9A75A"/></svg>',
+  sushi: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#2E4A3A"/><circle cx="24" cy="24" r="10" fill="#FFF8EC"/><circle cx="24" cy="24" r="5" fill="#F08A6C"/></svg>',
+  steak: '<svg viewBox="0 0 48 48"><path d="M12 14c8-6 24-4 27 6s-6 18-17 18S5 30 8 22c1-3 2-6 4-8z" fill="#B8503A"/><path d="M14 22c5-3 13-3 18 1" stroke="#F3D3B5" stroke-width="2.5"/><circle cx="31" cy="27" r="4" fill="#F3E6D3"/></svg>',
+  bagels: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#E2A65B"/><circle cx="24" cy="24" r="5" fill="#FFF8EC"/><path d="M15 17l1 1M30 15l1 1M33 28l1 1M17 31l1 1M24 12v1" stroke-width="2.5"/></svg>',
+  cafe: '<svg viewBox="0 0 48 48"><path d="M10 20h24v8c0 7-5 11-12 11s-12-4-12-11z" fill="#FFF8EC"/><path d="M34 23h3a4 4 0 0 1 0 8h-4"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg>',
+  deli: '<svg viewBox="0 0 48 48"><path d="M8 34L24 10l16 24z" fill="#D9A066"/><path d="M12 30h24" stroke="#B5463A" stroke-width="3"/><path d="M14 26h20" stroke="#E7B9A6" stroke-width="3"/><path d="M8 34L24 10l16 24z"/></svg>',
+  israeli: '<svg viewBox="0 0 48 48"><path d="M7 24a17 17 0 0 0 34 0z" fill="#EBC58A"/><circle cx="17" cy="21" r="4" fill="#9A6A2E"/><circle cx="25" cy="19" r="4" fill="#9A6A2E"/><circle cx="32" cy="21" r="3.5" fill="#6CA56B"/></svg>',
+  asian: '<svg viewBox="0 0 48 48"><path d="M8 24h32c0 9-7 15-16 15S8 33 8 24z" fill="#FFF8EC"/><path d="M12 24c2-5 6-7 12-7s10 2 12 7" fill="#F2D27A"/><path d="M30 6l-6 16M38 9l-11 14"/></svg>'
+};
 const tier = r => { const m = String(r.price||"").match(/(\d+)\D*$/); if(!m) return 0; if(/\+/.test(r.price)) return 4; const hi = +m[1]; return hi <= 20 ? 1 : hi <= 40 ? 2 : hi <= 80 ? 3 : 4; };
 const PAGE = 12;
 let SAVED = new Set(), LISTS = [];
@@ -307,6 +342,8 @@ function filtered(){
     (!st.sub || (r.reg === "nyc" ? (r.hood === st.sub || r.area === st.sub) : r.area === st.sub)) &&
     (!st.type || (r.type||"").startsWith(st.type)) &&
     (!st.cat || r.cat === st.cat) &&
+    (!st.grp || (GROUPS.find(g => g[0] === st.grp) || [,,,/./])[3].test(kindOf(r))) &&
+    (!st.occ || (OCCASIONS.find(o => o[0] === st.occ) || [,,() => true])[2](r)) &&
     (!st.price.size || st.price.has(tier(r))) &&
     (!st.pin || (r.g && km(st.pin, r.g)*0.621371 <= st.radius)) &&
     (!st.open || openState(r)?.open);
@@ -449,12 +486,16 @@ function viewHome(){
   setNav("home");
   const cats = [...new Set(DATA.map(r => r.cat).filter(Boolean))].sort();
   $("#main").innerHTML = `
-  <section class="hero"><h1>Where to eat kosher, scored out of ten.</h1>
-    <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></section>
+  <section class="hero home"><div class="herotext"><h1>Where to eat kosher,<br><em>scored out of ten.</em></h1>
+    <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></div>${heroArt(DATA.length)}</section>
   <div class="finder" id="finder">
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
+  <section class="crave" aria-labelledby="crh"><h2 id="crh">What are you craving?</h2>
+    <div class="tiles" role="group" aria-label="Kinds of food">${GROUPS.map(([k,l,tag,re]) => `<button type="button" class="tile g-${k}" data-grp="${k}" aria-pressed="${st.grp===k}"><span class="tico" aria-hidden="true">${GICON[k]}</span><b>${l}</b><i>${tag}</i><small>${DATA.filter(r => re.test(kindOf(r))).length} places</small></button>`).join("")}</div>
+    <div class="occ" role="group" aria-label="Occasions"><span>Or pick an occasion</span>${OCCASIONS.map(([k,l]) => `<button type="button" class="chip" data-occ="${k}" aria-pressed="${st.occ===k}">${l}</button>`).join("")}</div>
+  </section>
   <section class="picks" id="picks" aria-labelledby="pk"></section>
   <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div></div>
@@ -493,14 +534,14 @@ function viewHome(){
   const nFilters = () => (st.reg !== "all") + !!st.sub + st.price.size + !!st.cat + st.open;
   const summary = () => {
     const n = nFilters(); $("#fnum").hidden = !n; $("#fnum").textContent = n;
-    const tags = [st.open ? "Open now" : "", st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
+    const tags = [st.grp ? (GROUPS.find(g => g[0] === st.grp) || [])[1] : "", st.occ ? (OCCASIONS.find(o => o[0] === st.occ) || [])[1] : "", st.open ? "Open now" : "", st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
     const pin = st.pin ? `<span class="pinbar">${ICON.pin}Within <select id="rad" aria-label="Distance from pin">${[0.5,1,2,5,10].map(m => `<option value="${m}"${st.radius===m?" selected":""}>${m} mi</option>`).join("")}</select> of your pin<button type="button" class="linkbtn" id="unpin">Remove pin</button></span>` : "";
     $("#activef").innerHTML = pin + (tags.length ? tags.map(t => `<span class="pill">${esc(t)}</span>`).join("") + `<button type="button" class="linkbtn" id="aclear">Clear filters</button>` : "");
     if($("#aclear")) $("#aclear").onclick = clearAll;
     if($("#rad")) $("#rad").onchange = e => { st.radius = +e.target.value; FIT = ""; reset(); };
     if($("#unpin")) $("#unpin").onclick = () => { st.pin = null; reset(); };
   };
-  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
+  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; st.grp = ""; st.occ = ""; syncCrave(); if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
   const syncSheet = () => {
     document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
     document.querySelectorAll("[data-price]").forEach(x => x.setAttribute("aria-pressed", st.price.has(+x.dataset.price)));
@@ -536,6 +577,20 @@ function viewHome(){
     $("#count").textContent = L.length > S.length ? `Showing ${S.length} of ${L.length} places` : `${L.length} place${L.length===1?"":"s"}`;
   };
   const reset = () => { st.shown = PAGE; draw(); };
+  const syncCrave = () => {
+    document.querySelectorAll("[data-grp]").forEach(x => x.setAttribute("aria-pressed", x.dataset.grp === st.grp));
+    document.querySelectorAll("[data-occ]").forEach(x => x.setAttribute("aria-pressed", x.dataset.occ === st.occ));
+  };
+  document.querySelector(".crave").addEventListener("click", e => {
+    const t = e.target.closest("[data-grp],[data-occ]"); if(!t) return;
+    if(t.dataset.grp !== undefined) st.grp = st.grp === t.dataset.grp ? "" : t.dataset.grp;
+    else st.occ = st.occ === t.dataset.occ ? "" : t.dataset.occ;
+    syncCrave(); reset();
+    if(st.grp || st.occ){
+      const h = $("#allhead"), r = h.getBoundingClientRect();
+      if(r.top > innerHeight * 0.6 || r.top < 0) h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    }
+  });
   window.__drawHome = draw;
   const drawLists = () => {
     const lb = $("#listbar");
@@ -573,7 +628,7 @@ function viewHome(){
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
   $("#grid").addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if(!g) return;
-    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; st.open = false; viewHome(); return; }
+    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; st.open = false; st.grp = ""; st.occ = ""; viewHome(); return; }
     setChip(g.dataset.go);
   });
   const setChip = k => {
