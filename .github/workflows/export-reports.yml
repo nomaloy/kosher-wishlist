@@ -22,8 +22,9 @@ jobs:
           url=$(grep -o 'supabaseUrl: *"[^"]*"' noshscore/config.js | sed 's/.*"\(.*\)"/\1/')
           key=$(grep -o 'supabaseAnonKey: *"[^"]*"' noshscore/config.js | sed 's/.*"\(.*\)"/\1/')
           if [ -z "$url" ] || [ -z "$key" ]; then echo "Supabase not configured"; exit 0; fi
-          curl -sf "$url/rest/v1/listing_reports?select=*&order=created_at.desc" \
-            -H "apikey: $key" -H "Authorization: Bearer $key" -o /tmp/reports.json
+          code=$(curl -s -o /tmp/reports.json -w '%{http_code}' "$url/rest/v1/listing_reports?select=*&order=created_at.desc" \
+            -H "apikey: $key" -H "Authorization: Bearer $key")
+          if [ "$code" != "200" ]; then echo "::error::Supabase answered HTTP $code"; cat /tmp/reports.json; echo; exit 1; fi
           jq . /tmp/reports.json > noshscore/data/listing_reports.json
           echo "$(jq length noshscore/data/listing_reports.json) reports"
       - name: Commit if changed
