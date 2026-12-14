@@ -22,12 +22,12 @@ const GROUPS = [
   ["sushi", "Sushi", "Let's roll", /sushi|omakase|poke|japanese/i],
   ["steak", "Steak & grill", "Meat your match", /steak|grill|bbq|\bmeat\b|smokehouse/i],
   ["bagels", "Bagels & bakery", "Hole lotta love", /bagel|bakery|pastr|patisserie|donut/i],
-  ["cafe", "Cafés", "Coffee first", /caf[eé]|coffee|juice|bowls|dairy restaurant/i],
+  ["cafe", "Cafés", "Coffee & cake", /caf[eé]|coffee|juice|bowls|dairy restaurant/i],
   ["deli", "Delis", "A taste of home", /deli|sandwich|appetizing/i],
   ["israeli", "Israeli & Middle Eastern", "Pita perfect", /israeli|falafel|shawarma|middle eastern|mediterranean|persian|bukharian|yemen|moroccan|schnitzel/i],
   ["asian", "Chinese & Asian", "Wok this way", /chinese|asian|thai|indian|korean/i]
 ];
-const heroArt = n => `<div class="heroart" aria-hidden="true"><img class="ha ha1" src="img/hero-challah.webp" alt="" width="360" height="360"><img class="ha ha2" src="img/hero-steak.webp" alt="" width="360" height="360"><img class="ha ha3" src="img/hero-salmon.webp" alt="" width="360" height="360"><span class="hnote">real places,<br>honest scores</span><span class="badge717"><b>${n}</b>kosher places</span></div>`;
+const heroArt = n => `<div class="heroart" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><img class="cut c1" src="img/food/hero-pastrami.webp" alt="" width="440" height="421"><img class="cut c2" src="img/food/hero-pizza.webp" alt="" width="380" height="232"><img class="cut c3" src="img/food/hero-bagel.webp" alt="" width="320" height="228"><span class="hnote">real places,<br>honest scores</span><span class="badge717"><b>${n}</b>kosher places</span></div>`;
 const kindOf = r => `${r.cat || ""} ${r.cuisine || ""}`;
 const priceLo = r => { const m = (r.price || "").match(/\d+/); return m ? +m[0] : null; };
 const priceHi = r => { const m = (r.price || "").match(/\d+/g); return m ? +m[m.length - 1] + ((r.price || "").includes("+") ? 1000 : 0) : null; };
@@ -39,6 +39,7 @@ const OCCASIONS = [
   ["family", "Family dinner", r => /pizza|burger|chinese|grill|schnitzel|fried chicken|bbq|mexican|italian|restaurant/i.test(kindOf(r)) && (priceHi(r) == null || priceHi(r) <= 60)],
   ["shabbat", "Shabbat takeout", r => /bakery|takeout|cater|deli|prepared|appetizing/i.test(kindOf(r) + " " + r.n)]
 ];
+const TILE_IMG = {pizza:"pizza", burgers:"burger", sushi:"sushi", steak:"steak", bagels:"bagel", cafe:"dessert", deli:"pastrami", israeli:"falafel"};
 const GICON = {
   pizza: '<svg viewBox="0 0 48 48"><path d="M8 12c10-5 22-5 32 0L24 42z" fill="#F6C453"/><path d="M8 12c10-5 22-5 32 0" stroke-width="5" stroke="#C9772E"/><path d="M8 12c10-5 22-5 32 0L24 42z"/><circle cx="20" cy="19" r="3" fill="#D9452B"/><circle cx="28" cy="25" r="3" fill="#D9452B"/><circle cx="23" cy="31" r="2.5" fill="#D9452B"/></svg>',
   burgers: '<svg viewBox="0 0 48 48"><path d="M8 22c0-8 7-12 16-12s16 4 16 12z" fill="#E9A75A"/><rect x="7" y="25" width="34" height="6" rx="3" fill="#7A4A2A"/><path d="M8 27h32" stroke="#6CA56B" stroke-width="3"/><path d="M9 34h30c0 3-2 5-5 5H14c-3 0-5-2-5-5z" fill="#E9A75A"/></svg>',
@@ -493,7 +494,7 @@ function viewHome(){
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
   <section class="crave" aria-labelledby="crh"><h2 id="crh">What are you craving?</h2>
-    <div class="tiles" role="group" aria-label="Kinds of food">${GROUPS.map(([k,l,tag,re]) => `<button type="button" class="tile g-${k}" data-grp="${k}" aria-pressed="${st.grp===k}"><span class="tico" aria-hidden="true">${GICON[k]}</span><b>${l}</b><i>${tag}</i><small>${DATA.filter(r => re.test(kindOf(r))).length} places</small></button>`).join("")}</div>
+    <div class="tiles" role="group" aria-label="Kinds of food">${GROUPS.map(([k,l,tag,re]) => `<button type="button" class="tile g-${k}" data-grp="${k}" aria-pressed="${st.grp===k}">${TILE_IMG[k] ? `<img class="timg" src="img/food/${TILE_IMG[k]}.webp" alt="" loading="lazy" decoding="async">` : `<span class="tico" aria-hidden="true">${GICON[k]}</span>`}<b>${l}</b><i>${tag}</i><small>${DATA.filter(r => re.test(kindOf(r))).length} places</small></button>`).join("")}</div>
     <div class="occ" role="group" aria-label="Occasions"><span>Or pick an occasion</span>${OCCASIONS.map(([k,l]) => `<button type="button" class="chip" data-occ="${k}" aria-pressed="${st.occ===k}">${l}</button>`).join("")}</div>
   </section>
   <section class="picks" id="picks" aria-labelledby="pk"></section>
