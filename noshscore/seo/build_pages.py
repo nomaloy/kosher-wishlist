@@ -271,9 +271,20 @@ def main():
 <div class="card"><dl>{facts}</dl></div>
 {more}{hrs}{nearhtml}
 <p class="fine">Have a photo of {e(r["n"])}? <a href="/#/photos/{r["id"]}">Add it here</a>.</p>"""
-        desc = f'{r["n"]} is a {kind(r)} in {loc}' + (f', certified by {r["cert"]}' if r.get("cert") else "") + \
-               (f'. NoshScore {fmt(off)}/10' if off is not None else "") + (f'. {r["price"]} per person' if r.get("price") else "") + \
-               ". Address, hours and ratings."
+        # What people searching a restaurant's name want to know, up front: is it kosher,
+        # under which hechsher, meat or dairy, Shabbat, price, and how it scores.
+        tw = (r.get("type") or "").lower()
+        food = (r.get("cuisine") or r.get("cat") or "restaurant").replace(" / ", " & ")
+        if not re.match(r"(Israeli|Chinese|Italian|Japanese|Persian|Bukharian|Moroccan|Yemenite|Mexican|Thai|Indian|Korean|Asian|Middle Eastern|Mediterranean|American|French|Georgian|Uzbek|Argentin|Brazilian|Kosher|Jewish|Ashkenazi|Sephardi|Russian|Ukrainian|Hungarian|Polish|Spanish|Greek|Turkish|Lebanese|Syrian|Iraqi|Ethiopian|Tex|New York)", food):
+            food = food[:1].lower() + food[1:]
+        desc_bits = [f'{r["n"]} in {r.get("hood") or r["area"]}: kosher' + (f' {tw}' if tw in ("meat", "dairy", "pareve") and tw not in food.lower() else "") + f' {food}' +
+                     (f', certified by {r["cert"]}' if r.get("cert") else "") + "."]
+        if r.get("open_shabbat"): desc_bits.append("Open on Shabbat.")
+        if r.get("price"): desc_bits.append(f'{r["price"]} per person.')
+        if off is not None: desc_bits.append(f"NoshScore {fmt(off)}/10" + (f", plus {cnt} community rating{'s' if cnt != 1 else ''}." if cnt else "."))
+        elif cnt: desc_bits.append(f"Community score {fmt(com)}/10 from {cnt} rating{'s' if cnt != 1 else ''}.")
+        desc_bits.append("Hours, address, directions and reviews.")
+        desc = " ".join(desc_bits)
         ld = {"@context": "https://schema.org", "@type": "Restaurant", "name": r["n"], "url": f"{BASE}/r/{r['id']}/",
               "address": {"@type": "PostalAddress", "streetAddress": (r.get("ad") or "").split(",")[0], "addressLocality": r.get("hood") or r["area"],
                           "addressRegion": REG[r["reg"]][1], "addressCountry": "US"},
@@ -282,7 +293,9 @@ def main():
         if r.get("price"): ld["priceRange"] = r["price"]
         if ph: ld["image"] = [x["url"] for x in ph[:5]]
         if cnt: ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": fmt(com), "bestRating": "10", "worstRating": "0", "ratingCount": cnt}
-        title = f'{r["n"]} · Kosher {r.get("cuisine") or r.get("cat") or "restaurant"} in {r.get("hood") or r["area"]} | NoshScore'
+        headv = off if off is not None else (com if cnt else None)
+        title = (f'{r["n"]} · Kosher {food} in {r.get("hood") or r["area"]}' +
+                 (f' · {fmt(headv)}/10' if headv is not None else ' · Hours & hechsher') + ' | NoshScore')
         crumbs = [("NoshScore", "/"), (re.sub(r"^the ", "", REG[r["reg"]][0]), reg_url(r["reg"]))]
         if au != reg_url(r["reg"]): crumbs.append((r["area"], au))
         crumbs.append((r["n"], None))
