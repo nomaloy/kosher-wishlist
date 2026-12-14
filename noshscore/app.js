@@ -493,7 +493,7 @@ function viewHome(){
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
-  <section class="crave" aria-labelledby="crh"><h2 id="crh">What are you craving?</h2>
+  <section class="crave" aria-labelledby="crh"${st.q.trim() ? " hidden" : ""}><h2 id="crh">What are you craving?</h2>
     <div class="tiles" role="group" aria-label="Kinds of food">${GROUPS.map(([k,l,tag,re]) => `<button type="button" class="tile g-${k}" data-grp="${k}" aria-pressed="${st.grp===k}">${TILE_IMG[k] ? `<img class="timg" src="img/food/${TILE_IMG[k]}.webp" alt="" loading="lazy" decoding="async">` : `<span class="tico" aria-hidden="true">${GICON[k]}</span>`}<b>${l}</b><i>${tag}</i><small>${DATA.filter(r => re.test(kindOf(r))).length} places</small></button>`).join("")}</div>
     <div class="occ" role="group" aria-label="Occasions"><span>Or pick an occasion</span>${OCCASIONS.map(([k,l]) => `<button type="button" class="chip" data-occ="${k}" aria-pressed="${st.occ===k}">${l}</button>`).join("")}</div>
   </section>
@@ -658,8 +658,20 @@ function viewHome(){
   F.addEventListener("close", () => $("#allhead").scrollIntoView({block:"start"}));
   $("#fclear").onclick = clearAll;
   document.querySelectorAll("[data-price]").forEach(b => b.onclick = () => { const p = +b.dataset.price; st.price.has(p) ? st.price.delete(p) : st.price.add(p); b.setAttribute("aria-pressed", st.price.has(p)); reset(); });
-  $("#q").oninput = e => { st.q = e.target.value; reset(); };
-  $("#didyou").onclick = e => { const b = e.target.closest("[data-q]"); if(!b) return; st.q = b.dataset.q; $("#q").value = st.q; reset(); };
+  // While someone is searching, the results sit right under the search box:
+  // the craving tiles step aside and the box moves to the top of the screen.
+  const searchMode = () => {
+    const on = !!st.q.trim(), cr = document.querySelector(".crave");
+    if(cr) cr.hidden = on;
+    if(on){
+      const f = $("#q").closest(".finder") || $("#q");
+      const top = f.getBoundingClientRect().top;
+      const stick = parseFloat(getComputedStyle(f).top) || 0;
+      if(top > stick + 8) scrollBy({top: top - stick, behavior: "auto"});
+    }
+  };
+  $("#q").oninput = e => { st.q = e.target.value; reset(); searchMode(); };
+  $("#didyou").onclick = e => { const b = e.target.closest("[data-q]"); if(!b) return; st.q = b.dataset.q; $("#q").value = st.q; reset(); searchMode(); };
   document.querySelectorAll("#fdlg [data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
   $("#cat").onchange = e => { st.cat = e.target.value; reset(); };
   const setSort = v => {
