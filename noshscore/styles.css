@@ -590,3 +590,26 @@ h2{font-weight:700;font-size:24px}
 .t-none{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84' fill='none' stroke='%231F2937' stroke-opacity='.05' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 8v10M11 8v5a3 3 0 0 0 6 0V8M14 18v12'/%3E%3Cpath d='M58 50l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z'/%3E%3Ccircle cx='62' cy='17' r='8'/%3E%3Ccircle cx='62' cy='17' r='4'/%3E%3Cpath d='M12 66c0-7 4.5-11.5 12-12-.5 7.5-5 12-12 12zM12 66l6-6'/%3E%3C/svg%3E"),linear-gradient(135deg,#EFE5D3 0%,#F8F0E3 100%)}
 .sechead{scroll-margin-top:240px}
 .tile .tico svg{width:78px;height:78px;margin:-30px 0 8px -2px;background:#FFF8EC;border:2px solid var(--ink);border-radius:50%;padding:10px;box-sizing:border-box;box-shadow:var(--lift-s)}
+
+/* Nosh City map */
+.ncity{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;margin:40px 0 8px;padding:28px;border:2px solid var(--ink);border-radius:24px;background:#E4F1EE;box-shadow:var(--lift)}
+.ncity h2{font:700 clamp(30px,4vw,44px)/1 var(--head);letter-spacing:-.03em;margin:0}
+.nclede{font:600 30px/1.05 var(--hand);color:var(--accent-d);margin:6px 0 12px}
+.nctext p:not(.nclede){color:var(--mute);max-width:42ch}
+.ncchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ncchips .chip b{font-weight:700;color:var(--mute);margin-left:4px}
+.ncchips .chip[aria-pressed="true"] b{color:inherit}
+.ncmap{border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--lift-s);background:#BFE2DE}
+.citymap{display:block;width:100%;height:auto;max-height:640px}
+.citymap .area{cursor:pointer;outline:none}
+.citymap .area path{stroke:var(--ink);stroke-width:2;transition:filter .15s}
+.citymap .area:hover path,.citymap .area:focus-visible path{filter:brightness(1.06) drop-shadow(0 0 0 var(--ink))}
+.citymap .area:focus-visible path{stroke:var(--accent);stroke-width:4}
+.citymap .area[aria-pressed="true"] path{fill:#FFFCF6;stroke:var(--accent);stroke-width:4}
+.citymap .alabel{font:600 21px var(--hand);fill:var(--ink);pointer-events:none}
+.citymap .apin circle{fill:var(--accent);stroke:var(--ink);stroke-width:1.6}
+.citymap .apin text{font:700 13px var(--body);fill:#fff;pointer-events:none}
+.citymap .area.empty{opacity:.55}
+.citymap .wlabel{font:600 17px var(--hand);fill:#3F7E7B;letter-spacing:.04em}
+.citymap .deco{pointer-events:none}
+@media (max-width:860px){.ncity{grid-template-columns:1fr;padding:20px;gap:18px}.ncity .ncchips{display:none}}

@@ -28,6 +28,57 @@ const GROUPS = [
   ["asian", "Chinese & Asian", "Wok this way", /chinese|asian|thai|indian|korean/i]
 ];
 const heroArt = n => `<div class="heroart" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><img class="cut c1" src="img/food/hero-pastrami.webp" alt="" width="440" height="421"><img class="cut c2" src="img/food/hero-pizza.webp" alt="" width="380" height="232"><img class="cut c3" src="img/food/hero-bagel.webp" alt="" width="320" height="228"><span class="hnote">real places,<br>honest scores</span><span class="badge717"><b>${n}</b>kosher places</span></div>`;
+/* Nosh City: a hand-drawn map of the areas NoshScore covers (illustrative, not to scale).
+   Each shape is an area filter: [region, sub-area]. */
+const CITY = [
+  ["monsey", "", "Rockland", "#D9E5C3", [[150,20],[300,18],[305,80],[290,135],[200,150],[140,120],[130,60]], [220,88]],
+  ["westchester", "", "Westchester", "#ECE3CC", [[340,20],[580,20],[585,120],[520,160],[430,170],[360,165],[335,100]], [462,92]],
+  ["bergen", "", "Bergen County", "#EBDDBB", [[150,170],[285,160],[300,210],[300,300],[285,340],[200,350],[150,300],[140,230]], [222,262]],
+  ["passaic", "", "Passaic", "#F2D9C6", [[40,170],[135,175],[140,250],[100,270],[45,255]], [90,222]],
+  ["essex", "", "West Orange", "#E3D4EA", [[40,282],[135,277],[150,322],[140,382],[60,392],[35,342]], [93,338]],
+  ["nyc", "Bronx", "Bronx", "#EFE4CE", [[345,190],[440,185],[460,215],[450,255],[395,270],[355,255]], [403,232]],
+  ["nyc", "Manhattan", "Manhattan", "#F4D7AE", [[320,215],[345,225],[356,280],[350,350],[335,410],[312,440],[295,430],[292,370],[300,290],[310,240]], [326,352], -78, [332,252]],
+  ["nyc", "Queens", "Queens", "#D6E6C4", [[385,290],[470,280],[505,300],[505,385],[465,420],[400,420],[375,375]], [442,352]],
+  ["nyc", "Brooklyn", "Brooklyn", "#F3C9B3", [[345,440],[380,425],[455,430],[490,455],[470,520],[400,545],[345,525],[330,480]], [410,490]],
+  ["nyc", "Staten Island", "Staten Island", "#EFE4CE", [[220,470],[295,460],[315,505],[290,555],[225,560],[200,520]], [258,512]],
+  ["li", "", "Long Island", "#F6E2A6", [[520,250],[596,236],[598,430],[562,448],[526,410],[516,330]], [562,370], -90, [557,272]],
+  ["five", "", "Five Towns", "#BFE0DE", [[505,452],[560,462],[566,505],[522,526],[496,494]], [531,490]],
+  ["hp", "", "Highland Park", "#D9E5C3", [[110,430],[200,420],[218,480],[192,522],[125,518],[98,470]], [158,472]],
+  ["lakewood", "", "Lakewood", "#F6D2A8", [[95,600],[228,588],[248,660],[218,722],[128,728],[88,665]], [168,660]],
+  ["shore", "", "Jersey Shore", "#F2CFC0", [[262,560],[330,575],[346,650],[322,760],[268,770],[252,690]], [302,700], -80, [298,600]]
+];
+const cityCount = ([reg, sub]) => DATA.filter(r => r.reg === reg && (!sub || r.area === sub)).length;
+function wobble(pts, seedStart){
+  let seed = seedStart; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const p = [];
+  pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length]; for(let k = 0; k < 3; k++){ const t = k / 3; p.push([a[0] + (b[0] - a[0]) * t + (rnd() - .5) * 2.4 * (k ? 1 : .4), a[1] + (b[1] - a[1]) * t + (rnd() - .5) * 2.4 * (k ? 1 : .4)]); } });
+  const n = p.length, f = v => v.toFixed(1); let d = `M${f(p[0][0])},${f(p[0][1])}`;
+  for(let i = 0; i < n; i++){ const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`; }
+  return d + "Z";
+}
+function cityMap(){
+  const tree = (x, y, s = 1) => `<circle cx="${x}" cy="${y}" r="${5*s}" fill="#9DBA7E" stroke="#1F2A26" stroke-width="1"/><line x1="${x}" y1="${y+5*s}" x2="${x}" y2="${y+9*s}" stroke="#1F2A26"/>`;
+  const tower = (x, y, w, h) => `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#FFFCF6" stroke="#1F2A26" stroke-width="1"/>`;
+  const brown = x => `<rect x="${x}" y="508" width="9" height="15" fill="#C98663" stroke="#1F2A26" stroke-width="1"/><rect x="${x+3}" y="517" width="3" height="6" fill="#1F2A26"/>`;
+  const waves = [[60,440],[40,560],[380,600],[470,600],[540,700],[420,700],[250,420],[365,135],[30,720],[480,180]].map(([x,y]) => `<path d="M${x} ${y}q5 -5 10 0t10 0" fill="none" stroke="#5FA9A8" stroke-width="1.6" stroke-linecap="round"/>`).join("");
+  const shapes = CITY.map((c, i) => {
+    const n = cityCount(c), lab = c[2], [lx, ly] = c[5], rot = c[6];
+    return `<g class="area${n ? "" : " empty"}" data-i="${i}" tabindex="0" role="button" aria-pressed="${st.reg === c[0] && st.sub === c[1]}" aria-label="${esc(lab)}: ${n} kosher places">
+      <path d="${wobble(c[4], 7 + i * 13)}" fill="${c[3]}"/>
+      <text class="alabel" x="${lx}" y="${ly}" text-anchor="middle"${rot ? ` transform="rotate(${rot} ${lx} ${ly})"` : ""}>${esc(lab)}</text>
+      <g class="apin" transform="translate(${c[7] ? c[7][0] : lx} ${c[7] ? c[7][1] : ly - 30})"><circle r="15"/><text dy="5" text-anchor="middle">${n}</text></g></g>`;
+  }).join("");
+  const deco = `<g aria-hidden="true" class="deco">${tree(185,52)}${tree(200,64,.8)}${tree(520,60)}${tree(540,75,.8)}${tree(175,318)}${tree(60,365,.8)}${tree(150,700)}${tree(118,500,.8)}
+    ${brown(380)}${brown(391)}${brown(402)}</g>`;
+  return `<svg class="citymap" viewBox="0 0 600 790" role="group" aria-label="Map of the areas NoshScore covers. Select an area to see its places.">
+    <rect width="600" height="790" fill="#BFE2DE"/>${waves}
+    <text class="wlabel" x="318" y="150" transform="rotate(-84 318 150)" text-anchor="middle">Hudson River</text>
+    <text class="wlabel" x="430" y="640">Atlantic Ocean</text>
+    ${shapes}${deco}
+    <g transform="translate(560 750)" aria-hidden="true"><circle r="17" fill="#FFFCF6" stroke="#1F2A26"/><path d="M0 -13L4 0L0 13L-4 0Z" fill="#CC3F24" stroke="#1F2A26" stroke-width=".8"/><text y="-21" text-anchor="middle" class="wlabel">N</text></g>
+  </svg>`;
+}
 const kindOf = r => `${r.cat || ""} ${r.cuisine || ""}`;
 const priceLo = r => { const m = (r.price || "").match(/\d+/); return m ? +m[0] : null; };
 const priceHi = r => { const m = (r.price || "").match(/\d+/g); return m ? +m[m.length - 1] + ((r.price || "").includes("+") ? 1000 : 0) : null; };
@@ -497,6 +548,12 @@ function viewHome(){
     <div class="tiles" role="group" aria-label="Kinds of food">${GROUPS.map(([k,l,tag,re]) => `<button type="button" class="tile g-${k}" data-grp="${k}" aria-pressed="${st.grp===k}">${TILE_IMG[k] ? `<img class="timg" src="img/food/${TILE_IMG[k]}.webp" alt="" loading="lazy" decoding="async">` : `<span class="tico" aria-hidden="true">${GICON[k]}</span>`}<b>${l}</b><i>${tag}</i><small>${DATA.filter(r => re.test(kindOf(r))).length} places</small></button>`).join("")}</div>
     <div class="occ" role="group" aria-label="Occasions"><span>Or pick an occasion</span>${OCCASIONS.map(([k,l]) => `<button type="button" class="chip" data-occ="${k}" aria-pressed="${st.occ===k}">${l}</button>`).join("")}</div>
   </section>
+  <section class="ncity" aria-labelledby="nch"${st.q.trim() ? " hidden" : ""}>
+    <div class="nctext"><h2 id="nch">Nosh City</h2><p class="nclede">Pick an area. Find your flavor.</p>
+      <p>A hand-drawn map of everywhere we cover, from Monsey to the Jersey Shore. Tap an area to see its places.</p>
+      <div class="ncchips" role="group" aria-label="Areas">${CITY.map((c, i) => [i, cityCount(c)]).filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([i, n]) => `<button type="button" class="chip" data-city="${i}" aria-pressed="${st.reg === CITY[i][0] && st.sub === CITY[i][1]}">${esc(CITY[i][2])} <b>${n}</b></button>`).join("")}</div></div>
+    <div class="ncmap">${cityMap()}</div>
+  </section>
   <section class="picks" id="picks" aria-labelledby="pk"></section>
   <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="${st.view==="list"}">List</button><button type="button" data-view="map" aria-pressed="${st.view==="map"}">Map</button></div></div>
@@ -542,7 +599,7 @@ function viewHome(){
     if($("#rad")) $("#rad").onchange = e => { st.radius = +e.target.value; FIT = ""; reset(); };
     if($("#unpin")) $("#unpin").onclick = () => { st.pin = null; reset(); };
   };
-  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; st.grp = ""; st.occ = ""; syncCrave(); if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
+  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; st.grp = ""; st.occ = ""; syncCrave(); syncCity(); if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
   const syncSheet = () => {
     document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
     document.querySelectorAll("[data-price]").forEach(x => x.setAttribute("aria-pressed", st.price.has(+x.dataset.price)));
@@ -658,11 +715,24 @@ function viewHome(){
   F.addEventListener("close", () => $("#allhead").scrollIntoView({block:"start"}));
   $("#fclear").onclick = clearAll;
   document.querySelectorAll("[data-price]").forEach(b => b.onclick = () => { const p = +b.dataset.price; st.price.has(p) ? st.price.delete(p) : st.price.add(p); b.setAttribute("aria-pressed", st.price.has(p)); reset(); });
+  const syncCity = () => {
+    document.querySelectorAll(".ncity [data-i], .ncity [data-city]").forEach(x => { const c = CITY[x.dataset.i ?? x.dataset.city]; x.setAttribute("aria-pressed", st.reg === c[0] && st.sub === c[1]); });
+  };
+  const pickCity = i => {
+    const c = CITY[i], same = st.reg === c[0] && st.sub === c[1];
+    st.reg = same ? "all" : c[0]; st.sub = same ? "" : c[1];
+    document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
+    subs(); syncCity(); reset();
+    if(!same){ const h = $("#allhead"); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }
+  };
+  const nc = document.querySelector(".ncity");
+  nc.addEventListener("click", e => { const t = e.target.closest("[data-i],[data-city]"); if(t) pickCity(+(t.dataset.i ?? t.dataset.city)); });
+  nc.addEventListener("keydown", e => { const t = e.target.closest("[data-i]"); if(t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pickCity(+t.dataset.i); } });
   // While someone is searching, the results sit right under the search box:
   // the craving tiles step aside and the box moves to the top of the screen.
   const searchMode = () => {
-    const on = !!st.q.trim(), cr = document.querySelector(".crave");
-    if(cr) cr.hidden = on;
+    const on = !!st.q.trim();
+    document.querySelectorAll(".crave, .ncity").forEach(x => x.hidden = on);
     if(on){
       const f = $("#q").closest(".finder") || $("#q");
       const top = f.getBoundingClientRect().top;
@@ -672,7 +742,7 @@ function viewHome(){
   };
   $("#q").oninput = e => { st.q = e.target.value; reset(); searchMode(); };
   $("#didyou").onclick = e => { const b = e.target.closest("[data-q]"); if(!b) return; st.q = b.dataset.q; $("#q").value = st.q; reset(); searchMode(); };
-  document.querySelectorAll("#fdlg [data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); reset(); });
+  document.querySelectorAll("#fdlg [data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); syncCity(); reset(); });
   $("#cat").onchange = e => { st.cat = e.target.value; reset(); };
   const setSort = v => {
     st.sort = v; st.shown = PAGE; $("#sort").value = v;
