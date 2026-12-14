@@ -2929,11 +2929,11 @@
   "n": "Cork & Slice",
   "a": "Brooklyn",
   "h": "Gravesend",
-  "ad": "509 Avenue P / 1120 Ave J (sources differ)",
+  "ad": "509 Avenue P",
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Pizza & wine bar",
-  "k": "OU / Kehilah",
+  "k": "Kehilah",
   "s": 0,
   "g": [
    40.6093,
@@ -12508,7 +12508,7 @@
   "c": "Cafe/Bagels",
   "m": "Dairy",
   "q": "Bagels",
-  "k": "Verify",
+  "k": "KCL",
   "no": "Added Dec 7 (open-on-Shabbat sweep)",
   "s": 0,
   "g": [
