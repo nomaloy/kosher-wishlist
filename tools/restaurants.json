@@ -2202,8 +2202,8 @@
   "k": "Tarnopol",
   "s": 0,
   "g": [
-   40.6421,
-   -73.9842
+   40.64206,
+   -73.98375
   ],
   "pp": "$10–20"
  },
@@ -3533,6 +3533,24 @@
    -73.9576
   ],
   "pp": "$1–10"
+ },
+ {
+  "id": "nyc-sushi-meshuga",
+  "r": "nyc",
+  "n": "Sushi Meshuga",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1637 E 17th St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Kehilah",
+  "no": "Added Dec 15 (weekly update)",
+  "s": 0,
+  "g": [
+   40.60989,
+   -73.95642
+  ]
  },
  {
   "id": "nyc-pescada",
