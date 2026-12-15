@@ -561,7 +561,7 @@ function viewHome(){
       <p>A hand-drawn map of everywhere we cover, from Monsey to the Jersey Shore. Tap an area to see its places.</p>
       <div class="ncpanel" id="ncpanel" hidden></div>
       <div class="ncchips" role="group" aria-label="Areas">${CITY.map((c, i) => [i, cityCount(c)]).filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([i, n]) => `<button type="button" class="chip" data-city="${i}" aria-pressed="${st.reg === CITY[i][0] && st.sub === CITY[i][1]}">${esc(CITY[i][2])} <b>${n}</b></button>`).join("")}</div></div>
-    <div class="ncmap">${cityMap()}<div class="nctip" aria-hidden="true" hidden></div></div>
+    <div class="ncmap">${cityMap()}<div class="nctip" aria-hidden="true" hidden></div><button type="button" class="ncout" data-back hidden>${ICON.x}<span>Zoom out</span></button></div>
   </section>
   <section class="picks" id="picks" aria-labelledby="pk"></section>
   <div class="sechead listhead" id="allhead"><div><h2>All places</h2><div class="count" id="count" aria-live="polite"></div></div>
@@ -764,7 +764,7 @@ function viewHome(){
       ${top.length ? `<p class="nct">Top scores here</p><ol class="nctop">${top.map(r => `<li><a href="#/r/${encodeURIComponent(r.id)}"><span class="ncn"><b>${esc(r.n)}</b><small>${esc(r.cuisine || r.cat || "")}</small></span><span class="ncs">${fmt(shown(r))}</span></a></li>`).join("")}</ol>`
         : `<p class="ncnone">No scores here yet. Eaten at one? Your review could be the first.</p>`}
       ${n ? `<button type="button" class="btn primary" data-all="${i}">See all ${n} ${n === 1 ? "place" : "places"}</button>` : ""}`;
-    panel.hidden = false; nc.classList.add("zoomed"); openI = i;
+    panel.hidden = false; nc.classList.add("zoomed"); openI = i; nc.querySelector(".ncout").hidden = false;
     cmap.querySelectorAll(".area").forEach(a => a.classList.toggle("on", +a.dataset.i === i));
     zoomTo(boxOf(i)); tip.hidden = true;
     panel.querySelector("h3").focus({preventScroll: true});
@@ -772,7 +772,7 @@ function viewHome(){
   };
   const closeCity = () => {
     if(openI < 0) return; const i = openI; openI = -1;
-    panel.hidden = true; nc.classList.remove("zoomed");
+    panel.hidden = true; nc.classList.remove("zoomed"); nc.querySelector(".ncout").hidden = true;
     cmap.querySelectorAll(".area.on").forEach(a => a.classList.remove("on"));
     zoomTo(VB0); cmap.querySelector(`.area[data-i="${i}"]`)?.focus({preventScroll: true});
   };
@@ -782,6 +782,7 @@ function viewHome(){
     const chip = e.target.closest("[data-city]"); if(chip) return pickCity(+chip.dataset.city);
     const a = e.target.closest(".area[data-i]");
     if(a){ const i = +a.dataset.i; i === openI ? closeCity() : openCity(i); }
+    else if(openI >= 0 && e.target.closest(".citymap")) closeCity(); // a tap on the water zooms back out
   });
   nc.addEventListener("keydown", e => {
     const t = e.target.closest(".area[data-i]");

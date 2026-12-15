@@ -664,3 +664,9 @@ h2{font-weight:700;font-size:24px}
 .ncnone{color:var(--mute);margin:0 0 14px}
 @media (max-width:860px){.ncity.zoomed .nctext{order:2}}
 @media (prefers-reduced-motion:reduce){.citymap .dish.wig .dw{animation:none}}
+
+.ncout{position:absolute;bottom:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:9px 14px 9px 11px;background:#FFFCF6;color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);font:600 15px/1 var(--body);cursor:pointer}
+.ncout[hidden]{display:none}
+.ncout svg{width:16px;height:16px}
+.ncout:hover{background:#FFF4E6}
+.ncout:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
