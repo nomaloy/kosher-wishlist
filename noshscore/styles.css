@@ -632,3 +632,35 @@ h2{font-weight:700;font-size:24px}
 .gfpick{border:0;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}
 .gfpick legend{padding:0;margin-bottom:6px}
 .check.inline{display:inline-flex;margin:0}
+
+/* Nosh City, interactive */
+.ncmap{position:relative}
+.citymap .area,.citymap .dw{transform-box:fill-box;transform-origin:center;transition:opacity .4s ease var(--d,0ms),transform .5s cubic-bezier(.2,.9,.3,1.2) var(--d,0ms)}
+.citymap.pre .area,.citymap.pre .dw{opacity:0;transform:scale(.6)}
+.citymap .area:hover path{filter:brightness(1.07);stroke-width:3}
+.citymap .area.on path{stroke:var(--accent);stroke-width:4}
+.ncity.zoomed .citymap .area:not(.on){opacity:.45}
+.ncity.zoomed .citymap .area.empty:not(.on){opacity:.3}
+.citymap .dw{transform-box:fill-box;transform-origin:center}
+.citymap .dish.wig .dw{animation:ncwig .6s ease-in-out}
+@keyframes ncwig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.12)}60%{transform:rotate(7deg) scale(1.12)}}
+.nctip{position:absolute;z-index:2;pointer-events:none;background:#FFFCF6;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:6px 11px;font-size:14px;white-space:nowrap}
+.nctip b{font:600 20px/1 var(--hand);margin-right:6px}
+.nctip i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:2px}
+.ncpanel{margin-top:14px;padding:18px 20px;background:#FFFCF6;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--lift-s);animation:ncin .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes ncin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ncity.zoomed .nctext > p:not(.nclede),.ncity.zoomed .ncchips{display:none}
+.ncpanel h3{font:700 34px/1 var(--head);letter-spacing:-.03em;margin:8px 0 6px;outline:none}
+.ncback{font-size:14px}
+.nck{margin:0 0 12px;font-size:15px}
+.nck span{display:block;font:600 24px/1.1 var(--hand);color:var(--accent-d);margin-top:4px}
+.nct{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
+.nctop{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.nctop a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:inherit;text-decoration:none}
+.nctop a:hover{background:#FFF4E6}
+.ncn{min-width:0}.ncn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ncn small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ncs{flex:none;font:700 20px/1 var(--head);background:var(--accent);color:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px}
+.ncnone{color:var(--mute);margin:0 0 14px}
+@media (max-width:860px){.ncity.zoomed .nctext{order:2}}
+@media (prefers-reduced-motion:reduce){.citymap .dish.wig .dw{animation:none}}
