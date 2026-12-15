@@ -227,7 +227,10 @@ async function loadScores(){
   const {data, error} = await sb.from("restaurant_scores").select("*");
   if(error){ console.warn(error); return; }
   SCORES = {}; data.forEach(s => SCORES[s.restaurant_id] = s);
+  const off = await sb.from("review_feed").select("restaurant_id,body").eq("is_official", true).not("body", "is", null);
+  OFFNOTE = {}; (off.data || []).forEach(x => { const c = cardLine(x.body); if(c) OFFNOTE[x.restaurant_id] = c; });
 }
+let OFFNOTE = {};
 
 /* ---------- auth ---------- */
 async function loadUser(){
@@ -469,6 +472,7 @@ function card(r){
       <h3><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.n)}</a></h3>
       <p class="where">${esc(where)}${d!=null?` · ${d<10?d.toFixed(1):Math.round(d)} mi${st.pin?" from pin":""}`:""}${tier(r)?` · ${ptier(r)}`:""}</p>
       ${(() => { const o = openState(r); return o ? `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p>` : ""; })()}
+      ${OFFNOTE[r.id] ? `<p class="chl">${OFFNOTE[r.id].k ? `<b>${OFFNOTE[r.id].k}:</b> ` : ""}${esc(OFFNOTE[r.id].t)}</p>` : ""}
       <div class="pills">${pills(r)}</div>
     </div>
   </article>`;
@@ -939,7 +943,7 @@ async function viewRestaurant(id){
   const {data, error} = await sb.from("review_feed").select("*").eq("restaurant_id", r.id).order("created_at", {ascending:false});
   if(error){ $("#revs").innerHTML = `<div class="empty">Couldn't load reviews. Try again in a moment.</div>`; return; }
   const off = data.find(x => x.is_official), com = data.filter(x => !x.is_official);
-  $("#off").innerHTML = off ? `<h2>The official review</h2><figure class="official">${off.body?`<blockquote>${esc(off.body)}</blockquote>`:""}<figcaption>NoshScore, ${when(off.created_at)}. Scored ${fmt(off.score)} out of 10.</figcaption></figure>` : "";
+  $("#off").innerHTML = off ? `<h2>The official review</h2><figure class="official">${off.body ? `<div class="offbody">${reviewBody(off.body)}</div>` : `<p class="pending">Scored ${fmt(off.score)} out of 10. Full tasting notes are coming.</p>`}<figcaption>NoshScore, ${when(off.created_at)}. Scored ${fmt(off.score)} out of 10.</figcaption></figure>` : "";
   $("#revs").innerHTML = com.length ? com.map(rv => reviewHtml(rv)).join("") : `<div class="empty">No community reviews yet. ${user ? "Add the first one." : "Sign in and add the first one."}</div>`;
   const mine = user && data.find(x => x.user_id === user.id);
   renderForm(r, mine || null);
@@ -955,7 +959,7 @@ function reviewHtml(rv){
   const own = user && rv.user_id === user.id;
   return `<article class="review">${badge(rv.score)}<div style="min-width:0;flex:1">
     <div class="who">${esc(rv.display_name)}<span class="when">${when(rv.created_at)}</span></div>
-    ${rv.body ? `<p>${esc(rv.body)}</p>` : ""}
+    ${rv.body ? reviewBody(rv.body) : ""}
     <div class="acts">${own || isAdmin ? `<button class="linkbtn" data-del="${rv.id}">Delete</button>` : ""}${user && !own ? `<button class="linkbtn" data-rep="${rv.id}">Report</button>` : ""}</div>
   </div></article>`;
 }
@@ -988,6 +992,44 @@ function listingDialog(r){
     $("#lx2").onclick = closeDialog;
   };
 }
+/* Reviews in the new format: tasting notes, then labeled "Order this", "Skip this" and "Good for" lines.
+   They live in the review text, so older reviews and the database stay as they are. */
+const RV_LINE = /^(Order this|Skip this|Good for):\s*(.*)$/i;
+function parseReview(body){
+  const out = {notes: "", order: "", skip: "", good: []}, rest = [];
+  (body || "").split("\n").forEach(line => {
+    const m = line.match(RV_LINE);
+    if(!m) return rest.push(line);
+    const k = m[1].toLowerCase();
+    if(k === "good for") out.good = m[2].split(",").map(x => x.trim()).filter(Boolean);
+    else out[k === "order this" ? "order" : "skip"] = m[2].trim();
+  });
+  out.notes = rest.join("\n").trim();
+  return out;
+}
+function buildReview(p){
+  const one = t => t.replace(/\s+/g, " ").trim();
+  return [p.notes.trim(), one(p.order) && `Order this: ${one(p.order)}`, one(p.skip) && `Skip this: ${one(p.skip)}`, p.good.length && `Good for: ${p.good.join(", ")}`].filter(Boolean).join("\n") || null;
+}
+function reviewBody(body){
+  const p = parseReview(body);
+  return `${p.notes ? `<p class="rnotes">${esc(p.notes)}</p>` : ""}
+    ${p.order || p.skip ? `<dl class="hilo">${p.order ? `<dt class="hi">Order this</dt><dd>${esc(p.order)}</dd>` : ""}${p.skip ? `<dt class="lo">Skip this</dt><dd>${esc(p.skip)}</dd>` : ""}</dl>` : ""}
+    ${p.good.length ? `<p class="goodfor"><span>Good for</span>${p.good.map(g => { const o = OCCASIONS.find(x => x[1] === g); return o ? `<button type="button" class="chip small" data-gf="${o[0]}">${esc(g)}</button>` : `<span class="chip small">${esc(g)}</span>`; }).join("")}</p>` : ""}`;
+}
+/* One line for the card: the "Order this" pick, or the start of the notes. */
+function cardLine(body){
+  const p = parseReview(body);
+  if(p.order) return {k: "Order", t: p.order};
+  if(p.notes){ const t = p.notes.split(/(?<=[.!?])\s/)[0]; return {k: "", t: t.length > 110 ? t.slice(0, 107).trimEnd() + "…" : t}; }
+  return null;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-gf]"); if(!b) return;
+  const k = b.dataset.gf, pick = () => { st.occ = ""; document.querySelector(`[data-occ="${k}"]`)?.click(); };
+  if(location.hash === "#/" || location.hash === ""){ closeDrawer(); pick(); }
+  else { window.addEventListener("hashchange", () => setTimeout(pick, 50), {once: true}); location.hash = "#/"; }
+});
 const scoreWord = n => n >= 9.5 ? "Among the best" : n >= 8.5 ? "Great" : n >= 7 ? "Good" : n >= 5 ? "Okay" : "Wouldn't go back";
 function renderForm(r, mine){
   const box = $("#form");
@@ -1002,8 +1044,14 @@ function renderForm(r, mine){
       <input id="sn" class="inp scnum" type="text" inputmode="decimal" autocomplete="off" maxlength="4" placeholder="–" value="${v == null ? "" : v}" aria-labelledby="sclbl" aria-describedby="scale">
     </div>
     <p class="scword" id="sw" aria-live="polite">${v == null ? "Slide or type a score" : scoreWord(v)}</p>
-    <label class="lbl" for="bd">Your review <span class="muted">(optional)</span></label>
-    <textarea id="bd" maxlength="2000" placeholder="What did you order? Would you go back?">${esc(mine?.body || "")}</textarea>
+    ${(() => { const p = parseReview(mine?.body); return `
+    <label class="lbl" for="bd">Tasting notes <span class="muted">(optional)</span></label>
+    <textarea id="bd" maxlength="1600" placeholder="What did you eat, and how was it? Taste, portions, service, the room.">${esc(p.notes)}</textarea>
+    <label class="lbl" for="bo">Order this <span class="muted">(the highlight)</span></label>
+    <input id="bo" class="inp" type="text" maxlength="150" placeholder="The dish you'd come back for" value="${esc(p.order)}">
+    <label class="lbl" for="bk">Skip this <span class="muted">(the lowlight)</span></label>
+    <input id="bk" class="inp" type="text" maxlength="150" placeholder="What let you down, if anything" value="${esc(p.skip)}">
+    <fieldset class="gfpick"><legend class="lbl">Good for</legend>${OCCASIONS.map(([k,l]) => `<label class="check inline"><input type="checkbox" value="${esc(l)}"${p.good.includes(l) ? " checked" : ""}> ${esc(l)}</label>`).join("")}</fieldset>`; })()}
     ${isAdmin ? `<label class="check"><input type="checkbox" id="of" ${mine?.is_official?"checked":""}> Post as the official NoshScore review</label>` : ""}
     <div class="err" id="ferr"></div>
     <p class="muted small" style="margin:8px 0 0">By posting you agree to the <a href="#/rules">review rules</a>. Your display name and review are public.</p>
@@ -1031,7 +1079,7 @@ function renderForm(r, mine){
     e.preventDefault();
     if(picked == null){ $("#ferr").textContent = "Pick a score first: slide the bar or type a number from 0 to 10."; $("#sn").focus(); return; }
     if(!profile) return nameDialog(() => $("#rvf").requestSubmit());
-    const row = {restaurant_id: r.id, user_id: user.id, score: picked, body: $("#bd").value.trim() || null, is_official: isAdmin ? $("#of").checked : false};
+    const row = {restaurant_id: r.id, user_id: user.id, score: picked, body: buildReview({notes: $("#bd").value, order: $("#bo").value, skip: $("#bk").value, good: [...document.querySelectorAll(".gfpick input:checked")].map(x => x.value)}), is_official: isAdmin ? $("#of").checked : false};
     const {error} = await sb.from("reviews").upsert(row, {onConflict:"restaurant_id,user_id"});
     if(error){ $("#ferr").textContent = error.message; return; }
     await loadScores(); viewRestaurant(r.id);
