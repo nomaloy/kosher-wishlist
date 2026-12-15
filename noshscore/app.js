@@ -1482,7 +1482,7 @@ async function route(){
   }
   const wasOpen = $("#drawer").open;
   closeDrawer();
-  document.title = "NoshScore · Kosher restaurants, scored";
+  document.title = "NoshScore: Kosher restaurant reviews in NY & NJ, scored out of 10";
   if(wasOpen && h === BASE){ await loadScores(); if(h === "/" && window.__drawHome) window.__drawHome(); return; }
   BASE = h;
   window.scrollTo(0, 0);
