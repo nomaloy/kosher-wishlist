@@ -10750,20 +10750,24 @@
  {
   "id": "li-great-neck-kosher-pizza",
   "r": "li",
-  "n": "Great Neck Kosher Pizza",
+  "n": "Royas Great Neck Kosher Pizza",
   "a": "Great Neck",
   "ad": "770 Middle Neck Rd #3, Great Neck, NY 11024",
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
   "k": "VHQ",
-  "no": "Added Dec 7 (new area)",
+  "no": "Renamed from Great Neck Kosher Pizza (Dec 15)",
   "s": 0,
   "g": [
    40.80794,
    -73.73575
   ],
-  "pp": "$1–10"
+  "pp": "$1–10",
+  "aka": [
+   "Great Neck Kosher Pizza",
+   "Roya Kosher Pizza"
+  ]
  },
  {
   "id": "li-elite-pizza",
