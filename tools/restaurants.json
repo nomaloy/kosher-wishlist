@@ -2907,6 +2907,24 @@
   "pp": "$20–30"
  },
  {
+  "id": "nyc-toast-it-ave-u",
+  "r": "nyc",
+  "n": "Toast It (Ave U)",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "801 Avenue U",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Toast / sandwiches",
+  "k": "Verify",
+  "no": "Added Dec 15 (weekly update); hechsher not confirmed yet",
+  "s": 0,
+  "g": [
+   40.59826,
+   -73.96294
+  ]
+ },
+ {
   "id": "nyc-castell-s",
   "r": "nyc",
   "n": "Castell's",
