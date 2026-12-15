@@ -6323,6 +6323,23 @@
   "pp": "$20–30"
  },
  {
+  "id": "monsey-bonsai",
+  "r": "monsey",
+  "n": "Bonsai",
+  "a": "Spring Valley",
+  "ad": "25 Spring Valley Market Pl, Spring Valley, NY 10977",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Chinese",
+  "k": "KCL",
+  "no": "Added Dec 15 (weekly update)",
+  "s": 0,
+  "g": [
+   41.10553,
+   -74.02616
+  ]
+ },
+ {
   "id": "monsey-kosher-castle",
   "r": "monsey",
   "n": "Kosher Castle",
