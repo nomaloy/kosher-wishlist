@@ -10284,20 +10284,23 @@
  {
   "id": "lakewood-pie-pizza",
   "r": "lakewood",
-  "n": "Pie Pizza",
+  "n": "Say Cheese Express Kosher Pizza",
   "a": "Jackson",
   "ad": "2042 W County Line Rd, Jackson Township, NJ 08527",
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
   "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "no": "Renamed from Pie Pizza (Dec 15); hechsher not confirmed yet (one directory says KCL)",
   "s": 0,
   "g": [
    40.11919,
    -74.2559
   ],
-  "pp": "$1–10"
+  "pp": "$1–10",
+  "aka": [
+   "Pie Pizza"
+  ]
  },
  {
   "id": "lakewood-joseph-s-dream-burger",
