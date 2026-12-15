@@ -10479,6 +10479,22 @@
   "pp": "$10–20"
  },
  {
+  "id": "lakewood-noribar",
+  "r": "lakewood",
+  "n": "Noribar",
+  "a": "Lakewood",
+  "ad": "1201 River Ave, Lakewood, NJ 08701",
+  "c": "Restaurant",
+  "q": "Sushi / poke",
+  "k": "Verify",
+  "no": "Added Dec 15 (weekly update); hechsher not confirmed yet",
+  "s": 0,
+  "g": [
+   40.05485,
+   -74.22023
+  ]
+ },
+ {
   "id": "lakewood-sushi-tari",
   "r": "lakewood",
   "n": "Sushi Tari",
