@@ -9,7 +9,7 @@ Usage: python3 build_pages.py <restaurants.json> <site dir> [scores.json]
 Scores come from the public restaurant_scores view. If scores.json is not
 given, the script asks Supabase directly; if that fails, pages show no scores.
 """
-import html, json, os, re, sys, urllib.request
+import html, json, os, re, sys, urllib.parse, urllib.request
 from collections import defaultdict
 from datetime import date
 
@@ -243,12 +243,14 @@ def main():
                 f'<li>{e(r["cert"])}</li>' if r.get("cert") else '<li class="warn">Hechsher not confirmed yet</li>',
                 '<li class="shab">Open on Shabbat</li>' if r.get("open_shabbat") else ""]
         price = f'<span class="ptier" aria-label="Price {t} of 4">{"$" * t}<i aria-hidden="true">{"$" * (4 - t)}</i></span> {e(r["price"])} per person' if t else ""
+        web = r.get("web") if re.match(r"https?://[^\s\"'<>]+$", r.get("web") or "") else None   # the restaurant's own site
         maps = f"https://www.google.com/maps/search/?api=1&query={urllib.request.quote(r['n'] + ', ' + (r.get('ad') or r['area']))}"
         au = area_url(r["reg"], r["area"]); hu = hood_url(r.get("hood"))
         area_links = " · ".join(x for x in [f'<a href="{hu}">{e(r["hood"])}</a>' if hu else e(r.get("hood") or ""),
                                             f'<a href="{au}">{e(r["area"])}</a>', f'<a href="{reg_url(r["reg"])}">{e(REG[r["reg"]][0])}</a>'] if x)
         facts = [("Address", f'<a href="{maps}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
                  ("Area", area_links),
+                 ("Website", f'<a href="{e(web)}" target="_blank" rel="noopener">{e(urllib.parse.urlparse(web).netloc.removeprefix("www."))}</a>') if web else None,
                  ("Hechsher", e(r["cert"]) if r.get("cert") else "Not confirmed yet"),
                  ("Price", price) if price else None,
                  ("Last checked", e(date.fromisoformat(r["checked"]).strftime("%B %-d, %Y"))) if r.get("checked") else None]
@@ -273,7 +275,7 @@ def main():
         body = f"""{hero}<h1>{e(r["n"])}</h1>
 <p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
 <ul class="tags">{"".join(tags)}</ul>{note}
-<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a></div>
+<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a>{f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">Website</a>' if web else ""}</div>
 {scorebox}
 <div class="card"><dl>{facts}</dl></div>
 {more}{hrs}{nearhtml}
@@ -297,6 +299,7 @@ def main():
                           "addressRegion": REG[r["reg"]][1], "addressCountry": "US"},
               "geo": {"@type": "GeoCoordinates", "latitude": r["g"][0], "longitude": r["g"][1]},
               "servesCuisine": [x for x in ["Kosher", r.get("cuisine")] if x]}
+        if web: ld["sameAs"] = web
         if r.get("price"): ld["priceRange"] = r["price"]
         if ph: ld["image"] = [x["url"] for x in ph[:5]]
         if cnt: ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": fmt(com), "bestRating": "10", "worstRating": "0", "ratingCount": cnt}

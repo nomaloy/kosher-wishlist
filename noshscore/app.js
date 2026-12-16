@@ -992,6 +992,10 @@ function viewTop(){
   draw();
 }
 
+// the restaurant's own website (r.web), only if it is a plain http(s) link
+const webUrl = r => /^https?:\/\/[^\s"'<>]+$/i.test(r.web || "") ? r.web : "";
+const webHost = r => { try { return new URL(webUrl(r)).hostname.replace(/^www\./, ""); } catch(e){ return "Website"; } };
+
 async function viewRestaurant(id){
   const r = BYID[id];
   const D = $("#drawer"), body = $("#dbody");
@@ -1008,11 +1012,12 @@ async function viewRestaurant(id){
       <div class="acts2">
         <a class="btn small" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([r.n, r.ad || r.area].join(", "))}" target="_blank" rel="noopener">${ICON.nav}Google Maps</a>
         ${r.g ? `<a class="btn small" href="https://waze.com/ul?ll=${r.g[0]},${r.g[1]}&navigate=yes" target="_blank" rel="noopener">${ICON.nav}Waze</a>` : ""}
-        ${FEAT[r.id]?.link ? `<a class="btn small" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Website")}</a>` : ""}
+        ${FEAT[r.id]?.link ? `<a class="btn small" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Website")}</a>` : webUrl(r) ? `<a class="btn small" href="${esc(webUrl(r))}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       </div>
       <dl class="facts">
         <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
+        ${webUrl(r) ? `<dt>Website</dt><dd><a href="${esc(webUrl(r))}" target="_blank" rel="noopener">${esc(webHost(r))} ↗</a></dd>` : ""}
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
         <dt>Hours</dt><dd>${r.hours ? hoursTable(r) : `<span class="muted">Not listed yet.</span>`}</dd>
         ${r.price ? `<dt>Price</dt><dd>${ptier(r)} <span class="num">${esc(r.price)}</span> per person</dd>` : ""}

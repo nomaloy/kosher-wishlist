@@ -29,6 +29,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.
 - `c` category: Restaurant, Cafe, Pizza, Takeout, Fast casual, Bakery, Cafe/Bagels, Dessert
 - `g`: `[lat, lng]` of the restaurant itself, from Google Maps (places_search gives it). Needed for the maps and "near me".
+- `w`: the restaurant's own website (optional), shown as a Website link on NoshScore. Only the place's official site (the one its Google Maps listing gives, or found on the restaurant's own pages), never a directory, delivery app or social profile. Leave it out when unsure.
 - `m`: Meat | Dairy | Pareve. `q` cuisine. `k` hechsher. `no` note. `s`: 1 for a buzzy top pick, else 0.
 - A new NYC neighborhood or a new town needs coordinates in `HOOD` / `TOWN` in `tools/app_template.html` (build.py stops and says so).
 - Keep records grouped by region and area, the way they are now.
