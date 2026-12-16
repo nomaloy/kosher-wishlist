@@ -1011,6 +1011,18 @@ async function viewRestaurant(id){
   $("#dclose").focus({preventScroll:true});
   renderForm(r, null);
   if(isAdmin) featAdmin(r);
+  // Admins reorder photos; the order is kept by rewriting their upload times one second apart.
+  document.querySelectorAll("[data-phmove]").forEach(b => b.onclick = async () => {
+    const list = PHOTOS[r.id].slice(), from = list.findIndex(x => x.id === b.dataset.phmove), to = +b.dataset.to;
+    const [m] = list.splice(from, 1); list.splice(to, 0, m);
+    const base = Math.min(...list.map(x => Date.parse(x.created_at)));
+    b.disabled = true;
+    for(let k = 0; k < list.length; k++){
+      const {error} = await sb.from("photo_submissions").update({created_at: new Date(base + k * 1000).toISOString()}).eq("id", list[k].id);
+      if(error) return alertBox(error.message);
+    }
+    await loadPhotos(); viewRestaurant(r.id);
+  });
   document.querySelectorAll("[data-unphoto]").forEach(b => b.onclick = async () => {
     if(!confirm("Take this photo off the site?")) return;
     const p = PHOTOS[r.id].find(x => x.id === b.dataset.unphoto);
@@ -1196,7 +1208,7 @@ function gallery(r){
   const ps = PHOTOS[r.id] || [];
   if(ps.length < 2 && !isAdmin) return "";
   if(!ps.length) return "";
-  return `<section class="gallery" aria-label="Photos of ${esc(r.n)}">${ps.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(r.n)}" loading="lazy" decoding="async"></a>${p.credit?`<figcaption>${creditHTML(p.credit)}</figcaption>`:""}${isAdmin?`<button class="linkbtn" data-unphoto="${esc(p.id)}">Remove</button>`:""}</figure>`).join("")}</section>`;
+  return `<section class="gallery" aria-label="Photos of ${esc(r.n)}">${ps.map((p, i) => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(r.n)}" loading="lazy" decoding="async"></a>${p.credit?`<figcaption>${creditHTML(p.credit)}</figcaption>`:""}${isAdmin?`<span class="phadmin"><span class="phnum">${i+1}</span>${i?`<button class="linkbtn" data-phmove="${esc(p.id)}" data-to="0" title="Make this the main photo">Main</button><button class="linkbtn" data-phmove="${esc(p.id)}" data-to="${i-1}" aria-label="Move earlier">◀</button>`:"<span class=\"muted\">Main photo</span>"}${i<ps.length-1?`<button class="linkbtn" data-phmove="${esc(p.id)}" data-to="${i+1}" aria-label="Move later">▶</button>`:""}<button class="linkbtn" data-unphoto="${esc(p.id)}">Remove</button></span>`:""}</figure>`).join("")}</section>`;
 }
 
 // Shrink to at most 1600px and re-encode as JPEG. This also drops hidden photo data such as GPS location.

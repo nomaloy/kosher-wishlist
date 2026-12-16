@@ -673,3 +673,6 @@ h2{font-weight:700;font-size:24px}
 
 .pcustom{display:grid;gap:8px;margin:6px 0 0 26px}
 .credit a,figcaption a{color:inherit;text-decoration:underline}
+
+.phadmin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;margin-top:4px}
+.phnum{font-weight:700;min-width:1.5em}
