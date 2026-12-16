@@ -537,6 +537,24 @@ function viewShared(q){
   };
 }
 
+/* Homepage shortcuts, right under the search: links into the area pages and the top scored places,
+   so a visitor sees a way in without scrolling past the tiles and the map. */
+const REGSLUG = {nyc:"nyc", bergen:"bergen-county", monsey:"monsey-rockland", five:"five-towns", passaic:"passaic-clifton", lakewood:"lakewood", li:"long-island", westchester:"westchester", hp:"highland-park", essex:"west-orange-livingston", shore:"jersey-shore"};
+const slugify = s => String(s || "").toLowerCase().replace(/&/g, "and").replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function areaLinks(){
+  // Same addresses as seo/build_pages.py: one page per region, and one per NYC borough with 3+ places.
+  const L = [], boro = {};
+  DATA.filter(r => r.reg === "nyc").forEach(r => boro[r.area] = (boro[r.area] || 0) + 1);
+  Object.entries(boro).filter(([, n]) => n >= 3).forEach(([b, n]) => L.push([b, `/kosher/nyc/${slugify(b)}/`, n]));
+  REGIONS.forEach(([k, l]) => { if(k === "all" || k === "nyc" || !REGSLUG[k]) return; const n = DATA.filter(r => r.reg === k).length; if(n) L.push([l, `/kosher/${REGSLUG[k]}/`, n]); });
+  return L.sort((a, b) => b[2] - a[2]).map(([l, u, n]) => `<a class="chip" href="${u}">${esc(l)} <b>${n}</b></a>`).join("");
+}
+function topNow(){
+  const L = DATA.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score || a.n.localeCompare(b.n)).slice(0, 6);
+  if(L.length < 3) return "";
+  return `<div class="sechead"><h2 id="tnh">Top rated right now</h2><a href="#/top">See all top rated</a></div><ol class="toplist">${L.map((r, i) => `<li><a href="#/r/${encodeURIComponent(r.id)}"><span class="rk" aria-hidden="true">${i + 1}</span><span class="tn"><b>${esc(r.n)}</b><small>${esc([r.hood || r.area, r.type].filter(Boolean).join(" · "))}</small></span>${spill(SCORES[r.id].official_score)}</a></li>`).join("")}</ol>`;
+}
+
 function picks(list){
   const L = list.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score).slice(0,8);
   if(L.length < 2) return "";
@@ -554,6 +572,8 @@ function viewHome(){
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
+  <section class="arealinks" aria-labelledby="arh"${st.q.trim() ? " hidden" : ""}><div class="sechead"><h2 id="arh">Browse by area</h2><a href="/kosher/">All areas</a></div><nav class="arow" aria-label="Kosher restaurants by area">${areaLinks()}</nav></section>
+  <section class="topnow" id="topnow" aria-labelledby="tnh" hidden></section>
   <section class="crave" aria-labelledby="crh"${st.q.trim() ? " hidden" : ""}><h2 id="crh">What are you craving?</h2>
     <div class="tiles" role="group" aria-label="Kinds of food">${GROUPS.map(([k,l,tag,re]) => `<button type="button" class="tile g-${k}" data-grp="${k}" aria-pressed="${st.grp===k}">${TILE_IMG[k] ? `<img class="timg" src="img/food/${TILE_IMG[k]}.webp" alt="" loading="lazy" decoding="async">` : `<span class="tico" aria-hidden="true">${GICON[k]}</span>`}<b>${l}</b><i>${tag}</i><small>${DATA.filter(r => re.test(kindOf(r))).length} places</small></button>`).join("")}</div>
     <div class="occ" role="group" aria-label="Occasions"><span>Or pick an occasion</span>${OCCASIONS.map(([k,l]) => `<button type="button" class="chip" data-occ="${k}" aria-pressed="${st.occ===k}">${l}</button>`).join("")}</div>
@@ -625,7 +645,11 @@ function viewHome(){
     }
     drawLists();
     if(st.chip === "top") L = L.filter(r => headScore(r.id) != null);
-    const P = !st.q.trim() && !st.pin && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
+    const T = st.q.trim() ? "" : topNow();
+    $("#topnow").innerHTML = T; $("#topnow").hidden = !T;
+    // With nothing chosen, the top places already sit at the top of the page, so this row only shows for a filter.
+    const narrowed = st.grp || st.occ || st.reg !== "all" || st.sub || st.type || st.cat || st.price.size || st.open || st.chip;
+    const P = narrowed && !st.q.trim() && !st.pin && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
     $("#picks").innerHTML = P; $("#picks").hidden = !P;
     summary();
     const nm = filtered().length; $("#fgo").textContent = `Show ${nm} place${nm===1?"":"s"}`;
@@ -822,7 +846,7 @@ function viewHome(){
   // the craving tiles step aside and the box moves to the top of the screen.
   const searchMode = () => {
     const on = !!st.q.trim();
-    document.querySelectorAll(".crave, .ncity").forEach(x => x.hidden = on);
+    document.querySelectorAll(".crave, .ncity, .arealinks").forEach(x => x.hidden = on);
     if(on){
       const f = $("#q").closest(".finder") || $("#q");
       const top = f.getBoundingClientRect().top;

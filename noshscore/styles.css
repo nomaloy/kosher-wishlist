@@ -682,3 +682,33 @@ h2{font-weight:700;font-size:24px}
 .pqi{position:relative}
 .pqpick{position:absolute;top:8px;left:8px;z-index:1;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:4px 6px;line-height:0}
 .pqpick input{width:20px;height:20px;margin:0}
+
+/* Homepage shortcuts: area pages and top rated, right under the search */
+.arealinks{margin:24px 0 0}
+.arealinks .sechead,.topnow .sechead{margin:0 0 10px}
+.arow{display:flex;flex-wrap:wrap;gap:8px}
+.arow .chip{text-decoration:none;color:var(--ink);min-height:34px;padding:0 12px;font-size:13.5px}
+.arow .chip b{font-weight:700;color:var(--mute);margin-left:2px}
+.arow .chip:hover{background:var(--ink);color:var(--card)}
+.arow .chip:hover b{color:inherit}
+.topnow{margin:26px 0 0}
+.toplist{list-style:none;margin:0;padding:4px 6px 10px 2px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.toplist li{min-width:0}
+.toplist a{display:flex;align-items:center;gap:12px;height:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);box-shadow:var(--lift-s);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.toplist a:hover{transform:translate(-2px,-2px);box-shadow:var(--lift)}
+.toplist .rk{flex:none;min-width:18px;font:700 28px/1 var(--head);color:var(--accent-d);text-align:center}
+.toplist .tn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.toplist b{font:700 16px/1.2 var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toplist small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toplist .spill{flex:none}
+@media (min-width:641px) and (max-width:960px){.toplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .arealinks{margin-top:20px}
+  .arow{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+  .arow::-webkit-scrollbar{display:none}
+  .topnow{margin-top:22px}
+  .toplist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+  .toplist::-webkit-scrollbar{display:none}
+  .toplist li{flex:0 0 260px;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.toplist a:hover{transform:none}}
