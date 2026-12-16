@@ -112,7 +112,7 @@ for r in data:
     if r.get("w"): rec["web"] = r["w"]              # the restaurant's own website
     if r.get("aka"): rec["aka"] = r["aka"]          # other names people search for (spellings, Hebrew, old names)
     h = HOURS.get(r["id"])
-    if h: rec["hours"] = {x: h[x] for x in ("w", "src", "osm", "cd") if h.get(x)}
+    if h: rec["hours"] = {x: h[x] for x in ("w", "src", "osm", "url", "cd") if h.get(x)}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})
 os.makedirs(os.path.join(ROOT, "noshscore", "data"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "noshscore", "data", "restaurants.json"), "w"), ensure_ascii=False, separators=(",", ":"))

@@ -258,7 +258,13 @@ def main():
         hrs = ""
         if r.get("hours"):
             rows = "".join(f"<tr><td>{d}</td><td>{e(x)}</td></tr>" for d, x in hours_rows(r["hours"]))
-            hrs = f'<h2>Hours</h2><table>{rows}</table><p class="fine">Hours from OpenStreetMap. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>'
+            h = r["hours"]
+            if h.get("src") == "web" and re.match(r"https?://[^\s\"'<>]+$", h.get("url") or ""):
+                when = f', last checked {date.fromisoformat(h["cd"]).strftime("%B %-d, %Y")}' if h.get("cd") else ""
+                src = f'Hours from <a href="{e(h["url"])}" target="_blank" rel="noopener">{e(r["n"])}\'s website</a>{when}'
+            else:
+                src = "Hours from OpenStreetMap"
+            hrs = f'<h2>Hours</h2><table>{rows}</table><p class="fine">{src}. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>'
         sc = []
         if off is not None: sc.append(f'<div class="score"><b class="{"s-hi" if off >= 8.5 else "s-mid" if off >= 7 else ""}">{fmt(off)}</b><span>NoshScore official review</span></div>')
         if cnt: sc.append(f'<div class="score"><b>{fmt(com)}</b><span>Community, {cnt} rating{"s" if cnt != 1 else ""}</span></div>')

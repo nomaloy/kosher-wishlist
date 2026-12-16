@@ -61,6 +61,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - Format: `w` = 7 day lists (Sunday first) of [start, end] minutes; end > 1440 runs past midnight; "s+60" / "s-120" = minutes from sunset (worked out in the browser).
 - The site caps Friday at candle lighting and starts Saturday after Shabbat for any place not flagged `os:1`.
 - Entries with src other than "osm" (owner or website hours, added by hand) are never overwritten by an OSM refresh.
+- Website hours: `src: "web"`, `url` = the restaurant's own page that lists them, `cd` = the day you checked. The page credits that site instead of OpenStreetMap. Never take these from Google.
 
 ## Other names for search (`aka` in restaurants.json)
 - Optional list of other names people search for: Hebrew names, old names, common spellings. Example: `"aka": ["אבאיטה", "Abaita Kosher"]`.
