@@ -191,6 +191,8 @@ async function loadPhotos(){
   data.forEach(p => (PHOTOS[p.restaurant_id] ||= []).push({...p, url: sb.storage.from("photos").getPublicUrl(p.public_path).data.publicUrl}));
 }
 const photo1 = r => (PHOTOS[r.id] || [])[0];
+/* A credit can carry a link, stored as "text||https://…". */
+const creditHTML = c => { const [t, u] = String(c).split("||"); return u && /^https:\/\/[^\s"<>]+$/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>` : esc(t); };
 
 async function loadFeatured(){
   if(!LIVE) return;
@@ -974,7 +976,7 @@ async function viewRestaurant(id){
   document.title = `${r.n} · NoshScore`;
   const s = SCORES[r.id] || {};
   body.innerHTML = `
-  <div class="dcover t-${tcls(r.type)}${photo1(r)?" hasph":""}">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="${esc(r.n)}">${photo1(r).credit?`<span class="credit">${esc(photo1(r).credit)}</span>`:""}` : `<span aria-hidden="true">${coverName(r)}</span>`}<span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
+  <div class="dcover t-${tcls(r.type)}${photo1(r)?" hasph":""}">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="${esc(r.n)}">${photo1(r).credit?`<span class="credit">${creditHTML(photo1(r).credit)}</span>`:""}` : `<span aria-hidden="true">${coverName(r)}</span>`}<span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
   <section class="rhead">
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}${tier(r) ? `${r.cuisine || r.cat ? " · " : ""}${ptier(r)}` : ""}</p>
@@ -1194,7 +1196,7 @@ function gallery(r){
   const ps = PHOTOS[r.id] || [];
   if(ps.length < 2 && !isAdmin) return "";
   if(!ps.length) return "";
-  return `<section class="gallery" aria-label="Photos of ${esc(r.n)}">${ps.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(r.n)}" loading="lazy" decoding="async"></a>${p.credit?`<figcaption>${esc(p.credit)}</figcaption>`:""}${isAdmin?`<button class="linkbtn" data-unphoto="${esc(p.id)}">Remove</button>`:""}</figure>`).join("")}</section>`;
+  return `<section class="gallery" aria-label="Photos of ${esc(r.n)}">${ps.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(r.n)}" loading="lazy" decoding="async"></a>${p.credit?`<figcaption>${creditHTML(p.credit)}</figcaption>`:""}${isAdmin?`<button class="linkbtn" data-unphoto="${esc(p.id)}">Remove</button>`:""}</figure>`).join("")}</section>`;
 }
 
 // Shrink to at most 1600px and re-encode as JPEG. This also drops hidden photo data such as GPS location.
@@ -1222,11 +1224,11 @@ function viewPhotos(id){
     return;
   }
   document.title = `Add photos of ${r.n} · NoshScore`;
-  const have = (PHOTOS[r.id] || []).length;
+  const have = (PHOTOS[r.id] || []).length, MAXP = isAdmin ? 20 : 5;
   $("#main").innerHTML = `<section class="hero narrow"><h1>Add photos of ${esc(r.n)}</h1>
-    <p class="lede">Photos help people choose where to eat. Send up to 5: the storefront, the inside, and your best dishes work well. ${have ? `${have} photo${have>1?"s are":" is"} already on its page.` : "It doesn't have any photos yet."}</p></section>
+    <p class="lede">Photos help people choose where to eat. Send up to ${MAXP}: the storefront, the inside, and your best dishes work well. ${have ? `${have} photo${have>1?"s are":" is"} already on its page.` : "It doesn't have any photos yet."}</p></section>
     <form class="panel cform" id="pf" novalidate>
-      <label class="lbl" for="pfiles">Photos (up to 5)</label>
+      <label class="lbl" for="pfiles">Photos (up to ${MAXP})${isAdmin ? ` <span class="muted">· shown in file-name order, the first is the main photo</span>` : ""}</label>
       <input type="file" id="pfiles" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
       <div class="pthumbs" id="pthumbs"></div>
       <label class="lbl" for="prole">You are</label>
@@ -1239,6 +1241,8 @@ function viewPhotos(id){
         <label><input type="radio" name="pc" value="place" checked> ${esc(r.n)}</label>
         <label><input type="radio" name="pc" value="name"> My name</label>
         <label><input type="radio" name="pc" value="none"> No credit</label>
+        ${isAdmin ? `<label><input type="radio" name="pc" value="custom"> Custom credit</label>
+        <div class="pcustom"><input id="pctext" maxlength="120" placeholder="Photos courtesy of …"><input id="pcurl" type="url" maxlength="200" placeholder="Link, e.g. https://example.com (optional)"></div>` : ""}
       </fieldset>
       <label class="consent"><input type="checkbox" id="pok"> I took these photos or have the right to share them, and I give NoshScore permission to show them on its website and in its listings. People in the photos have agreed to be shown.</label>
       <div class="err" id="perr" role="alert"></div>
@@ -1247,8 +1251,8 @@ function viewPhotos(id){
     </form>`;
   let files = [];
   $("#pfiles").onchange = e => {
-    files = [...e.target.files].slice(0, 5);
-    $("#perr").textContent = e.target.files.length > 5 ? "Only the first 5 photos will be sent." : "";
+    files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true})).slice(0, MAXP);
+    $("#perr").textContent = e.target.files.length > MAXP ? `Only the first ${MAXP} photos will be sent.` : "";
     $("#pthumbs").innerHTML = files.map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join("");
   };
   $("#pf").onsubmit = async e => {
@@ -1259,7 +1263,13 @@ function viewPhotos(id){
     const name = $("#pname").value.trim(), email = $("#pemail").value.trim(), pc = $("#pf").querySelector("[name=pc]:checked").value;
     if(pc === "name" && !name) return err.textContent = "Add your name, or choose a different credit.";
     if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err.textContent = "Check the email address.";
-    const credit = pc === "place" ? `Photo: ${r.n}` : pc === "name" ? `Photo: ${name}` : null;
+    let credit = pc === "place" ? `Photo: ${r.n}` : pc === "name" ? `Photo: ${name}` : null;
+    if(pc === "custom"){
+      const t = $("#pctext").value.trim(), u = $("#pcurl").value.trim();
+      if(!t) return err.textContent = "Add the credit text, or choose a different credit.";
+      if(u && !/^https:\/\/[^\s"<>]+$/.test(u)) return err.textContent = "The credit link should start with https://";
+      credit = u ? `${t}||${u}` : t;
+    }
     err.textContent = ""; go.disabled = true;
     let sent = 0;
     try {
@@ -1291,7 +1301,7 @@ async function loadPhotoQueue(){
   const ROLE = {owner: "Owner or manager", staff: "Staff", customer: "Customer"};
   box.innerHTML = `<div class="pqueue">${data.map(x => `<article class="pqi"><a href="${esc(U[x.upload_path]||"")}" target="_blank" rel="noopener"><img src="${esc(U[x.upload_path]||"")}" alt=""></a>
     <div><b><a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(BYID[x.restaurant_id]?.n || x.restaurant_id)}</a></b>
-    <p class="small">${esc(ROLE[x.role] || x.role || "")}${x.name ? ` · ${esc(x.name)}` : ""}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ""}<br>${x.credit ? esc(x.credit) : "No credit"} · ${when(x.created_at)}</p>
+    <p class="small">${esc(ROLE[x.role] || x.role || "")}${x.name ? ` · ${esc(x.name)}` : ""}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ""}<br>${x.credit ? creditHTML(x.credit) : "No credit"} · ${when(x.created_at)}</p>
     <div class="acts"><button class="btn small primary" data-pok="${x.id}">Approve</button><button class="linkbtn" data-pno="${x.id}">Reject</button></div></div></article>`).join("")}</div>`;
   const row = id => data.find(x => x.id === id);
   box.querySelectorAll("[data-pok]").forEach(b => b.onclick = async () => {

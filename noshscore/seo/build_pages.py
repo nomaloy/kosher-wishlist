@@ -78,6 +78,13 @@ def kind(r):
     return " ".join(x for x in ["kosher", t if t in ("meat", "dairy", "pareve") else "", c] if x)
 
 
+def credit_html(c):
+    """A credit may carry a link, stored as "text||https://…"."""
+    t, _, u = str(c).partition("||")
+    if u and re.match(r'^https://[^\s"<>]+$', u):
+        return f'<a href="{e(u)}" rel="noopener nofollow">{e(t)}</a>'
+    return e(t)
+
 def fetch_photos():
     """Approved photos, oldest first: {restaurant_id: [{url, credit}]}"""
     try:
@@ -261,7 +268,7 @@ def main():
         cuis = r.get("cuisine")
         ph = photos.get(r["id"], [])
         hero = (f'<figure class="hero-img"><img src="{e(ph[0]["url"])}" alt="{e(r["n"])}">' +
-                (f'<figcaption>{e(ph[0]["credit"])}</figcaption>' if ph[0].get("credit") else "") + "</figure>") if ph else ""
+                (f'<figcaption>{credit_html(ph[0]["credit"])}</figcaption>' if ph[0].get("credit") else "") + "</figure>") if ph else ""
         more = f'<h2>Photos</h2><div class="pics">{"".join(f"""<img src="{e(x["url"])}" alt="{e(r["n"])}" loading="lazy">""" for x in ph[1:])}</div>' if len(ph) > 1 else ""
         body = f"""{hero}<h1>{e(r["n"])}</h1>
 <p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
