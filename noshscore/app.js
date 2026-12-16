@@ -1311,28 +1311,64 @@ async function loadPhotoQueue(){
   const {data:signed} = await sb.storage.from("photo-uploads").createSignedUrls(data.map(x => x.upload_path), 3600);
   const U = Object.fromEntries((signed||[]).map(x => [x.path, x.signedUrl]));
   const ROLE = {owner: "Owner or manager", staff: "Staff", customer: "Customer"};
-  box.innerHTML = `<div class="pqueue">${data.map(x => `<article class="pqi"><a href="${esc(U[x.upload_path]||"")}" target="_blank" rel="noopener"><img src="${esc(U[x.upload_path]||"")}" alt=""></a>
+  const groups = [...new Set(data.map(x => x.restaurant_id))];
+  box.innerHTML = `<div class="pqbar">
+      <label class="check inline"><input type="checkbox" id="pqall"> Select all (${data.length})</label>
+      ${groups.length > 1 ? groups.map(g => `<button class="linkbtn" data-pqgrp="${esc(g)}">Select ${esc(BYID[g]?.n || g)} (${data.filter(x => x.restaurant_id === g).length})</button>`).join("") : ""}
+      <span class="pqsel" id="pqsel"></span>
+      <button class="btn small primary" id="pqok" disabled>Approve selected</button>
+      <button class="linkbtn" id="pqno" disabled>Reject selected</button>
+    </div>
+    <div class="pqueue">${data.map(x => `<article class="pqi"><label class="pqpick"><input type="checkbox" data-pqid="${x.id}" aria-label="Select this photo"></label><a href="${esc(U[x.upload_path]||"")}" target="_blank" rel="noopener"><img src="${esc(U[x.upload_path]||"")}" alt=""></a>
     <div><b><a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(BYID[x.restaurant_id]?.n || x.restaurant_id)}</a></b>
     <p class="small">${esc(ROLE[x.role] || x.role || "")}${x.name ? ` · ${esc(x.name)}` : ""}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ""}<br>${x.credit ? creditHTML(x.credit) : "No credit"} · ${when(x.created_at)}</p>
     <div class="acts"><button class="btn small primary" data-pok="${x.id}">Approve</button><button class="linkbtn" data-pno="${x.id}">Reject</button></div></div></article>`).join("")}</div>`;
   const row = id => data.find(x => x.id === id);
-  box.querySelectorAll("[data-pok]").forEach(b => b.onclick = async () => {
-    const x = row(b.dataset.pok); b.disabled = true; b.textContent = "Approving…";
+  const approve = async x => {
     const dl = await sb.storage.from("photo-uploads").download(x.upload_path);
-    if(dl.error){ b.disabled = false; b.textContent = "Approve"; return alertBox(dl.error.message); }
+    if(dl.error) throw dl.error;
     const up = await sb.storage.from("photos").upload(x.upload_path, dl.data, {contentType: "image/jpeg"});
-    if(up.error && !/exists|duplicate/i.test(up.error.message)){ b.disabled = false; b.textContent = "Approve"; return alertBox(up.error.message); }
+    if(up.error && !/exists|duplicate/i.test(up.error.message)) throw up.error;
     const {error} = await sb.from("photo_submissions").update({status: "approved", public_path: x.upload_path, reviewed_at: new Date().toISOString()}).eq("id", x.id);
-    if(error) return alertBox(error.message);
+    if(error) throw error;
     await sb.storage.from("photo-uploads").remove([x.upload_path]);
-    await loadPhotos(); loadPhotoQueue();
-  });
-  box.querySelectorAll("[data-pno]").forEach(b => b.onclick = async () => {
-    const x = row(b.dataset.pno);
+  };
+  const reject = async x => {
     await sb.storage.from("photo-uploads").remove([x.upload_path]);
     await sb.from("photo_submissions").update({status: "rejected", reviewed_at: new Date().toISOString()}).eq("id", x.id);
-    loadPhotoQueue();
+  };
+  box.querySelectorAll("[data-pok]").forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = "Approving…";
+    try { await approve(row(b.dataset.pok)); } catch(e){ b.disabled = false; b.textContent = "Approve"; return alertBox(e.message); }
+    await loadPhotos(); loadPhotoQueue();
   });
+  box.querySelectorAll("[data-pno]").forEach(b => b.onclick = async () => { await reject(row(b.dataset.pno)); loadPhotoQueue(); });
+  // Several at once: tick photos (or a whole restaurant) and approve or reject them together, oldest first so their order holds.
+  const boxes = () => [...box.querySelectorAll("[data-pqid]")];
+  const picked = () => data.filter(x => boxes().find(c => c.dataset.pqid === x.id)?.checked);
+  const sync = () => {
+    const n = picked().length;
+    $("#pqsel").textContent = n ? `${n} selected` : "";
+    $("#pqok").disabled = $("#pqno").disabled = !n;
+    $("#pqok").textContent = n ? `Approve ${n}` : "Approve selected";
+    $("#pqall").checked = n === data.length;
+  };
+  box.addEventListener("change", e => { if(e.target.matches("[data-pqid]")) sync(); });
+  $("#pqall").onchange = e => { boxes().forEach(c => c.checked = e.target.checked); sync(); };
+  box.querySelectorAll("[data-pqgrp]").forEach(b => b.onclick = () => {
+    const ids = new Set(data.filter(x => x.restaurant_id === b.dataset.pqgrp).map(x => x.id));
+    boxes().forEach(c => c.checked = ids.has(c.dataset.pqid)); sync();
+  });
+  const runAll = async (fn, verb) => {
+    const list = picked(); let done = 0;
+    $("#pqok").disabled = $("#pqno").disabled = true;
+    try {
+      for(const x of list){ $("#pqsel").textContent = `${verb} ${done + 1} of ${list.length}…`; await fn(x); done++; }
+    } catch(e){ alertBox(`${done} of ${list.length} done. ${e.message}`); }
+    await loadPhotos(); loadPhotoQueue();
+  };
+  $("#pqok").onclick = () => runAll(approve, "Approving");
+  $("#pqno").onclick = () => { if(confirm(`Reject ${picked().length} photo${picked().length>1?"s":""}?`)) runAll(reject, "Rejecting"); };
 }
 
 function viewBusiness(pre){

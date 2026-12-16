@@ -676,3 +676,9 @@ h2{font-weight:700;font-size:24px}
 
 .phadmin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;margin-top:4px}
 .phnum{font-weight:700;min-width:1.5em}
+
+.pqbar{position:sticky;top:var(--stick,0);z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;margin-bottom:12px;background:#FFFCF6;border:1.5px solid var(--ink);border-radius:14px}
+.pqsel{font-size:14px;color:var(--mute)}
+.pqi{position:relative}
+.pqpick{position:absolute;top:8px;left:8px;z-index:1;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:4px 6px;line-height:0}
+.pqpick input{width:20px;height:20px;margin:0}
