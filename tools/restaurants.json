@@ -8231,6 +8231,30 @@
   "pp": "$20–30"
  },
  {
+  "id": "nyc-ren",
+  "r": "nyc",
+  "n": "REN",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1571 McDonald Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Modern chef's menu",
+  "k": "OU",
+  "no": "Added Dec 16 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6153,
+   -73.97383
+  ],
+  "pp": "$100+",
+  "w": "https://www.renkosher.com/",
+  "aka": [
+   "Ren Restaurant",
+   "Ren Kosher"
+  ]
+ },
+ {
   "id": "nyc-luzee",
   "r": "nyc",
   "n": "Luzee",
