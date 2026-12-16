@@ -360,7 +360,12 @@ def main():
     sm = "".join(f"<url><loc>{BASE}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
     open(os.path.join(site, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
-    open(os.path.join(site, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    # Search engines are welcome; AI training crawlers are asked to stay out (we promised restaurants this).
+    AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+               "Google-Extended", "Applebot-Extended", "CCBot", "PerplexityBot", "Bytespider", "meta-externalagent",
+               "Amazonbot", "cohere-ai", "Diffbot", "Omgilibot"]
+    robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in AI_BOTS) + f"Sitemap: {BASE}/sitemap.xml\n"
+    open(os.path.join(site, "robots.txt"), "w").write(robots)
     print(f"pages: {len(urls)} ({len(data)} restaurants), scores for {len(scores)} places")
 
 
