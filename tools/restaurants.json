@@ -507,7 +507,8 @@
    40.7493,
    -73.984
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "w": "https://bravokosherpizza.com/"
  },
  {
   "id": "nyc-jerusalem-cafe",
@@ -1002,7 +1003,8 @@
    40.7752,
    -73.9554
   ],
-  "pp": "$100+"
+  "pp": "$100+",
+  "w": "https://eighteen.getsauce.com/"
  },
  {
   "id": "nyc-grill-point-ues",
@@ -1285,7 +1287,8 @@
    40.7845,
    -73.9737
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "w": "https://grazebrands.com/carlos-gabbys"
  },
  {
   "id": "nyc-deli-kasbah",
@@ -3063,7 +3066,8 @@
   "g": [
    40.59826,
    -73.96294
-  ]
+  ],
+  "w": "https://toastitnyc.com/"
  },
  {
   "id": "nyc-castell-s",
@@ -3608,7 +3612,8 @@
    40.6194,
    -73.9642
   ],
-  "pp": "$100+"
+  "pp": "$100+",
+  "w": "https://mrbroadwaynyc.com/"
  },
  {
   "id": "nyc-munch-street-food",
@@ -3814,7 +3819,8 @@
    40.6239,
    -73.9649
   ],
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "w": "https://www.smashhouseburgers.com/locations/new-york/brooklyn/"
  },
  {
   "id": "nyc-sugar-pop-kosher",
@@ -4783,7 +4789,8 @@
    40.72983,
    -73.82363
   ],
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "w": "https://grillpointnyc.com/"
  },
  {
   "id": "nyc-hapisgah",
@@ -6670,7 +6677,8 @@
   "g": [
    41.10553,
    -74.02616
-  ]
+  ],
+  "w": "https://bonsaikosher.com/"
  },
  {
   "id": "monsey-kosher-castle",
@@ -9593,7 +9601,8 @@
    40.6171,
    -73.7307
   ],
-  "pp": "$10–40"
+  "pp": "$10–40",
+  "w": "https://www.veryjuice.com/"
  },
  {
   "id": "five-capri",
@@ -11001,7 +11010,8 @@
   "g": [
    40.05485,
    -74.22023
-  ]
+  ],
+  "w": "https://noribar.com/"
  },
  {
   "id": "lakewood-sushi-tari",
@@ -13226,7 +13236,8 @@
    -73.98799
   ],
   "os": 1,
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "w": "https://hummuskitchen.com/"
  },
  {
   "id": "nyc-urban-vegan-kitchen",
