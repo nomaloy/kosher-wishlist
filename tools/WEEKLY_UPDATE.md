@@ -30,6 +30,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - `c` category: Restaurant, Cafe, Pizza, Takeout, Fast casual, Bakery, Cafe/Bagels, Dessert
 - `g`: `[lat, lng]` of the restaurant itself, from Google Maps (places_search gives it). Needed for the maps and "near me".
 - `w`: the restaurant's own website (optional), shown as a Website link on NoshScore. Only the place's official site (the one its Google Maps listing gives, or found on the restaurant's own pages), never a directory, delivery app or social profile. Leave it out when unsure.
+- `ab`: optional short description (one to three plain sentences) of what the place serves, written from its own menu or website. Shown under the name on the app and static page, and its second sentence goes into the page's search description. No scores or opinions here; those belong in reviews.
 - `m`: Meat | Dairy | Pareve. `q` cuisine. `k` hechsher. `no` note. `s`: 1 for a buzzy top pick, else 0.
 - A new NYC neighborhood or a new town needs coordinates in `HOOD` / `TOWN` in `tools/app_template.html` (build.py stops and says so).
 - Keep records grouped by region and area, the way they are now.

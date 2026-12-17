@@ -1013,6 +1013,7 @@ async function viewRestaurant(id){
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}${tier(r) ? `${r.cuisine || r.cat ? " · " : ""}${ptier(r)}` : ""}</p>
       <div class="pills">${pills(r)}</div>
+      ${r.about ? `<p class="about">${esc(r.about)}</p>` : ""}
       <div class="acts2">
         <a class="btn small" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([r.n, r.ad || r.area].join(", "))}" target="_blank" rel="noopener">${ICON.nav}Google Maps</a>
         ${r.g ? `<a class="btn small" href="https://waze.com/ul?ll=${r.g[0]},${r.g[1]}&navigate=yes" target="_blank" rel="noopener">${ICON.nav}Waze</a>` : ""}

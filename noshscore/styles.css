@@ -712,3 +712,6 @@ h2{font-weight:700;font-size:24px}
   .toplist li{flex:0 0 260px;scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){.toplist a:hover{transform:none}}
+
+/* Short description of a place (restaurants.json `ab`) */
+.about{margin:10px 0 0;font-size:15px;line-height:1.5}

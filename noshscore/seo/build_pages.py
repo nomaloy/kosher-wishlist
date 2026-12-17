@@ -271,6 +271,7 @@ def main():
         scorebox = (f'<div class="card"><div class="scores">{"".join(sc)}</div></div>' if sc else
                     f'<div class="card"><p style="margin:0">Not scored yet. Been there? <a href="/#/r/{r["id"]}">Be the first to rate {e(r["n"])}</a>.</p></div>')
         note = f'<p><strong>{e(r["note"])}</strong></p>' if r.get("note") else ""
+        about = f'<p class="about">{e(r["about"])}</p>' if r.get("about") else ""
         near = sorted([x for x in by_area[(r["reg"], r["area"])] if x["id"] != r["id"]], key=lambda x: (x.get("hood") != r.get("hood"), sortkey(x)))[:10]
         nearhtml = f'<h2>More kosher places in {e(r.get("hood") or r["area"])}</h2><ul class="list">{"".join(item(x) for x in near)}</ul>' if near else ""
         cuis = r.get("cuisine")
@@ -280,7 +281,7 @@ def main():
         more = f'<h2>Photos</h2><div class="pics">{"".join(f"""<img src="{e(x["url"])}" alt="{e(r["n"])}" loading="lazy">""" for x in ph[1:])}</div>' if len(ph) > 1 else ""
         body = f"""{hero}<h1>{e(r["n"])}</h1>
 <p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
-<ul class="tags">{"".join(tags)}</ul>{note}
+{about}<ul class="tags">{"".join(tags)}</ul>{note}
 <div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a>{f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">Website</a>' if web else ""}</div>
 {scorebox}
 <div class="card"><dl>{facts}</dl></div>
@@ -294,6 +295,7 @@ def main():
             food = food[:1].lower() + food[1:]
         desc_bits = [f'{r["n"]} in {r.get("hood") or r["area"]}: kosher' + (f' {tw}' if tw in ("meat", "dairy", "pareve") and tw not in food.lower() else "") + f' {food}' +
                      (f', certified by {r["cert"]}' if r.get("cert") else "") + "."]
+        if r.get("about"): desc_bits.append(r["about"].split(". ")[1].rstrip(".") + "." if ". " in r["about"] else r["about"])
         if r.get("open_shabbat"): desc_bits.append("Open on Shabbat.")
         if r.get("price"): desc_bits.append(f'{r["price"]} per person.')
         if off is not None: desc_bits.append(f"NoshScore {fmt(off)}/10" + (f", plus {cnt} community rating{'s' if cnt != 1 else ''}." if cnt else "."))

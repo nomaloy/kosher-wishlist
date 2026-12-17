@@ -111,6 +111,7 @@ for r in data:
            "g": [round(g[0], 4), round(g[1], 4)]}
     if r.get("w"): rec["web"] = r["w"]              # the restaurant's own website
     if r.get("aka"): rec["aka"] = r["aka"]          # other names people search for (spellings, Hebrew, old names)
+    if r.get("ab"): rec["about"] = r["ab"]          # short plain description of the place, from its own menu/site
     h = HOURS.get(r["id"])
     if h: rec["hours"] = {x: h[x] for x in ("w", "src", "osm", "url", "cd") if h.get(x)}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})
