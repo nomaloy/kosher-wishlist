@@ -138,6 +138,7 @@ header{border-bottom:1px solid var(--line);background:var(--bg)}header .wrap{dis
 .crumbs{font-size:14px;color:var(--mute);margin:24px 0 8px}.crumbs a{color:var(--mute)}
 h1{font:800 clamp(30px,5vw,42px)/1.1 var(--head);letter-spacing:-.03em;margin:0 0 8px}
 h2{font:700 21px/1.3 var(--head);margin:36px 0 12px}
+h3{font:700 17px/1.3 var(--head);margin:24px 0 8px}h3 a{color:var(--ink);text-decoration:none}h3 a:hover{color:var(--accent-d)}
 .lede{color:var(--mute);margin:0 0 16px;font-size:17px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
 .tags li{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F3F4F6}
@@ -201,6 +202,135 @@ def write(site, path, text):
     p = os.path.join(site, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(site, path.strip("/"))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(text)
+
+
+def sunset_min(lat, lon, d):
+    """Minutes after local midnight (EST, UTC-5) of sunset on date d, NOAA formula; close enough for
+    'candle lighting is about 4:15 PM'."""
+    import math
+    n = d.timetuple().tm_yday
+    g = 2 * math.pi / 365 * (n - 1 + (18 - 12) / 24)
+    eq = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    dec = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g)
+           - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    ha = math.degrees(math.acos(math.cos(math.radians(90.833)) / (math.cos(math.radians(lat)) * math.cos(dec))
+                                - math.tan(math.radians(lat)) * math.tan(dec)))
+    return round(720 - 4 * (lon - ha) - eq - 300)
+
+
+def build_guides(site, data, urls, item, reg_url, headscore):
+    """Holiday pages from seo/guides.json. A place is listed for the day when its own website
+    (entries in the file) or OpenStreetMap hours (tools/hours.json) show it open that weekday.
+    On a Friday, places that close for Shabbat are cut off at candle lighting."""
+    gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.json")
+    if not os.path.exists(gp): return []
+    cfg = json.load(open(gp))["guides"]
+    byid = {r["id"]: r for r in data}
+    links = []
+    for G in cfg:
+        day = date.fromisoformat(G["date"])
+        dow = (day.weekday() + 1) % 7          # 0 = Sunday, as in hours "w"
+        chk = date.fromisoformat(G["checked"]).strftime("%B %-d, %Y")
+        web = {x["id"]: x for x in G.get("web", []) if x["id"] in byid}
+        closed = {x["id"]: x for x in G.get("closed", []) if x["id"] in byid}
+        events = [x for x in G.get("events", []) if x["id"] in byid]
+
+        def span(r, ivs):
+            """'11 AM – 4 PM' for that date; sunset-relative times worked out for the place's own spot."""
+            ss = sunset_min(r["g"][0], r["g"][1], day)
+            out = []
+            for a, b in ivs:
+                a = ss + int(a[1:]) if isinstance(a, str) else a
+                b = ss + int(b[1:]) if isinstance(b, str) else b
+                cut = dow == 5 and not r.get("open_shabbat") and b > ss - 18
+                if cut: b = ss - 18
+                if b <= a: continue
+                out.append(f"{clock(a)} – " + (f"candle lighting ({clock(b)})" if cut else clock(b)))
+            return ", ".join(out), (max((b if not isinstance(b, str) else ss + int(b[1:])) for a, b in ivs) if ivs else 0)
+
+        rows = []
+        for r in data:
+            if r["id"] in closed: continue
+            if re.search(r"temporarily closed|closed for", r.get("note") or "", re.I): continue
+            if r["id"] in web:
+                ivs, src = web[r["id"]]["hours"], ("its website", web[r["id"]]["url"])
+            elif r.get("hours") and (r["hours"].get("w") or [])[dow:dow + 1]:
+                h = r["hours"]
+                ivs = h["w"][dow]
+                src = (("its website", h["url"]) if h.get("src") == "web" and h.get("url") else ("OpenStreetMap", "https://www.openstreetmap.org/copyright"))
+            else:
+                continue
+            if not ivs: continue
+            txt, last = span(r, ivs)
+            if not txt: continue
+            if G.get("evening_only") and last < 20 * 60: continue    # New Year's Eve: open until 8 PM or later
+            rows.append((r, txt, src))
+
+        def li(r, txt, src, extra=""):
+            v = headscore(r)
+            sc = f' · ★ {fmt(v)}' if v is not None else ""
+            sub = " · ".join(x for x in [r.get("hood") or r["area"], r.get("cuisine") or r.get("cat")] if x)
+            os_ = " · open on Shabbat" if r.get("open_shabbat") else ""
+            s = f' <a href="{e(src[1])}" rel="noopener nofollow">({e(src[0])})</a>' if src else ""
+            return (f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(sub)}{sc}{e(os_)}</small>'
+                    f'<small>{e(G["day_name"])}: {e(txt)}{s}</small>{extra}</li>')
+
+        order = {k: i for i, (k, _, _) in enumerate(REGIONS)}
+        rows.sort(key=lambda x: (order[x[0]["reg"]], x[0]["n"].lower()))
+        n = len(rows)
+        ss_nyc = sunset_min(40.7128, -74.006, day)
+        body = [f'<h1>{e(G["h1"])}</h1>']
+        if G["key"] == "christmas":
+            body.append(f'<p class="lede">Christmas Day falls on {e(G["day_name"])}, this year, so kosher restaurants that open will close before Shabbat. '
+                        f'Candle lighting in New York City is about {clock(ss_nyc - 18)}. These {n} kosher places across NYC, New Jersey, Rockland and Long Island post hours that have them open on Fridays.</p>')
+            desc = (f"{n} kosher restaurants in NYC, NJ, Monsey and Long Island open on Friday, Dec 25, 2026, including kosher Chinese, "
+                    f"with hours. Shabbat starts about {clock(ss_nyc - 18)}.")
+        else:
+            body.append(f'<p class="lede">New Year\'s Eve falls on {e(G["day_name"])}, a regular weeknight for kosher restaurants. '
+                        f'Here are the kosher New Year\'s Eve parties we found, plus {n} places across NYC, New Jersey, Rockland and Long Island that post hours open until 8 PM or later on Thursdays.</p>')
+            names = [byid[x["id"]]["n"].split(" (")[0].replace(" Steakhouse & Bar", "'s").replace("'s's", "'s") for x in events]
+            desc = ""
+            for k_ in range(len(names), -1, -1):
+                lead = f"parties at {', '.join(names[:k_])}, plus " if k_ else "parties, plus "
+                desc = f"Kosher New Year's Eve 2026 in NYC and NJ: {lead}{n} kosher restaurants open Thursday night, Dec 31, with hours."
+                if len(desc) <= 160: break
+        body.append(f'<div class="card"><p style="margin:0">Holiday hours can change. Hours here are each place\'s usual {e(G["day_name"].split(",")[0])} hours, '
+                    f'from its own website or OpenStreetMap, checked {chk}. '
+                    + ("None has posted special Christmas hours yet, so call ahead before you go." if G["key"] == "christmas" else "Book ahead for New Year's Eve, and call to check late hours.")
+                    + '</p></div>')
+        if events:
+            body.append(f'<h2>New Year\'s Eve parties and specials</h2><ul class="list" style="columns:1">' + "".join(
+                f'<li><a href="/r/{x["id"]}/">{e(byid[x["id"]]["n"])}</a><small>{e(byid[x["id"]].get("hood") or byid[x["id"]]["area"])}</small>'
+                f'<small>{e(x["text"])} <a href="{e(x["url"])}" rel="noopener nofollow">(its website)</a></small></li>' for x in events) + "</ul>")
+        hl = G.get("highlight")
+        if hl:
+            hrows = [x for x in rows if re.search(hl["match"], f'{x[0].get("cuisine") or ""} {x[0].get("cat") or ""}', re.I)]
+            if hrows:
+                body.append(f'<h2>{e(hl["title"])}</h2><p>{e(hl["intro"])}</p><ul class="list">' + "".join(li(*x) for x in hrows) + "</ul>")
+        body.append(f'<h2>{"Open on " if G["key"] == "christmas" else "Open for dinner on "}{e(G["day_name"])}, by area</h2>')
+        for k, name, _ in REGIONS:
+            rr = [x for x in rows if x[0]["reg"] == k]
+            if not rr: continue
+            pretty = name[4:] if name.startswith("the ") else name
+            body.append(f'<h3><a href="{reg_url(k)}">{e(pretty)}</a></h3><ul class="list">' + "".join(li(*x) for x in rr) + "</ul>")
+        if closed:
+            body.append(f'<h2>Closed on {e(G["day_name"])}</h2><ul class="list">' + "".join(
+                f'<li><a href="/r/{x["id"]}/">{e(byid[x["id"]]["n"])}</a><small>{e(x["why"][:1].upper() + x["why"][1:])} '
+                f'<a href="{e(x["url"])}" rel="noopener nofollow">(source)</a></small></li>' for x in closed.values()) + "</ul>")
+        other = [x for x in cfg if x is not G]
+        body.append('<div class="acts" style="margin-top:28px"><a class="btn primary" href="/#/">Search all kosher places</a>'
+                    + "".join(f'<a class="btn" href="{x["path"]}">{e(x["label"])}</a>' for x in other)
+                    + '<a class="btn" href="/kosher/">Browse by area</a></div>')
+        body.append('<p class="fine">Know a kosher place that\'s open and missing here? <a href="/#/contact">Tell us</a>. '
+                    'Every place listed has a hechsher; places marked open on Shabbat are certified but open Saturdays.</p>')
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": G["h1"], "numberOfItems": n,
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, (r, _, _) in enumerate(rows)]}
+        write(site, G["path"], page(G["path"], G["title"], desc, "\n".join(body),
+                                    [("NoshScore", "/"), ("By area", "/kosher/"), (G["label"], None)], [ld]))
+        urls.append((G["path"], G["checked"]))
+        links.append((G["path"], G["label"], n))
+        print(f"guide {G['path']}: {n} places, {len(events)} events, {len(closed)} closed")
+    return links
 
 
 def main():
@@ -405,9 +535,13 @@ def main():
         crumbs = [("NoshScore", "/"), ("New York City", reg_url("nyc"))] + ([(boro, area_url("nyc", boro))] if area_url("nyc", boro) != reg_url("nyc") else []) + [(h, None)]
         listing(u, f"{h}, {boro}" if h != boro else h, by_hood[h], crumbs)
 
+    # ---- holiday guides (seo/guides.json): e.g. /kosher/christmas-day/, /kosher/new-years-eve/
+    guide_links = build_guides(site, data, urls, item, reg_url, headscore)
+
     body = f"""<h1>Kosher restaurants by area</h1>
 <p class="lede">{len(data)} certified kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher, price, hours and an honest score out of ten.</p>
 <ul class="areas">{"".join(reg_links)}</ul>
+{f'<h2>Holiday guides</h2><ul class="areas">{"".join(f"""<li><a href="{u}">{e(l)} <span class="fine">{n}</span></a></li>""" for u, l, n in guide_links)}</ul>' if guide_links else ""}
 <div class="acts" style="margin-top:24px"><a class="btn primary" href="/#/">Search and map all places</a><a class="btn" href="/#/top">Top rated</a></div>"""
     write(site, "/kosher/", page("/kosher/", "Kosher restaurants in NYC, NJ, Rockland & Long Island | NoshScore",
                                  f"Browse {len(data)} kosher restaurants by area, with hechsher, prices, hours and scores out of ten.", body,

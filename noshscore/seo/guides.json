@@ -1,0 +1,86 @@
+{
+  "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day.",
+  "guides": [
+    {
+      "key": "christmas",
+      "path": "/kosher/christmas-day/",
+      "date": "2026-12-25",
+      "checked": "2026-12-17",
+      "label": "Open on Christmas Day",
+      "title": "Kosher Restaurants Open on Christmas Day 2026 · NYC & NJ",
+      "h1": "Kosher restaurants open on Christmas Day 2026",
+      "day_name": "Friday, Dec 25",
+      "evening_only": false,
+      "highlight": {"title": "Kosher Chinese food on Christmas", "match": "chinese|dim sum", "intro": "The Christmas tradition, kosher style. These kosher Chinese places post hours that have them open on Fridays."},
+      "events": [],
+      "web": [
+        {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},
+        {"id": "nyc-2nd-ave-deli-murray-hill", "hours": [[660, 1200]], "url": "https://2ndavedeli.com/"},
+        {"id": "nyc-2nd-ave-deli-ues", "hours": [[660, 1260]], "url": "https://2ndavedeli.com/"},
+        {"id": "nyc-mocha-burger-lux", "hours": [[585, 900]], "url": "https://www.mochaburger.com/"},
+        {"id": "nyc-fortune-chinese-fresh-meadows", "hours": [[660, 960]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-fortune-chinese-rego-park", "hours": [[660, 960]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-fortune-sushi", "hours": [[660, 960]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-chop-chop", "hours": [[720, 840]], "url": "https://chopchopkosher.com/"},
+        {"id": "li-colbeh", "hours": [[690, 960]], "url": "https://colbeh.com/"},
+        {"id": "hp-china-lee", "hours": [[660, 840]], "url": "https://chinaleekosher.com/"},
+        {"id": "bergen-chopstix", "hours": [[690, 870]], "url": "https://www.chopstixusa.com/"},
+        {"id": "monsey-kapao-by-wok-tov", "hours": [[660, "s-138"]], "url": "https://kapaonow.com/"}
+      ],
+      "closed": [
+        {"id": "nyc-tiberias", "why": "its website says it closes when Christmas falls on a Friday", "url": "https://tiberiasnyc.com/"},
+        {"id": "nyc-rothschild-tlv", "why": "closed Fridays, per its website", "url": "https://rtrestaurant.com/"},
+        {"id": "nyc-wolf-lamb-steakhouse", "why": "closed Fridays, per its website", "url": "https://www.wolfandlambsteakhouse.com/"},
+        {"id": "nyc-la-brochette-steakhouse", "why": "closed Fridays, per its website", "url": "https://labrochetteny.com/"},
+        {"id": "nyc-wall-street-grill", "why": "closed Fridays, per its website", "url": "http://wallstreetgrill.com/"},
+        {"id": "nyc-bison-bourbon", "why": "closed Fridays, per its website", "url": "https://www.bisonandbourbon.com/"},
+        {"id": "five-prime-bistro", "why": "closed Fridays, per its website", "url": "https://prime-bistro.com/"},
+        {"id": "monsey-peppercrust-steakhouse", "why": "closed Fridays, per its website", "url": "https://peppercrust.com/"},
+        {"id": "shore-sheng-mao-sakura", "why": "closed Fridays, per its website", "url": "https://www.shengmaokosher.com/"}
+      ]
+    },
+    {
+      "key": "nye",
+      "path": "/kosher/new-years-eve/",
+      "date": "2026-12-31",
+      "checked": "2026-12-17",
+      "label": "New Year's Eve",
+      "title": "Kosher New Year's Eve 2026 · NYC & NJ Restaurants | NoshScore",
+      "h1": "Kosher New Year's Eve 2026: where to eat on Dec 31",
+      "day_name": "Thursday, Dec 31",
+      "evening_only": true,
+      "highlight": null,
+      "events": [
+        {"id": "nyc-talia-s-steakhouse-bar", "text": "New Year's Eve party on Thursday, Dec 31, 2026: seatings at 6, 8:15 and 10:45 PM, a $120 prix fixe (tax not included) or a smaller à la carte menu, live music and a DJ until 3 AM, and the ball drop on screen. Tables need a $50 deposit, credited to the bill.", "url": "https://taliassteakhouse.com/new-years-eve/"},
+        {"id": "li-colbeh", "text": "Comedy night and soirée on Thursday, Dec 31, at the Great Neck restaurant.", "url": "https://colbeh.com/"},
+        {"id": "nyc-rothschild-tlv", "text": "Its website invites guests to celebrate New Year's Eve there on Dec 31, with table booking online.", "url": "https://rtrestaurant.com/"}
+      ],
+      "web": [
+        {"id": "nyc-tiberias", "hours": [[720, 1500]], "url": "https://tiberiasnyc.com/"},
+        {"id": "nyc-rothschild-tlv", "hours": [[720, 1320]], "url": "https://rtrestaurant.com/"},
+        {"id": "nyc-wolf-lamb-steakhouse", "hours": [[720, 1320]], "url": "https://www.wolfandlambsteakhouse.com/"},
+        {"id": "nyc-la-brochette-steakhouse", "hours": [[720, 1320]], "url": "https://labrochetteny.com/"},
+        {"id": "nyc-wall-street-grill", "hours": [[720, 960], [1020, 1350]], "url": "http://wallstreetgrill.com/"},
+        {"id": "nyc-bison-bourbon", "hours": [[1020, 1380]], "url": "https://www.bisonandbourbon.com/"},
+        {"id": "nyc-mocha-burger-lux", "hours": [[630, 1410]], "url": "https://www.mochaburger.com/"},
+        {"id": "nyc-mocha-burger-mocha-red", "hours": [[660, 1560]], "url": "https://www.mochaburger.com/"},
+        {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},
+        {"id": "nyc-2nd-ave-deli-murray-hill", "hours": [[660, 1200]], "url": "https://2ndavedeli.com/"},
+        {"id": "nyc-2nd-ave-deli-ues", "hours": [[660, 1260]], "url": "https://2ndavedeli.com/"},
+        {"id": "nyc-fortune-chinese-fresh-meadows", "hours": [[660, 1320]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-fortune-chinese-rego-park", "hours": [[660, 1320]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-fortune-sushi", "hours": [[660, 1320]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-chop-chop", "hours": [[720, 1200]], "url": "https://chopchopkosher.com/"},
+        {"id": "li-colbeh", "hours": [[690, 1290]], "url": "https://colbeh.com/"},
+        {"id": "five-prime-bistro", "hours": [[720, 1380]], "url": "https://prime-bistro.com/"},
+        {"id": "monsey-peppercrust-steakhouse", "hours": [[1050, 1335]], "url": "https://peppercrust.com/"},
+        {"id": "monsey-kapao-by-wok-tov", "hours": [[660, 1350]], "url": "https://kapaonow.com/"},
+        {"id": "bergen-mocha-bleu", "hours": [[660, 1320]], "url": "https://mochableu.com/"},
+        {"id": "bergen-chopstix", "hours": [[690, 1260]], "url": "https://www.chopstixusa.com/"},
+        {"id": "hp-china-lee", "hours": [[660, 1260]], "url": "https://chinaleekosher.com/"},
+        {"id": "shore-sheng-mao-sakura", "hours": [[720, 1320]], "url": "https://www.shengmaokosher.com/"}
+      ],
+      "closed": []
+    }
+  ]
+}

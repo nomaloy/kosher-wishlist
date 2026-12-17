@@ -553,6 +553,13 @@ function areaLinks(){
   REGIONS.forEach(([k, l]) => { if(k === "all" || k === "nyc" || !REGSLUG[k]) return; const n = DATA.filter(r => r.reg === k).length; if(n) L.push([l, `/kosher/${REGSLUG[k]}/`, n]); });
   return L.sort((a, b) => b[2] - a[2]).map(([l, u, n]) => `<a class="chip" href="${u}">${esc(l)} <b>${n}</b></a>`).join("");
 }
+/* Holiday guides (static pages built from seo/guides.json). Each chip shows until the day after its date. */
+const HOLIDAYS = [["/kosher/christmas-day/", "Open on Christmas Day", "2026-12-26"], ["/kosher/new-years-eve/", "New Year's Eve", "2027-01-01"]];
+function holidayLinks(){
+  const now = Date.now(), L = HOLIDAYS.filter(([, , until]) => now < Date.parse(until + "T05:00:00Z"));
+  if(!L.length) return "";
+  return `<section class="arealinks holidays" aria-labelledby="hgh"${st.q.trim() ? " hidden" : ""}><div class="sechead"><h2 id="hgh">Holiday guides</h2></div><nav class="arow" aria-label="Holiday guides">${L.map(([u, l]) => `<a class="chip" href="${u}">${esc(l)}</a>`).join("")}</nav></section>`;
+}
 function topNow(){
   const L = DATA.filter(r => SCORES[r.id]?.official_score != null).sort((a,b) => SCORES[b.id].official_score - SCORES[a.id].official_score || a.n.localeCompare(b.n)).slice(0, 6);
   if(L.length < 3) return "";
@@ -576,6 +583,7 @@ function viewHome(){
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
+  ${holidayLinks()}
   <section class="arealinks" aria-labelledby="arh"${st.q.trim() ? " hidden" : ""}><div class="sechead"><h2 id="arh">Browse by area</h2><a href="/kosher/">All areas</a></div><nav class="arow" aria-label="Kosher restaurants by area">${areaLinks()}</nav></section>
   <section class="topnow" id="topnow" aria-labelledby="tnh" hidden></section>
   <section class="crave" aria-labelledby="crh"${st.q.trim() ? " hidden" : ""}><h2 id="crh">What are you craving?</h2>
