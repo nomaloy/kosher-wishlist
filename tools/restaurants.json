@@ -3492,6 +3492,27 @@
   "w": "https://www.josephsdreamburgers.com/"
  },
  {
+  "id": "nyc-burger-spot-ave-j",
+  "r": "nyc",
+  "n": "Burger Spot (Ave J)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1316 Avenue J",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Burgers & chicken",
+  "k": "Verify",
+  "no": "Added Dec 17 (from its own site)",
+  "s": 0,
+  "g": [
+   40.62487,
+   -73.96265
+  ],
+  "pp": "$10–20",
+  "w": "https://burgerspotny.com/brooklyn-ny-11230/",
+  "ab": "A burger restaurant on Avenue J in Midwood, between East 13th and East 14th Streets, one of three Burger Spot branches with Forest Hills and Cedarhurst. The menu has glatt kosher smash burgers like the CEO Burger and Oklahoma Onion Burger, crispy chicken sandwiches like the Nashville, and falafel. Dine in, take out or delivery."
+ },
+ {
   "id": "nyc-joseph-s-dream-burger-ave-m",
   "r": "nyc",
   "n": "Joseph's Dream Burger (Ave M)",
