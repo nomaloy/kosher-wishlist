@@ -46,9 +46,12 @@ def fmt(n): return f"{round(n * 10) / 10:.1f}"
 def clock(m):
     if isinstance(m, str):
         n = int(m[1:])
+        dur = lambda k: " ".join(x for x in [f"{k // 60} hr" if k >= 60 else "", f"{k % 60} min" if k % 60 else ""] if x)
         if n == -18: return "candle lighting"
         if n == 0: return "sunset"
-        return f"{abs(n)} min {'before' if n < 0 else 'after'} sunset"
+        if n < -18: return f"{dur(-18 - n)} before candle lighting"
+        if n > 50 and (n - 50) % 30 == 0: return f"{dur(n - 50)} after Shabbat ends"   # Shabbat taken as ending 50 min after sunset, as in the app
+        return f"{dur(abs(n))} {'before' if n < 0 else 'after'} sunset"
     m %= 1440
     if m == 0: return "midnight"
     if m == 720: return "noon"
@@ -76,6 +79,15 @@ def kind(r):
     c = {"cafe/bagels": "cafe and bagel shop", "fast casual": "fast-casual spot", "takeout": "takeout spot",
          "pizza": "pizza place"}.get(c, c)
     return " ".join(x for x in ["kosher", t if t in ("meat", "dairy", "pareve") else "", c] if x)
+
+
+MONSEY_SEARCH = {"Spring Valley", "Airmont", "Monsey (Airmont)", "Chestnut Ridge", "Montebello"}
+
+def search_place(r):
+    """The place name people search with: NYC neighborhood, else the town. Places in the
+    towns around Monsey are searched as "Monsey" (e.g. "bravo pizza monsey")."""
+    if r["reg"] == "monsey" and r["area"] in MONSEY_SEARCH: return "Monsey"
+    return r.get("hood") or r["area"]
 
 
 def credit_html(c):
@@ -288,20 +300,38 @@ def main():
 {more}{hrs}{nearhtml}
 <p class="fine">Have a photo of {e(r["n"])}? <a href="/#/photos/{r["id"]}">Add it here</a>.</p>"""
         # What people searching a restaurant's name want to know, up front: is it kosher,
-        # under which hechsher, meat or dairy, Shabbat, price, and how it scores.
+        # under which hechsher, meat or dairy, what's on the menu, and how it scores.
+        # Google shows about 155 characters of the description and 60 of the title, so
+        # both are built in order of importance and trimmed to fit.
         tw = (r.get("type") or "").lower()
         food = (r.get("cuisine") or r.get("cat") or "restaurant").replace(" / ", " & ")
         if not re.match(r"(Israeli|Chinese|Italian|Japanese|Persian|Bukharian|Moroccan|Yemenite|Mexican|Thai|Indian|Korean|Asian|Middle Eastern|Mediterranean|American|French|Georgian|Uzbek|Argentin|Brazilian|Kosher|Jewish|Ashkenazi|Sephardi|Russian|Ukrainian|Hungarian|Polish|Spanish|Greek|Turkish|Lebanese|Syrian|Iraqi|Ethiopian|Tex|New York)", food):
             food = food[:1].lower() + food[1:]
-        desc_bits = [f'{r["n"]} in {r.get("hood") or r["area"]}: kosher' + (f' {tw}' if tw in ("meat", "dairy", "pareve") and tw not in food.lower() else "") + f' {food}' +
-                     (f', certified by {r["cert"]}' if r.get("cert") else "") + "."]
-        if r.get("about"): desc_bits.append(r["about"].split(". ")[1].rstrip(".") + "." if ". " in r["about"] else r["about"])
-        if r.get("open_shabbat"): desc_bits.append("Open on Shabbat.")
-        if r.get("price"): desc_bits.append(f'{r["price"]} per person.')
-        if off is not None: desc_bits.append(f"NoshScore {fmt(off)}/10" + (f", plus {cnt} community rating{'s' if cnt != 1 else ''}." if cnt else "."))
-        elif cnt: desc_bits.append(f"Community score {fmt(com)}/10 from {cnt} rating{'s' if cnt != 1 else ''}.")
-        desc_bits.append("Hours, address, directions and reviews.")
-        desc = " ".join(desc_bits)
+        place = r.get("hood") or r["area"]
+        sp = search_place(r)
+        lead = (f'{r["n"]} in {place}{f" ({sp} area)" if sp != place else ""}: kosher' +
+                (f' {tw}' if tw in ("meat", "dairy", "pareve") and tw not in food.lower() else "") + f' {food}' +
+                (f' under {r["cert"]}' if r.get("cert") else "") + ".")
+        bits = [lead]
+        if r.get("open_shabbat"): bits.append("Open on Shabbat.")
+        if off is not None: bits.append(f"NoshScore {fmt(off)}/10.")
+        elif cnt: bits.append(f"Community score {fmt(com)}/10 from {cnt} rating{'s' if cnt != 1 else ''}.")
+        if r.get("about"):   # the menu sentence: the second one when the first only says where it is
+            ss = [x.strip() for x in re.split(r"(?<=\.)\s+", r["about"]) if x.strip()]
+            menu = ss[1] if len(ss) > 1 else ss[0]
+            room = 158 - len(" ".join(bits)) - 1 - (len(" Hours and reviews.") if r.get("hours") else 0)
+            if len(menu) > room:
+                head = menu[:room - 1]
+                cut = head.rsplit(",", 1)[0] if "," in head else ""
+                if len(cut) < 0.7 * len(head): cut = head.rsplit(" ", 1)[0]
+                cut = re.sub(r"\s+(and|or|with|like|plus|the|a|of|in)$", "", cut.rstrip(" ,;"))
+                menu = cut + "…" if room > 40 else ""
+            if menu: bits.append(menu)
+        tail = (["Hours, address and reviews.", "Hours and reviews."] if r.get("hours") else ["Address, directions and reviews."])
+        if r.get("price") and not r.get("about"): bits.append(f'{r["price"]} per person.')
+        for t_ in tail:
+            if len(" ".join(bits + [t_])) <= 160: bits.append(t_); break
+        desc = " ".join(bits)
         ld = {"@context": "https://schema.org", "@type": "Restaurant", "name": r["n"], "url": f"{BASE}/r/{r['id']}/",
               "address": {"@type": "PostalAddress", "streetAddress": (r.get("ad") or "").split(",")[0], "addressLocality": r.get("hood") or r["area"],
                           "addressRegion": REG[r["reg"]][1], "addressCountry": "US"},
@@ -312,8 +342,17 @@ def main():
         if ph: ld["image"] = [x["url"] for x in ph[:5]]
         if cnt: ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": fmt(com), "bestRating": "10", "worstRating": "0", "ratingCount": cnt}
         headv = off if off is not None else (com if cnt else None)
-        title = (f'{r["n"]} · Kosher {food} in {r.get("hood") or r["area"]}' +
-                 (f' · {fmt(headv)}/10' if headv is not None else ' · Hours & hechsher') + ' | NoshScore')
+        # Title: name and the place people type with it, then what the page answers.
+        # Only promise hours or a menu when the page has them.
+        offers = (["Menu"] if r.get("about") else []) + (["Hours"] if r.get("hours") else []) + (["Hechsher"] if r.get("cert") else [])
+        food_s = food + (f" · {fmt(headv)}/10" if headv is not None else "")
+        nm = r["n"] if sp.lower() in r["n"].lower() or "(" in r["n"] else f'{r["n"]}, {sp}'
+        join = lambda o: o[0] if len(o) == 1 else ", ".join(o[:-1]) + " & " + o[-1]
+        title = next((t_ for pat in ("{nm} · Kosher {food} · {ot} | NoshScore", "{nm} · Kosher {food} · {ot}")
+                      for k_ in range(len(offers), 0, -1)
+                      for t_ in [pat.format(nm=nm, food=food_s, ot=join(offers[:k_]))] if len(t_) <= 62), None)
+        if not title:   # too long for any extra: name, place and food only (Google trims past ~60)
+            title = f"{nm} · Kosher {food_s}" + (" | NoshScore" if len(f"{nm} · Kosher {food_s} | NoshScore") <= 62 else "")
         crumbs = [("NoshScore", "/"), (re.sub(r"^the ", "", REG[r["reg"]][0]), reg_url(r["reg"]))]
         if au != reg_url(r["reg"]): crumbs.append((r["area"], au))
         crumbs.append((r["n"], None))

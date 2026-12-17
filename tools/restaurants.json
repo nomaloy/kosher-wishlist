@@ -911,7 +911,8 @@
    -73.9657
   ],
   "pp": "$100+",
-  "w": "https://akimorinyc.com/"
+  "w": "https://akimorinyc.com/",
+  "ab": "An omakase sushi bar on Lexington Avenue on the Upper East Side, with a 12-seat bar. It serves 10-, 15- and 18-course omakase, plus a la carte nigiri, hand rolls, toro crispy rice and specialty rolls like the Truffle Toro. Lunch, catering and private omakase dinners are offered."
  },
  {
   "id": "nyc-anita-gelato-ues",
@@ -2885,7 +2886,8 @@
    -73.9399
   ],
   "pp": "$10–20",
-  "w": "http://ricotacoffee.com/"
+  "w": "http://ricotacoffee.com/",
+  "ab": "A neighborhood coffee shop on Albany Avenue in Crown Heights. It serves shakshuka, Israeli breakfast, burekas, malawach and egg and cheese croissants, plus falafel, halloumi and avocado salads. Challah, babka and baklava are sold for Shabbat."
  },
  {
   "id": "nyc-simply-sushi-at-empire-kosher",
@@ -3297,7 +3299,8 @@
    40.618,
    -73.9608
   ],
-  "w": "https://biscafecatering.com/"
+  "w": "https://biscafecatering.com/",
+  "ab": "A patisserie and cafe on Avenue M in Midwood. The menu has croissants and pastries like kouign amann and pecan sticky buns, shakshuka and egg dishes, salads, sandwiches, pizzas and pastas, plus espresso drinks and matcha. Whole cheesecakes and tarts can be ordered."
  },
  {
   "id": "nyc-bordeaux-steakhouse",
@@ -3826,7 +3829,8 @@
    -73.9649
   ],
   "pp": "$20–30",
-  "w": "https://www.smashhouseburgers.com/locations/new-york/brooklyn/"
+  "w": "https://www.smashhouseburgers.com/locations/new-york/brooklyn/",
+  "ab": "A smash burger counter on Coney Island Avenue. The menu has smashed burgers with vegan cheese like the Classic, Double, Loaded and Jalapeño, crispy chicken sandwiches, popcorn chicken, wings, Philly cheese and schnitzel sandos, and Dirty Fries. Kids' meals, family combos and catering platters are available."
  },
  {
   "id": "nyc-sugar-pop-kosher",
@@ -3900,7 +3904,8 @@
    -73.9458
   ],
   "pp": "$10–20",
-  "w": "http://thatcoffeeshopbk.com/"
+  "w": "http://thatcoffeeshopbk.com/",
+  "ab": "A specialty coffee shop on Avenue L in Midwood. It serves lattes, shaken espressos and frappes with all-day breakfast like breakfast burritos, omelettes, pancakes and waffles, plus salads, wraps, paninis, pastries and soft serve. Bagel platters are available for catering."
  },
  {
   "id": "nyc-that-sushi-spot",
@@ -4518,7 +4523,8 @@
   ],
   "pp": "$20–30",
   "ad": "181-24 Union Tpke",
-  "w": "http://kosherfortune.com/"
+  "w": "http://kosherfortune.com/",
+  "ab": "A sushi shop on Union Turnpike in Fresh Meadows, next to its sister Fortune Chinese takeout. The menu has special rolls like the Fortune and Million Dollar, tempura rolls, poke bowls, sushi burritos, crispy rice, gyoza and tuna tartare. Sushi platters come in several sizes."
  },
  {
   "id": "nyc-prima-de-carne",
@@ -4613,7 +4619,8 @@
   ],
   "ad": "180-10 Union Tpke",
   "pp": "$10–20",
-  "w": "https://toastitnyc.com/"
+  "w": "https://toastitnyc.com/",
+  "ab": "A meat sandwich shop on Union Turnpike in Fresh Meadows. The menu centers on toasted sandwiches like The Toast It, Achla and Sababa, schnitzel and grilled chicken sandwiches and chicken wraps, plus chicken fingers, poppers, wings and fries. Salads and a kids' menu are also offered."
  },
  {
   "id": "nyc-turquoise",
@@ -4981,7 +4988,8 @@
    -73.82379
   ],
   "pp": "$10–20",
-  "w": "https://www.smashhouseburgers.com/locations/new-york/queens-flushing/"
+  "w": "https://www.smashhouseburgers.com/locations/new-york/queens-flushing/",
+  "ab": "A smash burger counter on Main Street in Kew Gardens Hills. The menu has smashed burgers with vegan cheese like the Classic and the Loaded, Crispity Crunch fried chicken sandwiches, fried wings, popcorn chicken and fries. Combos and family meals are available."
  },
  {
   "id": "nyc-soy-sauce",
@@ -6582,7 +6590,8 @@
    -74.0456
   ],
   "pp": "$30–70",
-  "w": "https://thedinerny.com/"
+  "w": "https://thedinerny.com/",
+  "ab": "A meat diner on Route 202 in Pomona, with no dairy on the menu. It serves burgers like the Skyscraper and Truffle Burger, house pastrami and corned beef sandwiches, chicken and waffles, General Tso's chicken, rib steak, schnitzel and all-day breakfast. Platters and private events are available."
  },
  {
   "id": "monsey-kyo",
@@ -7042,7 +7051,8 @@
    -74.0653
   ],
   "pp": "$10–20",
-  "w": "http://simplysushi.com/"
+  "w": "http://simplysushi.com/",
+  "ab": "A sushi counter inside Evergreen Kosher Market on Route 59. The chain's menu has California and spicy salmon rolls, signature rolls like Black Dragon and Crunchy Dragon, tempura rolls, poke bowls, sushi burritos and kani salad. Sushi platters, including Shabbos platters, are available."
  },
  {
   "id": "monsey-al-di-la-pizzeria-italian-bistro",
@@ -7185,7 +7195,8 @@
    -74.0277
   ],
   "pp": "$10–20",
-  "w": "https://bravokosherpizza.com/"
+  "w": "https://bravokosherpizza.com/",
+  "ab": "A dairy pizzeria in the Spring Valley Marketplace. The menu has round pies like vodka, fresh mozzarella, burrata and white truffle, Sicilian and grandma squares, garlic knots, calzones and baked pastas. Catering trays are available for groups."
  },
  {
   "id": "monsey-shiraz-pizza-sushi",
@@ -7348,7 +7359,8 @@
    -74.0292
   ],
   "pp": "$10–20",
-  "w": "https://cafechocolatny.com/"
+  "w": "https://cafechocolatny.com/",
+  "ab": "A coffee and chocolate cafe in the Spring Valley Marketplace. The menu has espresso drinks, iced coffees and fraps, hot chocolate, shakes, Mega Waffles, and house-made bonbons and chocolate bars in dairy and pareve versions. Chocolate gift boxes and coffee beans are sold to take home."
  },
  {
   "id": "monsey-r-kafe",
@@ -7480,7 +7492,8 @@
    -74.0653
   ],
   "pp": "$10–20",
-  "w": "https://theacaibarcafe.com/"
+  "w": "https://theacaibarcafe.com/",
+  "ab": "An acai bowl and juice counter inside Evergreen Kosher Market on Route 59. The menu has acai and pitaya bowls like Tropical and Chocolate Peanut Butter, build-your-own bowls, fruit smoothies and fresh-squeezed juices. Acai platters and boards are available for groups."
  },
  {
   "id": "monsey-berry-burst-kosher",
@@ -9234,7 +9247,8 @@
    -73.7216
   ],
   "pp": "$10–20",
-  "w": "https://www.smashhouseburgers.com/locations/new-york/5-towns-ny/"
+  "w": "https://www.smashhouseburgers.com/locations/new-york/5-towns-ny/",
+  "ab": "A smash burger counter on Central Avenue in Cedarhurst. The menu has the Classic, Double, Loaded and Jalapeño smashed burgers with vegan cheese, crispy chicken sandwiches, wings and Dirty Fries. Salads, kids' meals and family combos are also offered."
  },
  {
   "id": "five-stop-wok-roll",
@@ -10004,7 +10018,8 @@
    -74.2092
   ],
   "pp": "$100+",
-  "w": "http://entreerestaurant.com/"
+  "w": "http://entreerestaurant.com/",
+  "ab": "A meat steakhouse on 4th Street in Lakewood, open for dinner. The menu has ribeye, cowboy, flat iron and au poivre steaks, lamb chops, baby chicken and grilled salmon, with starters like short rib tacos and pastrami empanadas. Cocktails and mocktails are served."
  },
  {
   "id": "lakewood-the-loft-steakhouse",
@@ -10061,7 +10076,8 @@
    -74.21119
   ],
   "pp": "$10–20",
-  "w": "https://nickiseats.com/"
+  "w": "https://nickiseats.com/",
+  "ab": "A takeout counter on 2nd Street in Lakewood serving Chinese food, burgers and sushi. The menu has sesame and General Tso's chicken, lo mein, burgers like the Nicki Burger, chicken fingers, pastrami egg rolls, schnitzel sandwiches and sushi platters. Party pans and catering are available."
  },
  {
   "id": "lakewood-hot-bagels",
@@ -12538,7 +12554,8 @@
    -73.99647
   ],
   "pp": "$20–30",
-  "w": "https://www.doughkrazy.com/"
+  "w": "https://www.doughkrazy.com/",
+  "ab": "A pizza and pasta restaurant on Lincoln Avenue in Long Branch. The menu has Neapolitan-style pizzas like Margherita, Tie Dye, Mushroom Truffle and Za'atar with Syrian cheese, plus baked ziti, spicy rigatoni, truffle ravioli, salads and soups. Catering is available."
  },
  {
   "id": "shore-kosher-square-pizza",
