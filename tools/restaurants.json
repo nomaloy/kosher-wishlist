@@ -681,7 +681,8 @@
    -73.9708
   ],
   "pp": "$100+",
-  "w": "http://reservecut.com"
+  "w": "https://www.reservecut.com/location/park-avenue/",
+  "ab": "The Park Avenue branch of the Reserve Cut kosher steakhouse, on East 56th Street in Midtown. The menu has steaks like the 42 oz Allaham Tomahawk, pepper-crusted chateaubriand and wagyu bone-in rib steak, plus sushi rolls, bluefin tuna crudo, crispy rice, short rib tacos and a wagyu burger. A $48 prix fixe lunch runs Monday to Thursday, and a Friday night Shabbat dinner is offered."
  },
  {
   "id": "nyc-wolf-lamb-steakhouse",
@@ -6699,7 +6700,8 @@
    41.10553,
    -74.02616
   ],
-  "w": "https://bonsaikosher.com/"
+  "w": "https://bonsaikosher.com/",
+  "ab": "A kosher Chinese restaurant in the Spring Valley Marketplace. The menu has dumplings, beef wontons, bao buns and yakitori, soups, lo mein and fried rice, and chicken dishes like sesame, General Tso and orange chicken. Hibachi plates, steak teriyaki and shoyu ramen come off the grill."
  },
  {
   "id": "monsey-kosher-castle",
@@ -6879,7 +6881,8 @@
    -74.0653
   ],
   "pp": "$10–20",
-  "w": "https://glattgeshmak.com/"
+  "w": "https://glattgeshmak.com/",
+  "ab": "A deli takeout counter inside Evergreen Kosher Market on Route 59, run by Glatt Geshmak. Besides deli takeout, it sells platters and pans for home events, Shabbos packages and full-service catering."
  },
  {
   "id": "monsey-krispy-by-gg",
@@ -8454,7 +8457,8 @@
    -73.9811
   ],
   "pp": "$10–20",
-  "w": "http://www.citycafekosher.com/"
+  "w": "http://www.citycafekosher.com/",
+  "ab": "A dairy cafe on 18th Avenue in Boro Park, now under new ownership with a new menu. It serves coffee, salads, bowls and sandwiches on house-made breads, made with seasonal ingredients. Catering covers business lunches, family platters and sheva brachos."
  },
  {
   "id": "nyc-naim-kosher-pizza",
@@ -9017,7 +9021,8 @@
    -73.7224
   ],
   "pp": "$20–30",
-  "w": "https://burgerspotny.com/"
+  "w": "https://burgerspotny.com/",
+  "ab": "A burger restaurant on Central Avenue in Cedarhurst, one of three Burger Spot branches with Forest Hills and Midwood. The menu has glatt kosher smash burgers like the CEO Burger and Oklahoma Onion Burger, crispy chicken sandwiches like the Nashville, falafel, wings and hand-cut fries. Dine in, takeout and delivery across the Five Towns."
  },
  {
   "id": "five-central-pizza-co",
@@ -9356,7 +9361,8 @@
    40.6363,
    -73.703
   ],
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "ab": "A kosher Chinese restaurant on Broadway in Hewlett. The menu has chicken, beef and vegetable entrees in small or large sizes, lo mein, mei fun and udon, soups, chef's signature dishes and gluten-free dishes. Lunch specials run 11 AM to 3 PM, and catering trays come in half and full sizes."
  },
  {
   "id": "five-laffa-bar-grill",
