@@ -1569,6 +1569,7 @@ function viewAbout(){
   setNav("about");
   $("#main").innerHTML = `<article class="prose"><h1>About NoshScore</h1>
   <p>NoshScore is a directory of kosher restaurants in NYC, Bergen County, Passaic, Monsey, Lakewood, Long Island, Westchester, Highland Park, West Orange and the Jersey Shore, with honest scores from 0 to 10.</p>
+  <p><b>Never for sale.</b> No restaurant can pay for a higher score, a better review or to have a bad review removed. Every score is the reviewer's own opinion, and it stays that way.</p>
   <p><b>Official score.</b> One reviewer eats, scores and writes up each place. That's the big number on every restaurant.</p>
   <p><b>Community score.</b> Anyone can sign in with an email and add a score and a review. The community score is the average of those.</p>
   <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>
