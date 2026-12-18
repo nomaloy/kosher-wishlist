@@ -111,7 +111,8 @@
    -73.9796
   ],
   "pp": "$20–30",
-  "w": "https://www.smashhouseburgers.com/locations/new-york/manhattan-47th-st/"
+  "w": "https://www.smashhouseburgers.com/locations/new-york/manhattan-47th-st/",
+  "ab": "A smash burger counter on West 47th Street in the Diamond District, for pickup and delivery only. The menu has the Classic, Double and Loaded smashed burgers, the Crispity Crunch and spicy chicken sandwiches, wings, Dirty Fries with pulled brisket and a blooming onion. Catering platters are available for offices and events."
  },
  {
   "id": "nyc-stacked-and-toasted",
@@ -356,7 +357,8 @@
    -73.9852
   ],
   "pp": "$20–30",
-  "w": "https://www.smashhouseburgers.com/locations/new-york/manhattan-37th-st/"
+  "w": "https://www.smashhouseburgers.com/locations/new-york/manhattan-37th-st/",
+  "ab": "A smash burger restaurant on West 37th Street in Midtown. The menu has the Classic, Double and Loaded smashed burgers with vegan cheese, Crispity Crunch fried chicken sandwiches, popcorn chicken, wings, Dirty Fries and a blooming onion. Dine-in, delivery and catering platters are available."
  },
  {
   "id": "nyc-viva-la-dough-midtown",
@@ -6793,7 +6795,8 @@
    -74.0438
   ],
   "pp": "$10–20",
-  "w": "https://www.smashhouseburgers.com/"
+  "w": "https://www.smashhouseburgers.com/",
+  "ab": "A smash burger restaurant in the Mount Ivy Shopping Center on Route 202 in Pomona. The menu has the Classic, Double and Loaded smashed burgers with vegan cheese, spicy chicken sandwiches, wings, Dirty Fries with pulled brisket and salads. It opens Saturday night after Shabbat, and catering and private events are available."
  },
  {
   "id": "monsey-mike-s-burgers",
@@ -7401,7 +7404,8 @@
    -74.0691
   ],
   "pp": "$10–20",
-  "w": "http://www.r-kafe.com/"
+  "w": "http://www.r-kafe.com/",
+  "ab": "A cafe counter inside Rockland Kosher Supermarket on Orchard Street. The menu has breakfast like omelettes, egg sandwiches, bagels, pancakes and blintzes, plus pizza, falafel, sandwiches, wraps, salads and soups. A sushi menu adds rolls, bowls and platters."
  },
  {
   "id": "monsey-the-hive-cafe",
@@ -7684,7 +7688,8 @@
    -74.1166
   ],
   "pp": "$10–20",
-  "w": "https://flkexp.com/"
+  "w": "https://flkexp.com/",
+  "ab": "A glatt kosher Chinese takeout on Morlot Avenue in Fair Lawn. The menu has Szechuan, Hunan and Cantonese dishes with beef and chicken, lo mein, egg rolls and vegetables, plus house specialties and lunch specials. Delivery and catering for large orders are available."
  },
  {
   "id": "bergen-greenhouse-mini-bar",
@@ -7741,7 +7746,8 @@
   ],
   "os": 1,
   "pp": "$10–20",
-  "w": "https://www.effyscafe.com"
+  "w": "https://www.effyscafe.com",
+  "ab": "A dairy Israeli cafe on West 96th Street on the Upper West Side. It serves all-day brunch like shakshuka with hummus and pita, omelets and challah French toast, plus falafel platters, wraps, salads and chermoula fish. Coffee, smoothies and fresh-pressed juice are served, and catering is available."
  },
  {
   "id": "nyc-effy-s-cafe-patisserie-columbus",
@@ -7762,7 +7768,8 @@
   ],
   "os": 1,
   "pp": "$10–30",
-  "w": "https://effyscafe.com/locations/columbus-ave/"
+  "w": "https://effyscafe.com/locations/columbus-ave/",
+  "ab": "A dairy cafe and patisserie on Columbus Avenue on the Upper West Side. It bakes pastries like croissants and muffins daily and serves breakfast, brunch and lunch, with meatless Mediterranean plates, salads like grilled salmon and sandwiches. Specialty coffee and catering are offered."
  },
  {
   "id": "nyc-effy-s-cafe-on-york",
@@ -7783,7 +7790,8 @@
   ],
   "os": 1,
   "pp": "$20–30",
-  "w": "https://www.effyscafeonyork.com"
+  "w": "https://www.effyscafeonyork.com",
+  "ab": "A dairy Israeli cafe on York Avenue on the Upper East Side. It serves shakshuka with hummus and pita, omelets, French toast and smoked fish platters, plus falafel platters, hummus and Mediterranean bowls. Coffee, smoothies and fresh-pressed juice are made to order, and catering is available."
  },
  {
   "id": "nyc-hummus-place",
@@ -9914,7 +9922,8 @@
    -74.13459
   ],
   "pp": "$10–20",
-  "w": "https://lighthousecafenj.com/"
+  "w": "https://lighthousecafenj.com/",
+  "ab": "A dairy pizzeria and cafe on Brook Avenue in Passaic. The menu has pizza by the slice and pie, including Sicilian, sourdough and gluten-free, plus pastas like penne alla vodka and baked ziti, falafel, paninis, salads, soups and fish plates like salmon and breaded flounder. Boba teas, smoothies, frozen yogurt and pastries are also sold."
  },
  {
   "id": "lakewood-char-q",
@@ -10768,7 +10777,8 @@
    -74.22351
   ],
   "pp": "$10–20",
-  "w": "https://bravokosherpizza.com/"
+  "w": "https://bravokosherpizza.com/",
+  "ab": "The Toms River branch of the Bravo kosher pizza chain, on Cox Cro Road. The menu has round pies, grandma and Sicilian squares, sourdough and gluten-free pizza, plus garlic knots, fried mac and cheese balls, calzones, pastas and Caesar salad."
  },
  {
   "id": "lakewood-kalamata-cafe",
@@ -10922,7 +10932,8 @@
    -74.22518
   ],
   "pp": "$10–30",
-  "w": "https://koshersquarepizzatomsriver.com/"
+  "w": "https://koshersquarepizzatomsriver.com/",
+  "ab": "A counter pizzeria on Lakewood Road in Toms River. It is known for square pizza with the sauce on top, and also makes New York-style round pies, pastas, baked dishes, salads, fish and fries. It opens Saturday night after Shabbat, and catering is available."
  },
  {
   "id": "lakewood-tapas",
@@ -12063,7 +12074,8 @@
    -74.43152
   ],
   "pp": "$20–30",
-  "w": "http://holyschnitzel.com/"
+  "w": "http://holyschnitzel.com/",
+  "ab": "The Highland Park branch of the Holy Schnitzel chain, on Raritan Avenue. It serves hand-breaded schnitzel in different breadings and spice levels with over 25 house-made sauces, plus beef and grilled chicken burgers, popcorn chicken, falafel, sandwiches and salads."
  },
  {
   "id": "hp-glatt-27",
@@ -12228,7 +12240,8 @@
    40.25311,
    -74.00067
   ],
-  "pp": "$20–30"
+  "pp": "$20–30",
+  "ab": "A counter-service burger and chicken spot on Brighton Avenue in Deal. The menu has cornflake-crusted chicken tenders, BBQ bourbon poppers, the Hot Mess burger with pulled short rib, a ribeye carne asada wrap and a chicken schnitzel banh mi, plus waffle fries. Arcade games and free popcorn make it family friendly."
  },
  {
   "id": "shore-basta",
