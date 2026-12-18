@@ -9,9 +9,9 @@ One master list, `tools/restaurants.json`, feeds everything:
 Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools/build.py`.
 
 ## The rules the list follows
-- Kosher only: a hechsher, and closed on Shabbat. A place open on Shabbat does not go on the list.
+- Kosher only: a current hechsher. Certified places that are open on Shabbat stay, with `"os": 1` (see the record format).
 - Areas: NYC (5 boroughs), Bergen County NJ, Monsey & Rockland County, the Five Towns (Lawrence, Cedarhurst, Woodmere, Hewlett, Inwood, plus Atlantic Beach), Passaic & Clifton NJ, Lakewood NJ (with Toms River, Jackson, Howell), Long Island beyond the Five Towns (Great Neck, West Hempstead, Roslyn, Plainview, Oceanside), Westchester NY, Highland Park & New Brunswick NJ, West Orange / Livingston / Roseland NJ, and the Jersey Shore (Deal, Oakhurst, Allenhurst, Long Branch). Skip everything else.
-- "Verify" in the hechsher field means no certifier was confirmed yet: confirm it (Vaad websites, yeahthatskosher directory, the restaurant's own site) and fill it in.
+- "Verify" in the hechsher field means no certifier was confirmed yet: confirm it from the agency sources in "Kashrut agency check" below and fill it in.
 - No closed places. Permanently closed on Google Maps, or reported closed by a reliable source: remove it.
 - Must be on Google Maps. A place you can't find on Maps is not added.
 - Temporarily closed: keep it, and set the note to "Temporarily closed on Google Maps (Mon YYYY)". When it reopens, clear that note.
@@ -23,7 +23,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 - `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
 - `os`: 1 = certified kosher but OPEN ON SHABBAT. Keep these on the list (Noam's rule, Dec 7): they show an "Open on Shabbat" badge. When checking hours, set `os` for any place whose Google hours show it open on Saturday before nightfall; remove `os` if that changes.
 - `pp`: price per person exactly as Google Maps shows it under the name ("$10–20", "$20–30", "$100+"). Update it when you check a place; leave it out if Google shows none.
-- "Last checked" is not stored here: build.py takes it from `tools/checks.json`, which `queue.py --mark` updates. So always mark every place you checked (step 6), or its date goes stale on the site.
+- "Last checked" is not stored here: build.py takes it from `tools/checks.json`, which `queue.py --mark` updates. So always mark every place you checked (step 7), or its date goes stale on the site.
 - `r`: `nyc` | `bergen` | `monsey` | `five` | `passaic` | `lakewood` (incl. Toms River, Jackson, Howell) | `li` (Great Neck, West Hempstead, Roslyn, Plainview) | `westchester` | `hp` (Highland Park, New Brunswick) | `essex` (West Orange, Livingston, Roseland) | `shore` (Deal, Oakhurst, Allenhurst, Long Branch)
 - `n` name, `a` borough (NYC) or town, `h` NYC neighborhood (NYC only)
 - `ad`: NYC: street address only ("1391 Coney Island Ave"). Elsewhere: full address with town, state, zip.
@@ -39,23 +39,71 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 ## Steps
 1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~170 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
 2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Note its price per person for `pp`. Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
-3. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, the Five Towns, Passaic, Lakewood, Great Neck/West Hempstead, Westchester, Highland Park, West Orange and Deal/Long Branch. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the Vaads' own lists (rcbc.org for Bergen; directory.yeahthatskosher.com searched by town lists each place's certifier). Check each lead on Google Maps before adding.
-4. Visitor reports: read `noshscore/data/listing_reports.json` (pull main first). A GitHub Action
+3. Kashrut agency check (Noam, Dec 18). Do every week, for the whole list, not just the batch. See "Kashrut agency check" below for the sources and how to match.
+   a. Still certified: for each agency that has a readable list, get the list and compare it with every place whose `k` names that agency. For NY places of agencies without a list, use the NY State registry.
+   b. Verify: try to resolve every `"k": "Verify"` place and every place with no `k`.
+   c. New places: anything on an agency list in one of the guide's areas that isn't on our list is a lead. Check it on Google Maps and add it in step 6.
+4. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, the Five Towns, Passaic, Lakewood, Great Neck/West Hempstead, Westchester, Highland Park, West Orange and Deal/Long Branch. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the agency lists in "Kashrut agency check" below. Check each lead on Google Maps before adding.
+5. Visitor reports: read `noshscore/data/listing_reports.json` (pull main first). A GitHub Action
    (`.github/workflows/export-reports.yml`) copies them there from Supabase every Sunday before this run,
    because the cloud session can't reach Supabase itself. Skip report ids already in `tools/reports_done.json`.
    Act on the ones you can confirm, list the rest for Noam, and add every id you looked at to `tools/reports_done.json`.
    If the file is missing or its last commit is over 8 days old, tell Noam the export isn't running.
-5. Edit `tools/restaurants.json`. Added places get the note "Added <Mon D> (weekly update)".
-6. `python3 tools/queue.py --mark <every id you checked>` then `python3 tools/build.py`.
-7. Commit and push to `main` (message: "Weekly update <date>: +N added, -N removed, N changed").
-8. Claude app: get the artifact's live version, then publish `tools/dist/kosher_app.html` as `index.html` to slug `af35f14d-7dfe-4db2-979a-ece535388e15`.
-9. Sheet (node `6bf6bb84-e3f7`, engine `workbook`, tabs "NYC Kosher", "Bergen County", "Monsey & Area", "Five Towns", "Passaic & Clifton", "Lakewood", "Long Island", "Westchester", "Highland Park", "West Orange & Livingston", "Jersey Shore"). `tools/dist/sheet_rows.json` has the exact row for every place, keyed by tab and name.
+6. Edit `tools/restaurants.json`. Added places get the note "Added <Mon D> (weekly update)".
+7. `python3 tools/queue.py --mark <every id you checked>` then `python3 tools/build.py`.
+8. Commit and push to `main` (message: "Weekly update <date>: +N added, -N removed, N changed").
+9. Claude app: get the artifact's live version, then publish `tools/dist/kosher_app.html` as `index.html` to slug `af35f14d-7dfe-4db2-979a-ece535388e15`.
+10. Sheet (node `6bf6bb84-e3f7`, engine `workbook`, tabs "NYC Kosher", "Bergen County", "Monsey & Area", "Five Towns", "Passaic & Clifton", "Lakewood", "Long Island", "Westchester", "Highland Park", "West Orange & Livingston", "Jersey Shore"). `tools/dist/sheet_rows.json` has the exact row for every place, keyed by tab and name.
    - Removed place: find its row by name (column B) and delete that row.
    - Added place: write its row after the last filled row (NYC from column B to M, other tabs B to L; the last two are price per person and last checked), and give column A the tab's existing dropdown (read it from `readCells` on column A).
    - Changed place: rewrite columns B onward of its row.
    - Every place you checked: update its "Last checked" cell (NYC column M, other tabs L) and price (NYC L, others K).
    - Never change column A: those are Noam's picks.
-10. Report to Noam: what was removed, added and changed (one line each, with the reason), and anything you weren't sure enough to change. If nothing changed, say so in one line.
+11. Report to Noam: what was removed, added and changed (one line each, with the reason), and anything you weren't sure enough to change. Add one line for the agency check: how many places were confirmed on their agency's list, which "Verify" entries were resolved, and which agency pages couldn't be read this week. If nothing changed, say so in one line.
+
+## Kashrut agency check
+The certifier's own list is the best evidence that a place is certified today. Read pages with WebFetch (the cloud session's network blocks these hosts for curl). Big pages come back in parts: call again with the `offset` WebFetch gives until you have the whole list. Ask WebFetch to list every establishment's name and address, then match names in Python against `restaurants.json` (ignore case, punctuation, "kosher", "&"/"and"; match on address when names differ).
+
+### What counts
+- On the agency's list, with the same address: confirmed. If our `k` is different or "Verify", set `k` to that agency.
+- Missing from a list that loaded fully, or the agency posts that the place is "no longer certified", "not under our supervision" or a kashrus alert: do NOT remove it on that alone. Confirm with a second source (the NY State registry for NY, the restaurant's own site or Instagram, yeahthatskosher, a news item). Two sources agree it lost its hechsher: remove it, reason "Lost <agency> certification (<source>)". Otherwise list it for Noam under "Needs your call".
+- A list that didn't load, came back empty or looks cut off proves nothing. Say so in the report and move on.
+- A place now under a different agency: change `k`, and say so in the report.
+
+### Sources by agency
+NY State registry (all NY areas: NYC, Monsey/Rockland, Five Towns, Long Island, Westchester). New York law makes every place that sells kosher food register its certifier; the state updates it weekly.
+- Establishments: https://apps.agriculture.ny.gov/FS/kosher-establishment-registrations.html (one long table: name, address, certifier; read it in parts with `offset`)
+- Registered certifiers: https://agriculture.ny.gov/kosher-certifier-registrations
+- Use it for the agencies below that have no list of their own (Tartikov, Tarnopol, CRC/Hisachdus, Kehilah, IKC, VHR, VKM, New Square, the individual rabbis), and as the second source for any NY place.
+
+Agencies with their own lists:
+| `k` on our list | Agency list | Notes |
+|---|---|---|
+| VHQ | https://queensvaad.org/kashrus/certified-establishments/ | Queens + Great Neck. Long page: use `offset`. Each place also has queensvaad.org/location/<slug>/ |
+| Vaad of the Five Towns | https://vaadhakashrus.org/establishments/ | Five Towns & Far Rockaway. Town pages: https://vaadhakashrus.org/listing-location/five-towns/ |
+| CHK | https://chkosher.org/listings/ | Crown Heights. 3 pages: /listings/page/2/, /listings/page/3/ |
+| RCBC | https://rcbcvaad.org/stores/ (also https://rcbcvaad.org/list-of-establishments/) | Bergen. Names only, no towns; advisories on https://rcbcvaad.org/. The old rcbc.org domain is for sale: don't use it. |
+| Vaad of MetroWest | https://www.metrowestvaad.org | West Orange / Livingston. List and "no longer certified" notices are on the home page |
+| Star-K | https://www.star-k.org/retail-establishments?cat=P1L9MECR | Restaurants/takeout; NY and NJ sections (#NY, #NJ) |
+| OK | https://www.ok.org/article/tri-state-area-ok-kosher-restaurant-guide-2/ | Old (2016) guide, only a hint. Confirm OK places with the NY registry or yeahthatskosher |
+
+Agencies whose list doesn't load as text (built in the browser), so use the other sources:
+| `k` | Site | Use instead |
+|---|---|---|
+| OU | https://oukosher.org/restaurants/ | NY registry; yeahthatskosher |
+| JSOR | https://www.jsor.org/ | yeahthatskosher; restaurant's own site; the "View Certificate" link if WebFetch shows one |
+| KOF-K | https://www.kof-k.org/ | NY registry; yeahthatskosher |
+| Tarnopol | https://tarnopol.org/ (placeholder page) | NY registry |
+
+No website found (Dec 2026): KCL (Lakewood), PCK (Passaic-Clifton), Vaad of Raritan Valley (vaadrv.org now redirects to the ROC NJ calendar), Vaad Hakashrus of Flatbush, Westchester Vaad, Vaad of Staten Island, Mishmeres Hakashrus, Chelkas Hakashrus, Machon L'Kashrus. For NY ones use the registry. For NJ ones use yeahthatskosher and the restaurant's own site. If you find an agency site that works, add it to the tables above in the same commit.
+
+Cross-agency directories (good for "Verify" and NJ, never the only source for a removal):
+- https://directory.yeahthatskosher.com/ : each listing page (/listings/<id>) names the certifier under "Kosher Certification". Search by address: `https://directory.yeahthatskosher.com/?q=<address>&rad=1&unit=mi`
+- https://www.vaad.org/new-jersey/ and https://www.vaad.org/list-of-vaads/ : agency contacts and symbols
+- https://consumer.crckosher.org/acceptable-kashrus-agencies/ : agency names and websites
+
+### New places from agency lists
+An establishment on an agency list that isn't on ours, in one of the guide's areas, and is a restaurant, cafe, pizza, takeout, bakery or dessert place (not a caterer, supermarket, butcher, hall, nursing home or school): check it on Google Maps; if it's open, add it with `k` set to that agency and the usual note "Added <Mon D> (weekly update)". Put the ones you couldn't confirm on Maps under "Needs your call".
 
 ## Opening hours (tools/hours.json)
 - Source today: OpenStreetMap `opening_hours` (open data, ODbL — the site credits "© OpenStreetMap contributors"). Do NOT copy Google hours onto the site; Google's terms don't allow it.
