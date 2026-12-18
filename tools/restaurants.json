@@ -104,7 +104,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Smash burgers",
-  "k": "VHQ",
+  "k": "OU",
   "s": 0,
   "g": [
    40.7572,
@@ -350,7 +350,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Smash burgers",
-  "k": "VHQ",
+  "k": "OU",
   "s": 0,
   "g": [
    40.7512,
@@ -3846,7 +3846,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Smash burgers",
-  "k": "Tartikov",
+  "k": "Tartikov & Kehilah",
   "s": 0,
   "g": [
    40.6239,
@@ -6796,7 +6796,8 @@
   ],
   "pp": "$10–20",
   "w": "https://www.smashhouseburgers.com/",
-  "ab": "A smash burger restaurant in the Mount Ivy Shopping Center on Route 202 in Pomona. The menu has the Classic, Double and Loaded smashed burgers with vegan cheese, spicy chicken sandwiches, wings, Dirty Fries with pulled brisket and salads. It opens Saturday night after Shabbat, and catering and private events are available."
+  "ab": "A smash burger restaurant in the Mount Ivy Shopping Center on Route 202 in Pomona. The menu has the Classic, Double and Loaded smashed burgers with vegan cheese, spicy chicken sandwiches, wings, Dirty Fries with pulled brisket and salads. It opens Saturday night after Shabbat, and catering and private events are available.",
+  "k": "Mishmeres Hakashrus (MHK)"
  },
  {
   "id": "monsey-mike-s-burgers",
@@ -7405,7 +7406,8 @@
   ],
   "pp": "$10–20",
   "w": "http://www.r-kafe.com/",
-  "ab": "A cafe counter inside Rockland Kosher Supermarket on Orchard Street. The menu has breakfast like omelettes, egg sandwiches, bagels, pancakes and blintzes, plus pizza, falafel, sandwiches, wraps, salads and soups. A sushi menu adds rolls, bowls and platters."
+  "ab": "A cafe counter inside Rockland Kosher Supermarket on Orchard Street. The menu has breakfast like omelettes, egg sandwiches, bagels, pancakes and blintzes, plus pizza, falafel, sandwiches, wraps, salads and soups. A sushi menu adds rolls, bowls and platters.",
+  "m": "Dairy"
  },
  {
   "id": "monsey-the-hive-cafe",
