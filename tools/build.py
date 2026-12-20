@@ -116,6 +116,14 @@ for r in data:
     if h: rec["hours"] = {x: h[x] for x in ("w", "src", "osm", "url", "cd") if h.get(x)}
     out.append({x: v for x, v in rec.items() if v not in (None, "")})
 os.makedirs(os.path.join(ROOT, "noshscore", "data"), exist_ok=True)
+# A place added to noshscore/data/restaurants.json by hand (not to the master list) is lost here and its
+# /r/<id>/ page starts returning 404 in Google (Hudson Bistro & Bar, Dec 2026). Say which pages go away.
+_prev = os.path.join(ROOT, "noshscore", "data", "restaurants.json")
+if os.path.exists(_prev):
+    _gone = sorted({x["id"] for x in json.load(open(_prev))} - {x["id"] for x in out})
+    if _gone:
+        print("Leaving the site (their /r/ pages will 404):", ", ".join(_gone),
+              "\nIf any of these were added by hand to noshscore/data/restaurants.json, add them to tools/restaurants.json instead.")
 json.dump(out, open(os.path.join(ROOT, "noshscore", "data", "restaurants.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
 # ---- 4. Sheet rows (what each tab's row should say, keyed by name)
