@@ -13216,6 +13216,26 @@
   "w": "https://bagelemporium.com/"
  },
  {
+  "id": "westchester-hudson-bistro-bar",
+  "r": "westchester",
+  "n": "Hudson Bistro & Bar",
+  "a": "Tarrytown",
+  "h": "Sleepy Hollow Hotel",
+  "ad": "455 S Broadway, Tarrytown, NY 10591",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Bistro & steaks",
+  "k": "Tarnopol",
+  "no": "Inside the Sleepy Hollow Hotel. Dinner is meat; dairy lunch is served in the same space as Hudson Kitchen.",
+  "s": 0,
+  "g": [
+   41.0607,
+   -73.8637
+  ],
+  "pp": "$100+",
+  "w": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce/dining"
+ },
+ {
   "id": "shore-hot-bagel-bakery",
   "r": "shore",
   "n": "Hot Bagel Bakery",
