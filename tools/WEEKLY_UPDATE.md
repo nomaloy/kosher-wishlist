@@ -113,7 +113,4 @@ An establishment on an agency list that isn't on ours, in one of the guide's are
 - The site caps Friday at candle lighting and starts Saturday after Shabbat for any place not flagged `os:1`.
 - Entries with src other than "osm" (owner or website hours, added by hand) are never overwritten by an OSM refresh.
 - Website hours: `src: "web"`, `url` = the restaurant's own page that lists them, `cd` = the day you checked. The page credits that site instead of OpenStreetMap. Never take these from Google.
-
-## Other names for search (`aka` in restaurants.json)
-- Optional list of other names people search for: Hebrew names, old names, common spellings. Example: `"aka": ["אבאיטה", "Abaita Kosher"]`.
-- The site search already forgives small typos, accents, apostrophes and "&"/"and", so add `aka` only for names that look different (Hebrew, a rename, a nickname).
+- Bulk refresh (Dec 20): run the "Scan opening hours" Action (`.github/workflows/hours-scan.yml`, by hand). It runs `tools/hours_scan.py` (Overpass + each place's own `w` site: JSON-LD hours and the text around day names) and pushes `scan/osm.tsv` + `scan/web.json` to the `hours-scan-results` branch. Then `python3 -I tools/hours_web.py tools/restaurants.json web.json web.tsv` turns the site text into opening_hours strings. Before merging, drop: fewer than 5 days stated, spans under 30 min or over 20 h, sites shared by several places with one URL, multi-location pages whose snippet doesn't show the place's street number, and any web result that would close a day OpenStreetMap shows open. Spot-check a sample against the snippets.
