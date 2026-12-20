@@ -1190,7 +1190,7 @@ function renderForm(r, mine){
     <label class="lbl" for="bk">Skip this <span class="muted">(the lowlight)</span></label>
     <input id="bk" class="inp" type="text" maxlength="150" placeholder="What let you down, if anything" value="${esc(p.skip)}">
     <fieldset class="gfpick"><legend class="lbl">Good for</legend>${OCCASIONS.map(([k,l]) => `<label class="check inline"><input type="checkbox" value="${esc(l)}"${p.good.includes(l) ? " checked" : ""}> ${esc(l)}</label>`).join("")}</fieldset>`; })()}
-    ${isAdmin ? `<label class="check"><input type="checkbox" id="of" ${mine?.is_official?"checked":""}> Post as the official NoshScore review</label>` : ""}
+    ${isAdmin ? `<label class="check"><input type="checkbox" id="of" checked> Post as the official NoshScore review</label>` : ""}
     <div class="err" id="ferr"></div>
     <p class="muted small" style="margin:8px 0 0">By posting you agree to the <a href="#/rules">review rules</a>. Your display name and review are public.</p>
     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" id="rvgo" style="flex:1"${v == null ? " disabled" : ""}>${v == null ? "Pick a score to post" : mine ? "Update review" : "Post review"}</button></div>
