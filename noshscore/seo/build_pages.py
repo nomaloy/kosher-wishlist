@@ -27,6 +27,33 @@ REGSLUG = {"nyc": "nyc", "bergen": "bergen-county", "monsey": "monsey-rockland",
            "hp": "highland-park", "essex": "west-orange-livingston", "shore": "jersey-shore"}
 DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 MIN_AREA = 3          # an area page needs at least this many places, so no page is nearly empty
+MIN_COMBO = 3         # a food + area page (e.g. /kosher/nyc/uws/sushi/) needs at least this many places
+
+# Food pages for each area: (slug, H1 start, plural noun for the lede, test). Order matters: when two
+# foods list exactly the same places in an area, only the first gets a page, so no two pages repeat.
+def _f(r): return f'{r.get("cuisine") or ""} {r.get("cat") or ""}'.lower()
+TOPICS = [
+    ("dairy", "Kosher dairy restaurants", "dairy kosher places", lambda r: (r.get("type") or "").startswith("Dairy")),
+    ("meat", "Kosher meat restaurants", "meat kosher places", lambda r: r.get("type") == "Meat"),
+    ("pizza", "Kosher pizza", "kosher pizza places", lambda r: "pizza" in _f(r)),
+    ("sushi", "Kosher sushi", "kosher sushi places", lambda r: re.search(r"sushi|omakase|poke", _f(r))),
+    ("steakhouses", "Kosher steakhouses", "kosher steakhouses", lambda r: re.search(r"steak ?house", _f(r))),
+    ("burgers", "Kosher burgers", "kosher burger places", lambda r: "burger" in _f(r)),
+    ("chinese", "Kosher Chinese food", "kosher Chinese places", lambda r: "chinese" in _f(r)),
+    ("israeli-middle-eastern", "Kosher Israeli & Middle Eastern food", "kosher Israeli and Middle Eastern places",
+     lambda r: re.search(r"israeli|shawarma|falafel|middle eastern|mediterranean|kebab|yemenite|moroccan", _f(r))),
+    ("delis", "Kosher delis", "kosher delis", lambda r: re.search(r"\bdeli\b", _f(r))),
+    ("bagels", "Kosher bagels", "kosher bagel shops", lambda r: "bagel" in _f(r)),
+    ("bakeries", "Kosher bakeries", "kosher bakeries", lambda r: "bakery" in _f(r)),
+    ("cafes", "Kosher cafes & coffee shops", "kosher cafes and coffee shops", lambda r: re.search(r"\bcafe|coffee", _f(r))),
+]
+# On food pages the Lakewood and Highland Park regions are named as areas, so they don't read the same as
+# their own town's pages ("Kosher pizza in the Lakewood area" vs "Kosher pizza in Lakewood, NJ").
+REGION_FOOD_NAME = {"lakewood": "the Lakewood area", "hp": "the Highland Park area"}
+THE = {"Bronx", "Diamond District", "Garment District", "Theater District"}
+# Neighborhoods stored short in the data, spelled out the way people search them on food pages.
+HOOD_FULL = {"UWS": "the Upper West Side", "UES": "the Upper East Side", "FiDi": "the Financial District",
+             "Chelsea/Flatiron": "Chelsea & Flatiron", "Hudson Yards/Garment": "Hudson Yards"}
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", (s or "").lower().replace("&", "and").replace("'", "")).strip("-")
@@ -489,8 +516,120 @@ def main():
         write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld], ph[0]["url"] if ph else None))
         urls.append((f"/r/{r['id']}/", r.get("checked")))
 
+    # ---- food + area pages: /kosher/<area path>/<food>/, e.g. /kosher/nyc/brooklyn/sushi/
+    # Built for every region, town/borough and NYC neighborhood page, only when at least MIN_COMBO
+    # open places match, and never when the same list already has a page (the same food in the
+    # wider area, or an earlier food in the same area).
+    nodes = []          # (url, name for headings, places, ancestor urls, crumbs up to the area)
+    for k, name, st in REGIONS:
+        if not by_reg[k]: continue
+        pretty = name[4:] if name.startswith("the ") else name
+        nodes.append((reg_url(k), REGION_FOOD_NAME.get(k, name), by_reg[k], [], [("NoshScore", "/"), (pretty, reg_url(k))]))
+        for a in sorted({r["area"] for r in by_reg[k]}):
+            u = area_url(k, a)
+            if u != reg_url(k):
+                nodes.append((u, (f"the {a}" if a in THE else a) if k == "nyc" else f"{a}, {st}", by_area[(k, a)], [reg_url(k)],
+                              [("NoshScore", "/"), (pretty, reg_url(k)), (a, u)]))
+    for h in sorted(by_hood):
+        u = hood_url(h)
+        if not u: continue
+        boro = by_hood[h][0]["area"]; bu = area_url("nyc", boro)
+        anc = ([bu] if bu != reg_url("nyc") else []) + [reg_url("nyc")]
+        nodes.append((u, HOOD_FULL.get(h, f"the {h}" if h in THE else h), by_hood[h], anc, [("NoshScore", "/"), ("New York City", reg_url("nyc"))]
+                      + ([(boro, bu)] if bu != reg_url("nyc") else []) + [(h, u)]))
+    cap = lambda t: t[:1].upper() + t[1:]
+    is_open = lambda r: not re.search(r"temporarily closed|closed for", r.get("note") or "", re.I)
+    combo_sets = {}     # (area url, food slug) -> frozenset of ids, for the duplicate checks
+    combos = defaultdict(list)   # area url -> [(food url, label, count)]
+    pending = []
+    for u, name, places, anc, crumbs in nodes:
+        seen = set()
+        for ts, h1, noun, test in TOPICS:
+            pl = [r for r in places if is_open(r) and test(r)]
+            ids = frozenset(r["id"] for r in pl)
+            if len(pl) < MIN_COMBO or ids in seen: continue
+            if any(combo_sets.get((a, ts)) == ids for a in anc): continue   # same list as the wider area
+            if len(ids) == len([r for r in places if is_open(r)]): continue   # same list as the area page itself
+            seen.add(ids); combo_sets[(u, ts)] = ids
+            assert not any(n[0] == f"{u}{ts}/" for n in nodes), f"food page would replace an area page: {u}{ts}/"
+            pending.append((u, name, pl, crumbs, ts, h1, noun))
+            combos[u].append((f"{u}{ts}/", cap(h1.removeprefix("Kosher ").replace(" restaurants", "")), len(pl)))
+    node_by_url = {n[0]: n for n in nodes}
+
+    def food_item(r, show_where):
+        v = headscore(r)
+        sc = f' · <span class="{ "s-hi" if v >= 8.5 else "s-mid" if v >= 7 else ""}">★ {fmt(v)}</span>' if v is not None else ""
+        t = tier(r.get("price"))
+        bits = [x for x in [r.get("type"), r.get("cuisine") if r.get("cuisine") != r.get("type") else None,
+                            (r.get("hood") or r["area"]) if show_where else None,
+                            r.get("cert") or "hechsher not confirmed yet", "$" * t if t else None,
+                            "open on Shabbat" if r.get("open_shabbat") else None] if x]
+        return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(" · ".join(bits))}{sc}</small></li>'
+
+    def in_place(name):
+        return f"on {name}" if name.startswith("the Upper") else f"in {name}"
+
+    for u, name, pl, crumbs, ts, h1, noun in pending:
+        path = f"{u}{ts}/"
+        pl = sorted(pl, key=sortkey)
+        scored = [x for x in pl if headscore(x) is not None]
+        n = len(pl)
+        heading = f"{h1} {in_place(name)}"
+        types = defaultdict(int)
+        for x in pl: types[(x.get("type") or "").split("/")[0]] += 1
+        mix = ", ".join(f"{c} {t.lower()}" for t, c in sorted(types.items(), key=lambda kv: -kv[1]) if t in ("Meat", "Dairy", "Pareve"))
+        certs = defaultdict(int)
+        for x in pl:
+            if x.get("cert"): certs[x["cert"]] += 1
+        cert_s = ", ".join(f"{c} ({k})" for c, k in sorted(certs.items(), key=lambda kv: (-kv[1], kv[0]))[:4])
+        tiers = sorted({tier(x.get("price")) for x in pl} - {0})
+        shab = sum(1 for x in pl if x.get("open_shabbat"))
+        wheres = {x.get("hood") or x["area"] for x in pl}
+        lede = (f'{n} {noun} {e(in_place(name))}' + (f" ({mix})" if mix and ts not in ("dairy", "meat") else "") +
+                ", each with its hechsher, price, hours and score." +
+                (f' The highest scored right now is <a href="/r/{scored[0]["id"]}/">{e(scored[0]["n"])}</a> at {fmt(headscore(scored[0]))}.' if scored else ""))
+        facts = []
+        if cert_s: facts.append(f"Hechsherim here: {e(cert_s)}.")
+        if len(tiers) > 1:
+            lo = next(x["price"] for x in pl if tier(x.get("price")) == tiers[0])
+            hi = next(x["price"] for x in pl if tier(x.get("price")) == tiers[-1])
+            facts.append(f"Prices run from about {e(lo)} to {e(hi)} per person.")
+        if shab: facts.append(f'{shab} {"is" if shab == 1 else "are"} open on Shabbat: certified, but open Saturdays.')
+        others = [x for x in combos[u] if x[0] != path]
+        wider = [(a, node_by_url[a][1]) for a in node_by_url[u][3] if (a, ts) in combo_sets]
+        narrower = [(n_[0], n_[1]) for n_ in nodes if u in n_[3] and (n_[0], ts) in combo_sets and u == n_[3][0]]
+        body = [f"<h1>{e(heading)}</h1>", f'<p class="lede">{lede}</p>']
+        if facts: body.append(f'<p>{" ".join(facts)}</p>')
+        body.append(f'<div class="acts"><a class="btn primary" href="/#/">Search and map them on NoshScore</a><a class="btn" href="{u}">All kosher places {e(in_place(name))}</a></div>')
+        body.append(f'<h2>{"All " + str(n) if n > 1 else "The"} {e(noun)}{", best scored first" if scored else ""}</h2>'
+                    f'<ul class="list">{"".join(food_item(x, len(wheres) > 1) for x in pl)}</ul>')
+        if narrower:
+            body.append(f'<h2>By area</h2><ul class="areas">' + "".join(
+                f'<li><a href="{a}{ts}/">{e(nm.removeprefix("the "))} <span class="fine">{len(combo_sets[(a, ts)])}</span></a></li>' for a, nm in narrower) + "</ul>")
+        if wider:
+            body.append(f'<p>See also: ' + " · ".join(f'<a href="{a}{ts}/">{e(h1)} {e(in_place(nm))}</a>' for a, nm in wider) + ".</p>")
+        if others:
+            body.append(f'<h2>More kosher food {e(in_place(name))}</h2><ul class="areas">' + "".join(
+                f'<li><a href="{a}">{e(l)} <span class="fine">{c}</span></a></li>' for a, l, c in others) + "</ul>")
+        body.append('<p class="fine">Know a place that belongs here? <a href="/#/contact">Tell us</a>. Scores are never for sale.</p>')
+        top3 = ", ".join(x["n"] for x in (scored or pl)[:3])
+        desc = f"{n} {noun} {in_place(name)}, best scored first: {top3}. Hechsher, prices, hours and reviews."
+        if len(desc) > 160: desc = f"{n} {noun} {in_place(name)}, with hechsher, prices, hours and scores out of ten."
+        title = next((t_ for t_ in (f"{heading} · {n} places{', rated' if scored else ''} | NoshScore", f"{heading} | NoshScore", heading)
+                      if len(t_) <= 62), heading)
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": heading, "numberOfItems": n,
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, r in enumerate(pl)]}
+        write(site, path, page(path, title, desc, "\n".join(body), crumbs + [(cap(h1.removeprefix("Kosher ")), None)], [ld]))
+        urls.append((path, max((x.get("checked") or "") for x in pl) or None))
+    print(f"food pages: {len(pending)}")
+
+    def food_links(u):
+        c = combos.get(u)
+        return f'<h2>By food</h2><ul class="areas">{"".join(f"""<li><a href="{a}">{e(l)} <span class="fine">{n}</span></a></li>""" for a, l, n in c)}</ul>' if c else ""
+
     # ---- area pages
     def listing(path, name, places, crumbs, sub_links="", intro=""):
+        sub_links = food_links(path) + sub_links
         places = sorted(places, key=sortkey)
         scored = [x for x in places if headscore(x) is not None]
         types = defaultdict(int)
