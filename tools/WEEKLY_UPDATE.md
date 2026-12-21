@@ -11,6 +11,7 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 ## The rules the list follows
 - Kosher only: a current hechsher. Certified places that are open on Shabbat stay, with `"os": 1` (see the record format).
 - Areas: NYC (5 boroughs), Bergen County NJ, Monsey & Rockland County, the Five Towns (Lawrence, Cedarhurst, Woodmere, Hewlett, Inwood, plus Atlantic Beach), Passaic & Clifton NJ, Lakewood NJ (with Toms River, Jackson, Howell), Long Island beyond the Five Towns (Great Neck, West Hempstead, Roslyn, Plainview, Oceanside), Westchester NY, Highland Park & New Brunswick NJ, West Orange / Livingston / Roseland NJ, and the Jersey Shore (Deal, Oakhurst, Allenhurst, Long Branch). Skip everything else.
+- Hechsher counts as confirmed only from the agency itself: its own list, or the NY State registry (Noam, Dec 20). A restaurant's own site, Instagram, a news item or a directory is not enough: set `"k": "Verify"` and put what that source says in the note, e.g. "hechsher not confirmed by the agency yet (its own site shows the Five Towns Vaad)".
 - "Verify" in the hechsher field means no certifier was confirmed yet: confirm it from the agency sources in "Kashrut agency check" below and fill it in.
 - No closed places. Permanently closed on Google Maps, or reported closed by a reliable source: remove it.
 - Must be on Google Maps. A place you can't find on Maps is not added.
