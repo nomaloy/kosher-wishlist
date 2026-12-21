@@ -3851,6 +3851,27 @@
   ]
  },
  {
+  "id": "nyc-mansoura-bakery",
+  "r": "nyc",
+  "n": "Mansoura Bakery",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "515 Kings Hwy",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Middle Eastern pastries",
+  "k": "Verify",
+  "no": "Added Dec 21. Claims OU: its site's OU certificate (MMM Bakery LLC dba Mansoura, all pareve) ran to Oct 2023; not in NY registry Dec 21",
+  "ab": "A family bakery on Kings Highway making Middle Eastern pastries and sweets. The range includes baklava, maamoul, konafa, basbousa, Turkish delight, marzipan, nougat and chocolate-covered fruits and nuts, sold at the shop and shipped as gift boxes.",
+  "s": 0,
+  "g": [
+   40.6045152,
+   -73.9704459
+  ],
+  "pp": "$30–50",
+  "w": "https://www.mansoura.com/"
+ },
+ {
   "id": "nyc-sushi-ta-eem-ave-j",
   "r": "nyc",
   "n": "Sushi Ta'eem (Ave J)",
