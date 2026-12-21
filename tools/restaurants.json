@@ -2286,6 +2286,7 @@
   "m": "Meat",
   "q": "Chinese & sushi",
   "k": "Tarnopol",
+  "no": "Tarnopol confirmed by email Dec 21 (not yet on its Kislev list)",
   "s": 0,
   "g": [
    40.64,
@@ -6831,6 +6832,7 @@
   "m": "Meat",
   "q": "Israeli / pita",
   "k": "Tarnopol",
+  "no": "Tarnopol confirmed by email Dec 21 (not yet on its Kislev list)",
   "s": 0,
   "g": [
    41.18215,
@@ -8970,7 +8972,7 @@
   "c": "Restaurant",
   "q": "Asian fusion",
   "k": "Tarnopol",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); Tarnopol confirmed by email Dec 21 (not yet on its Kislev list)",
   "s": 0,
   "g": [
    40.6132,
