@@ -841,24 +841,6 @@
   "w": "https://www.mendysdeli.com/"
  },
  {
-  "id": "nyc-cattle-smoked-meats-burgers",
-  "r": "nyc",
-  "n": "Cattle – Smoked Meats & Burgers",
-  "a": "Manhattan",
-  "h": "Theater District",
-  "ad": "245 W 46th St",
-  "c": "Restaurant",
-  "m": "Meat",
-  "q": "Smokehouse / burgers",
-  "k": "OU",
-  "s": 0,
-  "g": [
-   40.7592,
-   -73.9865
-  ],
-  "pp": "$10–20"
- },
- {
   "id": "nyc-le-marais",
   "r": "nyc",
   "n": "Le Marais",
@@ -2023,7 +2005,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Steakhouse",
-  "k": "OU / Tartikov (sources differ)",
+  "k": "Tartikov (R. Babad)",
   "s": 0,
   "g": [
    40.627,
@@ -2921,7 +2903,6 @@
   "m": "Dairy",
   "q": "Cafe / pastry",
   "k": "CHK",
-  "no": "New opening",
   "s": 0,
   "g": [
    40.671,
@@ -3084,15 +3065,11 @@
   "n": "Castell's",
   "a": "Brooklyn",
   "h": "Gravesend",
-  "ad": "1814 Coney Island Ave / 222 Avenue U (sources differ)",
+  "ad": "222 Avenue U",
   "c": "Restaurant",
   "q": "Modern restaurant",
-  "k": "OU",
+  "k": "Vaad Hakashrus of Flatbush",
   "s": 0,
-  "g": [
-   40.6132,
-   -73.963
-  ],
   "pp": "$100+",
   "w": "https://castellsrestaurant.com/"
  },
@@ -3239,7 +3216,7 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Omakase sushi",
-  "k": "JSOR / OU (sources differ)",
+  "k": "JSOR",
   "s": 1,
   "g": [
    40.6047,
@@ -3503,7 +3480,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Burgers & chicken",
-  "k": "Verify",
+  "k": "Kehilah",
   "no": "Added Dec 17 (from its own site)",
   "s": 0,
   "g": [
@@ -3562,7 +3539,7 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Omakase",
-  "k": "Vaad Hakashrus of Flatbush / OU",
+  "k": "Vaad Hakashrus of Flatbush",
   "s": 1,
   "g": [
    40.6181,
@@ -4915,7 +4892,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Middle Eastern / Moroccan",
-  "k": "VHQ / CHK",
+  "k": "VHQ",
   "s": 1,
   "g": [
    40.73357,
@@ -6138,7 +6115,7 @@
   "q": "Pizza & bagels",
   "k": "RCBC",
   "s": 0,
-  "no": "After a fire, it reopened temporarily at 465 Cedar Ln; check which address is open",
+  "no": "After a fire, it reopened temporarily at 465 Cedar Ln (still there Nov 2026); call first",
   "g": [
    40.9013,
    -74.0068
@@ -6980,7 +6957,8 @@
    41.11,
    -74.089
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "k": "Machon L'Kashrus"
  },
  {
   "id": "monsey-leil-shishi-diner-catering",
@@ -7030,7 +7008,8 @@
    41.109,
    -74.0817
   ],
-  "pp": "$10–20"
+  "pp": "$10–20",
+  "k": "CRC"
  },
  {
   "id": "monsey-zaftig",
@@ -8790,7 +8769,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Glatt restaurant",
-  "k": "Verify",
+  "k": "VHQ",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -9208,7 +9187,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Juice & healthy cafe",
-  "k": "OU",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.6219,
@@ -9350,7 +9329,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "OK",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.639,
@@ -9441,7 +9420,7 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Coffee & cafe",
-  "k": "Verify",
+  "k": "Vaad of the Five Towns",
   "s": 0,
   "g": [
    40.618,
@@ -10848,8 +10827,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Italian dairy",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "KCL",
+  "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.11383,
@@ -10907,8 +10886,8 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Burgers",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "KCL",
+  "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.10876,
@@ -11074,8 +11053,8 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Bakery cafe",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "CRC",
+  "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.07787,
@@ -11184,8 +11163,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Pan-Asian",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "KCL",
+  "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.08217,
@@ -11297,7 +11276,7 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Subs & shawarma",
-  "k": "VHQ",
+  "k": "Kehilah",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -11394,7 +11373,7 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza & sushi",
-  "k": "Star-K",
+  "k": "VHQ",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -11546,7 +11525,7 @@
   "c": "Cafe",
   "m": "Pareve",
   "q": "Juice & bowls",
-  "k": "VHQ",
+  "k": "OU",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
@@ -11677,8 +11656,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Israeli dairy",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "VHQ",
+  "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.78353,
@@ -12068,7 +12047,7 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Schnitzel & burgers",
-  "k": "Vaad of Raritan Valley",
+  "k": "Vaad of Raritan Valley & Tarnopol",
   "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
