@@ -34,7 +34,7 @@ const grab = async () => {
   const links = [...new Set([...document.links].map(a => [a.href.split("#")[0], a.textContent || ""])
     .filter(([h, t]) => /hour|contact|location|visit|about|find|info/i.test(h + " " + t) && h.startsWith("http"))
     .map(([h]) => h))];
-  return { text, links };
+  return { text, links, len: document.body.innerText.length, title: document.title.slice(0, 80) };
 };
 
 (async () => {
@@ -50,7 +50,7 @@ const grab = async () => {
       await page.goto(u, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
       const g = await page.evaluate(grab);
-      r.pages.push({ url: page.url(), text: g.text });
+      r.pages.push({ url: page.url(), text: g.text, len: g.len, title: g.title });
       return g.links;
     };
     try {
