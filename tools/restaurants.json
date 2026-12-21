@@ -7574,6 +7574,26 @@
   "w": "https://playabowls.com/location/fulton-street-nyc"
  },
  {
+  "id": "nyc-noribar-fidi",
+  "r": "nyc",
+  "n": "Noribar (FiDi)",
+  "a": "Manhattan",
+  "h": "FiDi",
+  "ad": "11 Broadway",
+  "c": "Takeout",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed yet",
+  "s": 0,
+  "g": [
+   40.7052488,
+   -74.0143132
+  ],
+  "pp": "$20–30",
+  "w": "http://noribar.com/"
+ },
+ {
   "id": "nyc-liba",
   "r": "nyc",
   "n": "LIBA",
@@ -8296,6 +8316,45 @@
    "Ren Restaurant",
    "Ren Kosher"
   ]
+ },
+ {
+  "id": "nyc-esh-kosher-pizza",
+  "r": "nyc",
+  "n": "Esh Kosher Pizza",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1379 Coney Island Ave",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed yet",
+  "s": 0,
+  "g": [
+   40.6239681,
+   -73.9646621
+  ],
+  "pp": "$1–10",
+  "w": "https://eshkosherpizza.com/"
+ },
+ {
+  "id": "nyc-sourdough-heaven",
+  "r": "nyc",
+  "n": "Sourdough Heaven",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1724 Coney Island Ave",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Sourdough pizza",
+  "k": "Kehilah",
+  "no": "Added Dec 20 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6153899,
+   -73.9636418
+  ],
+  "pp": "$10–20"
  },
  {
   "id": "nyc-luzee",
@@ -11230,6 +11289,23 @@
   "w": "https://www.quickkosher2go.com/"
  },
  {
+  "id": "lakewood-taam-eden-bakery",
+  "r": "lakewood",
+  "n": "Taam Eden Bakery",
+  "a": "Lakewood",
+  "ad": "1255 River Ave, Lakewood, NJ 08701",
+  "c": "Bakery",
+  "q": "Heimish bakery",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed yet",
+  "s": 0,
+  "g": [
+   40.0539389,
+   -74.2202851
+  ],
+  "pp": "$1–40"
+ },
+ {
   "id": "li-paradise-pizza-sushi",
   "r": "li",
   "n": "Paradise Pizza & Sushi",
@@ -12996,6 +13072,24 @@
   "os": 1,
   "pp": "$10–20",
   "w": "http://www.bagelbosshewlett.com/"
+ },
+ {
+  "id": "five-lo-normali",
+  "r": "five",
+  "n": "Lo Normali",
+  "a": "Hewlett",
+  "ad": "1300 Peninsula Blvd, Hewlett, NY 11557",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Israeli grill",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed yet",
+  "s": 0,
+  "g": [
+   40.6449932,
+   -73.704502
+  ],
+  "pp": "$100+"
  },
  {
   "id": "li-sobol",
