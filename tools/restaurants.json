@@ -9380,6 +9380,24 @@
   "w": "http://unclemochi.com/"
  },
  {
+  "id": "five-the-starting-five",
+  "r": "five",
+  "n": "The Starting Five",
+  "a": "Cedarhurst",
+  "ad": "450 Rockaway Tpke, Cedarhurst, NY 11516",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Burgers & American",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 20 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6279674,
+   -73.7367005
+  ],
+  "w": "https://www.thestarting5t.com/"
+ },
+ {
   "id": "five-bravo-pizza-hewlett",
   "r": "five",
   "n": "Bravo Pizza (Hewlett)",
