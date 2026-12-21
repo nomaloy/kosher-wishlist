@@ -1,5 +1,15 @@
 {
   "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day.",
+  "chinese_christmas": {
+    "path": "/kosher/chinese-for-christmas/",
+    "label": "Chinese for Christmas",
+    "image": "/og-chinese-christmas-2x.png",
+    "date": "2026-12-25",
+    "checked": "2026-12-21",
+    "thursday_from": "2026-12-31",
+    "match": "chinese|dim sum",
+    "also": "pan-asian|asian fusion|asian &|asian,|noodle|^asian"
+  },
   "guides": [
     {
       "key": "christmas",
@@ -11,7 +21,7 @@
       "h1": "Kosher restaurants open on Christmas Day 2026",
       "day_name": "Friday, Dec 25",
       "evening_only": false,
-      "highlight": {"title": "Kosher Chinese food on Christmas", "match": "chinese|dim sum", "intro": "The Christmas tradition, kosher style. These kosher Chinese places post hours that have them open on Fridays."},
+      "highlight": {"title": "Kosher Chinese food on Christmas", "match": "chinese|dim sum", "intro": "The Christmas tradition, kosher style. These kosher Chinese places post hours that have them open on Fridays.", "more": ["/kosher/chinese-for-christmas/", "Every kosher Chinese place, with Christmas Eve hours too"]},
       "events": [],
       "web": [
         {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},

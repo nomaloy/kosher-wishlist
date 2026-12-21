@@ -5,6 +5,10 @@ name: Scan opening hours
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "scan = OSM + plain site read; browser = open the sites of places still without hours in a real browser"
+        default: scan
 
 permissions:
   contents: write
@@ -16,7 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Scan OSM and restaurant websites
+        if: inputs.mode != 'browser'
         run: python3 -I tools/hours_scan.py tools/restaurants.json tools/hours.json /tmp/scan
+      - name: Read the remaining sites with a real browser
+        if: inputs.mode == 'browser'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1.49 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/pw/node_modules node tools/hours_browser.js tools/restaurants.json tools/hours.json /tmp/scan
       - name: Push results to the hours-scan-results branch
         run: |
           git fetch origin hours-scan-results 2>/dev/null && git checkout -B hours-scan-results origin/hours-scan-results || git checkout --orphan hours-scan-results

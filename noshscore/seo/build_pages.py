@@ -334,6 +334,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             hrows = [x for x in rows if re.search(hl["match"], f'{x[0].get("cuisine") or ""} {x[0].get("cat") or ""}', re.I)]
             if hrows:
                 body.append(f'<h2>{e(hl["title"])}</h2><p>{e(hl["intro"])}</p><ul class="list">' + "".join(li(*x) for x in hrows) + "</ul>")
+                if hl.get("more"): body.append(f'<p><a href="{e(hl["more"][0])}">{e(hl["more"][1])}</a></p>')
         body.append(f'<h2>{"Open on " if G["key"] == "christmas" else "Open for dinner on "}{e(G["day_name"])}, by area</h2>')
         for k, name, _ in REGIONS:
             rr = [x for x in rows if x[0]["reg"] == k]
@@ -358,6 +359,100 @@ def build_guides(site, data, urls, item, reg_url, headscore):
         links.append((G["path"], G["label"], n))
         print(f"guide {G['path']}: {n} places, {len(events)} events, {len(closed)} closed")
     return links
+
+
+def build_chinese_christmas(site, data, urls, reg_url, headscore):
+    """/kosher/chinese-for-christmas/: every kosher Chinese place with its usual hours for Christmas Eve
+    (Thursday), Christmas Day (Friday, cut off at candle lighting) and the Saturday night after.
+    Hours come from the same sources as the holiday guides; the guides' own 'web' and 'closed' entries win."""
+    gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.json")
+    if not os.path.exists(gp): return None
+    full = json.load(open(gp))
+    C = full.get("chinese_christmas")
+    if not C: return None
+    path = C["path"]
+    xmas = date.fromisoformat(C["date"])
+    eve, sat = date.fromordinal(xmas.toordinal() - 1), date.fromordinal(xmas.toordinal() + 1)
+    G = {g["date"]: g for g in full["guides"]}
+    DAYLBL = lambda d: f"{DAYS[(d.weekday() + 1) % 7][:3]}, {d.strftime('%b')} {d.day}"
+
+    def hours_on(r, d):
+        """(text, state) for that date: state is 'open', 'closed' or None when no hours are posted."""
+        dow = (d.weekday() + 1) % 7
+        g = G.get(d.isoformat()) or {}
+        if any(x["id"] == r["id"] for x in g.get("closed", [])): return "closed", "closed"
+        ov = next((x for x in g.get("web", []) if x["id"] == r["id"]), None)
+        # the New Year's Eve guide holds usual Thursday hours read from each place's own site
+        if not ov and dow == 4: ov = next((x for x in (G.get(C.get("thursday_from", "")) or {}).get("web", []) if x["id"] == r["id"]), None)
+        w = (r.get("hours") or {}).get("w") or []
+        if ov: ivs = ov["hours"]
+        elif len(w) > dow: ivs = w[dow]
+        else: return "hours not posted, call ahead", None
+        ss = sunset_min(r["g"][0], r["g"][1], d)
+        out = []
+        for a, b in ivs:
+            a = ss + int(a[1:]) if isinstance(a, str) else a
+            b = ss + int(b[1:]) if isinstance(b, str) else b
+            cut = dow == 5 and not r.get("open_shabbat") and b > ss - 18
+            if cut: b = ss - 18
+            if b <= a: continue
+            out.append(f"{clock(a)} – " + (f"candle lighting ({clock(b)})" if cut else clock(b)))
+        return (", ".join(out), "open") if out else ("closed", "closed")
+
+    food = lambda r: f'{r.get("cuisine") or ""} {r.get("cat") or ""}'
+    live = [r for r in data if not re.search(r"temporarily closed|closed for", r.get("note") or "", re.I)]
+    chinese = [r for r in live if re.search(C["match"], food(r), re.I)]
+    asian = [r for r in live if r not in chinese and re.search(C["also"], food(r), re.I)]
+    order = {k: i for i, (k, _, _) in enumerate(REGIONS)}
+    for lst in (chinese, asian): lst.sort(key=lambda r: (order[r["reg"]], r["n"].lower()))
+    info = {r["id"]: (hours_on(r, eve), hours_on(r, xmas), hours_on(r, sat)) for r in chinese + asian}
+
+    def li(r):
+        v = headscore(r)
+        sc = f' · ★ {fmt(v)}' if v is not None else ""
+        sub = " · ".join(x for x in [r.get("hood") or r["area"], r.get("cuisine") or r.get("cat"), "Takeout" if r.get("cat") == "Takeout" and r.get("cuisine") else None] if x)
+        os_ = " · open on Shabbat" if r.get("open_shabbat") else ""
+        th, fr, sa = info[r["id"]]
+        lines = f'<small>{DAYLBL(eve)}: {e(th[0])}</small><small>{DAYLBL(xmas)}: {e(fr[0])}</small>'
+        if sa[1] == "open": lines += f'<small>{DAYLBL(sat)}{"" if r.get("open_shabbat") else ", after Shabbat"}: {e(sa[0])}</small>'
+        return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(sub)}{sc}{e(os_)}</small>{lines}</li>'
+
+    n = len(chinese)
+    n_eve = sum(1 for r in chinese if info[r["id"]][0][1] == "open")
+    n_day = sum(1 for r in chinese if info[r["id"]][1][1] == "open")
+    ss_nyc = sunset_min(40.7128, -74.006, xmas)
+    y = xmas.year
+    body = [f'<h1>Kosher Chinese food for Christmas {y}</h1>',
+            f'<p class="lede">Christmas Day is a Friday this year, so the kosher Chinese dinner moves to Christmas Eve, Thursday, Dec 24. '
+            f'Here are all {n} kosher Chinese restaurants in NYC, New Jersey, Rockland, Long Island and Westchester: {n_eve} post Thursday night hours, '
+            f'and {n_day} are open on Friday, Dec 25, for lunch or takeout before Shabbat. Candle lighting in New York City is about {clock(ss_nyc - 18)}.</p>',
+            '<div class="card"><p style="margin:0">Hours here are each place\'s usual Thursday, Friday and Saturday night hours, from its own website or OpenStreetMap. '
+            'Christmas is the busiest night of the year for kosher Chinese, so order early and call ahead to check holiday hours.</p></div>',
+            '<h2>Kosher Chinese restaurants, by area</h2>']
+    for k, name, _ in REGIONS:
+        rr = [r for r in chinese if r["reg"] == k]
+        if not rr: continue
+        pretty = name[4:] if name.startswith("the ") else name
+        body.append(f'<h3><a href="{reg_url(k)}">{e(pretty)}</a></h3><ul class="list">' + "".join(li(r) for r in rr) + "</ul>")
+    if asian:
+        body.append('<h2>More kosher Asian restaurants</h2><p>Not strictly Chinese, but close enough when the craving hits: kosher pan-Asian and noodle spots.</p>'
+                    '<ul class="list">' + "".join(li(r) for r in asian) + "</ul>")
+    xg = G.get(xmas.isoformat())
+    body.append('<div class="acts" style="margin-top:28px"><a class="btn primary" href="/#/">Search all kosher places</a>'
+                + (f'<a class="btn" href="{xg["path"]}">Everything open on Christmas Day</a>' if xg else "")
+                + '<a class="btn" href="/kosher/">Browse by area</a></div>')
+    body.append('<p class="fine">Know a kosher Chinese place that\'s missing here? <a href="/#/contact">Tell us</a>. '
+                'Every place listed has a hechsher; places marked open on Shabbat are certified but open Saturdays.</p>')
+    title = f"Kosher Chinese Food for Christmas {y} · NYC & NJ | NoshScore"
+    desc = (f"All {n} kosher Chinese restaurants in NYC, NJ, Monsey and Long Island with hours for Christmas Eve, Thursday Dec 24, "
+            f"and Christmas Day, Friday Dec 25, {y}.")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Kosher Chinese food for Christmas {y}", "numberOfItems": n,
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, r in enumerate(chinese)]}
+    write(site, path, page(path, title, desc, "\n".join(body), [("NoshScore", "/"), ("By area", "/kosher/"), (C["label"], None)], [ld],
+                           image=BASE + C["image"] if C.get("image") else None))
+    urls.append((path, C["checked"]))
+    print(f"guide {path}: {n} Chinese ({n_eve} Thursday night, {n_day} Friday), {len(asian)} other Asian")
+    return (path, C["label"], n)
 
 
 def main():
@@ -676,6 +771,8 @@ def main():
 
     # ---- holiday guides (seo/guides.json): e.g. /kosher/christmas-day/, /kosher/new-years-eve/
     guide_links = build_guides(site, data, urls, item, reg_url, headscore)
+    cc = build_chinese_christmas(site, data, urls, reg_url, headscore)
+    if cc: guide_links.append(cc)
 
     body = f"""<h1>Kosher restaurants by area</h1>
 <p class="lede">{len(data)} certified kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher, price, hours and an honest score out of ten.</p>

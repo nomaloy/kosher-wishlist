@@ -492,7 +492,8 @@
    40.7167,
    -73.9892
   ],
-  "w": "http://pickleguys.com/"
+  "w": "http://pickleguys.com/",
+  "os": 1
  },
  {
   "id": "nyc-bravo-pizza-midtown",
@@ -1180,7 +1181,8 @@
    -73.9606
   ],
   "pp": "$1–10",
-  "w": "https://wmgreenbergdesserts.com/"
+  "w": "https://wmgreenbergdesserts.com/",
+  "os": 1
  },
  {
   "id": "nyc-amsterdam-burger",
@@ -1198,8 +1200,7 @@
    40.7845,
    -73.9737
   ],
-  "pp": "$30–50",
-  "w": "http://amsterdamburgernyc.com/"
+  "pp": "$30–50"
  },
  {
   "id": "nyc-bagels-co-uws",
@@ -1673,7 +1674,8 @@
    -73.9809
   ],
   "pp": "$1–10",
-  "w": "https://wmgreenbergdesserts.com/"
+  "w": "https://wmgreenbergdesserts.com/",
+  "os": 1
  },
  {
   "id": "nyc-mocha-burger-mocha-red",
@@ -4058,7 +4060,8 @@
    -73.9185
   ],
   "pp": "$20–50",
-  "w": "https://millbasindeli.com/"
+  "w": "https://millbasindeli.com/",
+  "os": 1
  },
  {
   "id": "nyc-margez-grill-house",
@@ -6264,7 +6267,7 @@
   "m": "Dairy",
   "q": "Mediterranean",
   "k": "RCBC",
-  "no": "Temporarily closed on Google Maps",
+  "no": "Temporarily closed on Google Maps (Dec 2026)",
   "s": 0,
   "g": [
    40.8781,
@@ -6378,7 +6381,8 @@
    40.9477,
    -74.07309
   ],
-  "w": "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html"
+  "w": "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html",
+  "os": 1
  },
  {
   "id": "bergen-the-pickle-shoppe",
@@ -7605,7 +7609,7 @@
   "m": "Pareve",
   "q": "Sushi",
   "k": "Tarnopol",
-  "no": "Added Dec 20 (weekly update)",
+  "no": "Added Dec 20 (weekly update); Tarnopol confirmed by email Dec 20",
   "s": 0,
   "g": [
    40.7052488,
@@ -8368,8 +8372,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Sourdough pizza",
-  "k": "Kehilah",
-  "no": "Added Dec 20 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed by the agency yet (a directory says Kehilah)",
   "s": 0,
   "g": [
    40.6153899,
@@ -9409,8 +9413,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Burgers & American",
-  "k": "Vaad of the Five Towns",
-  "no": "Added Dec 20 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed by the agency yet (its own site shows the Five Towns Vaad)",
   "s": 0,
   "g": [
    40.6279674,
@@ -11335,8 +11339,8 @@
   "ad": "1255 River Ave, Lakewood, NJ 08701",
   "c": "Bakery",
   "q": "Heimish bakery",
-  "k": "New Square Kashrus Council",
-  "no": "Added Dec 20 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 20 (weekly update); hechsher not confirmed by the agency yet (Jewish Link says New Square Kashrus)",
   "s": 0,
   "g": [
    40.0539389,
@@ -12841,8 +12845,7 @@
    40.28332,
    -74.01879
   ],
-  "pp": "$10–20",
-  "w": "https://crustcopizzamenu.com/"
+  "pp": "$10–20"
  },
  {
   "id": "shore-grandma-s-cheese-cafe",
