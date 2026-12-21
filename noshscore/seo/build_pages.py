@@ -448,7 +448,8 @@ def build_chinese_christmas(site, data, urls, reg_url, headscore):
             f"and Christmas Day, Friday Dec 25, {y}.")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Kosher Chinese food for Christmas {y}", "numberOfItems": n,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, r in enumerate(chinese)]}
-    write(site, path, page(path, title, desc, "\n".join(body), [("NoshScore", "/"), ("By area", "/kosher/"), (C["label"], None)], [ld]))
+    write(site, path, page(path, title, desc, "\n".join(body), [("NoshScore", "/"), ("By area", "/kosher/"), (C["label"], None)], [ld],
+                           image=BASE + C["image"] if C.get("image") else None))
     urls.append((path, C["checked"]))
     print(f"guide {path}: {n} Chinese ({n_eve} Thursday night, {n_day} Friday), {len(asian)} other Asian")
     return (path, C["label"], n)
