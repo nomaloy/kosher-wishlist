@@ -6,18 +6,9 @@
   "pages": [
    {
     "url": "http://www.milknhoneykosher.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.finsandscales.com/": {
-  "ids": [
-   "nyc-sushi-by-bou-fins-scales"
-  ],
-  "pages": [
-   {
-    "url": "https://www.finsandscales.com/",
-    "text": "ABOUT US\nWe are certified by the Chabads which house us. Our Omakase features only fish, includes no meat or dairy products, and is strictly supervised for its Kosher status.\n10 East 8th Street, New York, NY 10003\nOpen 5pm-11pm Thursdays Only\nClosed April 2nd 2026 & April 9th 2026\nText only  1-888-670-5996"
+    "text": "",
+    "len": 19,
+    "title": "Milk and Honey"
    }
   ]
  },
@@ -30,7 +21,9 @@
   "pages": [
    {
     "url": "https://www.bagelboss.com/",
-    "text": ""
+    "text": "",
+    "len": 265,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -41,7 +34,9 @@
   "pages": [
    {
     "url": "https://www.anita-gelato.com/",
-    "text": ""
+    "text": "",
+    "len": 268,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -52,7 +47,9 @@
   "pages": [
    {
     "url": "https://osakasushinyc.com/",
-    "text": ""
+    "text": "",
+    "len": 5439,
+    "title": "Home - Osaka Sushi NYC"
    }
   ]
  },
@@ -64,15 +61,21 @@
   "pages": [
    {
     "url": "https://sushifussion.com/",
-    "text": ""
+    "text": "",
+    "len": 2322,
+    "title": "Home - Sushi Fussion"
    },
    {
     "url": "https://sushifussion.com/contact/",
-    "text": "We promise to get back to you faster than a tuna can swim once we receive your message! 🐟 So let’s roll together and make your event one to remember! 🍱🥢\nCall Us\n718-997-8744\nHours\nMon – Friday : 9am to 6pm\nAddress\n105-43 64th Rd.\nForest Hills, NY 11375"
+    "text": "We promise to get back to you faster than a tuna can swim once we receive your message! 🐟 So let’s roll together and make your event one to remember! 🍱🥢\nCall Us\n718-997-8744\nHours\nMon – Friday : 9am to 6pm\nAddress\n105-43 64th Rd.\nForest Hills, NY 11375",
+    "len": 1193,
+    "title": "Contact - Sushi Fussion"
    },
    {
     "url": "https://sushifussion.com/services/",
-    "text": ""
+    "text": "",
+    "len": 1964,
+    "title": "Services - Sushi Fussion"
    }
   ]
  },
@@ -83,15 +86,21 @@
   "pages": [
    {
     "url": "https://www.akimorinyc.com/",
-    "text": ""
+    "text": "",
+    "len": 926,
+    "title": "AKIMORI"
    },
    {
     "url": "https://www.akimorinyc.com/locations",
-    "text": ""
+    "text": "",
+    "len": 121,
+    "title": "Locations — AKIMORI"
    },
    {
     "url": "https://www.akimorinyc.com/events",
-    "text": ""
+    "text": "",
+    "len": 744,
+    "title": "Catering — AKIMORI"
    }
   ]
  },
@@ -105,19 +114,27 @@
   "pages": [
    {
     "url": "https://bravokosherpizza.com/",
-    "text": "American Dream Mall\n1 American Dream Way (Parks Court, Level 3) East Rutherford, NJ 07073\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n(908)-315-3906\nCall to order\nFive Towns\n1270 W Broadway Hewlett, NY 11557\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n516-612-4930\nGreat Neck\n25 Cuttermill Rd Great Neck, NY 11021\nClosed · Order ahead\n· Open for orders tomorrow at 10 AM\n516-688-0084\nMidtown\n378 5th Avenue New York, NY 10018\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n(212) 268-4499\nSpring valley\n14 Spring Valley Market Pl, Spring Valley, NY 10977, United States\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n+1 845-570-2579\nCall to order\nToms River\n1012 Cox Cro Rd, Toms River, NJ 08755, USA\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n848-226-3355\nFAMILY-OWNED SINCE 1985\nBravo Kosher Pizza provides truly authentic, high-quality NY-style pizza."
+    "text": "American Dream Mall\n1 American Dream Way (Parks Court, Level 3) East Rutherford, NJ 07073\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n(908)-315-3906\nCall to order\nFive Towns\n1270 W Broadway Hewlett, NY 11557\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n516-612-4930\nGreat Neck\n25 Cuttermill Rd Great Neck, NY 11021\nClosed · Order ahead\n· Open for orders tomorrow at 10 AM\n516-688-0084\nMidtown\n378 5th Avenue New York, NY 10018\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n(212) 268-4499\nSpring valley\n14 Spring Valley Market Pl, Spring Valley, NY 10977, United States\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n+1 845-570-2579\nCall to order\nToms River\n1012 Cox Cro Rd, Toms River, NJ 08755, USA\nClosed · Order ahead\n· Open for orders tomorrow at 11:30 AM\n848-226-3355\nFAMILY-OWNED SINCE 1985\nBravo Kosher Pizza provides truly authentic, high-quality NY-style pizza.",
+    "len": 5247,
+    "title": "Bravo Kosher Pizza — New York-Style Pizza in NJ & NY"
    },
    {
     "url": "https://bravokosherpizza.com/contact-us",
-    "text": ""
+    "text": "",
+    "len": 965,
+    "title": "Contact Bravo Kosher Pizza · Get in Touch"
    },
    {
     "url": "https://bravokosherpizza.com/aboutus",
-    "text": ""
+    "text": "",
+    "len": 1540,
+    "title": "About Bravo Kosher Pizza · Family-Run Since 1985"
    },
    {
     "url": "https://bravokosherpizza.com/store-locator",
-    "text": ""
+    "text": "",
+    "len": 2061,
+    "title": "Find a Bravo Kosher Pizza Near You · Locations in NJ & NY"
    }
   ]
  },
@@ -128,7 +145,9 @@
   "pages": [
    {
     "url": "https://www.mexikoshernyc.com/",
-    "text": ""
+    "text": "",
+    "len": 217,
+    "title": "File File Access Portal"
    }
   ]
  },
@@ -139,7 +158,28 @@
   "pages": [
    {
     "url": "https://moishesbakeshop.com/",
-    "text": ""
+    "text": "",
+    "len": 3764,
+    "title": "Moishe's Bake Shop – Old School Bakery With a Modern Twist"
+   }
+  ]
+ },
+ "https://malka.nyc/": {
+  "ids": [
+   "nyc-malka"
+  ],
+  "pages": [
+   {
+    "url": "https://www.malka-usa.com/",
+    "text": "",
+    "len": 2188,
+    "title": "Malka | Kosher Restaurant by Eyal Shani"
+   },
+   {
+    "url": "https://www.malka-usa.com/about",
+    "text": "",
+    "len": 3460,
+    "title": "About | Malka"
    }
   ]
  },
@@ -150,19 +190,27 @@
   "pages": [
    {
     "url": "https://kamustogel-link.com/register",
-    "text": ""
+    "text": "",
+    "len": 3272,
+    "title": "Apa itu Logo Toto? Temukan Prediksi LOGOTOTO Terbaik Hanya di Situs Terpercaya"
    },
    {
     "url": "https://kamustogel-link.com/contact",
-    "text": ""
+    "text": "",
+    "len": 120,
+    "title": "404 Not Found"
    },
    {
     "url": "https://kamustogel-link.com/shipping",
-    "text": ""
+    "text": "",
+    "len": 120,
+    "title": "404 Not Found"
    },
    {
     "url": "https://kamustogel-link.com/about",
-    "text": ""
+    "text": "",
+    "len": 120,
+    "title": "404 Not Found"
    }
   ]
  },
@@ -173,7 +221,9 @@
   "pages": [
    {
     "url": "http://www.sabaspizzanyc.com/",
-    "text": ""
+    "text": "",
+    "len": 5458,
+    "title": "Saba's Pizza"
    }
   ]
  },
@@ -184,61 +234,9 @@
   "pages": [
    {
     "url": "https://sushitokyo.revelup.online/store/7",
-    "text": ""
-   }
-  ]
- },
- "https://westsidewok.com/": {
-  "ids": [
-   "nyc-westside-wok"
-  ],
-  "pages": [
-   {
-    "url": "https://www.westsidewok.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.noiduecafe.com": {
-  "ids": [
-   "nyc-noi-due-gelato"
-  ],
-  "pages": [
-   {
-    "url": "https://www.noiduecafe.com/",
-    "text": ""
-   },
-   {
-    "url": "https://www.noiduecafe.com/location/noi-due/",
-    "text": "LOCATION\n491 Columbus Avenue, New York, NY  10024\n(between 83rd and 84th Street)\nSUNDAY TO THURSDAY:\n11AM TO 11PM\nFRIDAY :CLOSED\nSATURDAY :ONE HOUR AFTER SUNDOWN TILL MIDNIGHT\nGET DIRECTIONS\nKeyboard shortcuts\nMap data ©2026 Google"
-   },
-   {
-    "url": "https://www.noiduecafe.com/contact/",
-    "text": ""
-   },
-   {
-    "url": "https://www.noiduecafe.com/about/",
-    "text": ""
-   }
-  ]
- },
- "https://holyschnitzel.com/": {
-  "ids": [
-   "nyc-holy-schnitzel-uws",
-   "nyc-holy-schnitzel-boro-park"
-  ],
-  "pages": [
-   {
-    "url": "https://holyschnitzel.com/",
-    "text": ""
-   },
-   {
-    "url": "https://holyschnitzel.com/locations",
-    "text": ""
-   },
-   {
-    "url": "https://holyschnitzel.com/catering",
-    "text": ""
+    "text": "",
+    "len": 116,
+    "title": ""
    }
   ]
  },
@@ -249,7 +247,9 @@
   "pages": [
    {
     "url": "https://bussinchickenbk.com/",
-    "text": ""
+    "text": "",
+    "len": 1531,
+    "title": "Bussin Chicken"
    }
   ]
  },
@@ -260,7 +260,22 @@
   "pages": [
    {
     "url": "https://mendelsohns.com/",
-    "text": ""
+    "text": "",
+    "len": 189,
+    "title": "Mendelsohn's | Mendelsohn's"
+   }
+  ]
+ },
+ "https://westsidewok.com/": {
+  "ids": [
+   "nyc-westside-wok"
+  ],
+  "pages": [
+   {
+    "url": "https://www.westsidewok.com/",
+    "text": "",
+    "len": 682,
+    "title": "About | Talia's Steakhouse & Bar"
    }
   ]
  },
@@ -272,7 +287,9 @@
   "pages": [
    {
     "url": "https://noribar.com/",
-    "text": ""
+    "text": "",
+    "len": 259,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -283,16 +300,11 @@
   "pages": [
    {
     "url": "https://orchidearestaurant.com/",
-    "text": ""
+    "text": "",
+    "len": 5831,
+    "title": "Orchidea | Kosher Dairy Restaurant in Boro Park, Brooklyn"
    }
   ]
- },
- "https://malka.nyc/": {
-  "ids": [
-   "nyc-malka"
-  ],
-  "pages": [],
-  "err": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://malka.nyc/\", waiting until \"domcontentloaded\"\n"
  },
  "https://www.sushimeshuna.com/": {
   "ids": [
@@ -301,7 +313,35 @@
   "pages": [
    {
     "url": "https://www.sushimeshuna.com/",
-    "text": ""
+    "text": "",
+    "len": 4425,
+    "title": "Sushi Meshuna | Order Online"
+   }
+  ]
+ },
+ "https://holyschnitzel.com/": {
+  "ids": [
+   "nyc-holy-schnitzel-uws",
+   "nyc-holy-schnitzel-boro-park"
+  ],
+  "pages": [
+   {
+    "url": "https://holyschnitzel.com/",
+    "text": "",
+    "len": 5879,
+    "title": "Holy Schnitzel | Kosher Schnitzel, Burgers & More — NY, NJ & FL"
+   },
+   {
+    "url": "https://holyschnitzel.com/locations",
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
+   },
+   {
+    "url": "https://holyschnitzel.com/catering",
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
    }
   ]
  },
@@ -312,41 +352,40 @@
   "pages": [
    {
     "url": "https://www.choco-latte.com/",
-    "text": "DOWNLOAD OUR APP\nCHOCOLATTE™, A Brooklyn based espresso bar & eatery, serving many loyal customers.\nDelivery times are\nSunday - Thursday\n6am-11pm\nFriday 6am-4pm\nSaturday 9pm-11pm\nThe 792 Eastern Pkwy location is open 24 hours, but delivering during the above mentioned hours.\nORDER NOW\nFIND US IN THE APP STORE"
+    "text": "DOWNLOAD OUR APP\nCHOCOLATTE™, A Brooklyn based espresso bar & eatery, serving many loyal customers.\nDelivery times are\nSunday - Thursday\n6am-11pm\nFriday 6am-4pm\nSaturday 9pm-11pm\nThe 792 Eastern Pkwy location is open 24 hours, but delivering during the above mentioned hours.\nORDER NOW\nFIND US IN THE APP STORE",
+    "len": 1377,
+    "title": "Home | Chocolatte Espresso Bar"
    }
   ]
  },
- "http://six60one.com/": {
+ "https://www.noiduecafe.com": {
   "ids": [
-   "nyc-pies-and-fries-at-six-60-one"
+   "nyc-noi-due-gelato"
   ],
   "pages": [
    {
-    "url": "https://six60one.com/New-York-City",
-    "text": ""
+    "url": "https://www.noiduecafe.com/",
+    "text": "",
+    "len": 920,
+    "title": "Noi Due | Kosher Restaurant in New York, NY"
    },
    {
-    "url": "https://six60one.com/store-location",
-    "text": "661 Amsterdam Ave, New York, NY 10025\n212-222-6332\norders@sixsixtyone.com\nHours\nSunday\t8:00 AM - 8:00 PM\nMonday\t8:00 AM - 8:00 PM\nTuesday\t8:00 AM - 9:00 PM\nWednesday\t8:00 AM - 9:00 PM\nThursday\t8:00 AM - 10:00 PM\nFriday\t7:00 AM - 2 hours before Shabbos\nSaturday\tClosed\nINFO\nAbout Us\nStore Location"
+    "url": "https://www.noiduecafe.com/location/noi-due/",
+    "text": "LOCATION\n491 Columbus Avenue, New York, NY  10024\n(between 83rd and 84th Street)\nSUNDAY TO THURSDAY:\n11AM TO 11PM\nFRIDAY :CLOSED\nSATURDAY :ONE HOUR AFTER SUNDOWN TILL MIDNIGHT\nGET DIRECTIONS\nKeyboard shortcuts\nMap data ©2026 Google",
+    "len": 459,
+    "title": "Hours & Location | Noi Due in New York, NY"
    },
    {
-    "url": "https://six60one.com/New-York-City/store-location",
-    "text": "661 Amsterdam Ave, New York, NY 10025\n212-222-6332\norders@sixsixtyone.com\nHours\nSunday\t8:00 AM - 8:00 PM\nMonday\t8:00 AM - 8:00 PM\nTuesday\t8:00 AM - 9:00 PM\nWednesday\t8:00 AM - 9:00 PM\nThursday\t8:00 AM - 10:00 PM\nFriday\t7:00 AM - 2 hours before Shabbos\nSaturday\tClosed\nINFO\nAbout Us\nStore Location"
+    "url": "https://www.noiduecafe.com/contact/",
+    "text": "",
+    "len": 1090,
+    "title": "Contact | Noi Due in New York, NY"
    },
    {
-    "url": "https://six60one.com/recipes/30/id=29",
-    "text": ""
-   }
-  ]
- },
- "http://chbutchergrillhouse.com/": {
-  "ids": [
-   "nyc-butcher-grill-house"
-  ],
-  "pages": [
-   {
-    "url": "https://chbutchergrillhouse.com/",
-    "text": "PRIVATE EVENTS\nORDER ONLINE\nCONTACT\nOpen today\n05:00 pm – 10:30 pm\nRESERVE\nCROWN HEIGHTS · BROOKLYN, NY\nLet’s make it a night to remember. For parties of more than 10 guests, please call us directly at (347) 770-4042 and we’ll help arrange the perfect experience.\nRestaurant table management\nA premier fine dining steakhouse in Crown Heights, Brooklyn. Serving Glatt Kosher Prime American meats with global culinary inspiration.\nHours\nOpen today\n05:00 pm – 10:30 pm\nSunday – Thursday\n5:00 PM – 10:30 PM\nFriday & Saturday\nClosed\nLocation\n411 Troy Ave"
+    "url": "https://www.noiduecafe.com/about/",
+    "text": "",
+    "len": 1541,
+    "title": "About | Noi Due in New York, NY"
    }
   ]
  },
@@ -357,7 +396,9 @@
   "pages": [
    {
     "url": "https://order.toasttab.com/online/primeavenue",
-    "text": ""
+    "text": "",
+    "len": 266,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -368,34 +409,21 @@
   "pages": [
    {
     "url": "https://www.holyschnitzel.com/",
-    "text": ""
+    "text": "",
+    "len": 5888,
+    "title": "Holy Schnitzel | Kosher Schnitzel, Burgers & More — NY, NJ & FL"
    },
    {
     "url": "https://www.holyschnitzel.com/locations",
-    "text": ""
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
    },
    {
     "url": "https://www.holyschnitzel.com/catering",
-    "text": ""
-   }
-  ]
- },
- "https://thehouseofglatt.com/": {
-  "ids": [
-   "nyc-house-of-glatt"
-  ],
-  "pages": [
-   {
-    "url": "https://thehouseofglatt.com/Brooklyn",
-    "text": "CONTACT\nCustomer Service\n718.467.9411\nSunday\n9:00 AM - 12:00 AM\nMonday\n9:00 AM - 12:00AM\nTuesday\n9:00 AM - 12:00AM\nWednesday\n9:00 AM - 12:00AM\nThursday\n9:00 AM - 01:00 AM\nFriday\n9:00 AM - 1 hour before Shabbos\nSaturday\nClosed\nSandwich Bar, Self Serve Hot Table & In House Dining from 12 PM - Closing\nWhatsapp us!"
-   },
-   {
-    "url": "https://thehouseofglatt.com/Brooklyn/store-location",
-    "text": "385 Kingston Avenue, Brooklyn, NY 11225\n718.467.9411\nhello@houseofglatt.com\nHours\nSunday\t9:00 AM - 12:00 AM\nMonday\t9:00 AM - 12:00AM\nTuesday\t9:00 AM - 12:00AM\nWednesday\t9:00 AM - 12:00AM\nThursday\t9:00 AM - 01:00 AM\nFriday\t9:00 AM - 1 hour before Shabbos\nSaturday\tClosed\nSandwich Bar, Self Serve Hot Table & In House Dining from 12 PM - Closing\nSHOP\nButchery\nCONTACT\nCustomer Service\n718.467.9411\nSunday\n9:00 AM - 12:00 AM\nMonday\n9:00 AM - 12:00AM\nTuesday\n9:00 AM - 12:00AM\nWednesday\n9:00 AM - 12:00AM\nThursday\n9:00 AM - 01:00 AM\nFriday\n9:00 AM - 1 hour before Shabbos\nSaturday\nClosed\nSandwich Bar, Self Serve Hot Table & In House Dining from 12 PM - Closing\nWhatsapp us!"
-   },
-   {
-    "url": "https://thehouseofglatt.com/delivery",
-    "text": "CATERING\nLOGIN\nDelivery Info\nNew! House Of Glatt One Hour Delivery Daily till 6:00 PM!​\nWe are proud to offer ONE HOUR DELIVERY! bringing your favorite products straight to your doorstep with speed and convenience, right when you need it!\n​All orders are fulfilled and delivered by House of Glatt 385 Kingston Avenue, Brooklyn, NY 11225 | 718-467-9411​\nPlacing Orders\n$20order minimum\nOnline Orders Processing & Delivery Time\nSame-day In-Store Pickup is available for orders placed before:\nSunday\n9:30 PM\nMonday\n9:30 PM\nTuesday\n9:30 PM\nWednesday\n10:30 PM\nThursday\n12:00 AM\nFriday\n3:00 PM\nSame-day orders for delivery is available for orders placed before cut off times below. Orders placed after the cutoff time, will be processed the following day.\nSunday\n6:00 PM\nMonday\n6:00 PM\nTuesday\n6:00 PM\nWednesday\n6:00 PM\nThursday\n6:00 PM\nFriday\n2:30 PM\nHouse of Glatt - Store Hours\nSunday\n9:00 AM -2:00 AM\nMonday\n9:00 AM - 2:00 AM\nTuesday\n9:00 AM -2:00 AM\nWednesday\n9:00 AM - 2:00 AM\nThursday\n9:00 AM -2:00 AM\nFriday\n8:00 AM - 1 Hour Before Shabbos\nSaturday\nClosed\nOrder Cancellation Policy. Orders can only be canceled while pending. Once an order is already in process, a 10% restocking fee will be charged on top of the service fee if the order is canceled.\nAt House Of Glatt Your satisfaction is our priority. If you are not satisfied with any of our products, please reach out so we address it with care and alacrity.\nCONTACT\nCustomer Service\n718.467.9411\nSunday\n9:00 AM - 12:00 AM\nMonday\n9:00 AM - 12:00AM\nTuesday\n9:00 AM - 12:00AM\nWednesday\n9:00 AM - 12:00AM\nThursday\n9:00 AM - 01:00 AM\nFriday\n9:00 AM - 1 hour before Shabbos\nSaturday\nClosed\nSandwich Bar, Self Serve Hot Table & In House Dining from 12 PM - Closing\nWhatsapp us!"
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
    }
   ]
  },
@@ -406,11 +434,34 @@
   "pages": [
    {
     "url": "https://www.meatny.com/",
-    "text": ""
+    "text": "",
+    "len": 970,
+    "title": "Meat NY"
    },
    {
     "url": "https://www.meatny.com/pages/about",
-    "text": ""
+    "text": "",
+    "len": 1697,
+    "title": "About – Meat NY"
+   }
+  ]
+ },
+ "https://www.malka-usa.com/": {
+  "ids": [
+   "nyc-malka-dumbo"
+  ],
+  "pages": [
+   {
+    "url": "https://www.malka-usa.com/",
+    "text": "",
+    "len": 2188,
+    "title": "Malka | Kosher Restaurant by Eyal Shani"
+   },
+   {
+    "url": "https://www.malka-usa.com/about",
+    "text": "",
+    "len": 3460,
+    "title": "About | Malka"
    }
   ]
  },
@@ -423,15 +474,34 @@
   "pages": [
    {
     "url": "https://simplysushi.com/",
-    "text": ""
+    "text": "",
+    "len": 1651,
+    "title": "Simply Sushi | The Tastiest & Freshest Sushi™"
    },
    {
     "url": "https://simplysushi.com/locations-2/",
-    "text": ""
+    "text": "",
+    "len": 1072,
+    "title": "Locations | Simply Sushi"
    },
    {
     "url": "https://simplysushi.com/contact/",
-    "text": ""
+    "text": "",
+    "len": 432,
+    "title": "Contact | Simply Sushi"
+   }
+  ]
+ },
+ "https://www.noribar.com/": {
+  "ids": [
+   "nyc-noribar-kings-hwy"
+  ],
+  "pages": [
+   {
+    "url": "https://www.noribar.com/",
+    "text": "",
+    "len": 263,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -442,18 +512,9 @@
   "pages": [
    {
     "url": "https://fuji-hana-bk.cloveronline.com/menu/all",
-    "text": "FUJI HANA RESTAURANT\n512 Avenue U, Brooklyn, New York, 11223-4035, US\n(718) 336-3888\nOpen today\n11:30 AM - 10:00 PM EST\nMenu\nAppetizers"
-   }
-  ]
- },
- "https://holytoast.com/": {
-  "ids": [
-   "nyc-holy-toast"
-  ],
-  "pages": [
-   {
-    "url": "https://holytoast.com/",
-    "text": "Our Toast Houses\nPlatters & Catering\n@holytoastmiami\nKOSHER CERTIFIED · PRESSED TO ORDER · OPEN TIL 2AM\nIT'S NOT JUST A TOAST.\nIT'S THE HOLY TOAST.\nKosher pressed sandwiches, blessed in Miami.\nSURFSIDE\n9520 Harding Ave\nSurfside, FL 33154\nSun–Thu\n11 AM – 2 AM\nFriday\n11 AM – 5 PM\nSaturday\n8:45 PM – 2 AM\nORDER IN APP\nDIRECTIONS\nBROOKLYN\n628 Ave U\nBrooklyn, NY\nSun–Thu\n11 AM – 2 AM\nFriday\n11 AM – 5 PM\nSaturday\n8:45 PM – 2 AM\nORDER IN APP\nDIRECTIONS\nTeaneck, NJ\nPLATTERS &\nCATERING\nBOXES FOR 4, 8 & 12 · SHABBAT ORDERS BY THURSDAY 11 PM\nSEE THE PLATTERS\nORDER A PLATTER ✦\nNEW · THE HOLY TOAST APP\n© 2026 Holy Toast. All rights reserved.\n🙏 PRAY FOR MANNA\nMiami · Florida ✦ Stay Holy\nKosher certified. Pressed to order. Open til 2AM. Visuals are contractual — it really looks this good."
+    "text": "FUJI HANA RESTAURANT\n512 Avenue U, Brooklyn, New York, 11223-4035, US\n(718) 336-3888\nOpen today\n11:30 AM - 10:00 PM EST\nMenu\nAppetizers",
+    "len": 14224,
+    "title": "FUJI HANA RESTAURANT"
    }
   ]
  },
@@ -468,45 +529,27 @@
   "pages": [
    {
     "url": "https://www.josephsdreamburgers.com/",
-    "text": ""
+    "text": "",
+    "len": 341,
+    "title": "Choose Your Location | Joseph's Dream Burger"
    },
    {
     "url": "https://www.josephsdreamburgers.com/s/order?location=LYQV4PHZXR9A7",
-    "text": ""
+    "text": "",
+    "len": 1042,
+    "title": "Order Online | Joseph's Dream Burger"
    },
    {
     "url": "https://www.josephsdreamburgers.com/s/order?location=LP0M78V4349YS",
-    "text": ""
+    "text": "",
+    "len": 1042,
+    "title": "Order Online | Joseph's Dream Burger"
    },
    {
     "url": "https://www.josephsdreamburgers.com/s/order?location=LC0DKMW1TDMT1",
-    "text": ""
-   }
-  ]
- },
- "https://www.noribar.com/": {
-  "ids": [
-   "nyc-noribar-kings-hwy"
-  ],
-  "pages": [
-   {
-    "url": "https://www.noribar.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.malka-usa.com/": {
-  "ids": [
-   "nyc-malka-dumbo"
-  ],
-  "pages": [
-   {
-    "url": "https://www.malka-usa.com/",
-    "text": ""
-   },
-   {
-    "url": "https://www.malka-usa.com/about",
-    "text": ""
+    "text": "",
+    "len": 993,
+    "title": "Order Online | Joseph's Dream Burger"
    }
   ]
  },
@@ -517,48 +560,9 @@
   "pages": [
    {
     "url": "https://biscafecatering.com/",
-    "text": ""
-   }
-  ]
- },
- "http://sweetkoshergifts.com/": {
-  "ids": [
-   "nyc-sweet-expressions"
-  ],
-  "pages": [
-   {
-    "url": "https://www.sweetkoshergifts.com/",
-    "text": ""
-   },
-   {
-    "url": "https://www.sweetkoshergifts.com/about",
-    "text": ""
-   },
-   {
-    "url": "https://www.sweetkoshergifts.com/contect-us",
-    "text": ""
-   }
-  ]
- },
- "http://www.essennydeli.com/": {
-  "ids": [
-   "nyc-essen-ny-deli"
-  ],
-  "pages": [
-   {
-    "url": "http://www.essennydeli.com/",
-    "text": ""
-   }
-  ]
- },
- "http://www.izakayakosher.com/": {
-  "ids": [
-   "nyc-izakaya"
-  ],
-  "pages": [
-   {
-    "url": "http://www.izakayakosher.com/",
-    "text": ""
+    "text": "",
+    "len": 557,
+    "title": "BIS — Patisserie, Bakery & Catering in Brooklyn, NY"
    }
   ]
  },
@@ -569,7 +573,35 @@
   "pages": [
    {
     "url": "https://www.pizzanoshny.com/",
-    "text": ""
+    "text": "",
+    "len": 7080,
+    "title": "Pizza Nosh - Brooklyn, NY - 2807 Nostrand Ave - Hours, Menu, Order"
+   }
+  ]
+ },
+ "http://www.essennydeli.com/": {
+  "ids": [
+   "nyc-essen-ny-deli"
+  ],
+  "pages": [
+   {
+    "url": "http://www.essennydeli.com/",
+    "text": "",
+    "len": 624,
+    "title": "Essen New York Deli."
+   }
+  ]
+ },
+ "http://www.izakayakosher.com/": {
+  "ids": [
+   "nyc-izakaya"
+  ],
+  "pages": [
+   {
+    "url": "http://www.izakayakosher.com/",
+    "text": "",
+    "len": 1822,
+    "title": "Izakaya Asian Table — Brooklyn"
    }
   ]
  },
@@ -581,15 +613,21 @@
   "pages": [
    {
     "url": "https://www.akimorinyc.com/",
-    "text": ""
+    "text": "",
+    "len": 801,
+    "title": "AKIMORI"
    },
    {
     "url": "https://www.akimorinyc.com/locations",
-    "text": ""
+    "text": "",
+    "len": 121,
+    "title": "Locations — AKIMORI"
    },
    {
     "url": "https://www.akimorinyc.com/events",
-    "text": ""
+    "text": "",
+    "len": 744,
+    "title": "Catering — AKIMORI"
    }
   ]
  },
@@ -603,26 +641,34 @@
   "pages": [
    {
     "url": "https://www.veryjuice.com/",
-    "text": ""
+    "text": "",
+    "len": 6111,
+    "title": "Home - Very Juice"
    }
   ]
  },
- "http://bordeauxnyc.com/": {
+ "http://sweetkoshergifts.com/": {
   "ids": [
-   "nyc-bordeaux-steakhouse"
+   "nyc-sweet-expressions"
   ],
   "pages": [
    {
-    "url": "https://bordeauxnyc.com/",
-    "text": ""
+    "url": "https://www.sweetkoshergifts.com/",
+    "text": "",
+    "len": 2809,
+    "title": "Sweet Expressions | chocolate gift basket"
    },
    {
-    "url": "https://bordeauxnyc.com/contact/",
-    "text": "bordeauxparty@gmail.com\nPhone\n(718) 942-4040\nOpening hours\nSunday – Thursday · 5PM – 11PM\nFull Name\nPhone\nEmail"
+    "url": "https://www.sweetkoshergifts.com/about",
+    "text": "",
+    "len": 919,
+    "title": "ABOUT | Sweetkoshergifts"
    },
    {
-    "url": "https://bordeauxnyc.com/about/",
-    "text": ""
+    "url": "https://www.sweetkoshergifts.com/contect-us",
+    "text": "",
+    "len": 293,
+    "title": "CONTACT US | Sweetkoshergifts"
    }
   ]
  },
@@ -634,7 +680,28 @@
   "pages": [
    {
     "url": "https://noribar.com/",
-    "text": ""
+    "text": "",
+    "len": 259,
+    "title": "Just a moment..."
+   }
+  ]
+ },
+ "https://mrbroadwaynyc.com/": {
+  "ids": [
+   "nyc-mr-broadway-brooklyn"
+  ],
+  "pages": [
+   {
+    "url": "https://www.mrbroadwaynyc.com/",
+    "text": "CONTACT\nFAQ\nLOYALTY PROGRAM\nSUNDAY\nTakeout: 10AM – 10PM\nDine-in: 11AM – 10PM\nMONDAY – THURSDAY\nTakeout: 9AM – 10PM\nDine-in: 11AM – 10PM\nFRIDAY\nTakeout: 9AM – 3PM\nDine-in: 11AM – 3PM\n(Winter hours until 2PM)\nPRIVACY POLICY\n© 2026 MR. BROADWAY. WEBSITE BY AWAKEN.",
+    "len": 2528,
+    "title": "Mr. Broadway NY | Glatt Kosher Restaurant in Times Square"
+   },
+   {
+    "url": "https://www.mrbroadwaynyc.com/contact",
+    "text": "CONTACT\nFAQ\nLOYALTY PROGRAM\nSUNDAY\nTakeout: 10AM – 10PM\nDine-in: 11AM – 10PM\nMONDAY – THURSDAY\nTakeout: 9AM – 10PM\nDine-in: 11AM – 10PM\nFRIDAY\nTakeout: 9AM – 3PM\nDine-in: 11AM – 3PM\n(Winter hours until 2PM)\nPRIVACY POLICY\n© 2026 MR. BROADWAY. WEBSITE BY AWAKEN.",
+    "len": 1879,
+    "title": "Contact Mr. Broadway NY"
    }
   ]
  },
@@ -645,18 +712,9 @@
   "pages": [
    {
     "url": "https://thatsushispot.com/",
-    "text": ""
-   }
-  ]
- },
- "https://savoury-inc.square.site/": {
-  "ids": [
-   "nyc-savoury"
-  ],
-  "pages": [
-   {
-    "url": "https://www.savouryinc.com/",
-    "text": "(929) 630-4445\nsavourystore@gmail.com\nGet directions\nMonday\nClosed\nTuesday\nClosed\nWednesday\n11:00 am\n-\n5:00 pm\nThursday\n10:00 am\n-\n9:00 pm\nFriday\n9:00 am\n-\n2:00 pm\nSaturday\nClosed\nSunday\nClosed\nSAVOURY Inc.\nSAVOURY : Home"
+    "text": "",
+    "len": 1892,
+    "title": "That Sushi Spot | Sushi That Hits The Spot"
    }
   ]
  },
@@ -667,16 +725,11 @@
   "pages": [
    {
     "url": "https://yafarestaurantfh.com/",
-    "text": ""
+    "text": "",
+    "len": 6102,
+    "title": "Yafa Catering Hall – Glatt Kosher catering and celebrations in Forest Hills"
    }
   ]
- },
- "https://mrbroadwaynyc.com/": {
-  "ids": [
-   "nyc-mr-broadway-brooklyn"
-  ],
-  "pages": [],
-  "err": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://mrbroadwaynyc.com/\", waiting until \"domcontentloaded\"\n"
  },
  "https://unionbistronyc.com/": {
   "ids": [
@@ -685,26 +738,205 @@
   "pages": [
    {
     "url": "https://unionbistronyc.com/",
-    "text": ""
+    "text": "",
+    "len": 353,
+    "title": "Redirecting..."
    }
   ]
  },
- "https://www.kingdavidnyc.com/": {
+ "https://www.maxandminasicecream.com/": {
   "ids": [
-   "nyc-king-david-restaurant"
+   "nyc-max-and-mina-s"
   ],
   "pages": [
    {
-    "url": "https://www.kingdavidnyc.com/",
-    "text": "Add-ons\nContact/FAQ\nAbout\nOpening hours\nSun-Thurs. 11:30 AM – 10 PM\nFriday: Shabbat Hours\nSaturday: Shabbat Hours\n101-10 Queens Blvd, Forest Hills,"
+    "url": "https://www.maxandminasicecream.com/",
+    "text": "",
+    "len": 4110,
+    "title": "Max & Mina's | Homemade Kosher Ice Cream in Flushing, Queens"
    },
    {
-    "url": "https://www.kingdavidnyc.com/contact",
-    "text": "Send\nLocation\n101-10 Queens Blvd, Forest Hills, NY 11375, United States\nOpening hours\nMon-Fri 11:30 AM – 10 PM\nSaturday 6 PM – 11:30 PM\nSunday 11:30 AM – 11 PM\nPhone\n+1 718-896-7686\nNavigation\nAdd-ons\nContact/FAQ\nAbout\nOpening hours\nSun-Thurs. 11:30 AM – 10 PM\nFriday: Shabbat Hours\nSaturday: Shabbat Hours\n101-10 Queens Blvd, Forest Hills,"
+    "url": "https://www.maxandminasicecream.com/contact",
+    "text": "",
+    "len": 1416,
+    "title": "Contact & Location | Max & Mina's Ice Cream"
    },
    {
-    "url": "https://www.kingdavidnyc.com/about",
-    "text": "Add-ons\nContact/FAQ\nAbout\nOpening hours\nSun-Thurs. 11:30 AM – 10 PM\nFriday: Shabbat Hours\nSaturday: Shabbat Hours\n101-10 Queens Blvd, Forest Hills,"
+    "url": "https://www.maxandminasicecream.com/about",
+    "text": "FRESH REAL FLAVORS\nMADE IN-HOUSE\n17K+\nFlavors invented since we opened. Not counting the ones we've retired, reinvented, or made once at 11pm on a Thursday.\nEvery flavor, in-house. Every week. Since 1997.\nCOME FIND US\n71-26 Main St",
+    "len": 1969,
+    "title": "Our Story: Queens Ice Cream Since 1997 | Max & Mina's Ice Cream"
+   }
+  ]
+ },
+ "http://www.holyschnitzel.com/": {
+  "ids": [
+   "nyc-holy-schnitzel-queens"
+  ],
+  "pages": [
+   {
+    "url": "https://www.holyschnitzel.com/",
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
+   },
+   {
+    "url": "https://www.holyschnitzel.com/locations",
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
+   }
+  ]
+ },
+ "http://order.eaturbanpress.com/": {
+  "ids": [
+   "nyc-urban-press"
+  ],
+  "pages": [
+   {
+    "url": "https://order.eaturbanpress.com/",
+    "text": "",
+    "len": 397,
+    "title": "Eat Well. Live Better. | Urban Press"
+   },
+   {
+    "url": "https://order.eaturbanpress.com/about",
+    "text": "",
+    "len": 1153,
+    "title": "About | Urban Press"
+   }
+  ]
+ },
+ "http://www.dougiesbbq.com/": {
+  "ids": [
+   "bergen-dougie-s-bbq"
+  ],
+  "pages": [
+   {
+    "url": "http://www.dougiesbbq.com/",
+    "text": "",
+    "len": 266,
+    "title": "Just a moment..."
+   }
+  ]
+ },
+ "http://bucketschicken.com/": {
+  "ids": [
+   "bergen-buckets-fried-chicken"
+  ],
+  "pages": [
+   {
+    "url": "https://bucketschicken.com/",
+    "text": "",
+    "len": 3118,
+    "title": "Buckets Fried Chicken"
+   }
+  ]
+ },
+ "http://crazymeatforesthills.com/": {
+  "ids": [
+   "nyc-crazy-meat"
+  ],
+  "pages": [
+   {
+    "url": "https://crazymeatforesthills.com/",
+    "text": "",
+    "len": 1379,
+    "title": "Crazy Meat NYC – restaurant Forest Hills · order online"
+   },
+   {
+    "url": "https://crazymeatforesthills.com/contact-us",
+    "text": "",
+    "len": 762,
+    "title": "Contact – Crazy Meat NYC Forest Hills"
+   },
+   {
+    "url": "https://crazymeatforesthills.com/en/locations/queens-ny",
+    "text": "",
+    "len": 3462,
+    "title": "Queens, NY – Crazy Meat NYC"
+   },
+   {
+    "url": "https://crazymeatforesthills.com/en/locations/rego-park-forest-hills-ny",
+    "text": "",
+    "len": 3532,
+    "title": "Rego Park Forest Hills, NY – Crazy Meat NYC"
+   }
+  ]
+ },
+ "https://www.sababagrill.com/": {
+  "ids": [
+   "bergen-sababa-grill"
+  ],
+  "pages": [
+   {
+    "url": "https://www.sababagrill.com/",
+    "text": "",
+    "len": 21,
+    "title": "502 Bad Gateway"
+   }
+  ]
+ },
+ "http://www.chefrafaeli.com/": {
+  "ids": [
+   "nyc-rafaelis-palace"
+  ],
+  "pages": [
+   {
+    "url": "https://chefrafaeli.com/",
+    "text": "",
+    "len": 2165,
+    "title": "Chef Rafaeli | Professional Cook Chef Rafaeli | Kosher Cook"
+   },
+   {
+    "url": "https://chefrafaeli.com/contact-me/",
+    "text": "",
+    "len": 346,
+    "title": "Contact Me -"
+   },
+   {
+    "url": "https://chefrafaeli.com/about-me/",
+    "text": "",
+    "len": 3499,
+    "title": "Chef Rafaeli | Professional Cook Chef Rafaeli | Kosher Cook"
+   },
+   {
+    "url": "https://chefrafaeli.com/about-me/",
+    "text": "",
+    "len": 3499,
+    "title": "Chef Rafaeli | Professional Cook Chef Rafaeli | Kosher Cook"
+   }
+  ]
+ },
+ "https://burgerbossnj.square.site/": {
+  "ids": [
+   "bergen-burger-boss"
+  ],
+  "pages": [
+   {
+    "url": "https://burgerbossnj.square.site/",
+    "text": "",
+    "len": 679,
+    "title": "Home | Burger Boss"
+   },
+   {
+    "url": "https://burgerbossnj.square.site/about",
+    "text": "",
+    "len": 447,
+    "title": "About | Burger Boss"
+   }
+  ]
+ },
+ "http://www.schnitzelplus.com/": {
+  "ids": [
+   "bergen-schnitzel-plus"
+  ],
+  "pages": [
+   {
+    "url": "https://schnitzelplus.com/",
+    "text": "HOURS & HOLIDAYS\nEVERY WEEK\nSunday – Thursday\nOPEN\nFriday\nCLOSED\nSaturday\nCLOSED\nCall 201-833-2301 or check online ordering for today's hours.\nJEWISH HOLIDAYS\nTu B'Shevat\nOPEN\nPurim\nOPEN\nPassover\nCLOSED\nTisha B'Av",
+    "len": 3884,
+    "title": "Schnitzel+ Teaneck"
    }
   ]
  },
@@ -716,169 +948,27 @@
   "pages": [
    {
     "url": "https://cafechocolatny.com/",
-    "text": ""
+    "text": "",
+    "len": 2223,
+    "title": "Artisan Kosher Chocolate Gift Boxes | NY Cafes & Nationwide Shipping– Cafe Choco"
    },
    {
     "url": "https://cafechocolatny.com/pages/email-us?view=contact",
-    "text": ""
+    "text": "",
+    "len": 885,
+    "title": "Email Us– Cafe Chocolat"
    },
    {
     "url": "https://cafechocolatny.com/pages/contact-us",
-    "text": ""
+    "text": "",
+    "len": 828,
+    "title": "Contact Cafe Chocolat | Orders, Gifts and Locations"
    },
    {
     "url": "https://cafechocolatny.com/pages/order-online",
-    "text": ""
-   }
-  ]
- },
- "http://crazymeatforesthills.com/": {
-  "ids": [
-   "nyc-crazy-meat"
-  ],
-  "pages": [
-   {
-    "url": "https://crazymeatforesthills.com/",
-    "text": ""
-   },
-   {
-    "url": "https://crazymeatforesthills.com/contact-us",
-    "text": ""
-   },
-   {
-    "url": "https://crazymeatforesthills.com/en/locations/queens-ny",
-    "text": ""
-   },
-   {
-    "url": "https://crazymeatforesthills.com/en/locations/rego-park-forest-hills-ny",
-    "text": ""
-   }
-  ]
- },
- "http://www.chefrafaeli.com/": {
-  "ids": [
-   "nyc-rafaelis-palace"
-  ],
-  "pages": [
-   {
-    "url": "https://chefrafaeli.com/",
-    "text": ""
-   },
-   {
-    "url": "https://chefrafaeli.com/contact-me/",
-    "text": ""
-   },
-   {
-    "url": "https://chefrafaeli.com/about-me/",
-    "text": ""
-   },
-   {
-    "url": "https://chefrafaeli.com/about-me/",
-    "text": ""
-   }
-  ]
- },
- "http://www.holyschnitzel.com/": {
-  "ids": [
-   "nyc-holy-schnitzel-queens"
-  ],
-  "pages": [
-   {
-    "url": "https://www.holyschnitzel.com/",
-    "text": ""
-   },
-   {
-    "url": "https://www.holyschnitzel.com/locations",
-    "text": ""
-   }
-  ]
- },
- "https://www.maxandminasicecream.com/": {
-  "ids": [
-   "nyc-max-and-mina-s"
-  ],
-  "pages": [
-   {
-    "url": "https://www.maxandminasicecream.com/",
-    "text": ""
-   },
-   {
-    "url": "https://www.maxandminasicecream.com/contact",
-    "text": ""
-   },
-   {
-    "url": "https://www.maxandminasicecream.com/about",
-    "text": "FRESH REAL FLAVORS\nMADE IN-HOUSE\n17K+\nFlavors invented since we opened. Not counting the ones we've retired, reinvented, or made once at 11pm on a Thursday.\nEvery flavor, in-house. Every week. Since 1997.\nCOME FIND US\n71-26 Main St"
-   }
-  ]
- },
- "http://order.eaturbanpress.com/": {
-  "ids": [
-   "nyc-urban-press"
-  ],
-  "pages": [
-   {
-    "url": "https://order.eaturbanpress.com/",
-    "text": ""
-   },
-   {
-    "url": "https://order.eaturbanpress.com/about",
-    "text": ""
-   }
-  ]
- },
- "http://www.dougiesbbq.com/": {
-  "ids": [
-   "bergen-dougie-s-bbq"
-  ],
-  "pages": [
-   {
-    "url": "http://www.dougiesbbq.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.sababagrill.com/": {
-  "ids": [
-   "bergen-sababa-grill"
-  ],
-  "pages": [
-   {
-    "url": "https://www.sababagrill.com/",
-    "text": ""
-   }
-  ]
- },
- "http://bucketschicken.com/": {
-  "ids": [
-   "bergen-buckets-fried-chicken"
-  ],
-  "pages": [
-   {
-    "url": "https://bucketschicken.com/",
-    "text": ""
-   }
-  ]
- },
- "http://taco185.com/": {
-  "ids": [
-   "bergen-taco-185"
-  ],
-  "pages": [
-   {
-    "url": "https://taco185.square.site/",
-    "text": "Englewood, New Jersey 07631-4373\n(201) 408-2303\ninfo@taco185.com\nMonday\n4:00 pm\n-\n9:00 pm\nTuesday\n4:00 pm\n-\n9:00 pm\nWednesday\n4:00 pm\n-\n9:00 pm\nThursday\n4:00 pm\n-\n9:00 pm\nFriday\nClosed\nSaturday\nClosed\nSunday\n4:00 pm\n-\n9:00 pm"
-   }
-  ]
- },
- "http://www.schnitzelplus.com/": {
-  "ids": [
-   "bergen-schnitzel-plus"
-  ],
-  "pages": [
-   {
-    "url": "https://schnitzelplus.com/",
-    "text": "HOURS & HOLIDAYS\nEVERY WEEK\nSunday – Thursday\nOPEN\nFriday\nCLOSED\nSaturday\nCLOSED\nCall 201-833-2301 or check online ordering for today's hours.\nJEWISH HOLIDAYS\nTu B'Shevat\nOPEN\nPurim\nOPEN\nPassover\nCLOSED\nTisha B'Av"
+    "text": "",
+    "len": 854,
+    "title": "Order Pickup & Delivery | Cafe Chocolat"
    }
   ]
  },
@@ -889,56 +979,9 @@
   "pages": [
    {
     "url": "https://jexpresspizza.com/",
-    "text": ""
-   }
-  ]
- },
- "https://burgerbossnj.square.site/": {
-  "ids": [
-   "bergen-burger-boss"
-  ],
-  "pages": [
-   {
-    "url": "https://burgerbossnj.square.site/",
-    "text": ""
-   },
-   {
-    "url": "https://burgerbossnj.square.site/about",
-    "text": ""
-   }
-  ]
- },
- "https://www.poshcafeny.com/": {
-  "ids": [
-   "nyc-posh-pizza"
-  ],
-  "pages": [
-   {
-    "url": "https://www.poshcafeny.com/",
-    "text": "NEW BREAKFAST CATEGORIES\nMORNINGS JUST GOT BETTER\nToasts. Eggs. Sweets. Savory.\nSun - Fri: 8:00 AM - 12:00 PM\nOrder Breakfast Menu\nBut what makes POSH special is the rich, memorable flavor — the kind that keeps you coming back.\nPOSH is a cozy kosher spot where flavor, variety, and atmosphere meet. From pizza and pasta to sushi rolls and fresh salads — there’s something for every craving, always made with care.\n+1 (718) 268-7777\nHours\nSunday – Thursday\nFriday\nSaturday\n11 AM – 11 PM\n10 AM – 2 PM\n8:30 PM – 1 AM"
-   },
-   {
-    "url": "https://www.poshcafeny.com/contact",
-    "text": "+1 (718) 268-7777\nHours\nSunday – Thursday\nFriday\nSaturday\n11 AM – 11 PM\n10 AM – 2 PM\n8:30 PM – 1 AM"
-   },
-   {
-    "url": "https://www.poshcafeny.com/restaurant-menu?location=Union+Turnpike&menu=classic-pizza",
-    "text": "+1 (718) 268-7777\nHours\nSunday – Thursday\nFriday\nSaturday\n11 AM – 11 PM\n10 AM – 2 PM\n8:30 PM – 1 AM"
-   },
-   {
-    "url": "https://www.poshcafeny.com/restaurant-menu?location=Union+Turnpike&menu=posh-signature-rolls",
-    "text": "+1 (718) 268-7777\nHours\nSunday – Thursday\nFriday\nSaturday\n11 AM – 11 PM\n10 AM – 2 PM\n8:30 PM – 1 AM"
-   }
-  ]
- },
- "https://ordersammysteaneck.com/": {
-  "ids": [
-   "bergen-sammy-s-new-york-bagels"
-  ],
-  "pages": [
-   {
-    "url": "https://www.ordersammysteaneck.com/",
-    "text": "9x13 HOT CATERING TRAYS\nASSORTED PLATTERS — Questions? Text 201-920-0549\nWRAPS PLATTERS — Questions? Text 201-920-0549\nStore hours\nSun 7am–9pm · Mon 6am–8pm · Tue–Thu 6am–9pm · Fri 6am–3pm · Sat 1 hour after Shabbat ends–midnight\nFresh food — all sales final, no returns. If we made a mistake, call us and we'll make it right.\n© 2026\nPickup"
+    "text": "",
+    "len": 265,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -949,97 +992,9 @@
   "pages": [
    {
     "url": "https://www.onelev.com/",
-    "text": ""
-   }
-  ]
- },
- "https://artofgrillsteakhouse.com/": {
-  "ids": [
-   "nyc-art-of-grill"
-  ],
-  "pages": [
-   {
-    "url": "https://www.artofgrillsteakhouse.com/",
-    "text": ""
-   },
-   {
-    "url": "https://www.artofgrillsteakhouse.com/menu?location=Queens+Boulevard&menu=burgers",
-    "text": ""
-   },
-   {
-    "url": "https://www.artofgrillsteakhouse.com/menu?location=Queens+Boulevard&menu=entrees",
-    "text": ""
-   },
-   {
-    "url": "https://www.artofgrillsteakhouse.com/menu?location=Queens+Boulevard&menu=fish-entrees",
-    "text": ""
-   }
-  ]
- },
- "https://peppercrust.com/": {
-  "ids": [
-   "monsey-peppercrust-steakhouse"
-  ],
-  "pages": [
-   {
-    "url": "https://peppercrust.com/",
-    "text": "Message Us\n\nMessage Us\n:OPEN HOURS\nSunday: 5:00 -10:00 PM\nMonday-Wed: 5:30-10:00 PM\nThursday: 5:30-10:15 PM\nFriday- Saturday: Closed\nLet’s Peppercrust™\nSee ya soon!"
-   }
-  ]
- },
- "http://www.thedejavubakery.com/": {
-  "ids": [
-   "bergen-deja-vu-bakery"
-  ],
-  "pages": [
-   {
-    "url": "https://www.thedejavubakery.com/",
-    "text": "Teaneck, New Jersey 07666-2227\n(551) 455-3040\nGet directions\nMonday\n9:00 am\n-\n3:00 pm\nTuesday\n9:00 am\n-\n3:00 pm\nWednesday\n9:00 am\n-\n3:00 pm\nThursday\n9:00 am\n-\n3:00 pm\nFriday\n9:00 am\n-\n2:00 pm\nSaturday\nClosed\nSunday\n9:00 am\n-\n3:00 pm"
-   },
-   {
-    "url": "https://www.thedejavubakery.com/contact-us",
-    "text": ""
-   },
-   {
-    "url": "https://www.thedejavubakery.com/about",
-    "text": ""
-   }
-  ]
- },
- "http://www.poppysbagels.com/": {
-  "ids": [
-   "bergen-fialkoff-s-pizza-poppy-s-bagels"
-  ],
-  "pages": [],
-  "err": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://www.poppysbagels.com/\", waiting until \"domcontentloaded\"\n"
- },
- "http://www.butterflake.com/": {
-  "ids": [
-   "bergen-butterflake-bakeshop"
-  ],
-  "pages": [
-   {
-    "url": "https://shopbutterflake.com/",
-    "text": ""
-   },
-   {
-    "url": "https://shopbutterflake.com/pages/contact-us",
-    "text": ""
-   }
-  ]
- },
- "https://www.chicknchuck.com/": {
-  "ids": [
-   "monsey-chick-n-chuck"
-  ],
-  "pages": [
-   {
-    "url": "https://chicknchuck.com/home",
-    "text": "Gift Cards\nAccessories\nContact\nHOURS\nSunday - Thursday\n12:00pm to 12:00am\n(Please Call for Friday\n& Motzei Shabbos Hours)"
-   },
-   {
-    "url": "https://chicknchuck.com/contact",
-    "text": "Gift Cards\nAccessories\nContact\nHOURS\nSunday - Thursday\n12:00pm to 12:00am\n(Please Call for Friday\n& Motzei Shabbos Hours)"
+    "text": "",
+    "len": 262,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1050,7 +1005,72 @@
   "pages": [
    {
     "url": "http://mikeburgers.com/",
-    "text": ""
+    "text": "",
+    "len": 168,
+    "title": "Mike's Burgers"
+   }
+  ]
+ },
+ "https://glattgeshmak.com/": {
+  "ids": [
+   "monsey-glatt-geshmak-pomona"
+  ],
+  "pages": [
+   {
+    "url": "https://glattgeshmak.com/",
+    "text": "",
+    "len": 264,
+    "title": "Just a moment..."
+   }
+  ]
+ },
+ "https://artofgrillsteakhouse.com/": {
+  "ids": [
+   "nyc-art-of-grill"
+  ],
+  "pages": [
+   {
+    "url": "https://www.artofgrillsteakhouse.com/",
+    "text": "",
+    "len": 2076,
+    "title": "Kosher Steakhouse in Forest Hills, Queens | Art of Grill"
+   },
+   {
+    "url": "https://www.artofgrillsteakhouse.com/menu?location=Queens+Boulevard&menu=burgers",
+    "text": "",
+    "len": 1832,
+    "title": "Burgers in Forest Hills | Art of Grill"
+   },
+   {
+    "url": "https://www.artofgrillsteakhouse.com/menu?location=Queens+Boulevard&menu=entrees",
+    "text": "",
+    "len": 1649,
+    "title": "Best entrees in Forest Hills | Art of Grill"
+   },
+   {
+    "url": "https://www.artofgrillsteakhouse.com/menu?location=Queens+Boulevard&menu=fish-entrees",
+    "text": "",
+    "len": 1196,
+    "title": "Fish Entrees in Forest Hills | Art of Grill"
+   }
+  ]
+ },
+ "http://www.butterflake.com/": {
+  "ids": [
+   "bergen-butterflake-bakeshop"
+  ],
+  "pages": [
+   {
+    "url": "https://shopbutterflake.com/",
+    "text": "",
+    "len": 10516,
+    "title": "ButterFlake"
+   },
+   {
+    "url": "https://shopbutterflake.com/pages/contact-us",
+    "text": "",
+    "len": 93,
+    "title": "Contact Us – ButterFlake"
    }
   ]
  },
@@ -1068,37 +1088,9 @@
   "pages": [
    {
     "url": "https://krispybygg.com/",
-    "text": ""
-   }
-  ]
- },
- "https://glattgeshmak.com/": {
-  "ids": [
-   "monsey-glatt-geshmak-pomona"
-  ],
-  "pages": [
-   {
-    "url": "https://glattgeshmak.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.modernbreadandbagel.com/": {
-  "ids": [
-   "bergen-modern-bread-and-bagel"
-  ],
-  "pages": [
-   {
-    "url": "https://www.modernbreadandbagel.com/",
-    "text": "3:00 PM to 5:00 PM\nDINNER\nMidtown\nSunday to Thursday:\n5:00 PM to 9:30 PM ​\nUpper East Side\nSunday to Wednesday:\n5:00 PM – 9:30 PM\nThursday to Saturday\n5:00 PM - Midnight\nWhat Our Customers Are Saying\nWe Are Shipping Nationwide!"
-   },
-   {
-    "url": "https://www.modernbreadandbagel.com/locations",
-    "text": ""
-   },
-   {
-    "url": "https://www.modernbreadandbagel.com/contact-us",
-    "text": ""
+    "text": "",
+    "len": 262,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1109,7 +1101,9 @@
   "pages": [
    {
     "url": "https://www.nussyscuisine.com/",
-    "text": ""
+    "text": "",
+    "len": 1068,
+    "title": "Nussys Cuisine"
    }
   ]
  },
@@ -1121,29 +1115,9 @@
   "pages": [
    {
     "url": "https://havajavaonline.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.libanyc.com/": {
-  "ids": [
-   "nyc-liba"
-  ],
-  "pages": [
-   {
-    "url": "https://libanyc.com/",
-    "text": ""
-   }
-  ]
- },
- "https://rellacafe.com/": {
-  "ids": [
-   "monsey-rella-cafe"
-  ],
-  "pages": [
-   {
-    "url": "https://rellacafe.com/",
-    "text": "(845) 618-5800\nAddress\n400 Rella Blvd #178,\nMontebello, NY 10901\nHours\nMon - Thursday: 8:15am - 4pm\nFriday - Sunday: Closed\n400 Rella Boulevard\nMontebello, NY 10901\nKeyboard shortcuts"
+    "text": "",
+    "len": 559,
+    "title": "Hava Java"
    }
   ]
  },
@@ -1154,15 +1128,66 @@
   "pages": [
    {
     "url": "https://www.cakeandconj.com/",
-    "text": ""
+    "text": "",
+    "len": 924,
+    "title": "Home | Cake & Co."
    },
    {
     "url": "https://www.cakeandconj.com/contactus",
-    "text": ""
+    "text": "",
+    "len": 336,
+    "title": "Cake & Co. | Contact Us"
    },
    {
     "url": "https://www.cakeandconj.com/aboutus",
-    "text": ""
+    "text": "",
+    "len": 1083,
+    "title": "Cake & Co. | About Us"
+   }
+  ]
+ },
+ "https://www.modernbreadandbagel.com/": {
+  "ids": [
+   "bergen-modern-bread-and-bagel"
+  ],
+  "pages": [
+   {
+    "url": "https://www.modernbreadandbagel.com/",
+    "text": "3:00 PM to 5:00 PM\nDINNER\nMidtown\nSunday to Thursday:\n5:00 PM to 9:30 PM ​\nUpper East Side\nSunday to Wednesday:\n5:00 PM – 9:30 PM\nThursday to Saturday\n5:00 PM - Midnight\nWhat Our Customers Are Saying\nWe Are Shipping Nationwide!",
+    "len": 2291,
+    "title": "HOME | Modern Bread & Bagel"
+   },
+   {
+    "url": "https://www.modernbreadandbagel.com/locations",
+    "text": "",
+    "len": 1580,
+    "title": "Locations (List) | Modern Bread & Bagel"
+   },
+   {
+    "url": "https://www.modernbreadandbagel.com/contact-us",
+    "text": "",
+    "len": 1450,
+    "title": "CONTACT US | Modern Bread & Bagel"
+   }
+  ]
+ },
+ "http://www.poppysbagels.com/": {
+  "ids": [
+   "bergen-fialkoff-s-pizza-poppy-s-bagels"
+  ],
+  "pages": [],
+  "err": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://www.poppysbagels.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "https://www.libanyc.com/": {
+  "ids": [
+   "nyc-liba"
+  ],
+  "pages": [
+   {
+    "url": "https://libanyc.com/",
+    "text": "",
+    "len": 33,
+    "title": "LIBA — Mediterranean Restaurant in Brooklyn"
    }
   ]
  },
@@ -1173,18 +1198,9 @@
   "pages": [
    {
     "url": "https://justmunch.com/",
-    "text": ""
-   }
-  ]
- },
- "http://www.risewellness.net/": {
-  "ids": [
-   "monsey-rise-juicery"
-  ],
-  "pages": [
-   {
-    "url": "https://www.risewellness.net/",
-    "text": ""
+    "text": "",
+    "len": 261,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1196,7 +1212,22 @@
   "pages": [
    {
     "url": "https://cafespoons.com/",
-    "text": ""
+    "text": "",
+    "len": 20,
+    "title": "Home - Cafe Spoons"
+   }
+  ]
+ },
+ "http://www.risewellness.net/": {
+  "ids": [
+   "monsey-rise-juicery"
+  ],
+  "pages": [
+   {
+    "url": "https://www.risewellness.net/",
+    "text": "",
+    "len": 9079,
+    "title": "Vitamins and Supplements To Keep You Healthy - Naturally You – Naturally You"
    }
   ]
  },
@@ -1207,11 +1238,15 @@
   "pages": [
    {
     "url": "https://www.order.store/store/slice-n-spice/w19NXxq6RqKjCh8t90ajbw",
-    "text": "GODZILLA ROLL (TEMPURA)\n$18.40 •  83% (6)\nFull Menu\nMon 9:15 AM – 7:45 PM\nPIZZA SLICE\nPIZZA PIE\nPERSONAL PIE"
+    "text": "GODZILLA ROLL (TEMPURA)\n$18.40 •  83% (6)\nFull Menu\nMon 9:15 AM – 7:45 PM\nPIZZA SLICE\nPIZZA PIE\nPERSONAL PIE",
+    "len": 2950,
+    "title": "Order Slice N Spice - Menu & Prices - Airmont Delivery | Uber Eats"
    },
    {
     "url": "https://www.order.store/store/slice-n-spice/w19NXxq6RqKjCh8t90ajbw?mod=storeInfo&modctx=%257B%2522storeSlug%2522%253A%2522slice-n-spice%2522%252C%2522storeUuid%2522%253A%2522c35f4d5f-1aba-46a2-a30a-1f2df746a36f%2522%252C%2522sectionUuid%2522%253A%2522%2522%257D&ps=1",
-    "text": "GODZILLA ROLL (TEMPURA)\n$18.40 •  83% (6)\nFull Menu\nMon 9:15 AM – 7:45 PM\nPIZZA SLICE\nPIZZA PIE\nPERSONAL PIE"
+    "text": "GODZILLA ROLL (TEMPURA)\n$18.40 •  83% (6)\nFull Menu\nMon 9:15 AM – 7:45 PM\nPIZZA SLICE\nPIZZA PIE\nPERSONAL PIE",
+    "len": 3139,
+    "title": "Order Slice N Spice - Menu & Prices - Airmont Delivery | Uber Eats"
    }
   ]
  },
@@ -1222,7 +1257,22 @@
   "pages": [
    {
     "url": "https://sabrashackkosher.com/",
-    "text": ""
+    "text": "",
+    "len": 10947,
+    "title": "Sabra Shack Kosher - Brooklyn, NY - 2919 Avenue J - Hours, Menu, Order"
+   }
+  ]
+ },
+ "https://sunflowercafe.com/": {
+  "ids": [
+   "nyc-sunflower-cafe"
+  ],
+  "pages": [
+   {
+    "url": "https://sunflowercafe.com/",
+    "text": "",
+    "len": 172,
+    "title": "Home - Sunflower Cafe"
    }
   ]
  },
@@ -1234,70 +1284,9 @@
   "pages": [
    {
     "url": "https://www.hellosesame.com/",
-    "text": "ORDER DONUTS IN LAKEWOOD\nand surrounding areas*\nEXTENDED\nChanukah Hours\nBROOKLYN LOCATIONS\n6AM — 9PM\nLAKEWOOD LOCATION"
-   }
-  ]
- },
- "http://www.citycafekosher.com/": {
-  "ids": [
-   "nyc-city-cafe-kosher"
-  ],
-  "pages": [
-   {
-    "url": "https://citycafekosher.com/",
-    "text": "VISIT US\nHours & Location\nWe can’t wait to serve you.\nHours\nSunday\nClosed all summer\nMonday\n11:00 AM – 7:00 PM\nTuesday\n11:00 AM – 7:00 PM\nWednesday\n11:00 AM – 7:00 PM\nThursday\n11:00 AM – 7:00 PM\nFriday\n10:00 AM – 2:30 PM\nSaturday\nClosed (Shabbos)\nLocation\n4923 18th Avenue\nBrooklyn NY 11204"
-   }
-  ]
- },
- "https://sunflowercafe.com/": {
-  "ids": [
-   "nyc-sunflower-cafe"
-  ],
-  "pages": [
-   {
-    "url": "https://sunflowercafe.com/",
-    "text": ""
-   }
-  ]
- },
- "https://eshkosherpizza.com/": {
-  "ids": [
-   "nyc-esh-kosher-pizza"
-  ],
-  "pages": [
-   {
-    "url": "https://eshkosherpizza.com/",
-    "text": "1379 Coney Island Avenue\nBrooklyn, NY 11230\nLOCATION & DIRECTIONS\nOpening hours\nSunday\n11:00 AM–7:30 PM\nMonday\n11:00 AM–7:30 PM\nTuesday\n11:00 AM–7:30 PM\nWednesday\n11:00 AM–7:30 PM\nThursday\n11:00 AM–8:00 PM\nFriday\n11:00 AM–2:00 PM\nSaturday\n6:30 PM–11:30 PM\nHours match our online ordering schedule. Call for holiday hours.\nBRING ESH"
-   },
-   {
-    "url": "https://eshkosherpizza.com/visit/",
-    "text": "1379 Coney Island Avenue\nBrooklyn, NY 11230\nGET DIRECTIONS\nOPENING HOURS.\nSunday\n11:00 AM–7:30 PM\nMonday\n11:00 AM–7:30 PM\nTuesday\n11:00 AM–7:30 PM\nWednesday\n11:00 AM–7:30 PM\nThursday\n11:00 AM–8:00 PM\nFriday\n11:00 AM–2:00 PM\nSaturday\n6:30 PM–11:30 PM\nHours match our online ordering schedule. Call for holiday hours.\nGET IN TOUCH."
-   },
-   {
-    "url": "https://eshkosherpizza.com/about/",
-    "text": ""
-   }
-  ]
- },
- "http://centralpizzaco.com/": {
-  "ids": [
-   "five-central-pizza-co"
-  ],
-  "pages": [
-   {
-    "url": "https://www.centralpizzaco.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.pizzaheightsbk.com/": {
-  "ids": [
-   "nyc-pizza-heights-on-albany"
-  ],
-  "pages": [
-   {
-    "url": "https://www.pizzaheightsbk.com/",
-    "text": "(347) 425-1450\ninfo@pizzaheightsbk.com\nGet directions\nMonday\n11:00 am\n-\n8:00 pm\nTuesday\n11:00 am\n-\n8:00 pm\nWednesday\n11:00 am\n-\n8:00 pm\nThursday\n11:00 am\n-\n9:00 pm\nFriday\nClosed\nSaturday\n5:40 pm\n-\n12:00 am\nSunday\n12:00 pm\n-\n8:00 pm"
+    "text": "ORDER DONUTS IN LAKEWOOD\nand surrounding areas*\nEXTENDED\nChanukah Hours\nBROOKLYN LOCATIONS\n6AM — 9PM\nLAKEWOOD LOCATION",
+    "len": 1300,
+    "title": "Sesame – Freshly Made, Always Delicious"
    }
   ]
  },
@@ -1308,7 +1297,22 @@
   "pages": [
    {
     "url": "https://kaifengsi.com/",
-    "text": ""
+    "text": "",
+    "len": 0,
+    "title": "Kaifeng Staten Island"
+   }
+  ]
+ },
+ "http://centralpizzaco.com/": {
+  "ids": [
+   "five-central-pizza-co"
+  ],
+  "pages": [
+   {
+    "url": "https://www.centralpizzaco.com/",
+    "text": "",
+    "len": 883,
+    "title": "Central Pizza Co | Order Gourmet Pizza Now"
    }
   ]
  },
@@ -1319,34 +1323,21 @@
   "pages": [
    {
     "url": "https://www.asiaglatt.com/",
-    "text": ""
+    "text": "",
+    "len": 313,
+    "title": "Asia Glatt Kosher - Kosher Restaurant"
    },
    {
     "url": "https://www.asiaglatt.com/contact/index.html",
-    "text": ""
+    "text": "",
+    "len": 225,
+    "title": "Contact - Asia Glatt Kosher"
    },
    {
     "url": "https://www.asiaglatt.com/about-us/index.html",
-    "text": ""
-   }
-  ]
- },
- "https://www.dairypalace.net/": {
-  "ids": [
-   "nyc-dairy-palace"
-  ],
-  "pages": [
-   {
-    "url": "https://www.dairypalace.net/",
-    "text": ""
-   },
-   {
-    "url": "https://www.dairypalace.net/contact-us/",
-    "text": ""
-   },
-   {
-    "url": "https://www.dairypalace.net/about/",
-    "text": ""
+    "text": "",
+    "len": 900,
+    "title": "About Us - Asia Glatt Kosher"
    }
   ]
  },
@@ -1357,52 +1348,28 @@
   "pages": [],
   "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://traditionseatery.com/\nCall log:\n  - navigating to \"https://traditionseatery.com/\", waiting until \"domcontentloaded\"\n"
  },
- "http://www.chimichurricc.com/": {
+ "https://www.dairypalace.net/": {
   "ids": [
-   "five-chimichurri"
+   "nyc-dairy-palace"
   ],
   "pages": [
    {
-    "url": "https://www.chimichurricc.com/",
-    "text": ""
+    "url": "https://www.dairypalace.net/",
+    "text": "",
+    "len": 4263,
+    "title": "Home - Dairy Palace"
    },
    {
-    "url": "https://www.chimichurricc.com/contact-us",
-    "text": ""
-   }
-  ]
- },
- "https://www.thestarting5t.com/": {
-  "ids": [
-   "five-the-starting-five"
-  ],
-  "pages": [
-   {
-    "url": "https://www.thestarting5t.com/",
-    "text": ""
+    "url": "https://www.dairypalace.net/contact-us/",
+    "text": "",
+    "len": 1008,
+    "title": "Contact Us - Dairy Palace"
    },
    {
-    "url": "https://www.thestarting5t.com/contact-us",
-    "text": ""
-   }
-  ]
- },
- "http://geffenglatt.com/": {
-  "ids": [
-   "five-geffen-glatt"
-  ],
-  "pages": [
-   {
-    "url": "https://geffenglatt.com/",
-    "text": "GOOD\nMOOD\nFOOD\nOUR HOURS\nMon–Thu\n11AM – 11PM\nFriday\n8AM – 3PM\nSaturday\nClosed\nSunday\n2PM – 11PM\nORDER ONLINE\nEXPLORE\nMenu\nGallery\nContact Us\nHOURS\nMon–Thu: 11:00 AM – 11:00 PM\nFriday: 8:00 AM – 3:00 PM\nSaturday: Closed\nSunday: 2:00 PM – 11:00 PM\n© 2026 Geffen Glatt · All rights reserved"
-   },
-   {
-    "url": "https://geffenglatt.com/contact",
-    "text": "MOOD\nFOOD\nDo you have dietary concerns? Questions about an upcoming event? Drop us a line, and we'll get back to you soon.\nHOURS\nMon\n11:00 am – 11:00 pm\nTue\n11:00 am – 11:00 pm\nWed\n11:00 am – 11:00 pm\nThu\n11:00 am – 11:00 pm\nFri\n8:00 am – Closing (Before Shabbat)\nSat\nClosed\nSun\n2:00 pm – 11:00 pm\nYOUR NAME\nYOUR EMAIL\nMenu\nGallery\nContact Us\nHOURS\nMon–Thu: 11:00 AM – 11:00 PM\nFriday: 8:00 AM – 3:00 PM\nSaturday: Closed\nSunday: 2:00 PM – 11:00 PM\n© 2026 Geffen Glatt · All rights reserved"
-   },
-   {
-    "url": "https://geffenglatt.com/about",
-    "text": "GOOD\nMOOD\nFOOD\nHOURS\nMonday\n11:00 am – 11:00 pm\nTuesday\n11:00 am – 11:00 pm\nWednesday\n11:00 am – 11:00 pm\nThursday\n11:00 am – 11:00 pm\nFriday\n8:00 am – Before Shabbat\nSaturday\nClosed\nSunday\n2:00 pm – 11:00 pm\nGlatt Kosher · Hewlett, NY\nNAVIGATION\nMenu\nGallery\nContact Us\nHOURS\nMon–Thu: 11:00 AM – 11:00 PM\nFriday: 8:00 AM – 3:00 PM\nSaturday: Closed\nSunday: 2:00 PM – 11:00 PM\n© 2026 Geffen Glatt · All rights reserved"
+    "url": "https://www.dairypalace.net/about/",
+    "text": "",
+    "len": 2704,
+    "title": "About Us - Dairy Palace"
    }
   ]
  },
@@ -1413,36 +1380,41 @@
   "pages": [],
   "err": "Error: page.goto: net::ERR_EMPTY_RESPONSE at http://www.tomahawksteakhouse.net/\nCall log:\n  - navigating to \"http://www.tomahawksteakhouse.net/\", waiting until \"domcontentloaded\"\n"
  },
- "https://munchysgrillny.com/": {
+ "http://www.chimichurricc.com/": {
   "ids": [
-   "five-munchy-s-grill"
+   "five-chimichurri"
   ],
   "pages": [
    {
-    "url": "https://www.munchysgrillny.com/",
-    "text": "ORDER NOW\nFIND LOCATION\nHOURS OF OPERATION\nEVERY SUN - THURS\nOPEN LATE ON THURSDAYS!\n11AM - 1AM\nMORE INFO\nFRIDAY\nONE HOUR BEFORE SHABAT\n11 AM\nMORE INFO\nSATURDAY\nONE HOUR AFTER SHABAT\nUNTIL 1AM\nMORE INFO\nBurgers/Baguette Sandwiches"
+    "url": "https://www.chimichurricc.com/",
+    "text": "",
+    "len": 426,
+    "title": "Order Online | Chimichurri Charcoal Chicken"
+   },
+   {
+    "url": "https://www.chimichurricc.com/contact-us",
+    "text": "",
+    "len": 626,
+    "title": "Contact Us | Chimichurri Charcoal Chicken"
    }
   ]
  },
- "https://jerusalemfamouspizza.com/": {
+ "https://www.thestarting5t.com/": {
   "ids": [
-   "five-jerusalem-pizza"
+   "five-the-starting-five"
   ],
   "pages": [
    {
-    "url": "https://jerusalemfamouspizza.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.capriny.com/": {
-  "ids": [
-   "five-capri"
-  ],
-  "pages": [
+    "url": "https://www.thestarting5t.com/",
+    "text": "",
+    "len": 141,
+    "title": "Order Online | Thestarting5t.com"
+   },
    {
-    "url": "https://www.capriny.com/",
-    "text": "1047 Broadway\nWoodmere, New York 11598\n​\nHours:\nMonday:11:00am-7:30pm\nTuesday-Thursday: 11:00am-8:00pm\nFriday : Closed\nSaturday: (30 Minutes Open After Rabbeinu Tam) 11:30pm\nSunday: 10:30am-8:00pm\nDirections\nOrder Online\nCater Your Next Event\n1047 Broadway\nWoodmere, New York 11598\n​\nHours:\nMonday:11:00am-7:30pm\nTuesday-Thursday: 11:00am-7:30pm\nFriday : 10:30am-2:30pm\nSaturday: Closed\nSunday: 10:30am-8:00pm\nSubscribe to our Newsletter\nStay up to date with us for specials, events, and more!\nEmail*"
+    "url": "https://www.thestarting5t.com/contact-us",
+    "text": "",
+    "len": 469,
+    "title": "Contact Us | Thestarting5t.com"
    }
   ]
  },
@@ -1453,7 +1425,9 @@
   "pages": [
    {
     "url": "https://sunflowercafe.com/",
-    "text": ""
+    "text": "",
+    "len": 172,
+    "title": "Home - Sunflower Cafe"
    }
   ]
  },
@@ -1464,29 +1438,35 @@
   "pages": [
    {
     "url": "https://hotbagelslakewood.com/",
-    "text": ""
+    "text": "",
+    "len": 1304,
+    "title": "Hot Bagels Lakewood"
    }
   ]
  },
- "https://pizzapluslakewood.com/": {
+ "https://jerusalemfamouspizza.com/": {
   "ids": [
-   "lakewood-pizza-plus"
+   "five-jerusalem-pizza"
   ],
   "pages": [
    {
-    "url": "https://pizzapluslakewood.com/",
-    "text": ""
+    "url": "https://jerusalemfamouspizza.com/",
+    "text": "",
+    "len": 9503,
+    "title": "Jerusalem Pizza - Cedarhurst, NY - 700 W Broadway - Hours, Menu, Order"
    }
   ]
  },
- "https://nickiseats.com/": {
+ "https://www.capriny.com/": {
   "ids": [
-   "lakewood-nicki-s"
+   "five-capri"
   ],
   "pages": [
    {
-    "url": "https://nickiseats.com/",
-    "text": "phone\nPhone Number\n(732) 901-7874\nHours\nSunday- Thursday: 10AM - 9PM\nFriday - Saturday: Closed\n115 2nd Street\nLakewood, NJ 08701\nKeyboard shortcuts"
+    "url": "https://www.capriny.com/",
+    "text": "1047 Broadway\nWoodmere, New York 11598\n​\nHours:\nMonday:11:00am-7:30pm\nTuesday-Thursday: 11:00am-8:00pm\nFriday : Closed\nSaturday: (30 Minutes Open After Rabbeinu Tam) 11:30pm\nSunday: 10:30am-8:00pm\nDirections\nOrder Online\nCater Your Next Event\n1047 Broadway\nWoodmere, New York 11598\n​\nHours:\nMonday:11:00am-7:30pm\nTuesday-Thursday: 11:00am-7:30pm\nFriday : 10:30am-2:30pm\nSaturday: Closed\nSunday: 10:30am-8:00pm\nSubscribe to our Newsletter\nStay up to date with us for specials, events, and more!\nEmail*",
+    "len": 2993,
+    "title": "Home | Capri"
    }
   ]
  },
@@ -1497,7 +1477,22 @@
   "pages": [
    {
     "url": "http://bagelnosh.com/",
-    "text": ""
+    "text": "",
+    "len": 130,
+    "title": "Coming Soon"
+   }
+  ]
+ },
+ "https://pizzapluslakewood.com/": {
+  "ids": [
+   "lakewood-pizza-plus"
+  ],
+  "pages": [
+   {
+    "url": "https://pizzapluslakewood.com/",
+    "text": "",
+    "len": 269,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1508,18 +1503,9 @@
   "pages": [
    {
     "url": "https://www.thepizano.com/",
-    "text": ""
-   }
-  ]
- },
- "http://thatsushispot.com/": {
-  "ids": [
-   "lakewood-that-sushi-spot"
-  ],
-  "pages": [
-   {
-    "url": "https://thatsushispot.com/",
-    "text": ""
+    "text": "",
+    "len": 2975,
+    "title": "The Pizano - Fine Italian Kosher Cafe & Sushi in Lakewood, NJ"
    }
   ]
  },
@@ -1530,29 +1516,22 @@
   "pages": [
    {
     "url": "https://mendelsohns.com/",
-    "text": ""
+    "text": "",
+    "len": 189,
+    "title": "Mendelsohn's | Mendelsohn's"
    }
   ]
  },
- "https://www.teyavon.com/": {
+ "http://thatsushispot.com/": {
   "ids": [
-   "lakewood-teyavon"
+   "lakewood-that-sushi-spot"
   ],
   "pages": [
    {
-    "url": "https://www.teyavon.com/",
-    "text": ""
-   }
-  ]
- },
- "http://boloeats.com/": {
-  "ids": [
-   "lakewood-bolo"
-  ],
-  "pages": [
-   {
-    "url": "https://www.ubereats.com/store/bolo-lakewood/_w9a0MuVWe6DIF_Fkljpcw?diningMode=DELIVERY",
-    "text": ""
+    "url": "https://thatsushispot.com/",
+    "text": "",
+    "len": 1892,
+    "title": "That Sushi Spot | Sushi That Hits The Spot"
    }
   ]
  },
@@ -1563,41 +1542,22 @@
   "pages": [
    {
     "url": "https://www.sushitari.com/",
-    "text": ""
+    "text": "",
+    "len": 115,
+    "title": "Sushi Tari"
    }
   ]
  },
- "https://mikeschicken.com/": {
+ "http://boloeats.com/": {
   "ids": [
-   "lakewood-mike-s-chicken"
+   "lakewood-bolo"
   ],
   "pages": [
    {
-    "url": "https://mikeschicken.com/",
-    "text": "Skip to content\nThis month we're rounding up for Chaveirim of Central Jersey\n→\nCLOSED\nCLOSED FOR ASARA BETEVES — REOPENING TOMORROW AT 11 AM · ACCEPTING SCHEDULED ORDERS\nVIEW ALL FAQS\nFIND US IN LAKEWOOD, NJ\n700 Cedarbridge Avenue Unit 7, Lakewood, NJ 08701\nSun 2pm–10pm · Mon–Thu 12pm–10pm · Fri 9:15am–1:30pm\nHOURS & DIRECTIONS\nHUNGRY YET?\nSkip the line. Order pickup or delivery in under a minute."
-   },
-   {
-    "url": "https://mikeschicken.com/feedback?category=request&tag=dropoff_location&message=I%27d+like+to+request+a+drop-off+location+in+my+area.",
-    "text": "Skip to content\nThis month we're rounding up for Chaveirim of Central Jersey\n→\nCLOSED\nCLOSED FOR ASARA BETEVES — REOPENING TOMORROW AT 11 AM · ACCEPTING SCHEDULED ORDERS"
-   },
-   {
-    "url": "https://mikeschicken.com/location",
-    "text": "Skip to content\nThis month we're rounding up for Chaveirim of Central Jersey\n→\nCLOSED\nCLOSED FOR ASARA BETEVES — REOPENING TOMORROW AT 11 AM · ACCEPTING SCHEDULED ORDERS\nGET DIRECTIONS\nORDER ONLINE\nALSO ORDER THROUGH\nHOURS\nSUNDAY\n1:30 PM – 10 PM\nMONDAY\n11 AM – 10 PM\nTUESDAY\n11 AM – 10 PM\nWEDNESDAY\n11 AM – 10 PM\nTHURSDAY\n11 AM – 10 PM\nFRIDAY\n9:30 AM – 1:30 PM\nSATURDAY\nClosed\nSEE YOU SOON\nSwing by for the best chicken in Lakewood. We'll be here."
-   },
-   {
-    "url": "https://mikeschicken.com/feedback",
-    "text": "Skip to content\nThis month we're rounding up for Chaveirim of Central Jersey\n→\nCLOSED\nCLOSED FOR ASARA BETEVES — REOPENING TOMORROW AT 11 AM · ACCEPTING SCHEDULED ORDERS"
-   }
-  ]
- },
- "http://www.lutali.com/": {
-  "ids": [
-   "lakewood-lutali-cafe"
-  ],
-  "pages": [
-   {
-    "url": "https://lutali.com/",
-    "text": ""
+    "url": "https://www.ubereats.com/store/bolo-lakewood/_w9a0MuVWe6DIF_Fkljpcw?diningMode=DELIVERY",
+    "text": "",
+    "len": 264,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1608,33 +1568,16 @@
   "pages": [],
   "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.paprikacater.com/\nCall log:\n  - navigating to \"https://www.paprikacater.com/\", waiting until \"domcontentloaded\"\n"
  },
- "http://www.estreia978.com/": {
+ "https://www.teyavon.com/": {
   "ids": [
-   "lakewood-estreia"
+   "lakewood-teyavon"
   ],
   "pages": [
    {
-    "url": "https://www.estreia978.com/",
-    "text": "First Name\nLast Name\nEmail\nhours & directions\nSunday through Thursday Seating from 5 PM - 10:30 PM\n978 River Avenue\nLakewood, NJ 08701\nOn-site parking available"
-   },
-   {
-    "url": "https://www.estreia978.com/contactus",
-    "text": "First Name\nLast Name\nEmail\nhours & directions\nSunday through Thursday Seating from 5 PM - 10:30 PM\n978 River Avenue\nLakewood, NJ 08701\nOn-site parking available"
-   },
-   {
-    "url": "https://www.estreia978.com/about-us",
-    "text": "First Name\nLast Name\nEmail\nhours & directions\nSunday through Thursday Seating from 5 PM - 10:30 PM\n978 River Avenue\nLakewood, NJ 08701\nOn-site parking available"
-   }
-  ]
- },
- "http://houseofsubsny.com/": {
-  "ids": [
-   "li-house-of-subs"
-  ],
-  "pages": [
-   {
-    "url": "https://houseofsubsny.com/",
-    "text": "Plan an event\nHOURS & LOCATION\nCome hungry. Middle Neck Road.\nStore hours\nSunday – Thursday\t11 am – 9 pm\nFriday (pickup only)\t11 am – 1 hr before Shabbat\nSaturday\tClosed\nWe're shomer Shabbat — Friday we close an hour before candle-lighting and Saturday the grill rests. See you Sunday.\nFind us\n579B Middle Neck Rd"
+    "url": "https://www.teyavon.com/",
+    "text": "",
+    "len": 219,
+    "title": "TeyAvon"
    }
   ]
  },
@@ -1645,7 +1588,22 @@
   "pages": [
    {
     "url": "https://www.quickkosher2go.com/",
-    "text": "Your quick kosher bite run.\nORDER NOW\n1690 Madison Ave Lakewood NJ / 732.573.7900\nHours 4:00pm-2:00am"
+    "text": "Your quick kosher bite run.\nORDER NOW\n1690 Madison Ave Lakewood NJ / 732.573.7900\nHours 4:00pm-2:00am",
+    "len": 118,
+    "title": "Quick kosher 2 go"
+   }
+  ]
+ },
+ "http://www.lutali.com/": {
+  "ids": [
+   "lakewood-lutali-cafe"
+  ],
+  "pages": [
+   {
+    "url": "https://lutali.com/",
+    "text": "",
+    "len": 383,
+    "title": "Lutali"
    }
   ]
  },
@@ -1656,7 +1614,9 @@
   "pages": [
    {
     "url": "https://paradisecatering.app/",
-    "text": "Crispy, golden perfection at every catering event.\nView in Menu →\n🍣 Sushi & Rolls\nSushi Boat at Sunset\nOur masterfully crafted sushi, served in style at your venue.\nView in Menu →\n🍽️ Catering"
+    "text": "Crispy, golden perfection at every catering event.\nView in Menu →\n🍣 Sushi & Rolls\nSushi Boat at Sunset\nOur masterfully crafted sushi, served in style at your venue.\nView in Menu →\n🍽️ Catering",
+    "len": 6784,
+    "title": "Paradise Pizza & Sushi | Kosher Pizza, Sushi & Catering"
    }
   ]
  },
@@ -1667,18 +1627,9 @@
   "pages": [
    {
     "url": "https://pureganic-cafe.com/",
-    "text": ""
-   }
-  ]
- },
- "https://www.glatt27.com/": {
-  "ids": [
-   "hp-glatt-27"
-  ],
-  "pages": [
-   {
-    "url": "https://www.glatt27.com/",
-    "text": ""
+    "text": "",
+    "len": 266,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1689,11 +1640,28 @@
   "pages": [
    {
     "url": "https://giddyspizzeria.com/highland-park/",
-    "text": ""
+    "text": "",
+    "len": 673,
+    "title": "Highland Park - Giddy's Pizza and Cafe"
    },
    {
     "url": "https://giddyspizzeria.com/about/",
-    "text": ""
+    "text": "",
+    "len": 842,
+    "title": "About - Giddy's Pizza and Cafe"
+   }
+  ]
+ },
+ "https://www.glatt27.com/": {
+  "ids": [
+   "hp-glatt-27"
+  ],
+  "pages": [
+   {
+    "url": "https://www.glatt27.com/",
+    "text": "",
+    "len": 263,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1704,11 +1672,15 @@
   "pages": [
    {
     "url": "https://www.cafekriza.com/",
-    "text": ""
+    "text": "",
+    "len": 67,
+    "title": "Cafe Kriza | Kosher Dairy Catering and Cafe | 45 Middle Neck Road, Great Neck Pl"
    },
    {
     "url": "https://www.cafekriza.com/location-hours",
-    "text": ""
+    "text": "",
+    "len": 506,
+    "title": "Hours & Location | Café Kriza"
    }
   ]
  },
@@ -1719,7 +1691,9 @@
   "pages": [
    {
     "url": "https://www.reubensglattspot.com/welcome",
-    "text": ""
+    "text": "",
+    "len": 2078,
+    "title": "Reuben's Glatt Spot | Kosher Catering and Takeout"
    }
   ]
  },
@@ -1731,11 +1705,15 @@
   "pages": [
    {
     "url": "https://holyschnitzel.com/",
-    "text": ""
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
    },
    {
     "url": "https://holyschnitzel.com/locations",
-    "text": ""
+    "text": "",
+    "len": 813,
+    "title": "Holy Schnitzel | Hand-Breaded Schnitzel & More"
    }
   ]
  },
@@ -1746,7 +1724,9 @@
   "pages": [
    {
     "url": "https://smokin-deal.com/",
-    "text": ""
+    "text": "",
+    "len": 263,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1757,22 +1737,15 @@
   "pages": [
    {
     "url": "https://bagelmentch.com/",
-    "text": "Contact\n176 Middle Neck Rd, Great Neck, NY 11021\n(516) 487-2243\nHours\nOpen today\n06:30 am – 05:00 pm\nKeyboard shortcuts\nMap data ©2026 Google"
+    "text": "Contact\n176 Middle Neck Rd, Great Neck, NY 11021\n(516) 487-2243\nHours\nOpen today\n06:30 am – 05:00 pm\nKeyboard shortcuts\nMap data ©2026 Google",
+    "len": 1008,
+    "title": "Bagel Mentch"
    },
    {
     "url": "https://bagelmentch.com/about",
-    "text": "Contact\n176 Middle Neck Rd, Great Neck, NY 11021\n(516) 487-2243\nHours\nOpen today\n06:30 am – 05:00 pm\nKeyboard shortcuts\nMap data ©2026 Google"
-   }
-  ]
- },
- "https://yallagrillnj.com/": {
-  "ids": [
-   "shore-yalla-grill"
-  ],
-  "pages": [
-   {
-    "url": "https://yallagrillnj.com/",
-    "text": "GET DIRECTIONS\nDAILY HOURS & STATUS\nHours Vary Daily & for Shabbat\nDaily hours may vary. Please check our WhatsApp status or call our restaurant directly for today's opening and closing hours.\nShabbat Observance:\nClosed for Shabbat\nTakeout & Direct Orders:\nAvailable via Phone & WhatsApp\nCOMMUNITIES SERVED:"
+    "text": "Contact\n176 Middle Neck Rd, Great Neck, NY 11021\n(516) 487-2243\nHours\nOpen today\n06:30 am – 05:00 pm\nKeyboard shortcuts\nMap data ©2026 Google",
+    "len": 1599,
+    "title": "About | Bagel Mentch"
    }
   ]
  },
@@ -1784,15 +1757,34 @@
   "pages": [
    {
     "url": "https://simplysushi.com/",
-    "text": ""
+    "text": "",
+    "len": 1651,
+    "title": "Simply Sushi | The Tastiest & Freshest Sushi™"
    },
    {
     "url": "https://simplysushi.com/locations-2/",
-    "text": ""
+    "text": "",
+    "len": 1072,
+    "title": "Locations | Simply Sushi"
    },
    {
     "url": "https://simplysushi.com/contact/",
-    "text": ""
+    "text": "",
+    "len": 432,
+    "title": "Contact | Simply Sushi"
+   }
+  ]
+ },
+ "https://yallagrillnj.com/": {
+  "ids": [
+   "shore-yalla-grill"
+  ],
+  "pages": [
+   {
+    "url": "https://yallagrillnj.com/",
+    "text": "GET DIRECTIONS\nDAILY HOURS & STATUS\nHours Vary Daily & for Shabbat\nDaily hours may vary. Please check our WhatsApp status or call our restaurant directly for today's opening and closing hours.\nShabbat Observance:\nClosed for Shabbat\nTakeout & Direct Orders:\nAvailable via Phone & WhatsApp\nCOMMUNITIES SERVED:",
+    "len": 4655,
+    "title": "Yalla Grill | Glatt Kosher Mediterranean Restaurant in Oakhurst & Deal, NJ"
    }
   ]
  },
@@ -1803,7 +1795,9 @@
   "pages": [
    {
     "url": "https://www.thegraystreet.com/",
-    "text": ""
+    "text": "",
+    "len": 5682,
+    "title": "The Gray Street | A local restaurant"
    }
   ]
  },
@@ -1814,11 +1808,15 @@
   "pages": [
    {
     "url": "https://nahumbakery.com/",
-    "text": ""
+    "text": "",
+    "len": 422,
+    "title": "Nahum Bakery"
    },
    {
     "url": "https://nahumbakery.com/pages/contact",
-    "text": ""
+    "text": "",
+    "len": 249,
+    "title": "Contact – Nahum Bakery"
    }
   ]
  },
@@ -1829,7 +1827,9 @@
   "pages": [
    {
     "url": "https://www.theclubwrestling.com/page/home",
-    "text": ""
+    "text": "",
+    "len": 4141,
+    "title": "SLOTGACOR $ Link Situs Slot Gacor Hari Ini Gampang Menang Terbaru Resmi"
    }
   ]
  },
@@ -1840,7 +1840,9 @@
   "pages": [
    {
     "url": "https://bagelboss.com/",
-    "text": ""
+    "text": "",
+    "len": 261,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1851,11 +1853,15 @@
   "pages": [
    {
     "url": "https://www.pepekosher.com/",
-    "text": ""
+    "text": "",
+    "len": 895,
+    "title": "Pepe Kitchen"
    },
    {
     "url": "https://www.pepekosher.com/about",
-    "text": ""
+    "text": "",
+    "len": 897,
+    "title": "About Pepe Kitchen"
    }
   ]
  },
@@ -1866,7 +1872,9 @@
   "pages": [
    {
     "url": "https://www.theoriginalbagelboss.com/",
-    "text": ""
+    "text": "",
+    "len": 276,
+    "title": "Just a moment..."
    }
   ]
  },
@@ -1877,26 +1885,21 @@
   "pages": [
    {
     "url": "https://mazzaandmore.com/",
-    "text": ""
+    "text": "",
+    "len": 306,
+    "title": "Order Food Online, Restaurant Food Delivery - FOODHUB"
    },
    {
     "url": "https://mazzaandmore.com/contact-us",
-    "text": ""
+    "text": "",
+    "len": 283,
+    "title": "Contact Us - Mazza and More"
    },
    {
     "url": "https://mazzaandmore.com/about-us",
-    "text": ""
-   }
-  ]
- },
- "https://www.scarsdalepastrycenter.com/": {
-  "ids": [
-   "westchester-scarsdale-pastry-center"
-  ],
-  "pages": [
-   {
-    "url": "https://scarsdalepastrycenter.com/",
-    "text": "SCARSDALE PASTRY CENTER\n1487 WEAVER ST. SCARSDALE, NY 10583\n(914) 723-6722\nWE WILL OPEN MONDAY DEC 21ST FROM 8:00 AM - 1:00 PM\nWE WILL BE CLOSED DEC 25TH\n*P=PARVE\n*If you have a food allergy, please notify us.\nSCARSDALE PASTRY CENTER\n1487 WEAVER ST. SCARSDALE, NY 10583\n(914) 723-6722\nWE WILL OPEN MONDAY DEC 21ST FROM 8:00 AM - 1:00 PM\nWE WILL BE CLOSED DEC 25TH\nChristmas Menu 2026\n6\"4-6PPL $35       8\"8-10PPL $48\nFind us here\n1487 Weaver Street Scarsdale, NY,10583\nscarsdalepastrycenter@gmail.com\nHOURS​Monday: CLOSED Tuesday-Saturday: 8am-5pm Sunday: 8am-1pm\n@scarsdalepastrycenter\nTel: 914-723-6722\nBaked with the finest natural ingredients. Delivered fresh from the oven. Perfection."
+    "text": "",
+    "len": 283,
+    "title": "About Us - Foodhub"
    }
   ]
  },
@@ -1907,7 +1910,9 @@
   "pages": [
    {
     "url": "https://www.bagelbosshewlett.com/",
-    "text": ""
+    "text": "",
+    "len": 1799,
+    "title": "HOME | Bagel Boss Hewlett"
    }
   ]
  },
@@ -1918,15 +1923,21 @@
   "pages": [
    {
     "url": "https://www.grandmascheesecafe.com/",
-    "text": ""
+    "text": "",
+    "len": 724,
+    "title": "Homemade String Cheese | Grandma's Cheese Cafe"
    },
    {
     "url": "https://www.grandmascheesecafe.com/contact-us",
-    "text": ""
+    "text": "",
+    "len": 333,
+    "title": "Contact Us | Grandma's Cheese Cafe"
    },
    {
     "url": "https://www.grandmascheesecafe.com/contact-us-1",
-    "text": ""
+    "text": "",
+    "len": 517,
+    "title": "Contact Us | Grandma's Cheese Cafe"
    }
   ]
  },
@@ -1937,15 +1948,21 @@
   "pages": [
    {
     "url": "https://bloombarflowermarket.com/",
-    "text": ""
+    "text": "",
+    "len": 2828,
+    "title": "BLOOMBAR Flower Market & Café et Fleurs – Bloombar Flower Market"
    },
    {
     "url": "https://bloombarflowermarket.com/products/vogue-on-location",
-    "text": ""
+    "text": "",
+    "len": 1125,
+    "title": "Vogue on Location – Bloombar Flower Market"
    },
    {
     "url": "https://bloombarflowermarket.com/pages/about",
-    "text": ""
+    "text": "",
+    "len": 2310,
+    "title": "About Us – Bloombar Flower Market"
    }
   ]
  },
@@ -1956,15 +1973,21 @@
   "pages": [
    {
     "url": "https://www.pastramiqueen.com/",
-    "text": "ORDER NOW\nORDER PICK UP AND DELIVERY UES | 78TH + LEX\nTel: (212) 734-1500\nHours: 10 AM - 9 PM every day!\nORDER PICKUP AND DELIVERY MOYNIHAN TRAIN STATION | 8TH + 31ST\nTel: (212) 600-4049\nHours: 10 AM - 10 PM every day!\nFOR CATERING INQUIRIES & QUESTIONS:\nPHONE: (646) 689-2853\nEMAIL: CONTACT@PASTRAMIQUEEN.COM"
+    "text": "ORDER NOW\nORDER PICK UP AND DELIVERY UES | 78TH + LEX\nTel: (212) 734-1500\nHours: 10 AM - 9 PM every day!\nORDER PICKUP AND DELIVERY MOYNIHAN TRAIN STATION | 8TH + 31ST\nTel: (212) 600-4049\nHours: 10 AM - 10 PM every day!\nFOR CATERING INQUIRIES & QUESTIONS:\nPHONE: (646) 689-2853\nEMAIL: CONTACT@PASTRAMIQUEEN.COM",
+    "len": 687,
+    "title": "Best pastrami sandwich in NYC. kosher. since 1956."
    },
    {
     "url": "https://www.pastramiqueen.com/locations",
-    "text": "78th and Lexington\n1125 Lexington Ave #2\nTel: (212) 734-1500\nHours: Every day 10am - 9pm\nORDER NOW\nMap Data\nTerms\n72nd and Broadway\n138 W 72nd St\nTel: (212) 877-2874\nHours: CLOSED FOR RENOVATIONS\nMap Data\nTerms\nReport a map error\n31st and 8th Ave\n421 8th Ave\nTel: (212) 600-4049\nHours: Every day 10am - 10pm\nORDER NOW\nMap Data\nTerms"
+    "text": "78th and Lexington\n1125 Lexington Ave #2\nTel: (212) 734-1500\nHours: Every day 10am - 9pm\nORDER NOW\nMap Data\nTerms\n72nd and Broadway\n138 W 72nd St\nTel: (212) 877-2874\nHours: CLOSED FOR RENOVATIONS\nMap Data\nTerms\nReport a map error\n31st and 8th Ave\n421 8th Ave\nTel: (212) 600-4049\nHours: Every day 10am - 10pm\nORDER NOW\nMap Data\nTerms",
+    "len": 600,
+    "title": "pastrami queen locations kosher — Best pastrami sandwich in NYC. kosher. since 1"
    },
    {
     "url": "https://www.pastramiqueen.com/new-page",
-    "text": ""
+    "text": "",
+    "len": 2855,
+    "title": "About — Best pastrami sandwich in NYC. kosher. since 1956."
    }
   ]
  },
@@ -1975,38 +1998,21 @@
   "pages": [
    {
     "url": "https://saravanabhavan.com/",
-    "text": ""
+    "text": "",
+    "len": 9520,
+    "title": "Saravanaa Bhavan – World’s Favourite South Indian Veg"
    },
    {
     "url": "https://saravanabhavan.com/our_story",
-    "text": ""
+    "text": "",
+    "len": 2740,
+    "title": "About Us | Saravanaa Bhavan"
    },
    {
     "url": "https://saravanabhavan.com/find-us",
-    "text": ""
-   }
-  ]
- },
- "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce/dining": {
-  "ids": [
-   "westchester-hudson-bistro-bar"
-  ],
-  "pages": [
-   {
-    "url": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce",
-    "text": "A Stay that Delights the Senses\nFeel rejuvenated with exceptional amenities and service\nFitness Center\nRemain committed to your workout routine with the cardio machines and strength training equipment in our gym, filled with natural light. Open from Sunday 12 p.m.–Friday 12 p.m.\nIndoor Pool\nEnjoy a rejuvenating swim in the heated indoor pool. The pool has limited hours please contact the front desk for more information.\nSaunas\nEnjoy thoughtfully prepared meals in a family-friendly setting\nHudson Bistro\nOur inviting on-site restaurant offers an exquisite assortment of cuisine with Kosher options available, as well as a full bar with a comprehensive selection of alcoholic and non-alcoholic drinks.\nDaily Hours:\nBreakfast: 7–10:30 a.m.\nDinner: 5:30-10:30 p.m.\nHudson Snack Shop"
-   },
-   {
-    "url": "https://www.wyndhamhotels.com/dolce/locations?brands=DX",
-    "text": ""
-   },
-   {
-    "url": "https://www.wyndhamhotels.com/dolce/hotels?location=Tarrytown%2C+NY",
-    "text": ""
-   },
-   {
-    "url": "https://www.wyndhamhotels.com/hotels/las-vegas-nv?location=Las+Vegas%2C+NV%2C+USA&normalizedLocation=Las+Vegas%2C+NV%2C+US&lat=36.171563&lng=-115.1391009",
-    "text": ""
+    "text": "",
+    "len": 4688,
+    "title": "Find Us | Saravanaa Bhavan"
    }
   ]
  }
