@@ -14,6 +14,8 @@ let PHOTOS = {};            // id -> [{id, public_path, credit, url}] approved p
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
+let hereAt = 0;             // when we got it; a tab can stay open for days while its owner moves around
+const HERE_MS = 5 * 60e3;
 const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:"", open:false, grp:"", occ:""};
 /* "What are you craving?" tiles: groups built from each place's kind and cuisine. */
 const GROUPS = [
@@ -660,8 +662,9 @@ function viewHome(){
     const T = st.q.trim() ? "" : topNow();
     $("#topnow").innerHTML = T; $("#topnow").hidden = !T;
     // With nothing chosen, the top places already sit at the top of the page, so this row only shows for a filter.
+    // Sorted by distance it stays away: its high scorers can be an hour from the visitor.
     const narrowed = st.grp || st.occ || st.reg !== "all" || st.sub || st.type || st.cat || st.price.size || st.open || st.chip;
-    const P = narrowed && !st.q.trim() && !st.pin && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
+    const P = narrowed && !st.q.trim() && !st.pin && st.sort !== "near" && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
     $("#picks").innerHTML = P; $("#picks").hidden = !P;
     summary();
     const nm = filtered().length; $("#fgo").textContent = `Show ${nm} place${nm===1?"":"s"}`;
@@ -737,7 +740,10 @@ function viewHome(){
     setChip(g.dataset.go);
   });
   const setChip = k => {
-    if(k === "near"){ document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === k)); st.chip = "near"; st.type = ""; setSort("near"); return; }
+    if(k === "near"){ document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === k)); st.chip = "near"; st.type = "";
+      // "Near me" means around the visitor, so an area or pin picked earlier no longer applies.
+      st.reg = "all"; st.sub = ""; st.pin = null; syncSheet(); subs(); syncCity();
+      setSort("near"); return; }
     st.chip = k; st.type = ["Meat","Dairy","Pareve"].includes(k) ? k : "";
     if(k === "top" || (st.sort === "near" && k === "")) st.sort = "score";
     document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === k));
@@ -873,14 +879,17 @@ function viewHome(){
   const setSort = v => {
     st.sort = v; st.shown = PAGE; $("#sort").value = v;
     if(v !== "near" && st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); }
-    if(st.sort === "near" && !here){ askLocation(); return; }
+    if(st.sort === "near" && (!here || Date.now() - hereAt > HERE_MS)){ askLocation(); return; }
     draw();
+    if(st.sort === "near") toList();
   };
+  // The list sits far below the search box, so bring it into view.
+  const toList = () => $("#allhead").scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"});
   const offNear = () => { st.sort = "score"; $("#sort").value = "score"; if(st.chip === "near"){ st.chip = ""; document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === "")); } draw(); };
   const useAddress = () => { closeDialog(); st.view = "map"; document.querySelectorAll(".seg [data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === "map")); draw(); setTimeout(() => { $("#allhead").scrollIntoView({block:"start"}); $("#geoq") && $("#geoq").focus(); }, 300); };
   const locate = () => {
-    $("#count").textContent = "Finding you…";
-    navigator.geolocation.getCurrentPosition(p => { closeDialog(); here = [p.coords.latitude, p.coords.longitude]; try{ localStorage.setItem("ns-loc", "1"); }catch(e){} draw(); },
+    $("#count").textContent = "Finding you…"; toList();
+    navigator.geolocation.getCurrentPosition(p => { closeDialog(); here = [p.coords.latitude, p.coords.longitude]; hereAt = Date.now(); FIT = ""; try{ localStorage.setItem("ns-loc", "1"); }catch(e){} st.shown = PAGE; draw(); toList(); },
       err => { offNear(); locHelp(err && err.code === 1); },
       {enableHighAccuracy:false, timeout:12000, maximumAge:300000});
   };
@@ -982,9 +991,10 @@ function drawMap(list, onPin){
     if(!RING) RING = L.circle(st.pin, {radius: st.radius*1609.34, color:"#E05A47", weight:1.5, fillColor:"#E05A47", fillOpacity:.07, interactive:false}).addTo(LMAP);
     else { RING.setLatLng(st.pin); RING.setRadius(st.radius*1609.34); }
   } else { if(PIN){ PIN.remove(); PIN = null; } if(RING){ RING.remove(); RING = null; } }
-  const key = st.pin ? "pin|" + st.radius + "|" + st.pin.join(",") : [st.reg, st.sub, st.q, st.type, st.cat].join("|");
+  const near = st.sort === "near" && here;
+  const key = st.pin ? "pin|" + st.radius + "|" + st.pin.join(",") : [st.reg, st.sub, st.q, st.type, st.cat, near ? "near" : ""].join("|");
   if(FIT === "pinned"){ FIT = key; }
-  else if(key !== FIT){ FIT = key; if(st.pin) LMAP.fitBounds(RING.getBounds(), {padding:[20,20]}); else if(pts.length) LMAP.fitBounds(pts, {padding:[30,30], maxZoom:15}); }
+  else if(key !== FIT){ FIT = key; if(st.pin) LMAP.fitBounds(RING.getBounds(), {padding:[20,20]}); else if(pts.length) LMAP.fitBounds(near ? [here, ...pts.slice(0, PAGE)] : pts, {padding:[30,30], maxZoom:15}); }
 }
 
 function viewTop(){
