@@ -4084,6 +4084,26 @@
   "ad": "1018 Avenue M"
  },
  {
+  "id": "nyc-smash-house-burgers-barclays-center",
+  "r": "nyc",
+  "n": "Smash House Burgers (Barclays Center)",
+  "a": "Brooklyn",
+  "h": "Prospect Heights",
+  "ad": "620 Atlantic Ave",
+  "c": "Fast casual",
+  "m": "Meat",
+  "q": "Smash burgers",
+  "k": "Verify",
+  "no": "Open only during arena events, Sunday to Thursday; event ticket needed. Main Concourse, between Sections 125 and 126. Hechsher not confirmed by the agency yet (its own site shows Tartikov)",
+  "s": 0,
+  "g": [
+   40.68264,
+   -73.97531
+  ],
+  "w": "https://www.smashhouseburgers.com/locations/new-york/barclays-center/",
+  "ab": "A smash burger stand inside Barclays Center, on the Main Concourse. The menu has the Double and Jalapeño smash burgers, a spicy chicken sandwich, chicken tenders, hot dogs and fries, made in the stand's own kosher kitchen. It opens only during arena events from Sunday to Thursday, and you need an event ticket to get in."
+ },
+ {
   "id": "nyc-bison-bourbon",
   "r": "nyc",
   "n": "Bison & Bourbon",
