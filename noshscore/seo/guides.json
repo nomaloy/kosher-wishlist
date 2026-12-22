@@ -91,6 +91,46 @@
         {"id": "shore-sheng-mao-sakura", "hours": [[720, 1320]], "url": "https://www.shengmaokosher.com/"}
       ],
       "closed": []
+    },
+    {
+      "key": "newyearsday",
+      "path": "/kosher/new-years-day/",
+      "date": "2027-01-01",
+      "checked": "2026-12-17",
+      "updated": "2026-12-22",
+      "label": "New Year's Day lunch",
+      "image": "/og-new-years-day-2x.png",
+      "title": "Kosher Restaurants Open on New Year's Day 2027 · NYC & NJ",
+      "h1": "Kosher lunch on New Year's Day 2027: who's open",
+      "day_name": "Friday, Jan 1",
+      "evening_only": false,
+      "lunch_only": true,
+      "highlight": {"title": "Bagels, delis and brunch", "match": "bagel|brunch|deli|appetizing", "intro": "The slow New Year's morning option. These bagel shops, delis and brunch spots post hours that have them open for Friday lunch."},
+      "events": [],
+      "web": [
+        {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},
+        {"id": "nyc-2nd-ave-deli-murray-hill", "hours": [[660, 1200]], "url": "https://2ndavedeli.com/"},
+        {"id": "nyc-2nd-ave-deli-ues", "hours": [[660, 1260]], "url": "https://2ndavedeli.com/"},
+        {"id": "nyc-mocha-burger-lux", "hours": [[585, 900]], "url": "https://www.mochaburger.com/"},
+        {"id": "nyc-fortune-chinese-fresh-meadows", "hours": [[660, 960]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-fortune-chinese-rego-park", "hours": [[660, 960]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-fortune-sushi", "hours": [[660, 960]], "url": "https://kosherfortune.com/"},
+        {"id": "nyc-chop-chop", "hours": [[720, 840]], "url": "https://chopchopkosher.com/"},
+        {"id": "li-colbeh", "hours": [[690, 960]], "url": "https://colbeh.com/"},
+        {"id": "hp-china-lee", "hours": [[660, 840]], "url": "https://chinaleekosher.com/"},
+        {"id": "bergen-chopstix", "hours": [[690, 870]], "url": "https://www.chopstixusa.com/"},
+        {"id": "monsey-kapao-by-wok-tov", "hours": [[660, "s-138"]], "url": "https://kapaonow.com/"}
+      ],
+      "closed": [
+        {"id": "nyc-rothschild-tlv", "why": "closed Fridays, per its website", "url": "https://rtrestaurant.com/"},
+        {"id": "nyc-wolf-lamb-steakhouse", "why": "closed Fridays, per its website", "url": "https://www.wolfandlambsteakhouse.com/"},
+        {"id": "nyc-la-brochette-steakhouse", "why": "closed Fridays, per its website", "url": "https://labrochetteny.com/"},
+        {"id": "nyc-wall-street-grill", "why": "closed Fridays, per its website", "url": "http://wallstreetgrill.com/"},
+        {"id": "nyc-bison-bourbon", "why": "closed Fridays, per its website", "url": "https://www.bisonandbourbon.com/"},
+        {"id": "five-prime-bistro", "why": "closed Fridays, per its website", "url": "https://prime-bistro.com/"},
+        {"id": "monsey-peppercrust-steakhouse", "why": "closed Fridays, per its website", "url": "https://peppercrust.com/"},
+        {"id": "shore-sheng-mao-sakura", "why": "closed Fridays, per its website", "url": "https://www.shengmaokosher.com/"}
+      ]
     }
   ]
 }

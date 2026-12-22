@@ -556,7 +556,7 @@ function areaLinks(){
   return L.sort((a, b) => b[2] - a[2]).map(([l, u, n]) => `<a class="chip" href="${u}">${esc(l)} <b>${n}</b></a>`).join("");
 }
 /* Holiday guides (static pages built from seo/guides.json). Each chip shows until the day after its date. */
-const HOLIDAYS = [["/kosher/christmas-day/", "Open on Christmas Day", "2026-12-26"], ["/kosher/new-years-eve/", "New Year's Eve", "2027-01-01"]];
+const HOLIDAYS = [["/kosher/christmas-day/", "Open on Christmas Day", "2026-12-26"], ["/kosher/new-years-eve/", "New Year's Eve", "2027-01-01"], ["/kosher/new-years-day/", "New Year's Day lunch", "2027-01-02"]];
 function holidayLinks(){
   const now = Date.now(), L = HOLIDAYS.filter(([, , until]) => now < Date.parse(until + "T05:00:00Z"));
   if(!L.length) return "";
