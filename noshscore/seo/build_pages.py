@@ -275,6 +275,12 @@ def build_guides(site, data, urls, item, reg_url, headscore):
                 out.append(f"{clock(a)} – " + (f"candle lighting ({clock(b)})" if cut else clock(b)))
             return ", ".join(out), (max((b if not isinstance(b, str) else ss + int(b[1:])) for a, b in ivs) if ivs else 0)
 
+        def serves_lunch(r, ivs):
+            """Open for at least an hour between noon and 3 PM."""
+            ss = sunset_min(r["g"][0], r["g"][1], day)
+            mins = lambda t: ss + int(t[1:]) if isinstance(t, str) else t
+            return any(min(mins(b), 900) - max(mins(a), 720) >= 60 for a, b in ivs)
+
         rows = []
         for r in data:
             if r["id"] in closed: continue
@@ -291,6 +297,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             txt, last = span(r, ivs)
             if not txt: continue
             if G.get("evening_only") and last < 20 * 60: continue    # New Year's Eve: open until 8 PM or later
+            if G.get("lunch_only") and not serves_lunch(r, ivs): continue    # New Year's Day: open for lunch before Shabbat
             rows.append((r, txt, src))
 
         def li(r, txt, src, extra=""):
@@ -312,6 +319,11 @@ def build_guides(site, data, urls, item, reg_url, headscore):
                         f'Candle lighting in New York City is about {clock(ss_nyc - 18)}. These {n} kosher places across NYC, New Jersey, Rockland and Long Island post hours that have them open on Fridays.</p>')
             desc = (f"{n} kosher restaurants in NYC, NJ, Monsey and Long Island open on Friday, Dec 25, 2026, including kosher Chinese, "
                     f"with hours. Shabbat starts about {clock(ss_nyc - 18)}.")
+        elif G["key"] == "newyearsday":
+            body.append(f'<p class="lede">New Year\'s Day is a Friday, so everyone is off and lunch is the meal to plan: kosher kitchens close before Shabbat. '
+                        f'Candle lighting in New York City is about {clock(ss_nyc - 18)}. These {n} kosher places across NYC, New Jersey, Rockland, Long Island and Westchester post hours that have them open for lunch on Fridays.</p>')
+            desc = (f"{n} kosher restaurants in NYC, NJ, Monsey and Long Island open for lunch on New Year's Day, Friday, Jan 1, 2027, "
+                    f"with hours. Shabbat starts about {clock(ss_nyc - 18)}.")
         else:
             body.append(f'<p class="lede">New Year\'s Eve falls on {e(G["day_name"])}, a regular weeknight for kosher restaurants. '
                         f'Here are the kosher New Year\'s Eve parties we found, plus {n} places across NYC, New Jersey, Rockland and Long Island that post hours open until 8 PM or later on Thursdays.</p>')
@@ -323,7 +335,9 @@ def build_guides(site, data, urls, item, reg_url, headscore):
                 if len(desc) <= 160: break
         body.append(f'<div class="card"><p style="margin:0">Holiday hours can change. Hours here are each place\'s usual {e(G["day_name"].split(",")[0])} hours, '
                     f'from its own website or OpenStreetMap, checked {chk}. '
-                    + ("None has posted special Christmas hours yet, so call ahead before you go." if G["key"] == "christmas" else "Book ahead for New Year's Eve, and call to check late hours.")
+                    + {"christmas": "None has posted special Christmas hours yet, so call ahead before you go.",
+                       "newyearsday": "Some places open late or stay closed on New Year\'s Day, so call ahead before you go."}.get(
+                           G["key"], "Book ahead for New Year\'s Eve, and call to check late hours.")
                     + '</p></div>')
         if events:
             body.append(f'<h2>New Year\'s Eve parties and specials</h2><ul class="list" style="columns:1">' + "".join(
@@ -335,7 +349,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             if hrows:
                 body.append(f'<h2>{e(hl["title"])}</h2><p>{e(hl["intro"])}</p><ul class="list">' + "".join(li(*x) for x in hrows) + "</ul>")
                 if hl.get("more"): body.append(f'<p><a href="{e(hl["more"][0])}">{e(hl["more"][1])}</a></p>')
-        body.append(f'<h2>{"Open on " if G["key"] == "christmas" else "Open for dinner on "}{e(G["day_name"])}, by area</h2>')
+        body.append(f'<h2>{ {"christmas": "Open on ", "newyearsday": "Open for lunch on "}.get(G["key"], "Open for dinner on ")}{e(G["day_name"])}, by area</h2>')
         for k, name, _ in REGIONS:
             rr = [x for x in rows if x[0]["reg"] == k]
             if not rr: continue
@@ -354,8 +368,9 @@ def build_guides(site, data, urls, item, reg_url, headscore):
         ld = {"@context": "https://schema.org", "@type": "ItemList", "name": G["h1"], "numberOfItems": n,
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, (r, _, _) in enumerate(rows)]}
         write(site, G["path"], page(G["path"], G["title"], desc, "\n".join(body),
-                                    [("NoshScore", "/"), ("By area", "/kosher/"), (G["label"], None)], [ld]))
-        urls.append((G["path"], G["checked"]))
+                                    [("NoshScore", "/"), ("By area", "/kosher/"), (G["label"], None)], [ld],
+                                    image=BASE + G["image"] if G.get("image") else None))
+        urls.append((G["path"], G.get("updated", G["checked"])))
         links.append((G["path"], G["label"], n))
         print(f"guide {G['path']}: {n} places, {len(events)} events, {len(closed)} closed")
     return links
