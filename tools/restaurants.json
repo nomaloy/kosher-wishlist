@@ -10032,6 +10032,25 @@
   "ab": "A dairy pizzeria and cafe on Brook Avenue in Passaic. The menu has pizza by the slice and pie, including Sicilian, sourdough and gluten-free, plus pastas like penne alla vodka and baked ziti, falafel, paninis, salads, soups and fish plates like salmon and breaded flounder. Boba teas, smoothies, frozen yogurt and pastries are also sold."
  },
  {
+  "id": "passaic-rita-s-italian-ice",
+  "r": "passaic",
+  "n": "Rita's Italian Ice",
+  "a": "Passaic",
+  "ad": "261 Van Houten Ave, Passaic, NJ 07055",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice & custard",
+  "k": "Verify",
+  "no": "At the Passaic train station. Hechsher not confirmed by the agency yet (Rita's Kosher site shows Passaic-Clifton Kashrus, Cholov Yisroel)",
+  "s": 0,
+  "g": [
+   40.84944,
+   -74.13377
+  ],
+  "w": "https://locations.ritasice.com/nj/passaic/1553",
+  "ab": "An Italian ice and frozen custard shop at the Passaic train station. The menu has Italian ice in changing flavors like cherry, mango and green apple, plus frozen custard and gelati, which layers the two."
+ },
+ {
   "id": "lakewood-char-q",
   "r": "lakewood",
   "n": "Char Q",
