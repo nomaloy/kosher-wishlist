@@ -88,16 +88,17 @@ Agencies with their own lists:
 | Vaad of MetroWest | https://www.metrowestvaad.org | West Orange / Livingston. List and "no longer certified" notices are on the home page |
 | Star-K | https://www.star-k.org/retail-establishments?cat=P1L9MECR | Restaurants/takeout; NY and NJ sections (#NY, #NJ) |
 | OK | https://www.ok.org/article/tri-state-area-ok-kosher-restaurant-guide-2/ | Old (2016) guide, only a hint. Confirm OK places with the NY registry or yeahthatskosher |
+| OU | https://oukosher.org/wp-json/kosher-api/v1/restaurants/posts?page=1 | The data behind https://oukosher.org/restaurants/; WebFetch reads it. 10 per page, about 11 pages (`total` gives the count). `company_terminated: true` means no longer OU. OU calls this its "featured" list and it isn't complete: being on it confirms a place, missing from it proves nothing |
+| JSOR | https://www.jsor.org/ | Full list with addresses (116 on Dec 22), but only in a real browser: open it in Claude in Chrome and use get_page_text. If Chrome is offline, use yeahthatskosher and say so in the report |
+| KCL | https://www.kclkashrus.org/ ("See Complete Listing" PDF) | Lakewood, Jackson, Toms River, Howell. Take the PDF link from the home page each week. Names only. The PDF posted on Dec 22, 2026 is dated December 2025, so missing from it proves nothing |
 
-Agencies whose list doesn't load as text (built in the browser), so use the other sources:
+Agencies whose own list we can't read, so use the other sources:
 | `k` | Site | Use instead |
 |---|---|---|
-| OU | https://oukosher.org/restaurants/ | NY registry; yeahthatskosher |
-| JSOR | https://www.jsor.org/ | yeahthatskosher; restaurant's own site; the "View Certificate" link if WebFetch shows one |
 | KOF-K | https://www.kof-k.org/ | NY registry; yeahthatskosher |
 | Tarnopol | https://tarnopol.org/ (placeholder page) | NY registry |
 
-No website found (Dec 2026): KCL (Lakewood), PCK (Passaic-Clifton), Vaad of Raritan Valley (vaadrv.org now redirects to the ROC NJ calendar), Vaad Hakashrus of Flatbush, Westchester Vaad, Vaad of Staten Island, Mishmeres Hakashrus, Chelkas Hakashrus, Machon L'Kashrus. For NY ones use the registry. For NJ ones use yeahthatskosher and the restaurant's own site. If you find an agency site that works, add it to the tables above in the same commit.
+No public list found (Dec 2026): PCK (Passaic-Clifton), Vaad of Raritan Valley (vaadrv.org now redirects to the ROC NJ calendar), Vaad Hakashrus of Flatbush, Westchester Vaad, Vaad of Staten Island, Mishmeres Hakashrus, Chelkas Hakashrus, Machon L'Kashrus. For NY ones use the registry. For NJ ones use yeahthatskosher and the restaurant's own site. If you find an agency site that works, add it to the tables above in the same commit.
 
 Cross-agency directories (good for "Verify" and NJ, never the only source for a removal):
 - https://directory.yeahthatskosher.com/ : each listing page (/listings/<id>) names the certifier under "Kosher Certification". Search by address: `https://directory.yeahthatskosher.com/?q=<address>&rad=1&unit=mi`
