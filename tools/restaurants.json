@@ -1700,24 +1700,6 @@
   "os": 1
  },
  {
-  "id": "nyc-mocha-burger-mocha-red",
-  "r": "nyc",
-  "n": "Mocha Burger / Mocha Red",
-  "a": "Manhattan",
-  "h": "Union Square",
-  "ad": "127 4th Ave",
-  "c": "Restaurant",
-  "m": "Meat",
-  "q": "Burgers / grill",
-  "k": "OU",
-  "s": 0,
-  "g": [
-   40.7332,
-   -73.9899
-  ],
-  "w": "https://www.mochaburger.com/"
- },
- {
   "id": "nyc-burgers-grill",
   "r": "nyc",
   "n": "Burgers & Grill",
@@ -4134,8 +4116,8 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Smash burgers",
-  "k": "Verify",
-  "no": "Open only during arena events, Sunday to Thursday; event ticket needed. Main Concourse, between Sections 125 and 126. Hechsher not confirmed by the agency yet (its own site shows Tartikov)",
+  "k": "Tartikov",
+  "no": "Open only during arena events, Sunday to Thursday; event ticket needed. Main Concourse, between Sections 125 and 126.",
   "s": 0,
   "g": [
    40.68264,
@@ -7791,6 +7773,26 @@
   "os": 1
  },
  {
+  "id": "monsey-playa-bowls-nanuet",
+  "r": "monsey",
+  "n": "Playa Bowls (Nanuet)",
+  "a": "Nanuet",
+  "ad": "8133 Fashion Dr, Nanuet, NY 10954",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   41.0954566,
+   -74.0160867
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/nanuet",
+  "os": 1
+ },
+ {
   "id": "nyc-playa-bowls-fidi",
   "r": "nyc",
   "n": "Playa Bowls (FiDi)",
@@ -8080,6 +8082,293 @@
   ],
   "pp": "$10–20",
   "w": "https://fabaflavor.com/"
+ },
+ {
+  "id": "bergen-mrs-fields-american-dream",
+  "r": "bergen",
+  "n": "Mrs. Fields (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.8087719,
+   -74.0700728
+  ],
+  "os": 1
+ },
+ {
+  "id": "bergen-sweet-crunch-tanghulu-american-dream",
+  "r": "bergen",
+  "n": "Sweet Crunch Tanghulu (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Candied fruit",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Chof-K)",
+  "s": 0,
+  "g": [
+   40.8082321,
+   -74.0705608
+  ],
+  "os": 1
+ },
+ {
+  "id": "bergen-wetzel-s-pretzels-american-dream",
+  "r": "bergen",
+  "n": "Wetzel's Pretzels (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Fast casual",
+  "m": "Pareve",
+  "q": "Pretzels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.8094161,
+   -74.0669558
+  ],
+  "pp": "$1–10",
+  "w": "https://www.wetzels.com/",
+  "os": 1
+ },
+ {
+  "id": "bergen-playa-bowls-englewood",
+  "r": "bergen",
+  "n": "Playa Bowls (Englewood)",
+  "a": "Englewood",
+  "ad": "38 E Palisade Ave, Englewood, NJ 07631",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.8930923,
+   -73.973889
+  ],
+  "w": "https://www.playabowls.com/location/englewood",
+  "os": 1
+ },
+ {
+  "id": "bergen-rita-s-italian-ice-englewood",
+  "r": "bergen",
+  "n": "Rita's Italian Ice (Englewood)",
+  "a": "Englewood",
+  "ad": "4 W Palisade Ave, Englewood, NJ 07631",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice & custard",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.8938787,
+   -73.9755673
+  ],
+  "w": "https://locations.ritasice.com/nj/englewood/1362",
+  "os": 1
+ },
+ {
+  "id": "bergen-rita-s-italian-ice-glen-rock",
+  "r": "bergen",
+  "n": "Rita's Italian Ice (Glen Rock)",
+  "a": "Glen Rock",
+  "ad": "1020 Maple Ave, Glen Rock, NJ 07452",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice & custard",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.952178,
+   -74.1365358
+  ],
+  "w": "https://locations.ritasice.com/nj/glen-rock/498",
+  "os": 1
+ },
+ {
+  "id": "bergen-carvel-hackensack",
+  "r": "bergen",
+  "n": "Carvel (Hackensack)",
+  "a": "Hackensack",
+  "ad": "240 S Summit Ave, Hackensack, NJ 07601",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.8765203,
+   -74.0645983
+  ],
+  "w": "https://www.carvel.com/",
+  "os": 1
+ },
+ {
+  "id": "bergen-playa-bowls-hackensack",
+  "r": "bergen",
+  "n": "Playa Bowls (Hackensack)",
+  "a": "Hackensack",
+  "ad": "150 Main St, Hackensack, NJ 07601",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.8832517,
+   -74.0429697
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/hackensack",
+  "os": 1
+ },
+ {
+  "id": "bergen-rita-s-italian-ice-lodi",
+  "r": "bergen",
+  "n": "Rita's Italian Ice (Lodi)",
+  "a": "Lodi",
+  "ad": "184 Essex St Spc D-2, Lodi, NJ 07644",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice & custard",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.888815,
+   -74.068453
+  ],
+  "w": "https://locations.ritasice.com/nj/lodi/617",
+  "os": 1
+ },
+ {
+  "id": "bergen-16-handles-garden-state-plaza",
+  "r": "bergen",
+  "n": "16 Handles (Garden State Plaza)",
+  "a": "Paramus",
+  "ad": "1 Garden State Plaza Blvd, Paramus, NJ 07652",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.9159031,
+   -74.0764842
+  ],
+  "w": "https://locations.16handles.com/garden-state-plaza-nj",
+  "os": 1
+ },
+ {
+  "id": "bergen-krispy-kreme-paramus",
+  "r": "bergen",
+  "n": "Krispy Kreme (Paramus)",
+  "a": "Paramus",
+  "ad": "247 NJ-4, Paramus, NJ 07652",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.9153986,
+   -74.0507498
+  ],
+  "pp": "$1–10",
+  "w": "https://site.krispykreme.com/nj/paramus/247-route-4",
+  "os": 1
+ },
+ {
+  "id": "bergen-playa-bowls-ridgewood",
+  "r": "bergen",
+  "n": "Playa Bowls (Ridgewood)",
+  "a": "Ridgewood",
+  "ad": "305 E Ridgewood Ave, Ridgewood, NJ 07450",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.978727,
+   -74.112866
+  ],
+  "w": "https://www.playabowls.com/location/ridgewood",
+  "os": 1
+ },
+ {
+  "id": "bergen-carvel-teaneck",
+  "r": "bergen",
+  "n": "Carvel (Teaneck)",
+  "a": "Teaneck",
+  "ad": "1389 Queen Anne Rd, Teaneck, NJ 07666",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.9009811,
+   -74.0051777
+  ],
+  "w": "https://locations.carvel.com/nj/teaneck/1389-queen-anne-rd",
+  "os": 1
+ },
+ {
+  "id": "bergen-popup-bagels-tenafly",
+  "r": "bergen",
+  "n": "PopUp Bagels (Tenafly)",
+  "a": "Tenafly",
+  "ad": "6-8 Washington St, Tenafly, NJ 07670",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.925072,
+   -73.9652283
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "bergen-playa-bowls-westwood",
+  "r": "bergen",
+  "n": "Playa Bowls (Westwood)",
+  "a": "Westwood",
+  "ad": "99 Westwood Ave, Westwood, NJ 07675",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.9916532,
+   -74.0317114
+  ],
+  "w": "https://www.playabowls.com/location/westwood",
+  "os": 1
  },
  {
   "id": "nyc-effy-s-cafe",
@@ -8577,8 +8866,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Rabbi Yechiel Babad, as Kosher Bravo Pizza)",
+  "k": "Tartikov (R. Babad)",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6065162,
@@ -8757,8 +9046,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Sourdough pizza",
-  "k": "Verify",
-  "no": "Added Dec 20 (weekly update); hechsher not confirmed by the agency yet (a directory says Kehilah)",
+  "k": "Kehilah",
+  "no": "Added Dec 20 (weekly update)",
   "s": 0,
   "g": [
    40.6153899,
@@ -8815,8 +9104,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Kehilah, as Pizza Gourmet)",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6248042,
@@ -8836,7 +9125,7 @@
   "m": "Dairy",
   "q": "Pizza",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Kehilah, as La Gatte Pizza)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (Kehilah says it is under a different certifier)",
   "s": 0,
   "g": [
    40.6249108,
@@ -9412,8 +9701,8 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Burgers",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6143768,
@@ -9431,8 +9720,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6124806,
@@ -9490,8 +9779,8 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Burgers & chicken",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6002584,
@@ -9588,7 +9877,7 @@
   "m": "Meat",
   "q": "Syrian & Middle Eastern",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Babad - Tartikov)",
+  "no": "Added Dec 23 (weekly update); no confirmed hechsher: Tartikov says it no longer certifies this place",
   "s": 0,
   "g": [
    40.5982021,
@@ -9684,8 +9973,8 @@
   "ad": "424 Avenue M",
   "c": "Bakery",
   "q": "Heimish bakery",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6167227,
@@ -9750,6 +10039,385 @@
   ],
   "pp": "$10–20",
   "w": "https://fialkoffskosherpizza.com/"
+ },
+ {
+  "id": "nyc-ample-hills-creamery-vanderbilt-ave",
+  "r": "nyc",
+  "n": "Ample Hills Creamery (Vanderbilt Ave)",
+  "a": "Brooklyn",
+  "h": "Prospect Heights",
+  "ad": "623 Vanderbilt Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.6786181,
+   -73.9682305
+  ],
+  "w": "https://www.amplehills.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-ample-hills-creamery-the-social-brooklyn",
+  "r": "nyc",
+  "n": "Ample Hills Creamery (The Social Brooklyn)",
+  "a": "Brooklyn",
+  "h": "Prospect Heights",
+  "ad": "816 Washington Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.6734424,
+   -73.9631904
+  ],
+  "w": "https://www.amplehills.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-baya-bar-ave-j",
+  "r": "nyc",
+  "n": "Baya Bar (Ave J)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1301 Avenue J",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Acai & smoothies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.6253297,
+   -73.9630457
+  ],
+  "pp": "$10–20",
+  "w": "https://bayabar.com/"
+ },
+ {
+  "id": "nyc-cold-stone-creamery-sheepshead-bay",
+  "r": "nyc",
+  "n": "Cold Stone Creamery (Sheepshead Bay)",
+  "a": "Brooklyn",
+  "h": "Sheepshead Bay",
+  "ad": "3165 Harkness Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "KOA",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.5867539,
+   -73.929262
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/21021",
+  "os": 1
+ },
+ {
+  "id": "nyc-doughnut-plant-flatbush-ave",
+  "r": "nyc",
+  "n": "Doughnut Plant (Flatbush Ave)",
+  "a": "Brooklyn",
+  "h": "Prospect Heights",
+  "ad": "245 Flatbush Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.680644,
+   -73.9747154
+  ],
+  "pp": "$10–20",
+  "w": "https://www.doughnutplant.com/location/brooklyn/",
+  "os": 1
+ },
+ {
+  "id": "nyc-doughnut-plant-williamsburg",
+  "r": "nyc",
+  "n": "Doughnut Plant (Williamsburg)",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "198 Bedford Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7174415,
+   -73.9583353
+  ],
+  "pp": "$10–20",
+  "w": "https://www.doughnutplant.com/location/williamsburg/",
+  "os": 1
+ },
+ {
+  "id": "nyc-dunkin-fort-hamilton-pkwy",
+  "r": "nyc",
+  "n": "Dunkin' (Fort Hamilton Pkwy)",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "4912 Fort Hamilton Pkwy",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.6382969,
+   -73.9982024
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "nyc-dunkin-ave-j",
+  "r": "nyc",
+  "n": "Dunkin' (Ave J)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1410 Avenue J",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.624957,
+   -73.9619356
+  ],
+  "pp": "$10–20",
+  "os": 1
+ },
+ {
+  "id": "nyc-ice-cream-house-williamsburg",
+  "r": "nyc",
+  "n": "Ice Cream House (Williamsburg)",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "873 Bedford Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (state registry says Rabbi Usher Eckstein, YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.6939544,
+   -73.9556885
+  ],
+  "w": "https://theicecreamhouse.com/"
+ },
+ {
+  "id": "nyc-ice-cream-house-boro-park",
+  "r": "nyc",
+  "n": "Ice Cream House (Boro Park)",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "2 Church Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "CRC",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.640953,
+   -73.9830932
+  ],
+  "w": "https://theicecreamhouse.com/"
+ },
+ {
+  "id": "nyc-jus-by-julie-ave-m",
+  "r": "nyc",
+  "n": "Jus by Julie (Ave M)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1306 Avenue M",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Juice & acai",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "s": 0,
+  "g": [
+   40.617641,
+   -73.9615785
+  ],
+  "pp": "$10–20",
+  "w": "https://www.jusbyjulie.com/"
+ },
+ {
+  "id": "nyc-jus-by-julie-18th-ave",
+  "r": "nyc",
+  "n": "Jus by Julie (18th Ave)",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "4404 18th Ave",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Juice & acai",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.63077,
+   -73.9775034
+  ],
+  "pp": "$20–30",
+  "w": "https://www.jusbyjulie.com/"
+ },
+ {
+  "id": "nyc-mimi-jack-s",
+  "r": "nyc",
+  "n": "Mimi & Jack's",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1444 Coney Island Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.6221957,
+   -73.9649498
+  ],
+  "w": "https://mimijacks.com/"
+ },
+ {
+  "id": "nyc-playa-bowls-williamsburg",
+  "r": "nyc",
+  "n": "Playa Bowls (Williamsburg)",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "181 Bedford Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.717854,
+   -73.9574123
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/williamsburg",
+  "os": 1
+ },
+ {
+  "id": "nyc-popup-bagels-williamsburg",
+  "r": "nyc",
+  "n": "PopUp Bagels (Williamsburg)",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "661 Driggs Ave",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7145626,
+   -73.9588868
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sobol-flatbush-ave",
+  "r": "nyc",
+  "n": "SoBol (Flatbush Ave)",
+  "a": "Brooklyn",
+  "h": "Downtown Brooklyn",
+  "ad": "41 Flatbush Ave",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.6875012,
+   -73.9796053
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/location/flatbush/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sprinkles-ice-cream-williamsburg",
+  "r": "nyc",
+  "n": "Sprinkles Ice Cream (Williamsburg)",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "194 Wallabout St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Tartikov",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6997565,
+   -73.9552555
+  ]
+ },
+ {
+  "id": "nyc-uncle-louie-g",
+  "r": "nyc",
+  "n": "Uncle Louie G",
+  "a": "Brooklyn",
+  "h": "Windsor Terrace",
+  "ad": "157 Prospect Park SW",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ices & ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Rabbinical Board (ORB))",
+  "s": 0,
+  "g": [
+   40.6547999,
+   -73.9735457
+  ],
+  "w": "https://unclelouiegee.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-urbanpops-kings-hwy",
+  "r": "nyc",
+  "n": "UrbanPops (Kings Hwy)",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "518 Kings Hwy",
+  "c": "Dessert",
+  "m": "Pareve",
+  "q": "Frozen pops",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kosher Without Comprise)",
+  "s": 0,
+  "g": [
+   40.6041668,
+   -73.9703994
+  ],
+  "w": "https://urbanpopsny.com/"
  },
  {
   "id": "nyc-simcha-palace",
@@ -9998,6 +10666,169 @@
   "w": "https://havengrillandsushi.com/"
  },
  {
+  "id": "nyc-ample-hills-creamery-astoria",
+  "r": "nyc",
+  "n": "Ample Hills Creamery (Astoria)",
+  "a": "Queens",
+  "h": "Astoria",
+  "ad": "34-02 30th Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.7655659,
+   -73.9190014
+  ],
+  "w": "https://www.amplehills.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-cold-stone-creamery-fresh-meadows",
+  "r": "nyc",
+  "n": "Cold Stone Creamery (Fresh Meadows)",
+  "a": "Queens",
+  "h": "Fresh Meadows",
+  "ad": "176-60 Union Tpke",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7256781,
+   -73.791321
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/20583",
+  "os": 1
+ },
+ {
+  "id": "nyc-sobol-forest-hills",
+  "r": "nyc",
+  "n": "SoBol (Forest Hills)",
+  "a": "Queens",
+  "h": "Forest Hills",
+  "ad": "71-48 Austin St",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.719453,
+   -73.8432181
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sobol-fresh-meadows",
+  "r": "nyc",
+  "n": "SoBol (Fresh Meadows)",
+  "a": "Queens",
+  "h": "Fresh Meadows",
+  "ad": "177-15 Union Tpke",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7264162,
+   -73.7904626
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-cold-stone-creamery-glendale",
+  "r": "nyc",
+  "n": "Cold Stone Creamery (Glendale)",
+  "a": "Queens",
+  "h": "Glendale",
+  "ad": "80-28 Cooper Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7080285,
+   -73.8682229
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/22117",
+  "os": 1
+ },
+ {
+  "id": "nyc-doughnut-plant-long-island-city",
+  "r": "nyc",
+  "n": "Doughnut Plant (Long Island City)",
+  "a": "Queens",
+  "h": "Long Island City",
+  "ad": "31-00 47th Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7428252,
+   -73.9352451
+  ],
+  "pp": "$1–10",
+  "w": "https://www.doughnutplant.com/location/long-island-city/",
+  "os": 1
+ },
+ {
+  "id": "nyc-cold-stone-creamery-rosedale",
+  "r": "nyc",
+  "n": "Cold Stone Creamery (Rosedale)",
+  "a": "Queens",
+  "h": "Rosedale",
+  "ad": "253-01 Rockaway Blvd Ste 25A",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.6357884,
+   -73.7392448
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/23873",
+  "os": 1
+ },
+ {
+  "id": "nyc-red-mango",
+  "r": "nyc",
+  "n": "Red Mango",
+  "a": "Queens",
+  "h": "Forest Hills",
+  "ad": "107-40 Queens Blvd",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7214806,
+   -73.8451163
+  ],
+  "w": "https://locations.redmangousa.com/",
+  "os": 1
+ },
+ {
   "id": "nyc-corner-cafe-bakery",
   "r": "nyc",
   "n": "Corner Cafe & Bakery",
@@ -10016,6 +10847,67 @@
   ],
   "pp": "$20–30",
   "w": "http://www.riverdalecornercafe.com/"
+ },
+ {
+  "id": "nyc-dunkin-riverdale",
+  "r": "nyc",
+  "n": "Dunkin' (Riverdale)",
+  "a": "Bronx",
+  "h": "Riverdale",
+  "ad": "508 W 259th St",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "VHR",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.9067457,
+   -73.9046417
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "nyc-krispy-kreme-fordham",
+  "r": "nyc",
+  "n": "Krispy Kreme (Fordham)",
+  "a": "Bronx",
+  "h": "Fordham",
+  "ad": "371 E Fordham Rd",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.8620736,
+   -73.8922105
+  ],
+  "pp": "$1–10",
+  "w": "https://site.krispykreme.com/ny/bronx/371-e-fordham-rd",
+  "os": 1
+ },
+ {
+  "id": "nyc-menchie-s-frozen-yogurt",
+  "r": "nyc",
+  "n": "Menchie's Frozen Yogurt",
+  "a": "Bronx",
+  "h": "Riverdale",
+  "ad": "3555 Johnson Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Cup-K)",
+  "s": 0,
+  "g": [
+   40.886576,
+   -73.909867
+  ],
+  "w": "https://www.menchies.com/",
+  "os": 1
  },
  {
   "id": "nyc-silk-spoon",
@@ -10150,6 +11042,88 @@
    -74.1318526
   ],
   "pp": "$10–20"
+ },
+ {
+  "id": "nyc-carvel-staten-island",
+  "r": "nyc",
+  "n": "Carvel (Staten Island)",
+  "a": "Staten Island",
+  "h": "Castleton Corners",
+  "ad": "762 Manor Rd",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.6087246,
+   -74.1218825
+  ],
+  "w": "https://www.carvel.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-duchess-cookies-staten-island-mall",
+  "r": "nyc",
+  "n": "Duchess Cookies (Staten Island Mall)",
+  "a": "Staten Island",
+  "h": "New Springville",
+  "ad": "2655 Richmond Ave",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.5789729,
+   -74.1649394
+  ],
+  "pp": "$1–10",
+  "w": "https://duchesscookies.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-dunkin-staten-island",
+  "r": "nyc",
+  "n": "Dunkin' (Staten Island)",
+  "a": "Staten Island",
+  "h": "Willowbrook",
+  "ad": "995 Manor Rd",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.6020742,
+   -74.1202307
+  ],
+  "pp": "$10–20",
+  "os": 1
+ },
+ {
+  "id": "nyc-krispy-kreme-staten-island",
+  "r": "nyc",
+  "n": "Krispy Kreme (Staten Island)",
+  "a": "Staten Island",
+  "h": "New Springville",
+  "ad": "2643 Richmond Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.581006,
+   -74.1686966
+  ],
+  "pp": "$10–20",
+  "w": "https://site.krispykreme.com/ny/staten-island/2643-richmond-ave",
+  "os": 1
  },
  {
   "id": "five-central-perk-cafe",
@@ -11455,6 +12429,25 @@
   ],
   "w": "https://locations.ritasice.com/nj/passaic/1553",
   "ab": "An Italian ice and frozen custard shop at the Passaic train station. The menu has Italian ice in changing flavors like cherry, mango and green apple, plus frozen custard and gelati, which layers the two."
+ },
+ {
+  "id": "passaic-carvel-clifton",
+  "r": "passaic",
+  "n": "Carvel (Clifton)",
+  "a": "Clifton",
+  "ad": "750 Van Houten Ave, Clifton, NJ 07013",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.860616,
+   -74.1521859
+  ],
+  "w": "https://locations.carvel.com/nj/clifton/750-van-houten-ave",
+  "os": 1
  },
  {
   "id": "lakewood-char-q",
@@ -13884,6 +14877,25 @@
   "pp": "$1–10"
  },
  {
+  "id": "hp-dunkin",
+  "r": "hp",
+  "n": "Dunkin'",
+  "a": "Highland Park",
+  "ad": "55 Raritan Ave, Highland Park, NJ 08904",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of Raritan Valley)",
+  "s": 0,
+  "g": [
+   40.4982054,
+   -74.4341474
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
   "id": "essex-west-orange-fooderie",
   "r": "essex",
   "n": "West Orange Fooderie",
@@ -14989,6 +16001,104 @@
   "w": "https://rowrowchicken.com/"
  },
  {
+  "id": "five-dolce-confections",
+  "r": "five",
+  "n": "Dolce Confections",
+  "a": "Hewlett",
+  "ad": "1319 Broadway, Hewlett, NY 11557",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Chocolate",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.6389534,
+   -73.700134
+  ],
+  "w": "https://dolceconfections.com/",
+  "os": 1
+ },
+ {
+  "id": "five-dunkin-hewlett",
+  "r": "five",
+  "n": "Dunkin' (Hewlett)",
+  "a": "Hewlett",
+  "ad": "31 Franklin Ave, Hewlett, NY 11557",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.637221,
+   -73.703873
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "five-ready-coffee",
+  "r": "five",
+  "n": "Ready Coffee",
+  "a": "Hewlett",
+  "ad": "1600 Broadway, Hewlett, NY 11557",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.6450353,
+   -73.6925083
+  ],
+  "pp": "$1–10",
+  "w": "https://www.readycoffee.com/",
+  "os": 1
+ },
+ {
+  "id": "five-sobol-hewlett",
+  "r": "five",
+  "n": "SoBol (Hewlett)",
+  "a": "Hewlett",
+  "ad": "1309 Broadway, Hewlett, NY 11557",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.6385867,
+   -73.7006053
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/",
+  "os": 1
+ },
+ {
+  "id": "five-playa-bowls-lawrence",
+  "r": "five",
+  "n": "Playa Bowls (Lawrence)",
+  "a": "Lawrence",
+  "ad": "331 Rockaway Tpke, Lawrence, NY 11559",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.6273977,
+   -73.7374216
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/lawrence",
+  "os": 1
+ },
+ {
   "id": "li-sobol",
   "r": "li",
   "n": "SoBol",
@@ -15233,6 +16343,350 @@
   "w": "https://www.lapizzeriaandbagelny.com/"
  },
  {
+  "id": "li-dunkin-east-atlantic-beach",
+  "r": "li",
+  "n": "Dunkin' (East Atlantic Beach)",
+  "a": "East Atlantic Beach",
+  "ad": "1070 W Beech St, East Atlantic Beach, NY 11561",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of South Shore)",
+  "s": 0,
+  "g": [
+   40.5858681,
+   -73.6995087
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "li-duchess-cookies-roosevelt-field",
+  "r": "li",
+  "n": "Duchess Cookies (Roosevelt Field)",
+  "a": "Garden City",
+  "ad": "630 Old Country Rd, Garden City, NY 11530",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7365314,
+   -73.6123145
+  ],
+  "w": "https://duchesscookies.com/",
+  "os": 1
+ },
+ {
+  "id": "li-popup-bagels-garden-city",
+  "r": "li",
+  "n": "PopUp Bagels (Garden City)",
+  "a": "Garden City",
+  "ad": "928 Old Country Rd, Garden City, NY 11530",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7439833,
+   -73.6038197
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "li-cold-stone-creamery-great-neck",
+  "r": "li",
+  "n": "Cold Stone Creamery (Great Neck)",
+  "a": "Great Neck",
+  "ad": "509 Great Neck Rd, Great Neck, NY 11021",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7745822,
+   -73.7325954
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/24157",
+  "os": 1
+ },
+ {
+  "id": "li-emack-bolio-s",
+  "r": "li",
+  "n": "Emack & Bolio's",
+  "a": "Great Neck",
+  "ad": "3 Great Neck Rd, Great Neck, NY 11021",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KVH)",
+  "s": 0,
+  "g": [
+   40.7866876,
+   -73.7272426
+  ],
+  "w": "https://emackandbolios.com/",
+  "os": 1
+ },
+ {
+  "id": "li-marvel-frozen-dairy",
+  "r": "li",
+  "n": "Marvel Frozen Dairy",
+  "a": "Lido Beach",
+  "ad": "258 Lido Blvd, Lido Beach, NY 11561",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of South Shore)",
+  "s": 0,
+  "g": [
+   40.5877928,
+   -73.6278576
+  ],
+  "w": "https://marvelfrozendairy.com/",
+  "os": 1
+ },
+ {
+  "id": "li-buddies-frozen-yogurt",
+  "r": "li",
+  "n": "Buddies Frozen Yogurt",
+  "a": "Long Beach",
+  "ad": "1048 W Beech St, Long Beach, NY 11561",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of South Shore)",
+  "s": 0,
+  "g": [
+   40.5858527,
+   -73.698521
+  ]
+ },
+ {
+  "id": "li-playa-bowls-long-beach",
+  "r": "li",
+  "n": "Playa Bowls (Long Beach)",
+  "a": "Long Beach",
+  "ad": "192 Boardwalk, Long Beach, NY 11561",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.5836192,
+   -73.6593592
+  ],
+  "w": "https://www.playabowls.com/location/long-beach",
+  "os": 1
+ },
+ {
+  "id": "li-sobol-long-beach",
+  "r": "li",
+  "n": "SoBol (Long Beach)",
+  "a": "Long Beach",
+  "ad": "250 W Park Ave, Long Beach, NY 11561",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.588089,
+   -73.6716892
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/location/longbeach/",
+  "os": 1
+ },
+ {
+  "id": "li-cold-stone-creamery-lynbrook",
+  "r": "li",
+  "n": "Cold Stone Creamery (Lynbrook)",
+  "a": "Lynbrook",
+  "ad": "6 Broadway, Lynbrook, NY 11563",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Cup-K)",
+  "s": 0,
+  "g": [
+   40.6568201,
+   -73.6718998
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/20807",
+  "os": 1
+ },
+ {
+  "id": "li-tcby",
+  "r": "li",
+  "n": "TCBY",
+  "a": "Lynbrook",
+  "ad": "653 Sunrise Hwy, Lynbrook, NY 11563",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Congregation Ohr Moshe)",
+  "s": 0,
+  "g": [
+   40.6550237,
+   -73.6759377
+  ],
+  "w": "https://www.tcby.com/",
+  "os": 1
+ },
+ {
+  "id": "li-moolala-frozen-yogurt",
+  "r": "li",
+  "n": "Moolala Frozen Yogurt",
+  "a": "Merrick",
+  "ad": "1664 Merrick Rd, Merrick, NY 11566",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbanut)",
+  "s": 0,
+  "g": [
+   40.6525166,
+   -73.5593845
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-carvel-oceanside",
+  "r": "li",
+  "n": "Carvel (Oceanside)",
+  "a": "Oceanside",
+  "ad": "14 Atlantic Ave #2, Oceanside, NY 11572",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of Oceanside)",
+  "s": 0,
+  "g": [
+   40.6396673,
+   -73.6406831
+  ],
+  "w": "https://locations.carvel.com/ny/oceanside/14-atlantic-ave",
+  "os": 1
+ },
+ {
+  "id": "li-haagen-dazs-oceanside",
+  "r": "li",
+  "n": "Häagen-Dazs (Oceanside)",
+  "a": "Oceanside",
+  "ad": "3567 Long Beach Rd, Oceanside, NY 11572",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of Oceanside)",
+  "s": 0,
+  "g": [
+   40.62296,
+   -73.6385128
+  ],
+  "w": "https://www.icecream.com/us/en/brands/haagen-dazs/shops",
+  "os": 1
+ },
+ {
+  "id": "li-playa-bowls-oceanside",
+  "r": "li",
+  "n": "Playa Bowls (Oceanside)",
+  "a": "Oceanside",
+  "ad": "3563 Long Beach Rd, Oceanside, NY 11572",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.6232715,
+   -73.6380452
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/oceanside",
+  "os": 1
+ },
+ {
+  "id": "li-duchess-cookies-plainview",
+  "r": "li",
+  "n": "Duchess Cookies (Plainview)",
+  "a": "Plainview",
+  "ad": "331 S Oyster Bay Rd, Plainview, NY 11803",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.786618,
+   -73.5028468
+  ],
+  "pp": "$1–40",
+  "w": "https://duchesscookies.com/",
+  "os": 1
+ },
+ {
+  "id": "li-popup-bagels-roslyn",
+  "r": "li",
+  "n": "PopUp Bagels (Roslyn)",
+  "a": "Roslyn",
+  "ad": "1388 Old Northern Blvd, Roslyn, NY 11576",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.8006895,
+   -73.6478817
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "li-carvel-west-hempstead",
+  "r": "li",
+  "n": "Carvel (West Hempstead)",
+  "a": "West Hempstead",
+  "ad": "842 Hempstead Ave, West Hempstead, NY 11552",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.6870668,
+   -73.6599194
+  ],
+  "w": "https://locations.carvel.com/ny/west-hempstead/842-hempstead-ave",
+  "os": 1
+ },
+ {
   "id": "westchester-sammy-s-new-york-bagels",
   "r": "westchester",
   "n": "Sammy's New York Bagels",
@@ -15446,6 +16900,84 @@
   ],
   "pp": "$20–30",
   "w": "https://masalakraftcafe.com/",
+  "os": 1
+ },
+ {
+  "id": "westchester-by-the-way-bakery-hastings",
+  "r": "westchester",
+  "n": "By the Way Bakery (Hastings)",
+  "a": "Hastings-on-Hudson",
+  "ad": "574 Warburton Ave, Hastings-on-Hudson, NY 10706",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Gluten-free bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "s": 0,
+  "g": [
+   40.9958618,
+   -73.8819444
+  ],
+  "pp": "$1–10",
+  "w": "https://www.btwbakery.com/",
+  "os": 1
+ },
+ {
+  "id": "westchester-16-handles-new-rochelle",
+  "r": "westchester",
+  "n": "16 Handles (New Rochelle)",
+  "a": "New Rochelle",
+  "ad": "77 Quaker Ridge Rd, New Rochelle, NY 10804",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad Hakashrus of Fairfield County)",
+  "s": 0,
+  "g": [
+   40.9487029,
+   -73.7922117
+  ],
+  "w": "https://locations.16handles.com/new-rochelle-ny",
+  "os": 1
+ },
+ {
+  "id": "westchester-sobol-new-rochelle",
+  "r": "westchester",
+  "n": "SoBol (New Rochelle)",
+  "a": "New Rochelle",
+  "ad": "93 Quaker Ridge Rd, New Rochelle, NY 10804",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.9486128,
+   -73.792555
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/",
+  "os": 1
+ },
+ {
+  "id": "westchester-the-scoop-shop",
+  "r": "westchester",
+  "n": "The Scoop Shop",
+  "a": "Scarsdale",
+  "ad": "1074 Wilmot Rd, Scarsdale, NY 10583",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Morgenstern of Young Israel of Scarsdale)",
+  "s": 0,
+  "g": [
+   40.984336,
+   -73.7775764
+  ],
+  "w": "http://www.thescoopshop.com/",
   "os": 1
  },
  {
@@ -16248,6 +17780,827 @@
   "os": 1
  },
  {
+  "id": "nyc-16-handles-chelsea",
+  "r": "nyc",
+  "n": "16 Handles (Chelsea)",
+  "a": "Manhattan",
+  "h": "Chelsea/Flatiron",
+  "ad": "178 8th Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7428804,
+   -74.0000387
+  ],
+  "w": "https://locations.16handles.com/chelsea-ny",
+  "os": 1
+ },
+ {
+  "id": "nyc-16-handles-ues",
+  "r": "nyc",
+  "n": "16 Handles (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1569 2nd Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "NKS",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.775064,
+   -73.9541037
+  ],
+  "w": "https://locations.16handles.com/ues-ny",
+  "os": 1
+ },
+ {
+  "id": "nyc-16-handles-uws",
+  "r": "nyc",
+  "n": "16 Handles (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "325 Amsterdam Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "NKS",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7807082,
+   -73.9798516
+  ],
+  "w": "https://locations.16handles.com/uws-amsterdam-ave-ny",
+  "os": 1
+ },
+ {
+  "id": "nyc-ample-hills-creamery-uws",
+  "r": "nyc",
+  "n": "Ample Hills Creamery (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "526 Amsterdam Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.787357,
+   -73.9754841
+  ],
+  "w": "https://www.amplehills.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-by-the-way-bakery-ues",
+  "r": "nyc",
+  "n": "By the Way Bakery (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1236 Lexington Ave",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Gluten-free bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "s": 0,
+  "g": [
+   40.7779676,
+   -73.9569021
+  ],
+  "pp": "$10–20",
+  "w": "https://www.btwbakery.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-by-the-way-bakery-uws",
+  "r": "nyc",
+  "n": "By the Way Bakery (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "2440 Broadway",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Gluten-free bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (state registry says Rabbi Daniel Cohen, YeahThatsKosher says OK Kosher)",
+  "s": 0,
+  "g": [
+   40.7908056,
+   -73.9740896
+  ],
+  "pp": "$10–20",
+  "w": "https://www.btwbakery.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-carvel-times-square",
+  "r": "nyc",
+  "n": "Carvel (Times Square)",
+  "a": "Manhattan",
+  "h": "Theater District",
+  "ad": "165 W 48th St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.7598122,
+   -73.9836123
+  ],
+  "w": "https://locations.carvel.com/ny/new-york/165-w-48th",
+  "os": 1
+ },
+ {
+  "id": "nyc-cold-stone-creamery-times-square",
+  "r": "nyc",
+  "n": "Cold Stone Creamery (Times Square)",
+  "a": "Manhattan",
+  "h": "Theater District",
+  "ad": "350 W 42nd St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7580607,
+   -73.9921699
+  ],
+  "w": "https://www.coldstonecreamery.com/stores/23743",
+  "os": 1
+ },
+ {
+  "id": "nyc-dough-doughnuts-flatiron",
+  "r": "nyc",
+  "n": "Dough Doughnuts (Flatiron)",
+  "a": "Manhattan",
+  "h": "Chelsea/Flatiron",
+  "ad": "14 W 19th St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7394242,
+   -73.9924001
+  ],
+  "pp": "$1–10",
+  "w": "https://www.doughdoughnuts.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-dough-doughnuts-ues",
+  "r": "nyc",
+  "n": "Dough Doughnuts (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1119 Lexington Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7740681,
+   -73.9592957
+  ],
+  "pp": "$10–20",
+  "w": "https://www.doughdoughnuts.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-dough-doughnuts-uws",
+  "r": "nyc",
+  "n": "Dough Doughnuts (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "133 W 72nd St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7781602,
+   -73.9798376
+  ],
+  "pp": "$1–10",
+  "w": "https://www.doughdoughnuts.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-doughnut-plant-grand-central",
+  "r": "nyc",
+  "n": "Doughnut Plant (Grand Central)",
+  "a": "Manhattan",
+  "h": "Midtown East",
+  "ad": "89 E 42nd St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7526817,
+   -73.977192
+  ],
+  "pp": "$1–10",
+  "w": "https://www.doughnutplant.com/location/grand-central-terminal/",
+  "os": 1
+ },
+ {
+  "id": "nyc-dunkin-3rd-ave",
+  "r": "nyc",
+  "n": "Dunkin' (3rd Ave)",
+  "a": "Manhattan",
+  "h": "Midtown East",
+  "ad": "916 3rd Ave",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.759237,
+   -73.9686024
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "nyc-dunkin-uws",
+  "r": "nyc",
+  "n": "Dunkin' (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "535 Amsterdam Ave",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.7874265,
+   -73.9749602
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "nyc-ian-s-cookie-jar-bryant-park",
+  "r": "nyc",
+  "n": "Ian's Cookie Jar (Bryant Park)",
+  "a": "Manhattan",
+  "h": "Midtown",
+  "ad": "1080 6th Ave",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7537454,
+   -73.9846339
+  ],
+  "pp": "$40–50",
+  "os": 1
+ },
+ {
+  "id": "nyc-insomnia-cookies-ues",
+  "r": "nyc",
+  "n": "Insomnia Cookies (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1579 2nd Ave",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7752719,
+   -73.9538736
+  ],
+  "w": "https://insomniacookies.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-insomnia-cookies-uws",
+  "r": "nyc",
+  "n": "Insomnia Cookies (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "405 Amsterdam Ave",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "NKS",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7833393,
+   -73.9779381
+  ],
+  "w": "https://insomniacookies.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-insomnia-cookies-penn-station",
+  "r": "nyc",
+  "n": "Insomnia Cookies (Penn Station)",
+  "a": "Manhattan",
+  "h": "Garment District",
+  "ad": "1 Pennsylvania Plaza Ste C108",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7513005,
+   -73.9927907
+  ],
+  "w": "https://insomniacookies.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-krispy-kreme-penn-station",
+  "r": "nyc",
+  "n": "Krispy Kreme (Penn Station)",
+  "a": "Manhattan",
+  "h": "Garment District",
+  "ad": "2 Penn Plaza, Amtrak Level",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.7500357,
+   -73.9924885
+  ],
+  "pp": "$1–10",
+  "w": "https://site.krispykreme.com/ny/new-york/2-penn-plz",
+  "os": 1
+ },
+ {
+  "id": "nyc-krispy-kreme-times-square",
+  "r": "nyc",
+  "n": "Krispy Kreme (Times Square)",
+  "a": "Manhattan",
+  "h": "Theater District",
+  "ad": "1601 Broadway",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.7603379,
+   -73.984935
+  ],
+  "pp": "$1–10",
+  "w": "https://site.krispykreme.com/ny/new-york/1601-broadway",
+  "os": 1
+ },
+ {
+  "id": "nyc-krispy-kreme-ues",
+  "r": "nyc",
+  "n": "Krispy Kreme (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1276 Lexington Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "s": 0,
+  "g": [
+   40.779321,
+   -73.9559352
+  ],
+  "pp": "$1–10",
+  "w": "https://site.krispykreme.com/ny/new-york/1276-lexington-ave",
+  "os": 1
+ },
+ {
+  "id": "nyc-magnolia-bakery-columbus-ave",
+  "r": "nyc",
+  "n": "Magnolia Bakery (Columbus Ave)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "200 Columbus Ave",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cupcakes & cakes",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7756833,
+   -73.9803361
+  ],
+  "pp": "$10–20",
+  "w": "https://www.magnoliabakery.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-neto-chocolatier",
+  "r": "nyc",
+  "n": "Neto Chocolatier",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "197 E 76th St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Chocolate",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Babad - Tartikov)",
+  "s": 0,
+  "g": [
+   40.7725758,
+   -73.9590362
+  ],
+  "pp": "$1–10",
+  "w": "https://www.netochocolate.com/"
+ },
+ {
+  "id": "nyc-playa-bowls-new-york-plaza",
+  "r": "nyc",
+  "n": "Playa Bowls (New York Plaza)",
+  "a": "Manhattan",
+  "h": "FiDi",
+  "ad": "1 New York Plaza",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7030321,
+   -74.0122774
+  ],
+  "pp": "$20–30",
+  "w": "https://www.playabowls.com/location/wall-street-nyc"
+ },
+ {
+  "id": "nyc-playa-bowls-pearl-st",
+  "r": "nyc",
+  "n": "Playa Bowls (Pearl St)",
+  "a": "Manhattan",
+  "h": "FiDi",
+  "ad": "100 Pearl St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7042542,
+   -74.0097092
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/fidi-financial-district"
+ },
+ {
+  "id": "nyc-playa-bowls-macdougal-st",
+  "r": "nyc",
+  "n": "Playa Bowls (MacDougal St)",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "108 MacDougal St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7294413,
+   -74.0006172
+  ],
+  "w": "https://www.playabowls.com/location/macdougal-nyc",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-grand-central",
+  "r": "nyc",
+  "n": "Playa Bowls (Grand Central)",
+  "a": "Manhattan",
+  "h": "Midtown East",
+  "ad": "230 Park Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7543604,
+   -73.9761919
+  ],
+  "w": "https://www.playabowls.com/location/grand-central-urbanspace"
+ },
+ {
+  "id": "nyc-playa-bowls-hell-s-kitchen",
+  "r": "nyc",
+  "n": "Playa Bowls (Hell's Kitchen)",
+  "a": "Manhattan",
+  "h": "Hell's Kitchen",
+  "ad": "550 W 54th St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.767808,
+   -73.9916948
+  ],
+  "w": "https://www.playabowls.com/location/mercedes-club-nyc",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-ues",
+  "r": "nyc",
+  "n": "Playa Bowls (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1471 2nd Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.7717838,
+   -73.9564299
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/upper-east-side",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-uws",
+  "r": "nyc",
+  "n": "Playa Bowls (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "2327 Broadway",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.7874282,
+   -73.9776186
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/upper-west-side",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-7th-ave",
+  "r": "nyc",
+  "n": "Playa Bowls (7th Ave)",
+  "a": "Manhattan",
+  "h": "Midtown",
+  "ad": "870 7th Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7648489,
+   -73.9808895
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/56th7th",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-w-72nd-st",
+  "r": "nyc",
+  "n": "Playa Bowls (W 72nd St)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "105 W 72nd St",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7777946,
+   -73.9791232
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/central-park-west",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-herald-square",
+  "r": "nyc",
+  "n": "Playa Bowls (Herald Square)",
+  "a": "Manhattan",
+  "h": "Garment District",
+  "ad": "1350 Broadway",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7510806,
+   -73.9871217
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/herald-square",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-murray-hill",
+  "r": "nyc",
+  "n": "Playa Bowls (Murray Hill)",
+  "a": "Manhattan",
+  "h": "Murray Hill",
+  "ad": "585 2nd Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7438531,
+   -73.9768701
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-stuy-town",
+  "r": "nyc",
+  "n": "Playa Bowls (Stuy Town)",
+  "a": "Manhattan",
+  "h": "Gramercy",
+  "ad": "334 1st Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7343903,
+   -73.9797419
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/peter-cooper-village-nyc",
+  "os": 1
+ },
+ {
+  "id": "nyc-playa-bowls-greenwich-village",
+  "r": "nyc",
+  "n": "Playa Bowls (Greenwich Village)",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "493 6th Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7364699,
+   -73.9978493
+  ],
+  "pp": "$10–20",
+  "w": "https://www.playabowls.com/location/greenwich-village",
+  "os": 1
+ },
+ {
+  "id": "nyc-popup-bagels-uws",
+  "r": "nyc",
+  "n": "PopUp Bagels (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "338 Columbus Ave",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.779977,
+   -73.977144
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-popup-bagels-midtown-east",
+  "r": "nyc",
+  "n": "PopUp Bagels (Midtown East)",
+  "a": "Manhattan",
+  "h": "Midtown East",
+  "ad": "139 E 57th St",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7610295,
+   -73.9687777
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-popup-bagels-ues",
+  "r": "nyc",
+  "n": "PopUp Bagels (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1457 3rd Ave",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7763849,
+   -73.9555447
+  ],
+  "pp": "$10–20",
+  "w": "https://www.popupbagels.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sobol-uws",
+  "r": "nyc",
+  "n": "SoBol (UWS)",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "550 Columbus Ave",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Acai bowls",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Asher Schechter)",
+  "s": 0,
+  "g": [
+   40.7870124,
+   -73.9720523
+  ],
+  "pp": "$10–20",
+  "w": "https://mysobol.com/",
+  "os": 1
+ },
+ {
   "id": "shore-slices",
   "r": "shore",
   "n": "Slices",
@@ -16380,6 +18733,23 @@
   ],
   "pp": "$1–10",
   "w": "https://www.bloombarflowermarket.com/"
+ },
+ {
+  "id": "shore-creme-gelato",
+  "r": "shore",
+  "n": "Creme Gelato",
+  "a": "Deal",
+  "ad": "272 Norwood Ave, Deal, NJ 07723",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Gelato",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says JSOR, but it isn't on JSOR's list)",
+  "s": 0,
+  "g": [
+   40.25845,
+   -74.0004413
+  ]
  },
  {
   "id": "lakewood-sushi-k-by-kalamata",
@@ -16557,8 +18927,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Burgers",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Yechiel Babad)",
+  "k": "Tartikov",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.0291204,
@@ -16566,5 +18936,97 @@
   ],
   "pp": "$20–30",
   "w": "https://www.smashhouseburgers.com/locations/new-jersey/lakewood/"
+ },
+ {
+  "id": "lakewood-joseph-and-david-juice-for-life-howell",
+  "r": "lakewood",
+  "n": "Joseph and David Juice For Life (Howell)",
+  "a": "Howell",
+  "ad": "6465 US-9, Howell Township, NJ 07731",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Juice & smoothies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Chelkas Hakashrus of Zichron Yaakov)",
+  "s": 0,
+  "g": [
+   40.1193069,
+   -74.2190348
+  ],
+  "pp": "$10–20",
+  "w": "https://josephanddavid.com/"
+ },
+ {
+  "id": "lakewood-joseph-and-david-juice-for-life-jackson",
+  "r": "lakewood",
+  "n": "Joseph and David Juice For Life (Jackson)",
+  "a": "Jackson",
+  "ad": "21 S Hope Chapel Rd Unit 111, Jackson Township, NJ 08527",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Juice & smoothies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Chelkas Hakashrus of Zichron Yaakov)",
+  "s": 0,
+  "g": [
+   40.0825228,
+   -74.2655829
+  ],
+  "pp": "$10–20",
+  "w": "https://josephanddavid.com/"
+ },
+ {
+  "id": "lakewood-sprinkles-lakewood-north",
+  "r": "lakewood",
+  "n": "Sprinkles (Lakewood North)",
+  "a": "Lakewood",
+  "ad": "1700 Madison Ave Unit 12, Lakewood, NJ 08701",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.1090809,
+   -74.2195612
+  ],
+  "w": "https://sprinkleskosher.com/lakewood-gg-plaza"
+ },
+ {
+  "id": "lakewood-sprinkles-lakewood-south",
+  "r": "lakewood",
+  "n": "Sprinkles (Lakewood South)",
+  "a": "Lakewood",
+  "ad": "1091 River Ave, Lakewood, NJ 08701",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0582568,
+   -74.2190395
+  ],
+  "w": "https://sprinkleskosher.com/lakewood-todd-plaza"
+ },
+ {
+  "id": "lakewood-yismach-yisroel-hillside",
+  "r": "lakewood",
+  "n": "Yismach Yisroel (Hillside)",
+  "a": "Lakewood",
+  "ad": "114 Hillside Blvd, Lakewood, NJ 08701",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.087203,
+   -74.2555605
+  ],
+  "w": "https://yismachisroel.com/"
  }
 ]
