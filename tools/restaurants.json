@@ -4462,7 +4462,8 @@
    -73.83522
   ],
   "pp": "$30–50",
-  "w": "http://www.chefrafaeli.com/"
+  "w": "http://www.chefrafaeli.com/",
+  "no": "Hechsher not confirmed by the agency yet (its own site says VKM)"
  },
  {
   "id": "nyc-salute",
@@ -7762,7 +7763,7 @@
   "m": "Pareve",
   "q": "Vegan bakery",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision; the certificate on its site names only the Englewood shop)",
   "s": 0,
   "g": [
    41.0918998,
@@ -8055,7 +8056,7 @@
   "m": "Pareve",
   "q": "Vegan bakery",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its site posts a National Kosher Supervision certificate, baked goods only, valid through Dec 31, 2026)",
   "s": 0,
   "g": [
    40.8851098,
@@ -8447,7 +8448,7 @@
   "m": "Pareve",
   "q": "Israeli vegetarian",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (its own site says United Kosher Supervision)",
   "s": 0,
   "g": [
    40.7801,
@@ -8924,7 +8925,7 @@
   "ad": "2359 Flatbush Ave",
   "c": "Takeout",
   "q": "Takeout",
-  "k": "Verify",
+  "k": "Tarnopol",
   "no": "Added Nov 19 (Maps sweep)",
   "s": 0,
   "g": [
@@ -9682,7 +9683,7 @@
   "m": "Dairy",
   "q": "Pizza & wine bar",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed (YeahThatsKosher says VKM, but VKM says it doesn't certify it)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed (its own site says CHK, but it isn't on CHK's list, and VKM says it doesn't certify it)",
   "s": 0,
   "g": [
    40.670276,
@@ -9799,7 +9800,7 @@
   "c": "Restaurant",
   "q": "Italian",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (the Central Rabbinical Congress certificate on its site expired March 26, 2026)",
   "s": 0,
   "g": [
    40.6306069,
@@ -9837,7 +9838,7 @@
   "c": "Bakery",
   "q": "Heimish bakery & cafe",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Central Rabbinical Congress)",
   "s": 0,
   "g": [
    40.6997209,
@@ -9974,8 +9975,8 @@
   "c": "Bakery",
   "m": "Pareve",
   "q": "Cookies",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "k": "CHK",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6369546,
@@ -9993,7 +9994,7 @@
   "c": "Bakery",
   "q": "French pastries",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi David Gornish)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Rabbi Gornish)",
   "s": 0,
   "g": [
    40.6170539,
@@ -10372,7 +10373,7 @@
   "m": "Pareve",
   "q": "Frozen pops",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kosher Without Comprise)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet. Its site says OK Kosher certifies its production kitchen but not this shop: only packages with the OK symbol are certified",
   "s": 0,
   "g": [
    40.6041668,
@@ -16390,7 +16391,7 @@
   "m": "Dairy",
   "q": "Ice cream",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of South Shore)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of South Shore; the certificate on its site expired April 15, 2023)",
   "s": 0,
   "g": [
    40.5877928,
@@ -16426,7 +16427,7 @@
   "m": "Dairy",
   "q": "Açaí & smoothie bowls",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
   "s": 0,
   "g": [
    40.5836192,
@@ -16559,7 +16560,7 @@
   "m": "Dairy",
   "q": "Açaí & smoothie bowls",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
   "s": 0,
   "g": [
    40.6232715,
@@ -17382,7 +17383,7 @@
   "m": "Dairy",
   "q": "Coffee & pastries",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says VKM; YeahThatsKosher says Rabbi Mehlman)",
   "s": 0,
   "g": [
    40.7700442,
@@ -18382,7 +18383,7 @@
   "m": "Dairy",
   "q": "Açaí & smoothie bowls",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
   "s": 0,
   "g": [
    40.7648489,
@@ -18424,7 +18425,7 @@
   "m": "Dairy",
   "q": "Açaí & smoothie bowls",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
   "s": 0,
   "g": [
    40.7510806,
@@ -18466,7 +18467,7 @@
   "m": "Dairy",
   "q": "Açaí & smoothie bowls",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
   "s": 0,
   "g": [
    40.7343903,
@@ -18873,7 +18874,7 @@
   "m": "Pareve",
   "q": "Bread",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Central Rabbinical Congress)",
   "s": 0,
   "g": [
    40.0457315,
@@ -18911,7 +18912,7 @@
   "m": "Pareve",
   "q": "Juice & smoothies",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Chelkas Hakashrus of Zichron Yaakov)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Rabbi Doniel Neustadt)",
   "s": 0,
   "g": [
    40.1193069,
@@ -18930,7 +18931,7 @@
   "m": "Pareve",
   "q": "Juice & smoothies",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Chelkas Hakashrus of Zichron Yaakov)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Rabbi Doniel Neustadt)",
   "s": 0,
   "g": [
    40.0825228,
