@@ -7735,6 +7735,62 @@
   "pp": "$20–30"
  },
  {
+  "id": "monsey-bagel-bar",
+  "r": "monsey",
+  "n": "Bagel Bar",
+  "a": "Airmont",
+  "ad": "250 NY-59, Airmont, NY 10901",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Tarnopol Kashrus)",
+  "s": 0,
+  "g": [
+   41.112988,
+   -74.1065854
+  ],
+  "w": "https://www.nybagelbar.com/"
+ },
+ {
+  "id": "monsey-sweet-expressions",
+  "r": "monsey",
+  "n": "Sweet Expressions",
+  "a": "Monsey",
+  "ad": "27 Orchard St, Monsey, NY 10952",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   41.1099152,
+   -74.0674361
+  ],
+  "w": "https://www.sweetexpressionsny.com/"
+ },
+ {
+  "id": "monsey-vegan-pastry-lab-nyack",
+  "r": "monsey",
+  "n": "Vegan Pastry Lab (Nyack)",
+  "a": "Nyack",
+  "ad": "190 Main St, Nyack, NY 10960",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Vegan bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   41.0918998,
+   -73.9240185
+  ],
+  "pp": "$10–20",
+  "w": "https://www.veganpastrylab.com/",
+  "os": 1
+ },
+ {
   "id": "nyc-playa-bowls-fidi",
   "r": "nyc",
   "n": "Playa Bowls (FiDi)",
@@ -7967,6 +8023,63 @@
   ],
   "pp": "$10–20",
   "w": "https://koshercafecorner.com/"
+ },
+ {
+  "id": "bergen-bravo-pizza-american-dream",
+  "r": "bergen",
+  "n": "Bravo Pizza (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.8083437,
+   -74.0693106
+  ],
+  "pp": "$10–20",
+  "w": "https://bravokosherpizza.com/"
+ },
+ {
+  "id": "bergen-vegan-pastry-lab",
+  "r": "bergen",
+  "n": "Vegan Pastry Lab",
+  "a": "Englewood",
+  "ad": "18 E Forest Ave, Englewood, NJ 07631",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Vegan bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.8851098,
+   -73.9802494
+  ],
+  "pp": "$10–20",
+  "w": "https://www.veganpastrylab.com/",
+  "os": 1
+ },
+ {
+  "id": "bergen-faba",
+  "r": "bergen",
+  "n": "Faba",
+  "a": "South Hackensack",
+  "ad": "69 Wesley St Unit 2, South Hackensack, NJ 07606",
+  "c": "Fast casual",
+  "q": "Armenian saj & mezze",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.869529,
+   -74.0537534
+  ],
+  "pp": "$10–20",
+  "w": "https://fabaflavor.com/"
  },
  {
   "id": "nyc-effy-s-cafe",
@@ -9270,6 +9383,375 @@
   "w": "https://cafe28ny.com/"
  },
  {
+  "id": "nyc-biarritz",
+  "r": "nyc",
+  "n": "Biarritz",
+  "a": "Brooklyn",
+  "h": "Crown Heights",
+  "ad": "268 Kingston Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Pizza & wine bar",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad Kashrus Mehadrin)",
+  "s": 0,
+  "g": [
+   40.670276,
+   -73.942449
+  ],
+  "pp": "$20–70",
+  "w": "https://biarritzny.com/"
+ },
+ {
+  "id": "nyc-burgers-bar",
+  "r": "nyc",
+  "n": "Burgers Bar",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1775 Coney Island Ave",
+  "c": "Fast casual",
+  "m": "Meat",
+  "q": "Burgers",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "s": 0,
+  "g": [
+   40.6143768,
+   -73.9629493
+  ],
+  "pp": "$20–30"
+ },
+ {
+  "id": "nyc-cento-uno-pizza",
+  "r": "nyc",
+  "n": "Cento Uno Pizzeria",
+  "a": "Brooklyn",
+  "h": "Marine Park",
+  "ad": "3101 Quentin Rd",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "s": 0,
+  "g": [
+   40.6124806,
+   -73.940418
+  ],
+  "pp": "$1–20"
+ },
+ {
+  "id": "nyc-coffeeko",
+  "r": "nyc",
+  "n": "Coffeeko",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1654 E 15th St",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Chizuk Hadas Kashrus)",
+  "s": 0,
+  "g": [
+   40.6090435,
+   -73.958538
+  ],
+  "pp": "$10–20",
+  "w": "https://coffeekony.com/"
+ },
+ {
+  "id": "nyc-crisp-crumb",
+  "r": "nyc",
+  "n": "Crisp & Crumb",
+  "a": "Brooklyn",
+  "h": "Crown Heights",
+  "ad": "399 Troy Ave",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "French pastries",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Beth Din of Crown Heights Vaad Hakashrus)",
+  "s": 0,
+  "g": [
+   40.6648142,
+   -73.9368062
+  ],
+  "pp": "$10–20",
+  "w": "https://crispandcrumbnyc.com/"
+ },
+ {
+  "id": "nyc-crispy-grill",
+  "r": "nyc",
+  "n": "Crispy Grill",
+  "a": "Brooklyn",
+  "h": "Sheepshead Bay",
+  "ad": "2605 Avenue U",
+  "c": "Fast casual",
+  "m": "Meat",
+  "q": "Burgers & chicken",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "s": 0,
+  "g": [
+   40.6002584,
+   -73.9453549
+  ],
+  "pp": "$20–30",
+  "w": "https://ordercrispygrill.com/"
+ },
+ {
+  "id": "nyc-cucina-modern-kitchen",
+  "r": "nyc",
+  "n": "Cucina Modern Kitchen",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "4420 18th Ave",
+  "c": "Restaurant",
+  "q": "Italian",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.6306069,
+   -73.9777706
+  ],
+  "pp": "$50–60",
+  "w": "https://cucinamodern.com/"
+ },
+ {
+  "id": "nyc-falafel-tanami-ave-m",
+  "r": "nyc",
+  "n": "Falafel Tanami (Ave M)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1824 Avenue M",
+  "c": "Fast casual",
+  "m": "Pareve",
+  "q": "Falafel & Israeli",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "s": 0,
+  "g": [
+   40.6182681,
+   -73.9563792
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "nyc-gshmak-bakery-cafe",
+  "r": "nyc",
+  "n": "Gshmak Bakery & Cafe",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "164 Wallabout St",
+  "c": "Bakery",
+  "q": "Heimish bakery & cafe",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.6997209,
+   -73.9563188
+  ],
+  "pp": "$10–20",
+  "w": "https://gshmakbakery.com/"
+ },
+ {
+  "id": "nyc-happy-neighbors",
+  "r": "nyc",
+  "n": "Happy Neighbors",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "1878 E 4th St",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & pastries",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Marmorstein)",
+  "s": 0,
+  "g": [
+   40.6048535,
+   -73.9693088
+  ],
+  "pp": "$1–10",
+  "w": "https://neighbors.coffee/"
+ },
+ {
+  "id": "nyc-latifa-s-kosher-kitchen",
+  "r": "nyc",
+  "n": "Latifa's Kosher Kitchen",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "707 Avenue U",
+  "c": "Takeout",
+  "m": "Meat",
+  "q": "Syrian & Middle Eastern",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Babad - Tartikov)",
+  "s": 0,
+  "g": [
+   40.5982021,
+   -73.9637697
+  ],
+  "w": "https://www.latifaskitchenbk.com/"
+ },
+ {
+  "id": "nyc-lutali-ave-k",
+  "r": "nyc",
+  "n": "Lutali Cafe (Ave K)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1111 Avenue K",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Italian & sushi",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Yisrael P. Gornish)",
+  "s": 0,
+  "g": [
+   40.6225506,
+   -73.9643957
+  ],
+  "pp": "$50–60",
+  "w": "https://lutali.com/"
+ },
+ {
+  "id": "nyc-neat-bar",
+  "r": "nyc",
+  "n": "Neat Bar",
+  "a": "Brooklyn",
+  "h": "Crown Heights",
+  "ad": "121 Kingston Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Bar",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "s": 0,
+  "g": [
+   40.6757708,
+   -73.9414853
+  ],
+  "w": "https://neat.meatny.com/"
+ },
+ {
+  "id": "nyc-reverie-vegan",
+  "r": "nyc",
+  "n": "Reverie Vegan Restaurant and Cocktail Bar",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "135 Metropolitan Ave",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7163366,
+   -73.9621928
+  ],
+  "pp": "$100+",
+  "w": "https://reveriebrooklyn.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sababa-bakery",
+  "r": "nyc",
+  "n": "Sababa Bakery",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "540 Kings Hwy",
+  "c": "Bakery",
+  "q": "Israeli bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.6043589,
+   -73.9694752
+  ],
+  "pp": "$10–20",
+  "w": "https://sabababakery.com/"
+ },
+ {
+  "id": "nyc-schreiber-s-homestyle-bakery",
+  "r": "nyc",
+  "n": "Schreiber's Homestyle Bakery",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "424 Avenue M",
+  "c": "Bakery",
+  "q": "Heimish bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kehilah Kashrus)",
+  "s": 0,
+  "g": [
+   40.6167227,
+   -73.9705977
+  ],
+  "pp": "$1–10",
+  "w": "https://schreibershomestyle.com/"
+ },
+ {
+  "id": "nyc-the-cookie-corner-boro-park",
+  "r": "nyc",
+  "n": "The Cookie Corner (Boro Park)",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "4505 13th Ave",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Cookies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.6369546,
+   -73.9897241
+  ],
+  "pp": "$20–30"
+ },
+ {
+  "id": "nyc-viva-la-dough-ave-m",
+  "r": "nyc",
+  "n": "Viva La Dough (Ave M)",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "501 Avenue M",
+  "c": "Bakery",
+  "q": "French pastries",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi David Gornish)",
+  "s": 0,
+  "g": [
+   40.6170539,
+   -73.9703842
+  ],
+  "w": "https://vivaladough.com/"
+ },
+ {
+  "id": "nyc-fialkoff-s-kosher-pizza-williamsburg",
+  "r": "nyc",
+  "n": "Fialkoff's Kosher Pizza (Williamsburg)",
+  "a": "Brooklyn",
+  "h": "Williamsburg",
+  "ad": "392 Flushing Ave",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet",
+  "s": 0,
+  "g": [
+   40.6985219,
+   -73.9592121
+  ],
+  "pp": "$10–20",
+  "w": "https://fialkoffskosherpizza.com/"
+ },
+ {
   "id": "nyc-simcha-palace",
   "r": "nyc",
   "n": "Simcha Palace",
@@ -9478,6 +9960,44 @@
   "w": "https://greenolivepizzany.com/"
  },
  {
+  "id": "nyc-sensible-bakery",
+  "r": "nyc",
+  "n": "Sensible Bakery",
+  "a": "Queens",
+  "h": "Long Island City",
+  "ad": "30-30 47th Ave",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7421613,
+   -73.9365332
+  ],
+  "pp": "$10–20",
+  "w": "https://sensiblebakery.com/"
+ },
+ {
+  "id": "nyc-haven-grill-sushi-dushanbe",
+  "r": "nyc",
+  "n": "Haven Grill & Sushi - Dushanbe",
+  "a": "Queens",
+  "h": "Rego Park",
+  "ad": "63-98 Woodhaven Blvd",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Bukharian grill & sushi",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad Kashrus Mehadrin)",
+  "s": 0,
+  "g": [
+   40.7218109,
+   -73.8673392
+  ],
+  "w": "https://havengrillandsushi.com/"
+ },
+ {
   "id": "nyc-corner-cafe-bakery",
   "r": "nyc",
   "n": "Corner Cafe & Bakery",
@@ -9591,6 +10111,45 @@
   ],
   "pp": "$20–30",
   "w": "https://holyschnitzel.com/"
+ },
+ {
+  "id": "nyc-chickies-staten-island",
+  "r": "nyc",
+  "n": "Chickies (Staten Island)",
+  "a": "Staten Island",
+  "h": "Willowbrook",
+  "ad": "1466 Manor Rd",
+  "c": "Fast casual",
+  "m": "Meat",
+  "q": "Chicken",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Tarnopol Kashrus)",
+  "s": 0,
+  "g": [
+   40.5948316,
+   -74.1264827
+  ],
+  "pp": "$10–20",
+  "w": "https://chickiesfood.com/"
+ },
+ {
+  "id": "nyc-milk-n-honey-staten-island",
+  "r": "nyc",
+  "n": "Milk N' Honey (Staten Island)",
+  "a": "Staten Island",
+  "h": "Willowbrook",
+  "ad": "330 Bradley Ave",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza & salads",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "s": 0,
+  "g": [
+   40.6031349,
+   -74.1318526
+  ],
+  "pp": "$10–20"
  },
  {
   "id": "five-central-perk-cafe",
@@ -14638,6 +15197,42 @@
   "w": "https://bayabar.com/"
  },
  {
+  "id": "li-long-beach-pizza-co",
+  "r": "li",
+  "n": "Long Beach Pizza Co.",
+  "a": "Long Beach",
+  "ad": "570 W Walnut St, Long Beach, NY 11561",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of South Shore)",
+  "s": 0,
+  "g": [
+   40.5872694,
+   -73.6803583
+  ]
+ },
+ {
+  "id": "li-la-pizzeria-and-bagel",
+  "r": "li",
+  "n": "La Pizzeria and Bagel",
+  "a": "Valley Stream",
+  "ad": "951 Rosedale Rd, Valley Stream, NY 11581",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza & bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of the Five Towns and Far Rockaway)",
+  "s": 0,
+  "g": [
+   40.6524994,
+   -73.7236805
+  ],
+  "pp": "$10–20",
+  "w": "https://www.lapizzeriaandbagelny.com/"
+ },
+ {
   "id": "westchester-sammy-s-new-york-bagels",
   "r": "westchester",
   "n": "Sammy's New York Bagels",
@@ -15181,6 +15776,478 @@
   "w": "https://www.maykaidee.com"
  },
  {
+  "id": "nyc-al-andalus",
+  "r": "nyc",
+  "n": "Al-Andalus",
+  "a": "Manhattan",
+  "h": "East Village",
+  "ad": "511 E 5th St",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Spanish tapas",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7247352,
+   -73.9836719
+  ],
+  "pp": "$30–80",
+  "w": "https://www.alandalusnyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-avant-garden",
+  "r": "nyc",
+  "n": "Avant Garden",
+  "a": "Manhattan",
+  "h": "East Village",
+  "ad": "95 Avenue A",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7256613,
+   -73.9840819
+  ],
+  "w": "https://www.avantgardennyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-bar-nena",
+  "r": "nyc",
+  "n": "Bar Nena",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "63 Carmine St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Mexican vegan & cocktails",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7298848,
+   -74.0046039
+  ],
+  "pp": "$20–70",
+  "w": "https://www.barnena.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-buba-bureka",
+  "r": "nyc",
+  "n": "BUBA Bureka",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "193 Bleecker St",
+  "c": "Fast casual",
+  "m": "Dairy",
+  "q": "Bourekas",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7294095,
+   -74.0013504
+  ],
+  "pp": "$10–20",
+  "w": "https://bubabureka.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-caffe-aronne-ues",
+  "r": "nyc",
+  "n": "Caffe Aronne (UES)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "976A Lexington Ave",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & pastries",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Mehlman)",
+  "s": 0,
+  "g": [
+   40.7700442,
+   -73.9627338
+  ],
+  "pp": "$1–10",
+  "w": "https://www.caffearonne.com/upper-east-side-coffee-shop"
+ },
+ {
+  "id": "nyc-chloe-s",
+  "r": "nyc",
+  "n": "Chloe's",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "185 Bleecker St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7292088,
+   -74.0010356
+  ],
+  "pp": "$20–30",
+  "w": "https://www.chloeonbleecker.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-green-mandala",
+  "r": "nyc",
+  "n": "Green Mandala",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1232 Lexington Ave",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Juice & smoothies",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.777828,
+   -73.9570371
+  ],
+  "pp": "$10–20",
+  "w": "https://greenmandala.us/",
+  "os": 1
+ },
+ {
+  "id": "nyc-holy-schnitzel-times-square",
+  "r": "nyc",
+  "n": "Holy Schnitzel (Times Square)",
+  "a": "Manhattan",
+  "h": "Theater District",
+  "ad": "245 W 46th St",
+  "c": "Fast casual",
+  "m": "Meat",
+  "q": "Schnitzel",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "s": 0,
+  "g": [
+   40.7597441,
+   -73.9875048
+  ],
+  "pp": "$20–30"
+ },
+ {
+  "id": "nyc-kairi-sushi",
+  "r": "nyc",
+  "n": "Kairi Sushi",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1129 Lexington Ave",
+  "c": "Restaurant",
+  "q": "Sushi",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "s": 0,
+  "g": [
+   40.7744952,
+   -73.9589903
+  ],
+  "pp": "$20–30",
+  "w": "https://kairisushi.com/"
+ },
+ {
+  "id": "nyc-ladybird",
+  "r": "nyc",
+  "n": "Ladybird",
+  "a": "Manhattan",
+  "h": "East Village",
+  "ad": "111 E 7th St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan small plates",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7266801,
+   -73.9845333
+  ],
+  "pp": "$20–60",
+  "w": "https://ladybirdny.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-michaeli-bakery",
+  "r": "nyc",
+  "n": "Michaeli Bakery",
+  "a": "Manhattan",
+  "h": "Lower East Side",
+  "ad": "115A Division St",
+  "c": "Bakery",
+  "q": "Israeli bakery",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7143404,
+   -73.9920541
+  ],
+  "pp": "$10–20",
+  "w": "https://www.michaelibakery.com/"
+ },
+ {
+  "id": "nyc-modern-bread-and-bagel-lexington",
+  "r": "nyc",
+  "n": "Modern Bread and Bagel (Lexington Ave)",
+  "a": "Manhattan",
+  "h": "Midtown East",
+  "ad": "630 Lexington Ave",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Gluten-free bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7585387,
+   -73.9711148
+  ],
+  "pp": "$10–20",
+  "w": "https://modernbreadandbagel.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-modern-bread-and-bagel-3rd-ave",
+  "r": "nyc",
+  "n": "Modern Bread and Bagel (3rd Ave)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1427 3rd Ave",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Gluten-free bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.775335,
+   -73.9562657
+  ],
+  "pp": "$10–20",
+  "w": "https://modernbreadandbagel.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-nome",
+  "r": "nyc",
+  "n": "Nōmé",
+  "a": "Manhattan",
+  "h": "Union Square",
+  "ad": "127 4th Ave",
+  "c": "Restaurant",
+  "q": "Nikkei & sushi",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "s": 0,
+  "g": [
+   40.7332334,
+   -73.989513
+  ],
+  "pp": "$100+",
+  "w": "https://nomenewyork.com/"
+ },
+ {
+  "id": "nyc-redwhite-boneless-ramen",
+  "r": "nyc",
+  "n": "RedWhite Boneless Ramen",
+  "a": "Manhattan",
+  "h": "Lower East Side",
+  "ad": "201 Allen St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan ramen",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7226793,
+   -73.9890599
+  ],
+  "pp": "$20–30",
+  "w": "https://redwhiteusa.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sentir",
+  "r": "nyc",
+  "n": "Sentir",
+  "a": "Manhattan",
+  "h": "Chelsea/Flatiron",
+  "ad": "37 W 19th St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan Mexican",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7400465,
+   -73.9931796
+  ],
+  "pp": "$30–70",
+  "w": "https://sentirnyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-shosh",
+  "r": "nyc",
+  "n": "Shōsh",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "41 Greenwich Ave",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Mediterranean",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says IKC)",
+  "s": 0,
+  "g": [
+   40.7354251,
+   -74.0006725
+  ],
+  "pp": "$50–100",
+  "w": "https://www.shosh.nyc/",
+  "os": 1
+ },
+ {
+  "id": "nyc-soda-club",
+  "r": "nyc",
+  "n": "Soda Club",
+  "a": "Manhattan",
+  "h": "East Village",
+  "ad": "95 Avenue A",
+  "c": "Restaurant",
+  "q": "Italian & pasta",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7256613,
+   -73.9840819
+  ],
+  "pp": "$30–80",
+  "w": "https://www.overthrowhospitality.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-spicy-moon-bowery",
+  "r": "nyc",
+  "n": "Spicy Moon (Bowery)",
+  "a": "Manhattan",
+  "h": "Lower East Side",
+  "ad": "265 Bowery",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan Szechuan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7234167,
+   -73.9924838
+  ],
+  "pp": "$20–60",
+  "w": "https://www.spicymoonnyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-spicy-moon-chelsea",
+  "r": "nyc",
+  "n": "Spicy Moon (Chelsea)",
+  "a": "Manhattan",
+  "h": "Chelsea/Flatiron",
+  "ad": "232 8th Ave",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan Szechuan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7443082,
+   -73.9987117
+  ],
+  "pp": "$20–60",
+  "w": "https://www.spicymoonnyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-spicy-moon-east-village",
+  "r": "nyc",
+  "n": "Spicy Moon (East Village)",
+  "a": "Manhattan",
+  "h": "East Village",
+  "ad": "328 E 6th St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan Szechuan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7266901,
+   -73.9872499
+  ],
+  "pp": "$20–60",
+  "w": "https://www.spicymoonnyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-spicy-moon-west-village",
+  "r": "nyc",
+  "n": "Spicy Moon (West Village)",
+  "a": "Manhattan",
+  "h": "Greenwich Village",
+  "ad": "68 W 3rd St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan Szechuan",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7293583,
+   -73.9983012
+  ],
+  "pp": "$20–60",
+  "w": "https://www.spicymoonnyc.com/",
+  "os": 1
+ },
+ {
+  "id": "nyc-sen-saigon",
+  "r": "nyc",
+  "n": "Sen Saigon",
+  "a": "Manhattan",
+  "h": "Lower East Side",
+  "ad": "150 E Broadway",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan Vietnamese",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Lighthouse Kosher)",
+  "s": 0,
+  "g": [
+   40.7141646,
+   -73.9909231
+  ],
+  "pp": "$10–20",
+  "w": "https://sensaigon.com/",
+  "os": 1
+ },
+ {
   "id": "shore-slices",
   "r": "shore",
   "n": "Slices",
@@ -15277,6 +16344,44 @@
   "os": 1
  },
  {
+  "id": "shore-bloombar-cafe-allenhurst",
+  "r": "shore",
+  "n": "BloomBar Café et Fleurs (Allenhurst)",
+  "a": "Allenhurst",
+  "ad": "407 Spier Ave, Allenhurst, NJ 07711",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad Kashrus Mehadrin)",
+  "s": 0,
+  "g": [
+   40.2382047,
+   -74.0060804
+  ],
+  "pp": "$1–10",
+  "w": "https://www.bloombarflowermarket.com/"
+ },
+ {
+  "id": "shore-bloombar-cafe-long-branch",
+  "r": "shore",
+  "n": "BloomBar Café et Fleurs (Long Branch)",
+  "a": "Long Branch",
+  "ad": "85 Brighton Ave, Long Branch, NJ 07740",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad Kashrus Mehadrin)",
+  "s": 0,
+  "g": [
+   40.2846719,
+   -73.9858954
+  ],
+  "pp": "$1–10",
+  "w": "https://www.bloombarflowermarket.com/"
+ },
+ {
   "id": "lakewood-sushi-k-by-kalamata",
   "r": "lakewood",
   "n": "Sushi K by Kalamata",
@@ -15331,5 +16436,135 @@
   ],
   "pp": "$10–20",
   "w": "https://bagelking.com/"
+ },
+ {
+  "id": "lakewood-fish-grill",
+  "r": "lakewood",
+  "n": "Fish Grill",
+  "a": "Howell",
+  "ad": "6834 US-9, Howell, NJ 07731",
+  "c": "Fast casual",
+  "q": "Grilled fish",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "s": 0,
+  "g": [
+   40.1126189,
+   -74.2192482
+  ],
+  "pp": "$20–30",
+  "w": "https://fishgrill.com/"
+ },
+ {
+  "id": "lakewood-fialkoff-s-pizza-jackson",
+  "r": "lakewood",
+  "n": "Fialkoff's Pizza (Jackson)",
+  "a": "Jackson",
+  "ad": "740 Brewers Bridge Rd, Jackson Township, NJ 08527",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet",
+  "s": 0,
+  "g": [
+   40.1222977,
+   -74.2603107
+  ],
+  "pp": "$10–20",
+  "w": "https://fialkoffskosherpizza.com/"
+ },
+ {
+  "id": "lakewood-hot-bagels-river-ave",
+  "r": "lakewood",
+  "n": "Hot Bagels (River Ave)",
+  "a": "Lakewood",
+  "ad": "681 River Ave, Lakewood, NJ 08701",
+  "c": "Cafe/Bagels",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.0719295,
+   -74.217111
+  ],
+  "pp": "$1–10",
+  "w": "https://hotbagelslakewood.com/"
+ },
+ {
+  "id": "lakewood-hot-bagels-drive-thru",
+  "r": "lakewood",
+  "n": "Hot Bagels Drive Thru",
+  "a": "Lakewood",
+  "ad": "75 E Kennedy Blvd, Lakewood, NJ 08701",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.1072062,
+   -74.2187121
+  ],
+  "pp": "$10–20",
+  "w": "https://hotbagelslakewood.com/"
+ },
+ {
+  "id": "lakewood-ice-cream-house",
+  "r": "lakewood",
+  "n": "Ice Cream House",
+  "a": "Lakewood",
+  "ad": "1364 River Ave, Lakewood, NJ 08701",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet",
+  "s": 0,
+  "g": [
+   40.0491465,
+   -74.222117
+  ],
+  "w": "https://theicecreamhouse.com/"
+ },
+ {
+  "id": "lakewood-lechem-bakery",
+  "r": "lakewood",
+  "n": "Lechem Bakery",
+  "a": "Toms River",
+  "ad": "2360 Lakewood Rd, Toms River, NJ 08755",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Bread",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "s": 0,
+  "g": [
+   40.0457315,
+   -74.2244195
+  ],
+  "pp": "$10–20",
+  "w": "https://www.lechembakery.com/"
+ },
+ {
+  "id": "lakewood-smash-house-burgers",
+  "r": "lakewood",
+  "n": "Smash House Burgers",
+  "a": "Toms River",
+  "ad": "2066 Lakewood Rd, Toms River, NJ 08755",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Burgers",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Yechiel Babad)",
+  "s": 0,
+  "g": [
+   40.0291204,
+   -74.2252106
+  ],
+  "pp": "$20–30",
+  "w": "https://www.smashhouseburgers.com/locations/new-jersey/lakewood/"
  }
 ]
