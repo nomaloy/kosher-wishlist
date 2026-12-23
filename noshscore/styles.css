@@ -533,7 +533,7 @@ h2{font-weight:700;font-size:24px}
 .c3{width:150px;right:9%;bottom:14px;transform:rotate(-6deg)}
 .hnote{position:absolute;left:0;top:6px;padding:8px 14px 9px;border-radius:6px;background:#FBE9A6;box-shadow:var(--lift-s);font:600 25px/1 var(--hand);color:var(--accent-d);transform:rotate(-7deg);white-space:nowrap}
 .badge717{position:absolute;left:4%;bottom:0;width:104px;height:104px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid var(--ink);box-shadow:var(--lift-s);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 11.5px/1.15 var(--body);transform:rotate(-9deg)}
-.badge717 b{font:700 30px/1 var(--head);margin-bottom:2px}
+.badge717 b{font:700 24px/1 var(--head);margin-bottom:2px}
 @media (max-width:860px){.hero.home{grid-template-columns:1fr;padding:26px 0 6px}.heroart{display:none}}
 
 /* Search and chips with an inked edge */

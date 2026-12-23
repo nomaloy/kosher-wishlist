@@ -205,7 +205,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v2.jpg'}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v3.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
