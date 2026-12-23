@@ -7745,7 +7745,7 @@
   "m": "Dairy",
   "q": "Ice cream",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (state registry and YeahThatsKosher say Central Rabbinical Congress)",
   "s": 0,
   "g": [
    41.1099152,
@@ -9126,7 +9126,7 @@
   "m": "Dairy",
   "q": "Pizza",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (Kehilah says it is under a different certifier)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (Kehilah says it is under a different certifier; YeahThatsKosher says National Kosher Supervision)",
   "s": 0,
   "g": [
    40.6249108,
@@ -9663,7 +9663,7 @@
   "c": "Cafe",
   "q": "Cafe",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
   "s": 0,
   "g": [
    40.6985,
@@ -10175,7 +10175,7 @@
   "m": "Dairy",
   "q": "Coffee & donuts",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (state registry and YeahThatsKosher say National Kosher Supervision)",
   "s": 0,
   "g": [
    40.624957,
@@ -10862,7 +10862,7 @@
   "m": "Dairy",
   "q": "Frozen yogurt",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Cup-K)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (state registry says Rabbi Israel M. Steinberg, YeahThatsKosher says Cup-K)",
   "s": 0,
   "g": [
    40.886576,
@@ -13410,8 +13410,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Square pizza",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "Tarnopol",
+  "no": "Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.03338,
