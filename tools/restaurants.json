@@ -8437,6 +8437,43 @@
   "w": "https://retrogrillny.com/"
  },
  {
+  "id": "nyc-pints-n-pies",
+  "r": "nyc",
+  "n": "Pints N Pies",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "295 Avenue O",
+  "c": "Dessert",
+  "q": "Dairy-free ice cream",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (its own site says CRC; state registry has CRC & Star-K at its old address)",
+  "s": 0,
+  "g": [
+   40.6116285,
+   -73.9732232
+  ],
+  "w": "https://pintsnpies.com/"
+ },
+ {
+  "id": "nyc-yossi-s-pizza",
+  "r": "nyc",
+  "n": "Yossi's Pizza",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "902 Kings Hwy",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Rabbi Yechiel Babad, as Kosher Bravo Pizza)",
+  "s": 0,
+  "g": [
+   40.6065162,
+   -73.9635118
+  ],
+  "pp": "$10–20"
+ },
+ {
   "id": "nyc-spoons-ave-j",
   "r": "nyc",
   "n": "Spoons (Ave J)",
@@ -8654,6 +8691,46 @@
    -73.957021
   ],
   "pp": "$10–20"
+ },
+ {
+  "id": "nyc-ave-j-pizza",
+  "r": "nyc",
+  "n": "Ave J Pizza",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1312 Avenue J",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Kehilah, as Pizza Gourmet)",
+  "s": 0,
+  "g": [
+   40.6248042,
+   -73.9627913
+  ],
+  "pp": "$1–10",
+  "w": "https://avejpizza.com/"
+ },
+ {
+  "id": "nyc-pizza-time",
+  "r": "nyc",
+  "n": "Pizza Time",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1324 Avenue J",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Kehilah, as La Gatte Pizza)",
+  "s": 0,
+  "g": [
+   40.6249108,
+   -73.9624265
+  ],
+  "pp": "$10–20",
+  "w": "https://kosherpizzatime.com/"
  },
  {
   "id": "nyc-luzee",
@@ -8884,6 +8961,25 @@
    -73.9954794
   ],
   "pp": "$10–20"
+ },
+ {
+  "id": "nyc-yedid-gourmet",
+  "r": "nyc",
+  "n": "Yedid Gourmet",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "4305 15th Ave",
+  "c": "Takeout",
+  "q": "Fish & sushi",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (state registry lists this address under Volove, as Freund's Sushi & Grill)",
+  "s": 0,
+  "g": [
+   40.63544,
+   -73.984197
+  ],
+  "pp": "$20–30",
+  "w": "https://yedid.com/"
  },
  {
   "id": "nyc-mermelstein-takeout",
