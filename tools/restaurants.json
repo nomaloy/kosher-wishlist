@@ -554,6 +554,27 @@
   "w": "https://sensakana.com/"
  },
  {
+  "id": "nyc-beyond-sushi-midtown",
+  "r": "nyc",
+  "n": "Beyond Sushi (Midtown)",
+  "a": "Manhattan",
+  "h": "Midtown",
+  "ad": "62 W 56th St",
+  "c": "Restaurant",
+  "m": "Pareve",
+  "q": "Vegan sushi",
+  "k": "IKC",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7632892,
+   -73.9771943
+  ],
+  "pp": "$20–30",
+  "w": "https://beyondsushi.com/",
+  "os": 1
+ },
+ {
   "id": "nyc-abaita",
   "r": "nyc",
   "n": "Abaita",
@@ -4066,6 +4087,26 @@
   "os": 1
  },
  {
+  "id": "nyc-dagan-grill",
+  "r": "nyc",
+  "n": "Dagan Grill",
+  "a": "Brooklyn",
+  "h": "Mill Basin",
+  "ad": "6185 Strickland Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Israeli grill",
+  "k": "Vaad Hakashrus of Flatbush",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6135998,
+   -73.9122874
+  ],
+  "pp": "$10–20",
+  "w": "https://dagangrill.com/"
+ },
+ {
   "id": "nyc-margez-grill-house",
   "r": "nyc",
   "n": "Margez Grill House",
@@ -4686,6 +4727,62 @@
   ],
   "ad": "189-23 Union Tpke",
   "pp": "$30–70"
+ },
+ {
+  "id": "nyc-bagels-co-queens",
+  "r": "nyc",
+  "n": "Bagels & Co.",
+  "a": "Queens",
+  "h": "Fresh Meadows",
+  "ad": "188-02 Union Tpke",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7291005,
+   -73.7808853
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "nyc-gotta-getta-bagel-je",
+  "r": "nyc",
+  "n": "Gotta Getta Bagel JE",
+  "a": "Queens",
+  "h": "Fresh Meadows",
+  "ad": "189-09 Union Tpke",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7297789,
+   -73.7799742
+  ],
+  "pp": "$1–10"
+ },
+ {
+  "id": "nyc-matok-gelato-bakery-coffee",
+  "r": "nyc",
+  "n": "Matok Gelato, Bakery & Coffee",
+  "a": "Queens",
+  "h": "Fresh Meadows",
+  "ad": "182-12 Union Tpke",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Gelato",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7275,
+   -73.7858236
+  ]
  },
  {
   "id": "nyc-posh-pizza",
@@ -5627,6 +5724,23 @@
   ],
   "pp": "$30–40",
   "w": "http://tavlintenafly.com/"
+ },
+ {
+  "id": "bergen-jcc-cafe",
+  "r": "bergen",
+  "n": "JCC Café",
+  "a": "Tenafly",
+  "ad": "411 E Clinton Ave, Tenafly, NJ 07670",
+  "c": "Cafe",
+  "q": "Cafe",
+  "k": "RCBC",
+  "no": "Added Dec 23 (weekly update); Inside the JCC; RCBC lists it as J Cafe",
+  "s": 0,
+  "g": [
+   40.9126803,
+   -73.9444527
+  ],
+  "pp": "$10–20"
  },
  {
   "id": "bergen-estihana",
@@ -7535,6 +7649,26 @@
   ]
  },
  {
+  "id": "monsey-new-city-kosher-deli",
+  "r": "monsey",
+  "n": "New City Kosher Deli",
+  "a": "New City",
+  "ad": "282 S Main St, New City, NY 10956",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Classic Jewish deli",
+  "k": "Rabbi Bernhard Rosenberg",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   41.1371275,
+   -73.9899704
+  ],
+  "pp": "$10–30",
+  "w": "https://newcitykosher.com/",
+  "os": 1
+ },
+ {
   "id": "monsey-acai-bar-cafe-evergreen",
   "r": "monsey",
   "n": "Acai Bar Cafe (Evergreen)",
@@ -7719,6 +7853,64 @@
   ],
   "pp": "$20–70",
   "w": "http://lagmanloungeny.com/"
+ },
+ {
+  "id": "nyc-pahal-zan",
+  "r": "nyc",
+  "n": "Pahal Zan",
+  "a": "Queens",
+  "h": "Forest Hills",
+  "ad": "106-12 71st Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Israeli grill",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7197215,
+   -73.8449277
+  ],
+  "pp": "$10–20",
+  "w": "https://pahal-zan.com/"
+ },
+ {
+  "id": "nyc-iosif-kosher-bakery",
+  "r": "nyc",
+  "n": "Iosif Kosher Bakery",
+  "a": "Queens",
+  "h": "Forest Hills",
+  "ad": "64-17 108th St",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update); VHQ lists it as Yosef Bakery",
+  "s": 0,
+  "g": [
+   40.732709,
+   -73.8490733
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "nyc-stix",
+  "r": "nyc",
+  "n": "Stix",
+  "a": "Queens",
+  "h": "Forest Hills",
+  "ad": "101-15 Queens Blvd",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Grill",
+  "k": "Rabbi Israel M. Steinberg",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.726622,
+   -73.8516662
+  ],
+  "pp": "$20–60",
+  "w": "https://stixrestaurantnyc.com/"
  },
  {
   "id": "bergen-kosher-express",
@@ -8225,6 +8417,26 @@
   "pp": "$10–20"
  },
  {
+  "id": "nyc-retro-grill",
+  "r": "nyc",
+  "n": "Retro Grill",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "2556 Coney Island Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Burgers & hot dogs",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.5944791,
+   -73.9610962
+  ],
+  "pp": "$10–20",
+  "w": "https://retrogrillny.com/"
+ },
+ {
   "id": "nyc-spoons-ave-j",
   "r": "nyc",
   "n": "Spoons (Ave J)",
@@ -8401,6 +8613,45 @@
   "g": [
    40.6153899,
    -73.9636418
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "nyc-yuzu-modern-asian-kitchen",
+  "r": "nyc",
+  "n": "Yuzu Modern Asian Kitchen",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1901 Coney Island Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Asian & sushi",
+  "k": "Kehilah",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6109527,
+   -73.9623263
+  ],
+  "pp": "$30–70",
+  "w": "https://yuzubk.com/"
+ },
+ {
+  "id": "nyc-benny-s-brick-oven-pizza",
+  "r": "nyc",
+  "n": "Benny's Brick Oven Pizza",
+  "a": "Brooklyn",
+  "h": "Midwood",
+  "ad": "1802 Avenue M",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Rabbi Yisroel Gornish",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6181605,
+   -73.957021
   ],
   "pp": "$10–20"
  },
@@ -8616,6 +8867,25 @@
   "pp": "$20–30"
  },
  {
+  "id": "nyc-crust-co-pizza",
+  "r": "nyc",
+  "n": "Crust Co. Pizza",
+  "a": "Brooklyn",
+  "h": "Boro Park",
+  "ad": "5326 New Utrecht Ave",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Rabbi Yisroel Gornish",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6326275,
+   -73.9954794
+  ],
+  "pp": "$10–20"
+ },
+ {
   "id": "nyc-mermelstein-takeout",
   "r": "nyc",
   "n": "Mermelstein Takeout",
@@ -8691,6 +8961,43 @@
   ],
   "pp": "$1–10",
   "w": "https://www.pizzaheightsbk.com/"
+ },
+ {
+  "id": "nyc-albany-bakery",
+  "r": "nyc",
+  "n": "Albany Bakery",
+  "a": "Brooklyn",
+  "h": "Crown Heights",
+  "ad": "339 Albany Ave",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "CHK",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6684527,
+   -73.9393479
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "nyc-sweet-expressions-troy-ave",
+  "r": "nyc",
+  "n": "Sweet Expressions (Troy Ave)",
+  "a": "Brooklyn",
+  "h": "Crown Heights",
+  "ad": "351 Troy Ave",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Candy & ice cream",
+  "k": "CHK",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6662816,
+   -73.9366825
+  ],
+  "w": "https://sweetexpressionsch.com/"
  },
  {
   "id": "nyc-klein-s-kosher",
@@ -8886,6 +9193,101 @@
   "pp": "$100+"
  },
  {
+  "id": "nyc-meal-mart-on-main-street",
+  "r": "nyc",
+  "n": "Meal Mart on Main Street",
+  "a": "Queens",
+  "h": "Kew Gardens Hills",
+  "ad": "72-10 Main St",
+  "c": "Takeout",
+  "m": "Meat",
+  "q": "Takeout",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7262526,
+   -73.8219457
+  ],
+  "pp": "$10–20",
+  "w": "https://mealmartonmainstreet.com/"
+ },
+ {
+  "id": "nyc-dunkin-main-st",
+  "r": "nyc",
+  "n": "Dunkin' (Main St)",
+  "a": "Queens",
+  "h": "Kew Gardens Hills",
+  "ad": "79-27 Main St",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7182115,
+   -73.8166193
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "nyc-avraham-bakery",
+  "r": "nyc",
+  "n": "Avraham Bakery",
+  "a": "Queens",
+  "h": "Kew Gardens Hills",
+  "ad": "73-15 Main St",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7243765,
+   -73.8202894
+  ],
+  "pp": "$1–40"
+ },
+ {
+  "id": "nyc-king-david-bakery",
+  "r": "nyc",
+  "n": "King David Bakery",
+  "a": "Queens",
+  "h": "Kew Gardens Hills",
+  "ad": "67-03 Main St",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7339849,
+   -73.8250894
+  ],
+  "pp": "$1–10"
+ },
+ {
+  "id": "nyc-queens-pita-bakery",
+  "r": "nyc",
+  "n": "Queens Pita Bakery",
+  "a": "Queens",
+  "h": "Kew Gardens Hills",
+  "ad": "68-34 Main St",
+  "c": "Bakery",
+  "q": "Pita bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7323697,
+   -73.8250989
+  ],
+  "pp": "$10–40"
+ },
+ {
   "id": "nyc-kosher-kitchen-plov-center",
   "r": "nyc",
   "n": "Kosher Kitchen Plov Center",
@@ -8906,6 +9308,42 @@
   "os": 1
  },
  {
+  "id": "nyc-rokhat-kosher-bakery",
+  "r": "nyc",
+  "n": "Rokhat Kosher Bakery",
+  "a": "Queens",
+  "h": "Rego Park",
+  "ad": "65-43 Austin St",
+  "c": "Bakery",
+  "q": "Samsa & bread",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7258333,
+   -73.8594444
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "nyc-levy-s-bakery",
+  "r": "nyc",
+  "n": "Levy's Bakery",
+  "a": "Queens",
+  "h": "Rego Park",
+  "ad": "63-79 Saunders St",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.729299,
+   -73.862181
+  ]
+ },
+ {
   "id": "nyc-yumze-food",
   "r": "nyc",
   "n": "Yumze Food",
@@ -8923,6 +9361,25 @@
   ],
   "pp": "$10–20",
   "os": 1
+ },
+ {
+  "id": "nyc-green-olive-kosher-pizza-and-falafel",
+  "r": "nyc",
+  "n": "Green Olive Kosher Pizza and Falafel",
+  "a": "Queens",
+  "h": "Glen Oaks",
+  "ad": "271-11 Union Tpke",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza & falafel",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7520768,
+   -73.7031555
+  ],
+  "w": "https://greenolivepizzany.com/"
  },
  {
   "id": "nyc-corner-cafe-bakery",
@@ -9018,6 +9475,26 @@
    40.6121,
    -74.1367
   ]
+ },
+ {
+  "id": "nyc-holy-schnitzel-staten-island",
+  "r": "nyc",
+  "n": "Holy Schnitzel (Staten Island)",
+  "a": "Staten Island",
+  "h": "Willowbrook",
+  "ad": "438 Nome Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Schnitzel",
+  "k": "Tarnopol",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.589608,
+   -74.1645337
+  ],
+  "pp": "$20–30",
+  "w": "https://holyschnitzel.com/"
  },
  {
   "id": "five-central-perk-cafe",
@@ -9446,6 +9923,151 @@
   "w": "https://www.thestarting5t.com/"
  },
  {
+  "id": "five-cafe-chocolat",
+  "r": "five",
+  "n": "Cafe Chocolat",
+  "a": "Cedarhurst",
+  "ad": "556 Central Ave, Cedarhurst, NY 11516",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Cafe",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6227068,
+   -73.7225972
+  ],
+  "w": "https://cafechocolatny.com/"
+ },
+ {
+  "id": "five-glick-s-bakehouse",
+  "r": "five",
+  "n": "Glick's Bakehouse",
+  "a": "Cedarhurst",
+  "ad": "140E Washington Ave, Cedarhurst, NY 11516",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Bakery",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6207942,
+   -73.727053
+  ],
+  "pp": "$20–30"
+ },
+ {
+  "id": "five-simply-sushi-gourmet-glatt-cedarhurst",
+  "r": "five",
+  "n": "Simply Sushi (Gourmet Glatt Cedarhurst)",
+  "a": "Cedarhurst",
+  "ad": "137 Spruce St, Cedarhurst, NY 11516",
+  "c": "Takeout",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update); Inside Gourmet Glatt",
+  "s": 0,
+  "g": [
+   40.6214179,
+   -73.7264938
+  ],
+  "pp": "$10–20",
+  "w": "https://simplysushi.com/"
+ },
+ {
+  "id": "five-stop-chop-roll",
+  "r": "five",
+  "n": "Stop Chop & Roll",
+  "a": "Cedarhurst",
+  "ad": "119 Cedarhurst Ave, Cedarhurst, NY 11516",
+  "c": "Takeout",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6221374,
+   -73.7242661
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "five-the-cheese-store-cafe",
+  "r": "five",
+  "n": "The Cheese Store Cafe",
+  "a": "Cedarhurst",
+  "ad": "532 Central Ave, Cedarhurst, NY 11516",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Cafe",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6224649,
+   -73.7230987
+  ],
+  "pp": "$10–20",
+  "w": "https://shopcheesestore.com/"
+ },
+ {
+  "id": "five-the-shoppe-takeout",
+  "r": "five",
+  "n": "The Shoppe Takeout",
+  "a": "Cedarhurst",
+  "ad": "550 Central Ave, Cedarhurst, NY 11516",
+  "c": "Takeout",
+  "m": "Meat",
+  "q": "Takeout",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6226735,
+   -73.7228004
+  ],
+  "w": "https://theshoppeli.com/"
+ },
+ {
+  "id": "five-toddy-s-appetizers",
+  "r": "five",
+  "n": "Toddy's Appetizers",
+  "a": "Cedarhurst",
+  "ad": "436 Central Ave, Cedarhurst, NY 11516",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels & appetizing",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.620408,
+   -73.726007
+  ],
+  "w": "https://toddysbagels.com/"
+ },
+ {
+  "id": "five-seasons-express-woodmere",
+  "r": "five",
+  "n": "Seasons Express Woodmere",
+  "a": "Cedarhurst",
+  "ad": "700 W Broadway, Cedarhurst, NY 11516",
+  "c": "Takeout",
+  "q": "Takeout",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6278861,
+   -73.7218706
+  ],
+  "w": "https://seasonsxpress.com/"
+ },
+ {
   "id": "five-bravo-pizza-hewlett",
   "r": "five",
   "n": "Bravo Pizza (Hewlett)",
@@ -9808,6 +10430,98 @@
   "w": "https://www.veryjuice.com/"
  },
  {
+  "id": "five-lollibop-cafe-play",
+  "r": "five",
+  "n": "Lollibop Cafe & Play",
+  "a": "Lawrence",
+  "ad": "398 Central Ave, Lawrence, NY 11559",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Cafe",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update); Kids' play space with a cafe",
+  "s": 0,
+  "g": [
+   40.6194985,
+   -73.7272001
+  ],
+  "pp": "$20–30",
+  "w": "https://lollibopkids.com/"
+ },
+ {
+  "id": "five-patisserie-cafe",
+  "r": "five",
+  "n": "Patisserie Café",
+  "a": "Lawrence",
+  "ad": "295 Burnside Ave, Lawrence, NY 11559",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Bakery & cafe",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.623854,
+   -73.7357298
+  ],
+  "pp": "$20–30",
+  "w": "https://patisseriecafeusa.com/"
+ },
+ {
+  "id": "five-rita-s-italian-ice",
+  "r": "five",
+  "n": "Rita's Italian Ice",
+  "a": "Lawrence",
+  "ad": "296 Central Ave, Lawrence, NY 11559",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice & custard",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.617318,
+   -73.730608
+  ]
+ },
+ {
+  "id": "five-dunkin",
+  "r": "five",
+  "n": "Dunkin'",
+  "a": "Lawrence",
+  "ad": "299 Burnside Ave, Lawrence, NY 11559",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6238314,
+   -73.7352582
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "five-seasons-express-lawrence",
+  "r": "five",
+  "n": "Seasons Express Lawrence",
+  "a": "Lawrence",
+  "ad": "50 Doughty Blvd, Lawrence, NY 11559",
+  "c": "Takeout",
+  "q": "Takeout",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6115331,
+   -73.7451199
+  ],
+  "pp": "$10–20",
+  "w": "https://seasonsxpress.com/"
+ },
+ {
   "id": "five-capri",
   "r": "five",
   "n": "Capri",
@@ -9896,6 +10610,43 @@
   ],
   "pp": "$20–30",
   "w": "https://thatsushispot5towns.com/"
+ },
+ {
+  "id": "five-hunki-s-pizza-bar",
+  "r": "five",
+  "n": "Hunki's Pizza Bar",
+  "a": "Woodmere",
+  "ad": "1033 Broadway, Woodmere, NY 11598",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.631336,
+   -73.7073313
+  ],
+  "pp": "$10–20",
+  "w": "https://hunkiskosherpizza.com/"
+ },
+ {
+  "id": "five-simply-sushi-gourmet-glatt-woodmere",
+  "r": "five",
+  "n": "Simply Sushi (Gourmet Glatt Woodmere)",
+  "a": "Woodmere",
+  "ad": "1030 Railroad Ave, Woodmere, NY 11598",
+  "c": "Takeout",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update); Inside Gourmet Glatt",
+  "s": 0,
+  "g": [
+   40.6343515,
+   -73.7101963
+  ],
+  "w": "https://simplysushi.com/"
  },
  {
   "id": "passaic-jerusalem-pizza-falafel",
@@ -11079,6 +11830,43 @@
   "pp": "$30–90"
  },
  {
+  "id": "lakewood-playa-bowls-toms-river",
+  "r": "lakewood",
+  "n": "Playa Bowls Toms River",
+  "a": "Toms River",
+  "ad": "2084 Lakewood Rd, Toms River, NJ 08755",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.0287433,
+   -74.2242021
+  ],
+  "pp": "$10–20",
+  "w": "https://playabowls.com/",
+  "os": 1
+ },
+ {
+  "id": "lakewood-eigner-s-bake-shop",
+  "r": "lakewood",
+  "n": "Eigner's Bake Shop",
+  "a": "Toms River",
+  "ad": "2160 Lakewood Rd, Toms River, NJ 08755",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0326922,
+   -74.2250309
+  ],
+  "pp": "$1–30"
+ },
+ {
   "id": "lakewood-frieds-gourmet",
   "r": "lakewood",
   "n": "Frieds Gourmet",
@@ -11356,6 +12144,26 @@
   "w": "https://hamisada.com/"
  },
  {
+  "id": "lakewood-playa-bowls-howell",
+  "r": "lakewood",
+  "n": "Playa Bowls Howell",
+  "a": "Howell",
+  "ad": "4701 US-9, Howell Township, NJ 07731",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.1363474,
+   -74.2239145
+  ],
+  "pp": "$10–20",
+  "w": "https://playabowls.com/",
+  "os": 1
+ },
+ {
   "id": "lakewood-quick-kosher-2go",
   "r": "lakewood",
   "n": "Quick Kosher 2Go",
@@ -11389,6 +12197,152 @@
    -74.2202851
   ],
   "pp": "$1–40"
+ },
+ {
+  "id": "lakewood-pita-hut",
+  "r": "lakewood",
+  "n": "Pita Hut",
+  "a": "Lakewood",
+  "ad": "681 River Ave, Lakewood, NJ 08701",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Israeli grill",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0717927,
+   -74.2170946
+  ],
+  "pp": "$20–30"
+ },
+ {
+  "id": "lakewood-southside",
+  "r": "lakewood",
+  "n": "Southside",
+  "a": "Lakewood",
+  "ad": "315 Cedar Bridge Ave, Lakewood, NJ 08701",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Smokehouse",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0861701,
+   -74.2091291
+  ],
+  "pp": "$20–30",
+  "w": "https://iwantsouthside.com/"
+ },
+ {
+  "id": "lakewood-lipa-s-munch",
+  "r": "lakewood",
+  "n": "Lipa's Munch",
+  "a": "Lakewood",
+  "ad": "1001 Madison Ave, Lakewood, NJ 08701",
+  "c": "Takeout",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.1001112,
+   -74.2178421
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "lakewood-toast-cafe-catering",
+  "r": "lakewood",
+  "n": "Toast Cafe & Catering",
+  "a": "Lakewood",
+  "ad": "1900 NJ-70, Manchester Township, NJ 08759",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Cafe",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0216026,
+   -74.2702713
+  ],
+  "pp": "$10–20",
+  "w": "https://toastcafenj.com/"
+ },
+ {
+  "id": "lakewood-deli-west",
+  "r": "lakewood",
+  "n": "Deli West",
+  "a": "Lakewood",
+  "ad": "136 Hillside Blvd, Lakewood, NJ 08701",
+  "c": "Takeout",
+  "m": "Meat",
+  "q": "Deli",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update); Inside Kosher West",
+  "s": 0,
+  "g": [
+   40.0870009,
+   -74.2548428
+  ]
+ },
+ {
+  "id": "lakewood-the-french-press-coffee-roasters-uptown",
+  "r": "lakewood",
+  "n": "The French Press Coffee Roasters Uptown",
+  "a": "Lakewood",
+  "ad": "95 E Kennedy Blvd, Lakewood, NJ 08701",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.1074765,
+   -74.2180951
+  ],
+  "pp": "$1–10",
+  "w": "https://frenchpresscoffeeroasters.com/"
+ },
+ {
+  "id": "lakewood-upper-crust-river-ave",
+  "r": "lakewood",
+  "n": "Upper Crust (River Ave)",
+  "a": "Lakewood",
+  "ad": "1091 River Ave, Lakewood, NJ 08701",
+  "c": "Pizza",
+  "m": "Dairy",
+  "q": "Pizza",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0580247,
+   -74.2191654
+  ],
+  "pp": "$10–20",
+  "w": "https://orderuppercrust.com/"
+ },
+ {
+  "id": "lakewood-four-corners-kosher-bagel-river-ave",
+  "r": "lakewood",
+  "n": "Four Corners Kosher Bagel (River Ave)",
+  "a": "Lakewood",
+  "ad": "1203 River Ave, Lakewood, NJ 08701",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.0545925,
+   -74.2203126
+  ],
+  "pp": "$10–20",
+  "w": "https://fourcornersbagel.com/"
  },
  {
   "id": "li-paradise-pizza-sushi",
@@ -11977,6 +12931,25 @@
   "w": "https://www.omassushi.com/"
  },
  {
+  "id": "li-riesterer-s-bakery",
+  "r": "li",
+  "n": "Riesterer's Bakery",
+  "a": "West Hempstead",
+  "ad": "282 Hempstead Ave, West Hempstead, NY 11552",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7005393,
+   -73.6481136
+  ],
+  "pp": "$1–30",
+  "w": "https://rbakery.com/",
+  "os": 1
+ },
+ {
   "id": "li-zuckerbakers-bake-shop",
   "r": "li",
   "n": "ZuckerBakers Bake Shop",
@@ -12310,6 +13283,23 @@
   "w": "https://www.reubensglattspot.com/"
  },
  {
+  "id": "essex-west-orange-bake-shop",
+  "r": "essex",
+  "n": "West Orange Bake Shop",
+  "a": "West Orange",
+  "ad": "480 Pleasant Valley Way, West Orange, NJ 07052",
+  "c": "Bakery",
+  "q": "Bakery",
+  "k": "Vaad of MetroWest",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.8094836,
+   -74.2604307
+  ],
+  "pp": "$1–10"
+ },
+ {
   "id": "essex-fialkoff-s-kosher-pizza",
   "r": "essex",
   "n": "Fialkoff's Kosher Pizza",
@@ -12531,6 +13521,25 @@
    -74.00063
   ],
   "pp": "$20–30"
+ },
+ {
+  "id": "shore-dougie-s-bar-b-que",
+  "r": "shore",
+  "n": "Dougie's Bar-B-Que",
+  "a": "Deal",
+  "ad": "256 Norwood Ave #2, Deal, NJ 07723",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "BBQ / burgers",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.2595074,
+   -74.0004945
+  ],
+  "pp": "$20–70",
+  "w": "https://dougiesbbqdeal.com/"
  },
  {
   "id": "shore-smokindeal",
@@ -12890,6 +13899,24 @@
   "pp": "$10–20"
  },
  {
+  "id": "shore-carvel",
+  "r": "shore",
+  "n": "Carvel",
+  "a": "West Long Branch",
+  "ad": "175 Monmouth Rd, West Long Branch, NJ 07764",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.2943655,
+   -74.0289732
+  ],
+  "os": 1
+ },
+ {
   "id": "shore-grandma-s-cheese-cafe",
   "r": "shore",
   "n": "Grandma's Cheese Cafe",
@@ -13017,6 +14044,81 @@
   ],
   "pp": "$20–30",
   "w": "http://lbkgrill.com/"
+ },
+ {
+  "id": "shore-bubbies-cafe",
+  "r": "shore",
+  "n": "Bubbies Cafe",
+  "a": "Long Branch",
+  "ad": "110 Ocean Ave, Long Branch, NJ 07740",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Cafe",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); At the Wave Resort",
+  "s": 0,
+  "g": [
+   40.2994046,
+   -73.9795779
+  ],
+  "pp": "$10–20",
+  "w": "https://bubbiescafe.com/"
+ },
+ {
+  "id": "shore-coney-waffle",
+  "r": "shore",
+  "n": "Coney Waffle",
+  "a": "Long Branch",
+  "ad": "24 Centennial Dr, Long Branch, NJ 07740",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.3022666,
+   -73.9790813
+  ],
+  "w": "https://coneywaffle.com/",
+  "os": 1
+ },
+ {
+  "id": "shore-the-baked-bear",
+  "r": "shore",
+  "n": "The Baked Bear",
+  "a": "Long Branch",
+  "ad": "15 Morris Ave Unit 115, Long Branch, NJ 07740",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.2998325,
+   -73.979529
+  ],
+  "w": "https://thebakedbear.com/",
+  "os": 1
+ },
+ {
+  "id": "shore-rocky-mountain-chocolate-factory",
+  "r": "shore",
+  "n": "Rocky Mountain Chocolate Factory",
+  "a": "Long Branch",
+  "ad": "56 Centennial Dr, Long Branch, NJ 07740",
+  "c": "Dessert",
+  "q": "Chocolate",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.3016746,
+   -73.9791597
+  ],
+  "w": "https://rmcflongbranch.com/",
+  "os": 1
  },
  {
   "id": "shore-the-butcher-s-steakhouse",
@@ -13176,6 +14278,62 @@
   "pp": "$100+"
  },
  {
+  "id": "five-famous-pita",
+  "r": "five",
+  "n": "Famous Pita",
+  "a": "Hewlett",
+  "ad": "1305A W Broadway, Hewlett, NY 11557",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Israeli grill",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6385789,
+   -73.7005942
+  ],
+  "pp": "$20–30",
+  "w": "https://famouspitany.com/"
+ },
+ {
+  "id": "five-geffen-gourmet",
+  "r": "five",
+  "n": "Geffen Gourmet",
+  "a": "Hewlett",
+  "ad": "407 Mill Rd, Hewlett, NY 11557",
+  "c": "Takeout",
+  "m": "Dairy",
+  "q": "Takeout",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6432622,
+   -73.7043613
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "five-row-row-chicken-co",
+  "r": "five",
+  "n": "Row Row Chicken Co",
+  "a": "Hewlett",
+  "ad": "1239 Broadway, Hewlett, NY 11557",
+  "c": "Fast casual",
+  "m": "Meat",
+  "q": "Chicken",
+  "k": "Vaad of the Five Towns",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6377284,
+   -73.7016169
+  ],
+  "pp": "$10–20",
+  "w": "https://rowrowchicken.com/"
+ },
+ {
   "id": "li-sobol",
   "r": "li",
   "n": "SoBol",
@@ -13253,6 +14411,115 @@
   ],
   "os": 1,
   "pp": "$10–20"
+ },
+ {
+  "id": "li-rita-s-italian-ice",
+  "r": "li",
+  "n": "Rita's Italian Ice",
+  "a": "Great Neck",
+  "ad": "529 Middle Neck Rd, Great Neck, NY 11023",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice & custard",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.8008375,
+   -73.7344145
+  ]
+ },
+ {
+  "id": "li-haagen-dazs",
+  "r": "li",
+  "n": "Häagen-Dazs",
+  "a": "Great Neck",
+  "ad": "85 Middle Neck Rd, Great Neck, NY 11021",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Ice cream",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.7889534,
+   -73.7293556
+  ],
+  "os": 1
+ },
+ {
+  "id": "li-dunkin",
+  "r": "li",
+  "n": "Dunkin'",
+  "a": "Great Neck",
+  "ad": "566 Middle Neck Rd, Great Neck, NY 11023",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.801724,
+   -73.7358593
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "li-27-dressings",
+  "r": "li",
+  "n": "27 Dressings",
+  "a": "Great Neck",
+  "ad": "519 Middle Neck Rd, Great Neck, NY 11023",
+  "c": "Fast casual",
+  "m": "Dairy",
+  "q": "Salads",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.8006972,
+   -73.7342463
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "li-bake-n-take",
+  "r": "li",
+  "n": "Bake N Take",
+  "a": "Great Neck",
+  "ad": "101 Steamboat Rd, Great Neck, NY 11024",
+  "c": "Bakery",
+  "m": "Pareve",
+  "q": "Bakery",
+  "k": "VHQ",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.8082413,
+   -73.7456768
+  ]
+ },
+ {
+  "id": "li-bagel-hut",
+  "r": "li",
+  "n": "Bagel Hut",
+  "a": "Great Neck",
+  "ad": "503 Middle Neck Rd, Great Neck, NY 11023",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi David Saffra (Tablet K)",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.8002387,
+   -73.7339545
+  ],
+  "pp": "$1–20",
+  "w": "https://bagelhut.net/",
+  "os": 1
  },
  {
   "id": "li-baya-bar",
@@ -13373,6 +14640,24 @@
   "w": "https://bagelemporium.com/"
  },
  {
+  "id": "westchester-simply-sushi-seasons-scarsdale",
+  "r": "westchester",
+  "n": "Simply Sushi (Seasons Scarsdale)",
+  "a": "Scarsdale",
+  "ad": "1104 Wilmot Rd, Scarsdale, NY 10583",
+  "c": "Takeout",
+  "m": "Pareve",
+  "q": "Sushi",
+  "k": "Tarnopol",
+  "no": "Added Dec 23 (weekly update); Inside Seasons",
+  "s": 0,
+  "g": [
+   40.9850862,
+   -73.7776948
+  ],
+  "w": "https://simplysushi.com/"
+ },
+ {
   "id": "westchester-hudson-bistro-bar",
   "r": "westchester",
   "n": "Hudson Bistro & Bar",
@@ -13391,6 +14676,86 @@
   ],
   "pp": "$100+",
   "w": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce/dining"
+ },
+ {
+  "id": "westchester-the-bagel-emporium-of-tarrytown",
+  "r": "westchester",
+  "n": "The Bagel Emporium of Tarrytown",
+  "a": "Tarrytown",
+  "ad": "350 S Broadway, Tarrytown, NY 10591",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   41.0645819,
+   -73.861111
+  ],
+  "pp": "$10–20",
+  "w": "https://bagelemporium.com/",
+  "os": 1
+ },
+ {
+  "id": "westchester-liebman-s-deli",
+  "r": "westchester",
+  "n": "Liebman's Deli",
+  "a": "Ardsley",
+  "ad": "472 Ashford Ave, Ardsley, NY 10502",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Classic Jewish deli",
+  "k": "Self-certified (owner)",
+  "no": "Added Dec 23 (weekly update); No outside agency: owner certifies it himself",
+  "s": 0,
+  "g": [
+   41.0120716,
+   -73.8484724
+  ],
+  "pp": "$20–30",
+  "w": "https://liebmansdeli.com/",
+  "os": 1
+ },
+ {
+  "id": "westchester-the-bagel-emporium-of-armonk",
+  "r": "westchester",
+  "n": "The Bagel Emporium of Armonk",
+  "a": "Armonk",
+  "ad": "391 Main St, Armonk, NY 10504",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   41.1255901,
+   -73.7143411
+  ],
+  "pp": "$10–20",
+  "w": "https://bagelemporium.com/",
+  "os": 1
+ },
+ {
+  "id": "westchester-masala-kraft-cafe",
+  "r": "westchester",
+  "n": "Masala Kraft Cafe",
+  "a": "Hartsdale",
+  "ad": "206 E Hartsdale Ave, Hartsdale, NY 10530",
+  "c": "Restaurant",
+  "m": "Dairy",
+  "q": "Indian",
+  "k": "Rabbi Andre Malek",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   41.0121553,
+   -73.7963452
+  ],
+  "pp": "$20–30",
+  "w": "https://masalakraftcafe.com/",
+  "os": 1
  },
  {
   "id": "shore-hot-bagel-bakery",
@@ -13680,6 +15045,25 @@
   "w": "https://www.himalayavegan.com/"
  },
  {
+  "id": "nyc-simply-sushi-tomers-market",
+  "r": "nyc",
+  "n": "Simply Sushi (Tomers Market)",
+  "a": "Manhattan",
+  "h": "UES",
+  "ad": "1201 Lexington Ave",
+  "c": "Takeout",
+  "m": "Pareve",
+  "q": "Sushi counter",
+  "k": "NKS",
+  "no": "Added Dec 23 (weekly update); Inside Tomers Market",
+  "s": 0,
+  "g": [
+   40.776563,
+   -73.9575551
+  ],
+  "w": "https://simplysushi.com/"
+ },
+ {
   "id": "nyc-may-kaidee",
   "r": "nyc",
   "n": "May Kaidee",
@@ -13720,6 +15104,83 @@
   "pp": "$10–20"
  },
  {
+  "id": "shore-broad-street-dough-co",
+  "r": "shore",
+  "n": "Broad Street Dough Co.",
+  "a": "Oakhurst",
+  "ad": "2005 NJ-35, Oakhurst, NJ 07755",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Donuts",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.2641739,
+   -74.0410839
+  ],
+  "pp": "$1–10",
+  "w": "https://broadstreetdoughco.com/",
+  "os": 1
+ },
+ {
+  "id": "shore-bellalicious",
+  "r": "shore",
+  "n": "Bellalicious",
+  "a": "Oakhurst",
+  "ad": "65 Monmouth Rd, Oakhurst, NJ 07755",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Dessert",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.270502,
+   -74.0155648
+  ]
+ },
+ {
+  "id": "shore-playa-bowls-oakhurst",
+  "r": "shore",
+  "n": "Playa Bowls Oakhurst",
+  "a": "Oakhurst",
+  "ad": "2005 NJ-35, Oakhurst, NJ 07755",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.2639278,
+   -74.0407321
+  ],
+  "pp": "$10–20",
+  "w": "https://playabowls.com/",
+  "os": 1
+ },
+ {
+  "id": "shore-bang-cookies",
+  "r": "shore",
+  "n": "Bang Cookies",
+  "a": "Oakhurst",
+  "ad": "1609 NJ-35, Oakhurst, NJ 07755",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "JSOR",
+  "no": "Added Dec 23 (weekly update); JSOR lists it as Halav Stam",
+  "s": 0,
+  "g": [
+   40.253103,
+   -74.0377114
+  ],
+  "pp": "$10–20",
+  "w": "https://bangcookies.com/",
+  "os": 1
+ },
+ {
   "id": "lakewood-sushi-k-by-kalamata",
   "r": "lakewood",
   "n": "Sushi K by Kalamata",
@@ -13736,5 +15197,43 @@
    -74.26571
   ],
   "os": 1
+ },
+ {
+  "id": "lakewood-burger-bar",
+  "r": "lakewood",
+  "n": "Burger Bar",
+  "a": "Jackson",
+  "ad": "2080 W County Line Rd Unit C5, Jackson Township, NJ 08527",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Burgers",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.1219448,
+   -74.2586102
+  ],
+  "pp": "$20–30",
+  "w": "https://burgerbarnj.com/"
+ },
+ {
+  "id": "lakewood-bagel-king",
+  "r": "lakewood",
+  "n": "Bagel King",
+  "a": "Jackson",
+  "ad": "2080 W County Line Rd, Jackson Township, NJ 08527",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "KCL",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.12123,
+   -74.2595094
+  ],
+  "pp": "$10–20",
+  "w": "https://bagelking.com/"
  }
 ]
