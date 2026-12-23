@@ -16648,6 +16648,25 @@
   "os": 1
  },
  {
+  "id": "li-bagel-boss-merrick",
+  "r": "li",
+  "n": "Bagel Boss (Merrick)",
+  "a": "Merrick",
+  "ad": "2101 Merrick Rd, Merrick, NY 11566",
+  "c": "Cafe/Bagels",
+  "m": "Dairy",
+  "q": "Bagels",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 23 (weekly update)",
+  "s": 0,
+  "g": [
+   40.6583098,
+   -73.5465065
+  ],
+  "w": "https://www.bagelboss.com/",
+  "os": 1
+ },
+ {
   "id": "westchester-sammy-s-new-york-bagels",
   "r": "westchester",
   "n": "Sammy's New York Bagels",
@@ -16980,6 +16999,25 @@
   "os": 1,
   "pp": "$1–10",
   "w": "https://www.sweetkneadsnj.com/"
+ },
+ {
+  "id": "essex-duchess-cookies-elizabeth",
+  "r": "essex",
+  "n": "Duchess Cookies (Elizabeth)",
+  "a": "Elizabeth",
+  "ad": "651 Kapkowski Rd, Elizabeth, NJ 07201",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cookies",
+  "k": "Rabbi Asher Schechter",
+  "no": "Added Dec 23 (weekly update); Inside The Mills at Jersey Gardens",
+  "s": 0,
+  "g": [
+   40.6614,
+   -74.17
+  ],
+  "w": "https://duchesscookies.com/",
+  "os": 1
  },
  {
   "id": "lakewood-rosemary-artisanal-bagelry",
