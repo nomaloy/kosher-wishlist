@@ -9819,7 +9819,7 @@
   "m": "Pareve",
   "q": "Falafel & Israeli",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (OK Kosher says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.6182681,
@@ -9935,8 +9935,8 @@
   "ad": "540 Kings Hwy",
   "c": "Bakery",
   "q": "Israeli bakery",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "k": "OK",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.6043589,
@@ -16874,7 +16874,7 @@
   "m": "Pareve",
   "q": "Gluten-free bakery",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet. The bakery says OK Kosher supervises its central kitchen but not its shops: only sealed packages with the OK symbol are certified",
   "s": 0,
   "g": [
    40.9958618,
@@ -17851,7 +17851,7 @@
   "m": "Pareve",
   "q": "Gluten-free bakery",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet. The bakery says OK Kosher supervises its central kitchen but not its shops: only sealed packages with the OK symbol are certified",
   "s": 0,
   "g": [
    40.7779676,
@@ -17872,7 +17872,7 @@
   "m": "Pareve",
   "q": "Gluten-free bakery",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (state registry says Rabbi Daniel Cohen, YeahThatsKosher says OK Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet. The bakery says OK Kosher supervises its central kitchen but not its shops: only sealed packages with the OK symbol are certified. The state registry lists Rabbi Daniel Cohen for this shop",
   "s": 0,
   "g": [
    40.7908056,
@@ -18780,7 +18780,7 @@
   "c": "Fast casual",
   "q": "Grilled fish",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says OK Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (OK Kosher says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.1126189,
