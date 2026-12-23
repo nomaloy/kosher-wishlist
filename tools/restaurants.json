@@ -16381,25 +16381,6 @@
   "os": 1
  },
  {
-  "id": "li-emack-bolio-s",
-  "r": "li",
-  "n": "Emack & Bolio's",
-  "a": "Great Neck",
-  "ad": "3 Great Neck Rd, Great Neck, NY 11021",
-  "c": "Dessert",
-  "m": "Dairy",
-  "q": "Ice cream",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed (YeahThatsKosher says KVH, but KVH says it certifies only packaged ice cream, not the stores)",
-  "s": 0,
-  "g": [
-   40.7866876,
-   -73.7272426
-  ],
-  "w": "https://emackandbolios.com/",
-  "os": 1
- },
- {
   "id": "li-marvel-frozen-dairy",
   "r": "li",
   "n": "Marvel Frozen Dairy",
