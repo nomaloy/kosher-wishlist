@@ -16418,25 +16418,6 @@
   ]
  },
  {
-  "id": "li-playa-bowls-long-beach",
-  "r": "li",
-  "n": "Playa Bowls (Long Beach)",
-  "a": "Long Beach",
-  "ad": "192 Boardwalk, Long Beach, NY 11561",
-  "c": "Dessert",
-  "m": "Dairy",
-  "q": "Açaí & smoothie bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
-  "s": 0,
-  "g": [
-   40.5836192,
-   -73.6593592
-  ],
-  "w": "https://www.playabowls.com/location/long-beach",
-  "os": 1
- },
- {
   "id": "li-sobol-long-beach",
   "r": "li",
   "n": "SoBol (Long Beach)",
@@ -16548,26 +16529,6 @@
    -73.6385128
   ],
   "w": "https://www.icecream.com/us/en/brands/haagen-dazs/shops",
-  "os": 1
- },
- {
-  "id": "li-playa-bowls-oceanside",
-  "r": "li",
-  "n": "Playa Bowls (Oceanside)",
-  "a": "Oceanside",
-  "ad": "3563 Long Beach Rd, Oceanside, NY 11572",
-  "c": "Dessert",
-  "m": "Dairy",
-  "q": "Açaí & smoothie bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
-  "s": 0,
-  "g": [
-   40.6232715,
-   -73.6380452
-  ],
-  "pp": "$10–20",
-  "w": "https://www.playabowls.com/location/oceanside",
   "os": 1
  },
  {
@@ -18373,27 +18334,6 @@
   "os": 1
  },
  {
-  "id": "nyc-playa-bowls-7th-ave",
-  "r": "nyc",
-  "n": "Playa Bowls (7th Ave)",
-  "a": "Manhattan",
-  "h": "Midtown",
-  "ad": "870 7th Ave",
-  "c": "Dessert",
-  "m": "Dairy",
-  "q": "Açaí & smoothie bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
-  "s": 0,
-  "g": [
-   40.7648489,
-   -73.9808895
-  ],
-  "pp": "$10–20",
-  "w": "https://www.playabowls.com/location/56th7th",
-  "os": 1
- },
- {
   "id": "nyc-playa-bowls-w-72nd-st",
   "r": "nyc",
   "n": "Playa Bowls (W 72nd St)",
@@ -18415,27 +18355,6 @@
   "os": 1
  },
  {
-  "id": "nyc-playa-bowls-herald-square",
-  "r": "nyc",
-  "n": "Playa Bowls (Herald Square)",
-  "a": "Manhattan",
-  "h": "Garment District",
-  "ad": "1350 Broadway",
-  "c": "Dessert",
-  "m": "Dairy",
-  "q": "Açaí & smoothie bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
-  "s": 0,
-  "g": [
-   40.7510806,
-   -73.9871217
-  ],
-  "pp": "$10–20",
-  "w": "https://www.playabowls.com/location/herald-square",
-  "os": 1
- },
- {
   "id": "nyc-playa-bowls-murray-hill",
   "r": "nyc",
   "n": "Playa Bowls (Murray Hill)",
@@ -18454,27 +18373,6 @@
   ],
   "pp": "$10–20",
   "w": "https://www.playabowls.com/",
-  "os": 1
- },
- {
-  "id": "nyc-playa-bowls-stuy-town",
-  "r": "nyc",
-  "n": "Playa Bowls (Stuy Town)",
-  "a": "Manhattan",
-  "h": "Gramercy",
-  "ad": "334 1st Ave",
-  "c": "Dessert",
-  "m": "Dairy",
-  "q": "Açaí & smoothie bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision, but the chain's page for this shop doesn't mark it Kosher as it does for others)",
-  "s": 0,
-  "g": [
-   40.7343903,
-   -73.9797419
-  ],
-  "pp": "$10–20",
-  "w": "https://www.playabowls.com/location/peter-cooper-village-nyc",
   "os": 1
  },
  {
