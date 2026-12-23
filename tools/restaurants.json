@@ -16664,7 +16664,8 @@
    -73.5465065
   ],
   "w": "https://www.bagelboss.com/",
-  "os": 1
+  "os": 1,
+  "pp": "$10–20"
  },
  {
   "id": "westchester-sammy-s-new-york-bagels",
@@ -17013,8 +17014,8 @@
   "no": "Added Dec 23 (weekly update); Inside The Mills at Jersey Gardens",
   "s": 0,
   "g": [
-   40.6614,
-   -74.17
+   40.6600427,
+   -74.1714766
   ],
   "w": "https://duchesscookies.com/",
   "os": 1
@@ -18742,8 +18743,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Gelato",
-  "k": "JSOR",
-  "no": "Added Dec 23 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); call first, (732) 508-6142: JSOR says it's now a toy store and no longer sells ice cream, but Google Maps still shows it open",
   "s": 0,
   "g": [
    40.25845,
