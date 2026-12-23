@@ -68,7 +68,7 @@ The certifier's own list is the best evidence that a place is certified today. R
 
 ### What counts
 - On the agency's list, with the same address: confirmed. If our `k` is different or "Verify", set `k` to that agency.
-- Missing from a list that loaded fully, or the agency posts that the place is "no longer certified", "not under our supervision" or a kashrus alert: do NOT remove it on that alone. Confirm with a second source (the NY State registry for NY, the restaurant's own site or Instagram, yeahthatskosher, a news item). Two sources agree it lost its hechsher: remove it, reason "Lost <agency> certification (<source>)". Otherwise list it for Noam under "Needs your call".
+- Missing from a list that loaded fully, or the agency posts that the place is "no longer certified", "not under our supervision" or a kashrus alert: do NOT remove it on that alone. Confirm with a second source (the NY State registry only if it names a different certifier for that same store, the restaurant's own site or Instagram, yeahthatskosher, a news item). Two sources agree it lost its hechsher: remove it, reason "Lost <agency> certification (<source>)". Otherwise list it for Noam under "Needs your call".
 - A list that didn't load, came back empty or looks cut off proves nothing. Say so in the report and move on.
 - A place now under a different agency: change `k`, and say so in the report.
 
@@ -76,7 +76,10 @@ The certifier's own list is the best evidence that a place is certified today. R
 NY State registry (all NY areas: NYC, Monsey/Rockland, Five Towns, Long Island, Westchester). New York law makes every place that sells kosher food register its certifier; the state updates it weekly.
 - Establishments: https://apps.agriculture.ny.gov/FS/kosher-establishment-registrations.html (one long table: name, address, certifier; read it in parts with `offset`)
 - Registered certifiers: https://agriculture.ny.gov/kosher-certifier-registrations
-- Use it for the agencies below that have no list of their own (Tartikov, Tarnopol, CRC/Hisachdus, Kehilah, IKC, VHR, VKM, New Square, the individual rabbis), and as the second source for any NY place.
+- Read the whole table in Claude in Chrome with a script over every `<tr>` (1,286 rows on Dec 23); WebFetch only gets part of it.
+- It lists owner company names more than store names, so match by street address, then confirm the store name on Google Maps.
+- It is incomplete and has old entries (closed places, old addresses). A place missing from it proves nothing: never count that as the second source for a removal. A row counts as current only if the store name fits the place that is there now, not just the address.
+- Use it for the agencies below that have no list of their own (Tartikov, Tarnopol, CRC/Hisachdus, Kehilah, IKC, VHR, VKM, New Square, the individual rabbis).
 
 Agencies with their own lists:
 | `k` on our list | Agency list | Notes |
