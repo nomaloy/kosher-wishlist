@@ -73,6 +73,7 @@
         {"id": "nyc-wall-street-grill", "hours": [[720, 960], [1020, 1350]], "url": "http://wallstreetgrill.com/"},
         {"id": "nyc-bison-bourbon", "hours": [[1020, 1380]], "url": "https://www.bisonandbourbon.com/"},
         {"id": "nyc-mocha-burger-lux", "hours": [[630, 1410]], "url": "https://www.mochaburger.com/"},
+        {"id": "nyc-mocha-burger-mocha-red", "hours": [[660, 1560]], "url": "https://www.mochaburger.com/"},
         {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},
         {"id": "nyc-2nd-ave-deli-murray-hill", "hours": [[660, 1200]], "url": "https://2ndavedeli.com/"},
         {"id": "nyc-2nd-ave-deli-ues", "hours": [[660, 1260]], "url": "https://2ndavedeli.com/"},

@@ -1700,6 +1700,24 @@
   "os": 1
  },
  {
+  "id": "nyc-mocha-burger-mocha-red",
+  "r": "nyc",
+  "n": "Mocha Burger / Mocha Red",
+  "a": "Manhattan",
+  "h": "Union Square",
+  "ad": "127 4th Ave",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Burgers / grill",
+  "k": "OU",
+  "s": 0,
+  "g": [
+   40.7332,
+   -73.9899
+  ],
+  "w": "https://www.mochaburger.com/"
+ },
+ {
   "id": "nyc-burgers-grill",
   "r": "nyc",
   "n": "Burgers & Grill",
