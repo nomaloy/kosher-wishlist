@@ -349,9 +349,10 @@ function hoursTable(r){
     const txt = iv.length ? iv.map(([a,b]) => b - a >= 1440 ? "Open 24 hours" : `${hm(a)} – ${hm(b)}`).join(", ") : "Closed";
     return `<tr${i === d ? ' class="today"' : ""}><th scope="row">${DAYS[i]}</th><td>${esc(txt)}${sun ? ` <span class="muted small">(${cut ? (i === 5 ? "closes for Shabbat" : "opens after Shabbat") : "set by sunset"})</span>` : ""}</td></tr>`; }).join("");
   const osm = r.hours.osm ? `https://www.openstreetmap.org/${{n:"node",w:"way",r:"relation"}[r.hours.osm[0]]}/${r.hours.osm.slice(1)}` : "https://www.openstreetmap.org/copyright";
-  // hours checked by hand on the restaurant's own website (src "web", url = the page they came from)
+  // hours checked by hand on the restaurant's own website (src "web", url = the page they came from); src "owner" = the restaurant sent them to us
   const own = r.hours.src === "web" && /^https?:\/\/[^\s"'<>]+$/i.test(r.hours.url || "");
   const credit = own ? `Hours from <a href="${esc(r.hours.url)}" target="_blank" rel="noopener">${esc(r.n)}'s website</a>${r.hours.cd ? `, last checked ${checkedTxt(r.hours.cd)}` : ""}`
+    : r.hours.src === "owner" ? `Hours sent to NoshScore by ${esc(r.n)}${r.hours.cd ? `, ${checkedTxt(r.hours.cd)}` : ""}`
     : `Hours from <a href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>${r.hours.cd ? `, last confirmed there ${checkedTxt(r.hours.cd)}` : ""}`;
   return `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p><table class="htable">${rows}</table>
     <p class="muted small">${credit}. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>`;
