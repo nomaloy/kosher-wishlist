@@ -1,0 +1,29 @@
+# Collects each restaurant's logo from its own website and pushes the images to the
+# logo-scan-results branch, where they are checked before any of them goes on the site.
+# Run by hand from the Actions tab.
+name: Scan restaurant logos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet Pillow
+      - name: Read the logos from the restaurants' own websites
+        run: python3 -P tools/logo_scan.py tools/restaurants.json /tmp/logos
+      - name: Push results to the logo-scan-results branch
+        run: |
+          git checkout --orphan logo-scan-results
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git clean -fdx >/dev/null
+          mkdir -p logos && cp -r /tmp/logos/* logos/
+          git add logos
+          git -c user.name="NoshScore bot" -c user.email="nomaloy@users.noreply.github.com" commit -q -m "Logo scan $(date -u +%F)"
+          git push origin logo-scan-results
