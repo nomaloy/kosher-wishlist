@@ -10,9 +10,9 @@ as a PNG at most 480 px wide (SVGs as they are), so a person or Claude can check
 before anything goes on the site.
 
 Runs in GitHub Actions (.github/workflows/logo-scan.yml) because the cloud session can't
-reach most sites. Needs Pillow.
+reach most sites. Needs Pillow. -P keeps tools/queue.py from shadowing the stdlib queue.
 
-Usage: python3 logo_scan.py restaurants.json out_dir
+Usage: python3 -P logo_scan.py restaurants.json out_dir
 Writes out_dir/logos.json {website: {ids:[...], cands:[{kind, url, file, w, h}], og, err}}
        out_dir/img/<n>-<kind>.png|svg
 """
