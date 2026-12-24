@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-bbox="0.5 0.5 423.46 423.46" viewBox="0 0 424.46 424.46" xmlns="http://www.w3.org/2000/svg" data-type="ugc">
+    <g>
+        <path fill="#1d1d1b" stroke="#1d1d1b" stroke-miterlimit="10" d="M423.96 212.23c0 116.935-94.795 211.73-211.73 211.73S.5 329.165.5 212.23 95.295.5 212.23.5s211.73 94.795 211.73 211.73z"/>
+        <text transform="translate(133.56 151.47)" font-size="122" fill="#ffffff" font-family="SpaceMono-Regular,Space Mono">SI<tspan y="100" x="0">LK</tspan></text>
+        <g>
+            <text transform="translate(142.35 299.46)" fill="#ffffff" font-family="SpaceMono-Regular,Space Mono" font-size="45">SPOON</text>
+            <text transform="translate(136.99 347.35)" fill="#ffffff" font-family="SpaceMono-Regular,Space Mono" font-size="14">TASTE THE PASSION</text>
+            <path fill="#ffffff" d="m188.52 360.48-.86 1.51-1.66.22 1.13 1.16-.23 1.63 1.62-.64 1.59.77-.12-1.73 1.19-1.1-1.54-.24z"/>
+            <path fill="#ffffff" d="m199.15 360.48-.86 1.51-1.67.22 1.14 1.16-.23 1.63 1.62-.64 1.59.77-.12-1.73 1.19-1.1-1.55-.24z"/>
+            <path fill="#ffffff" d="m208.72 360.48-.85 1.51-1.67.22 1.14 1.16-.23 1.63 1.61-.64 1.6.77-.12-1.73 1.19-1.1-1.55-.24z"/>
+            <path fill="#ffffff" d="m218.5 360.48-.86 1.51-1.66.22 1.13 1.16-.23 1.63 1.62-.64 1.59.77-.12-1.73 1.19-1.1-1.54-.24z"/>
+            <path fill="#ffffff" d="m227.92 360.48-.86 1.51-1.67.22 1.14 1.16-.23 1.63 1.62-.64 1.59.77-.12-1.73 1.19-1.1-1.55-.24z"/>
+        </g>
+    </g>
+</svg>
