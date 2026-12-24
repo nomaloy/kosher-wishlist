@@ -191,7 +191,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font
 """
 
 
-def page(path, title, desc, body, crumbs, jsonld=None, image=None):
+def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False):
     canon = f"{BASE}{path}"
     cr = " › ".join(f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
@@ -203,7 +203,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
+{'<meta name="robots" content="noindex,follow">' + chr(10) if noindex else ""}<meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v4.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
@@ -509,6 +509,7 @@ def main():
         return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(" · ".join(bits))}{sc}</small></li>'
 
     urls = [("/", None), ("/kosher/", None)]
+    hidden = []         # restaurant pages kept out of Google for now (see "thin" below)
 
     # ---- restaurant pages
     for r in data:
@@ -623,8 +624,12 @@ def main():
         crumbs = [("NoshScore", "/"), (re.sub(r"^the ", "", REG[r["reg"]][0]), reg_url(r["reg"]))]
         if au != reg_url(r["reg"]): crumbs.append((r["area"], au))
         crumbs.append((r["n"], None))
-        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld], ph[0]["url"] if ph else None))
-        urls.append((f"/r/{r['id']}/", r.get("checked")))
+        # A page with nothing but a name and address is kept out of Google (noindex, not in the sitemap)
+        # until it has a description, hours, a score or a photo. It stays on the site and in the lists.
+        thin = not (r.get("about") or r.get("hours") or sc or ph)
+        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld], ph[0]["url"] if ph else None, noindex=thin))
+        if thin: hidden.append(r["id"])
+        else: urls.append((f"/r/{r['id']}/", r.get("checked")))
 
     # ---- food + area pages: /kosher/<area path>/<food>/, e.g. /kosher/nyc/brooklyn/sushi/
     # Built for every region, town/borough and NYC neighborhood page, only when at least MIN_COMBO
@@ -808,7 +813,7 @@ def main():
                "Amazonbot", "cohere-ai", "Diffbot", "Omgilibot"]
     robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in AI_BOTS) + f"Sitemap: {BASE}/sitemap.xml\n"
     open(os.path.join(site, "robots.txt"), "w").write(robots)
-    print(f"pages: {len(urls)} ({len(data)} restaurants), scores for {len(scores)} places")
+    print(f"pages: {len(urls)} in the sitemap ({len(data)} restaurants, {len(hidden)} kept out of Google until they have content), scores for {len(scores)} places")
 
 
 if __name__ == "__main__":
