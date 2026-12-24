@@ -3277,19 +3277,21 @@
   "r": "nyc",
   "n": "Bis by Patis",
   "a": "Brooklyn",
-  "h": "Midwood",
-  "ad": "1415 Avenue M",
+  "h": "Boro Park",
+  "ad": "3611 14th Ave",
   "c": "Cafe",
   "m": "Dairy",
   "q": "Bakery-cafe",
-  "k": "Tartikov",
+  "k": "Verify",
   "s": 0,
   "g": [
-   40.618,
-   -73.9608
+   40.6404642,
+   -73.9820834
   ],
   "w": "https://biscafecatering.com/",
-  "ab": "A patisserie and cafe on Avenue M in Midwood. The menu has croissants and pastries like kouign amann and pecan sticky buns, shakshuka and egg dishes, salads, sandwiches, pizzas and pastas, plus espresso drinks and matcha. Whole cheesecakes and tarts can be ordered."
+  "ab": "A patisserie and cafe on 14th Avenue in Boro Park. The menu has croissants and pastries like kouign amann and pecan sticky buns, shakshuka and egg dishes, salads, sandwiches, pizzas and pastas, plus espresso drinks and matcha. Whole cheesecakes and tarts can be ordered.",
+  "pp": "$10–20",
+  "no": "Moved here from 1415 Avenue M (Dec 2026); hechsher not confirmed by the agency for this address yet (Patis's own site says Tartikov)"
  },
  {
   "id": "nyc-bordeaux-steakhouse",
