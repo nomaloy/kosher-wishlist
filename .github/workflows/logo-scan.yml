@@ -1,12 +1,10 @@
 # Collects each restaurant's logo from its own website and pushes the images to the
 # logo-scan-results branch, where they are checked before any of them goes on the site.
+# Run by hand from the Actions tab.
 name: Scan restaurant logos
 
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-23hdmu"]
-    paths: ["tools/logo_scan.py", ".github/workflows/logo-scan.yml"]
 
 permissions:
   contents: write
