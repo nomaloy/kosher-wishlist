@@ -39,6 +39,7 @@
       ],
       "closed": [
         {"id": "nyc-tiberias", "why": "its website says it closes when Christmas falls on a Friday", "url": "https://tiberiasnyc.com/"},
+        {"id": "nyc-moss-cafe", "why": "closed on Christmas Day, Moss Cafe told us on Instagram", "url": "https://www.instagram.com/p/DhTcWuOE0UL/"},
         {"id": "nyc-rothschild-tlv", "why": "closed Fridays, per its website", "url": "https://rtrestaurant.com/"},
         {"id": "nyc-wolf-lamb-steakhouse", "why": "closed Fridays, per its website", "url": "https://www.wolfandlambsteakhouse.com/"},
         {"id": "nyc-la-brochette-steakhouse", "why": "closed Fridays, per its website", "url": "https://labrochetteny.com/"},
