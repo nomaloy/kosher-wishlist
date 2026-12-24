@@ -10,7 +10,7 @@ const REGNAME = Object.fromEntries(REGIONS);
 
 let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
-let LOGOS = {};             // id -> [file, "l"|"d"]: the restaurant's own logo, shown on the cover until it has a photo ("d" = light logo, dark plate)
+let LOGOS = {};             // id -> [file, plate]: the restaurant's own logo, shown on the cover until it has a photo. plate: "l" white, "d" dark (light logo), or the logo's own background "#rrggbb"
 let PHOTOS = {};            // id -> [{id, public_path, credit, url}] approved photos, oldest first
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
@@ -449,7 +449,7 @@ const ICON = {
   pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
   plate: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M6 8v10M3 8v6a3 3 0 0 0 6 0V8M6 18v22M42 8c-3 2-4 7-4 12h4v20"/></svg>`
 };
-const coverArt = r => { const l = LOGOS[r.id]; return l ? `<span class="clogo${l[1] === "d" ? " dk" : ""}"><img src="img/logos/${esc(l[0])}.webp" alt="" loading="lazy" decoding="async"></span>` : coverName(r); };
+const coverArt = r => { const l = LOGOS[r.id]; return l ? `<span class="clogo${l[1] === "d" ? " dk" : ""}"${l[1][0] === "#" ? ` style="background:${esc(l[1])}"` : ""}><img src="img/logos/${esc(l[0])}.webp" alt="" loading="lazy" decoding="async"></span>` : coverName(r); };
 const coverName = r => { const n = r.n.replace(/\s*\((?:formerly|sources|inside)[^)]*\)/i, "").trim(); const L = n.length; return `<span class="cname ${L <= 10 ? "l1" : L <= 18 ? "l2" : L <= 28 ? "l3" : "l4"}">${esc(n)}</span>`; };
 // small line icons for the covers: meat = flame, dairy = cup, pareve = leaf
 const TICON = {
