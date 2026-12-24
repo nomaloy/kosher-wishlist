@@ -8212,8 +8212,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Ice cream",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "k": "KOA",
+  "no": "Added Dec 23 (weekly update); KOA confirmed by email Dec 24",
   "s": 0,
   "g": [
    40.8765203,
@@ -11083,8 +11083,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Donuts",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says KOA)",
+  "k": "KOA",
+  "no": "Added Dec 23 (weekly update); KOA confirmed by email Dec 24 that its supervision here ends January 1, 2027",
   "s": 0,
   "g": [
    40.581006,
