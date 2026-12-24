@@ -2276,7 +2276,8 @@
    -73.9928
   ],
   "pp": "$20–30",
-  "w": "http://www.primetime13.com/"
+  "w": "http://www.primetime13.com/",
+  "ab": "Takeout spot on 13th Avenue in Boro Park mixing American, Chinese and Mexican food. The menu includes nacho guac, prime beef rice, a pulled brisket burger, pulled beef avocado toast, a burrito bowl and General Tso's chicken. There is no seating, and orders are placed online."
  },
  {
   "id": "nyc-saut-ed-boro-park",
@@ -3135,7 +3136,8 @@
    -73.9648
   ],
   "pp": "$20–30",
-  "w": "https://holytoast.com/"
+  "w": "https://holytoast.com/",
+  "ab": "Meat sandwich shop on Avenue U. The menu is built around ten toasts, including the Holy Toast, Holy Brisket, Holy Truffle, Holy Merguez and a signature schnitzel sandwich, or you can build your own with cold cuts and sauces. Platters and catering boxes for 4, 8 or 12 can be ordered for Shabbat."
  },
  {
   "id": "nyc-il-tevere",
@@ -4314,7 +4316,8 @@
    -73.84881
   ],
   "pp": "$20–60",
-  "w": "http://www.chosengarden.com/"
+  "w": "http://www.chosengarden.com/",
+  "ab": "Kosher Chinese restaurant on 108th Street in Forest Hills. The menu includes sesame chicken, chicken with broccoli, fried rice, spring rolls and sushi, with many vegetarian dishes. Dine in or take out, and there is a full bar."
  },
  {
   "id": "nyc-crazy-meat",
@@ -6661,7 +6664,8 @@
   ],
   "k": "CRC",
   "pp": "$100+",
-  "w": "http://rsvpny.com/"
+  "w": "http://rsvpny.com/",
+  "ab": "Steakhouse in Airmont with a sushi menu, a wine wall, a center bar and private cabanas. Dishes include the RSVP Roll with fatty tuna, salmon, amberjack and yellowtail, harissa lamb kofta on laffa, mojo marinated skirt steak and the RSVP Steak coated in porcini powder. A party room seats 80."
  },
  {
   "id": "monsey-peppercrust-steakhouse",
@@ -8024,7 +8028,8 @@
    -74.0583
   ],
   "pp": "$10–20",
-  "w": "https://koshercafecorner.com/"
+  "w": "https://koshercafecorner.com/",
+  "ab": "Dairy cafe serving breakfast and lunch. The menu has shakshuka, a Spanish omelette and pancakes, classic, sourdough and vegetable pizza, and pastas such as penne alla vodka, fettuccine Alfredo and baked ziti. There is also salmon, tuna steak, fish and chips, a poke bowl, sandwiches, soups and a salad bar."
  },
  {
   "id": "bergen-bravo-pizza-american-dream",
@@ -9421,7 +9426,8 @@
    -73.9422
   ],
   "pp": "$20–30",
-  "w": "http://bellunocafe.com/"
+  "w": "http://bellunocafe.com/",
+  "ab": "Dairy cafe on Kingston Avenue in Crown Heights. The menu has Cajun salmon with avocado toast, spinach feta quiche, bagels, and strawberry, raspberry and almond croissants, plus mini salted caramel cheesecake and mocha frappes. Pickup and delivery are available."
  },
  {
   "id": "nyc-the-boozery",
@@ -11100,7 +11106,8 @@
   "g": [
    40.5865699,
    -73.7298894
-  ]
+  ],
+  "ab": "Dairy cafe in Atlantic Beach. The menu covers breakfast, pizzas such as classic, pesto and margherita, paninis, wraps, pastas such as penne vodka, and fish dishes such as fish tacos and grilled salmon. There are also soups, salads, a kids menu and gluten free options."
  },
  {
   "id": "five-anju",
