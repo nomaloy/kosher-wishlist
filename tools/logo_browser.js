@@ -21,19 +21,19 @@ const grab = () => {
   const list = [];
   for (const el of document.querySelectorAll("img,svg,a,div,span,h1")) {
     const tag = el.tagName.toLowerCase(), r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    if (r.width < 28 || r.height < 16 || r.width > 1000 || cs.visibility === "hidden") continue;
+    if (r.width < 28 || r.height < 16 || r.width > 1000) continue;
     const cls = e => (e && (e.className && e.className.baseVal !== undefined ? e.className.baseVal : e.className)) || "";
     let src = null;
     if (tag === "img") src = el.currentSrc || el.src;
     else if (tag !== "svg") { const m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage); if (!m) continue; src = m[1]; }
     if (tag !== "svg" && !src) continue;
-    const a = el.closest("a"), hay = [src && src.startsWith("data:") ? "" : src, el.alt, cls(el), el.id, cls(el.parentElement), cls(a), el.getAttribute("aria-label"), a && a.getAttribute("aria-label")].join(" ");
+    const a = el.closest("a"), file = src && !src.startsWith("data:") ? src.split("?")[0].split("/").pop() : "", hay = [file, el.alt, cls(el), el.id, cls(el.parentElement), cls(a), el.getAttribute("aria-label"), a && a.getAttribute("aria-label")].join(" ");
     if (bad.test(hay)) continue;
     const named = /logo|brand/i.test(hay), top = r.top + scrollY < 260, head = !!el.closest("header,nav,[class*=header i],[id*=header i]");
     if (tag === "svg" && !named && !(home(a) && r.width > 50)) continue;
     if (tag !== "img" && tag !== "svg" && !named) continue;
     const score = (named ? 4 : 0) + (home(a) ? 3 : 0) + (head ? 2 : 0) + (top ? 1 : 0);
-    if (score < 3) continue;
+    if (score < (tag === "img" && top && r.width < 500 ? 1 : 3)) continue;
     const c = { score, why: [tag, named && "named", home(a) && "home", head && "head"].filter(Boolean).join("+"), alt: (el.alt || "").slice(0, 80), color: cs.color };
     if (tag === "svg") {
       const k = el.cloneNode(true); k.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -45,9 +45,14 @@ const grab = () => {
     } else c.url = new URL(src, location.href).href;
     list.push(c);
   }
+  // last resorts: the big home-screen icon and the share image
+  const link = document.querySelector('link[rel~="apple-touch-icon"]') || document.querySelector('link[rel~="icon"][sizes="192x192"],link[rel~="icon"][type="image/svg+xml"]');
+  if (link) list.push({ score: 0.5, why: "icon", url: link.href });
+  const og = document.querySelector('meta[property="og:image"]');
+  if (og && og.content) list.push({ score: 0.4, why: "share", url: new URL(og.content, location.href).href });
   list.sort((x, y) => y.score - x.score);
   const seen = new Set();
-  return { title: document.title.slice(0, 80), cands: list.filter(c => { const k = c.url || c.svg; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5) };
+  return { title: document.title.slice(0, 80), cands: list.filter(c => { const k = c.url || c.svg; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6) };
 };
 
 (async () => {
@@ -61,14 +66,17 @@ const grab = () => {
       const r = await p.goto(w, { waitUntil: "domcontentloaded", timeout: 30000 });
       o.status = r && r.status(); o.final = p.url();
       if (o.status >= 400) throw new Error("HTTP " + o.status);
-      await p.waitForTimeout(4000);
+      await p.waitForTimeout(6000);
       Object.assign(o, await p.evaluate(grab));
       for (const [i, c] of o.cands.entries()) {
         const stem = String(n).padStart(4, "0") + "-" + i;
         try {
           let buf, svg = !!c.svg;
           if (svg) { buf = Buffer.from(c.svg); delete c.svg; }
-          else {
+          else if (c.url.startsWith("data:")) {
+            const m = /^data:([^,]*),(.*)$/s.exec(c.url); svg = /svg/.test(m[1]);
+            buf = /base64/.test(m[1]) ? Buffer.from(m[2], "base64") : Buffer.from(decodeURIComponent(m[2])); c.url = "data:";
+          } else {
             const q = await ctx.request.get(c.url, { timeout: 20000 });
             if (!q.ok()) throw new Error("HTTP " + q.status());
             buf = await q.body(); svg = /svg/.test(q.headers()["content-type"] || "") || /^\s*(<\?xml|<svg)/.test(buf.slice(0, 200).toString());
