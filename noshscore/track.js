@@ -1,5 +1,5 @@
 /* Counts where visits come from and clicks on directions, website and menu links, as daily totals
-   (setup_v8_counts.sql). No cookies and no visitor id. Runs on the app and on every static page.
+   (setup_v8_counts.sql, setup_v9_returning.sql). No cookies and no visitor id. Runs on the app and on every static page.
 
    Tagged links: add ?from=<source>-<detail> before any #, e.g.
      https://noshscore.com/kosher/teaneck/?from=fbgroup-teaneck-moms
@@ -50,6 +50,16 @@ function guess(){   // no tag: the site they came from, or the app whose built-i
   return {s:"direct", c:""};
 }
 
+// True when this browser was last here on an earlier day. Only the date of the last visit is kept, on the
+// device; it is never sent. A second visit on the same day doesn't count as coming back.
+function cameBack(){
+  try{
+    const today = new Date().toLocaleDateString("en-CA", {timeZone:"America/New_York"}), last = localStorage.getItem("ns-last-visit");
+    localStorage.setItem("ns-last-visit", today);
+    return !!last && last < today;
+  }catch(e){ return false; }
+}
+
 let from = ss.get();
 const tag = readTag();
 let inside = false; try{ inside = own(new URL(document.referrer).hostname); }catch(e){}
@@ -57,6 +67,7 @@ const nav = (performance.getEntriesByType("navigation")[0] || {}).type || "navig
 const signIn = /access_token|error_description/.test(location.hash);
 if((tag || !inside) && nav === "navigate" && !signIn){
   from = tag || guess(); ss.set(from); send("visit", from);
+  if(cameBack()) send("return", from);
 }
 if(!from) from = {s:"unknown", c:""};
 
