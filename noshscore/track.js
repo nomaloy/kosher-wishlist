@@ -2,7 +2,7 @@
    (setup_v8_counts.sql, setup_v9_returning.sql). No cookies and no visitor id. Runs on the app and on every static page.
 
    Tagged links: add ?from=<source>-<detail> before any #, e.g.
-     https://noshscore.com/kosher/teaneck/?from=fbgroup-teaneck-moms
+     https://noshscore.com/kosher/bergen-county/teaneck/?from=fbgroup-teaneck-moms
    Sources in use: fbgroup, fbpage, instagram, whatsapp, email, partner. Standard utm_source /
    utm_campaign tags work too. The tag is removed from the address bar once read, so a visitor who
    copies the link and shares it somewhere else isn't counted under the first place. */
@@ -41,8 +41,11 @@ function readTag(){
 }
 const SITES = [[/(^|\.)(facebook\.com|fb\.com|messenger\.com)$/, "facebook"], [/(^|\.)instagram\.com$/, "instagram"], [/(^|\.)(whatsapp\.com|wa\.me|wl\.co)$/, "whatsapp"],
   [/^mail\.google\.com$/, "email"], [/(^|\.)google\.[a-z.]+$|^com\.google\.android\.googlequicksearchbox$/, "google"], [/(^|\.)bing\.com$/, "bing"], [/(^|\.)duckduckgo\.com$/, "duckduckgo"]];
+// 404.html forwards old addresses here and leaves the visitor's real referrer in ns-ref.
+let ref = document.referrer;
+try{ const r = sessionStorage.getItem("ns-ref"); if(r !== null){ ref = r; sessionStorage.removeItem("ns-ref"); } }catch(e){}
 function guess(){   // no tag: the site they came from, or the app whose built-in browser this is
-  let h = ""; try{ h = new URL(document.referrer).hostname; }catch(e){}
+  let h = ""; try{ h = new URL(ref).hostname; }catch(e){}
   const ua = navigator.userAgent;
   if(h) return {s:(SITES.find(x => x[0].test(h)) || [0, clean(h.replace(/^www\./, ""))])[1], c:""};
   if(/Instagram/.test(ua)) return {s:"instagram", c:""};
@@ -62,7 +65,7 @@ function cameBack(){
 
 let from = ss.get();
 const tag = readTag();
-let inside = false; try{ inside = own(new URL(document.referrer).hostname); }catch(e){}
+let inside = false; try{ inside = own(new URL(ref).hostname); }catch(e){}
 const nav = (performance.getEntriesByType("navigation")[0] || {}).type || "navigate";
 const signIn = /access_token|error_description/.test(location.hash);
 if((tag || !inside) && nav === "navigate" && !signIn){
