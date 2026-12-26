@@ -1571,7 +1571,8 @@ async function loadTraffic(days){
   const table = (head, rows) => rows.length ? `<table class="ctable"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<p class="muted">Nothing counted yet.</p>`;
   const name = x => esc(SOURCE_NAMES[x.source] || x.source) + (x.campaign ? `: ${esc(x.campaign)}` : "");
   box.innerHTML = `<p>${[7, 28, 90].map(d => d === days ? `<b>Last ${d} days</b>` : `<button class="linkbtn" data-days="${d}">Last ${d} days</button>`).join(" · ")}</p>
-    <div class="cgrid"><div><h3>Sources</h3>${table(["Came from", "Visits", "Clicks"], data.sources.map(x => [name(x), x.visits, x.clicks]))}</div>
+    <p class="muted small">Came back: the same browser was here on an earlier day. Counted since December 26, 2026, and on the low side, because some phones clear this.</p>
+    <div class="cgrid"><div><h3>Sources</h3>${table(["Came from", "Visits", "Came back", "Clicks"], data.sources.map(x => [name(x), x.visits, x.returns ?? 0, x.clicks]))}</div>
     <div><h3>Buttons</h3>${table(["Button", "Clicks"], data.buttons.map(x => [esc(COUNT_NAMES[x.event] || x.event), x.clicks]))}</div>
     <div><h3>Most clicked places</h3>${table(["Place", "Clicks"], data.places.map(x => [`<a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(BYID[x.restaurant_id]?.n || x.restaurant_id)}</a>`, x.clicks]))}</div>
     <div><h3>First page they saw</h3>${table(["Page", "Visits"], data.pages.map(x => [esc(x.page), x.visits]))}</div></div>`;
@@ -1660,7 +1661,7 @@ function viewContact(pre){
 function viewPrivacy(){
   setNav("");
   $("#main").innerHTML = `<article class="prose legal"><h1>Privacy policy</h1>
-  <p class="muted">Last updated December 25, 2026</p>
+  <p class="muted">Last updated December 26, 2026</p>
   <p>NoshScore (noshscore.com) is an independent kosher restaurant guide run from New Jersey. This page explains what we collect, why, who helps us run the site, and how to delete your information. Questions: <a href="#/contact?t=privacy">contact us</a> or email <a href="mailto:hello@noshscore.com">hello@noshscore.com</a>.</p>
   <h2>What we collect</h2>
   <ul>
@@ -1669,14 +1670,14 @@ function viewPrivacy(){
     <li><b>If you write to us:</b> through the contact form or the restaurant owners form, what you send: your name, email, phone if you give it, and your message.</li>
     <li><b>We don't collect:</b> passwords (there are none), payment details, or your location (see below). We don't use advertising trackers.</li>
     <li><b>Visit counts:</b> we use Cloudflare Web Analytics to count visits: which pages are viewed, which site you came from, your country, and your type of device and browser. It sets no cookies, doesn't follow you to other sites, and doesn't tell us who you are.</li>
-    <li><b>Links and buttons:</b> we keep daily totals of where visits come from (for example, a link we posted in a Facebook group) and of clicks on directions, website and menu links. These are totals only: we don't store who clicked, an IP address or an exact time.</li>
+    <li><b>Links and buttons:</b> we keep daily totals of where visits come from (for example, a link we posted in a Facebook group) of visits from browsers that were here on an earlier day, and of clicks on directions, website and menu links. These are totals only: we don't store who clicked, an IP address or an exact time.</li>
   </ul>
   <h2>What's public</h2>
   <p>Your display name, your scores and reviews, and their dates are shown on the site to everyone. Your email address is never shown. Pick a display name you're comfortable sharing.</p>
   <h2>Your location</h2>
   <p>When you tap <b>Near me</b>, your browser asks whether to share your location. If you allow it, your location is used only inside your browser to sort places by distance. It is never sent to NoshScore or saved. When you search an address on the map, the text you type is sent to OpenStreetMap's address search to find it.</p>
   <h2>Saved on your device</h2>
-  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), a note that you allowed location, and, until you close the tab, which link brought you here, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
+  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), a note that you allowed location, the date of your last visit (it stays on your device and is never sent to us), and, until you close the tab, which link brought you here, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
   <h2>Who helps us run the site</h2>
   <p>We don't sell or rent your information, and we don't share it with advertisers. These services handle data on our behalf so the site can work:</p>
   <ul>
