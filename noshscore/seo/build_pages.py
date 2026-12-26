@@ -220,6 +220,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False
 </main>
 <footer><div class="wrap"><nav aria-label="Site"><a href="/">NoshScore</a><a href="/kosher/">Kosher restaurants by area</a><a href="/#/about">About</a><a href="/#/rules">Review rules</a><a href="/#/contact">Contact us</a><a href="/#/privacy">Privacy</a><a href="https://whatsapp.com/channel/0029VbEgO544Y9lnNzrBAs3w" target="_blank" rel="noopener">Follow on WhatsApp</a></nav>
 <p>Scores are never for sale. Featured places are always labeled. Hours © OpenStreetMap contributors.</p></div></footer>
+<script defer src="/config.js"></script><script defer src="/track.js"></script>
 <!-- Cloudflare Web Analytics: visit counts only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "cb005e76929d4cefbeaec810d453b9dd", "spa": true}}'></script>
 </body></html>
 """
@@ -528,9 +529,9 @@ def main():
         au = area_url(r["reg"], r["area"]); hu = hood_url(r.get("hood"))
         area_links = " · ".join(x for x in [f'<a href="{hu}">{e(r["hood"])}</a>' if hu else e(r.get("hood") or ""),
                                             f'<a href="{au}">{e(r["area"])}</a>', f'<a href="{reg_url(r["reg"])}">{e(REG[r["reg"]][0])}</a>'] if x)
-        facts = [("Address", f'<a href="{maps}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
+        facts = [("Address", f'<a href="{maps}" data-count="address" data-place="{r["id"]}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
                  ("Area", area_links),
-                 ("Website", f'<a href="{e(web)}" target="_blank" rel="noopener">{e(urllib.parse.urlparse(web).netloc.removeprefix("www."))}</a>') if web else None,
+                 ("Website", f'<a href="{e(web)}" data-count="website" data-place="{r["id"]}" target="_blank" rel="noopener">{e(urllib.parse.urlparse(web).netloc.removeprefix("www."))}</a>') if web else None,
                  ("Hechsher", e(r["cert"]) if r.get("cert") else "Not confirmed yet"),
                  ("Price", price) if price else None,
                  ("Last checked", e(date.fromisoformat(r["checked"]).strftime("%B %-d, %Y"))) if r.get("checked") else None]
@@ -565,7 +566,7 @@ def main():
         body = f"""{hero}<h1>{e(r["n"])}</h1>
 <p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
 {about}<ul class="tags">{"".join(tags)}</ul>{note}
-<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a>{f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">Website</a>' if web else ""}</div>
+<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" data-count="directions" data-place="{r["id"]}" rel="noopener">Directions</a>{f'<a class="btn" href="{e(web)}" data-count="website" data-place="{r["id"]}" target="_blank" rel="noopener">Website</a>' if web else ""}</div>
 {scorebox}
 <div class="card"><dl>{facts}</dl></div>
 {more}{hrs}{nearhtml}
