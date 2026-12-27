@@ -268,6 +268,14 @@ def build_guides(site, data, urls, item, reg_url, headscore):
         closed = {x["id"]: x for x in G.get("closed", []) if x["id"] in byid}
         events = [x for x in G.get("events", []) if x["id"] in byid]
 
+        def credit(x):
+            """An entry with no url was sent in by the restaurant itself."""
+            return ("its website", x["url"]) if x.get("url") else ("the restaurant", "")
+
+        def cite(src):
+            t = f'({e(src[0])})'
+            return f'<a href="{e(src[1])}" rel="noopener nofollow">{t}</a>' if src[1] else t
+
         def span(r, ivs):
             """'11 AM – 4 PM' for that date; sunset-relative times worked out for the place's own spot."""
             ss = sunset_min(r["g"][0], r["g"][1], day)
@@ -292,7 +300,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             if r["id"] in closed: continue
             if re.search(r"temporarily closed|closed for", r.get("note") or "", re.I): continue
             if r["id"] in web:
-                ivs, src = web[r["id"]]["hours"], ("its website", web[r["id"]]["url"])
+                ivs, src = web[r["id"]]["hours"], credit(web[r["id"]])
             elif r.get("hours") and (r["hours"].get("w") or [])[dow:dow + 1]:
                 h = r["hours"]
                 ivs = h["w"][dow]
@@ -311,7 +319,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             sc = f' · ★ {fmt(v)}' if v is not None else ""
             sub = " · ".join(x for x in [r.get("hood") or r["area"], r.get("cuisine") or r.get("cat")] if x)
             os_ = " · open on Shabbat" if r.get("open_shabbat") else ""
-            s = f' <a href="{e(src[1])}" rel="noopener nofollow">({e(src[0])})</a>' if src else ""
+            s = f' {cite(src)}' if src else ""
             return (f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(sub)}{sc}{e(os_)}</small>'
                     f'<small>{e(G["day_name"])}: {e(txt)}{s}</small>{extra}</li>')
 
@@ -348,7 +356,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
         if events:
             body.append(f'<h2>New Year\'s Eve parties and specials</h2><ul class="list" style="columns:1">' + "".join(
                 f'<li><a href="/r/{x["id"]}/">{e(byid[x["id"]]["n"])}</a><small>{e(byid[x["id"]].get("hood") or byid[x["id"]]["area"])}</small>'
-                f'<small>{e(x["text"])} <a href="{e(x["url"])}" rel="noopener nofollow">(its website)</a></small></li>' for x in events) + "</ul>")
+                f'<small>{e(x["text"])} {cite(credit(x))}</small></li>' for x in events) + "</ul>")
         hl = G.get("highlight")
         if hl:
             hrows = [x for x in rows if re.search(hl["match"], f'{x[0].get("cuisine") or ""} {x[0].get("cat") or ""}', re.I)]
