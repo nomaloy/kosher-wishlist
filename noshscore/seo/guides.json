@@ -1,5 +1,5 @@
 {
-  "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day.",
+  "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day. An 'events' or 'web' entry with no url came from the restaurant by email and is credited to it.",
   "chinese_christmas": {
     "path": "/kosher/chinese-for-christmas/",
     "label": "Chinese for Christmas",
@@ -55,6 +55,7 @@
       "path": "/kosher/new-years-eve/",
       "date": "2026-12-31",
       "checked": "2026-12-17",
+      "updated": "2026-12-27",
       "label": "New Year's Eve",
       "title": "Kosher New Year's Eve 2026 · NYC & NJ Restaurants | NoshScore",
       "h1": "Kosher New Year's Eve 2026: where to eat on Dec 31",
@@ -63,10 +64,14 @@
       "highlight": null,
       "events": [
         {"id": "nyc-talia-s-steakhouse-bar", "text": "New Year's Eve party on Thursday, Dec 31, 2026: seatings at 6, 8:15 and 10:45 PM, a $120 prix fixe (tax not included) or a smaller à la carte menu, live music and a DJ until 3 AM, and the ball drop on screen. Tables need a $50 deposit, credited to the bill.", "url": "https://taliassteakhouse.com/new-years-eve/"},
+        {"id": "bergen-becca", "text": "Three prix fixe seatings on Thursday, Dec 31, tax and gratuity included: 4:30 to 6:30 PM and 6:30 to 8:30 PM at $150 a person with a glass of wine, then a countdown party from 8:30 PM to 1:30 AM at $225 (21 and over) with an open bar and a midnight toast. DJ from 7 PM. Prepaid on Resy, no refunds.", "url": "https://beccanj.com/nye2026/"},
+        {"id": "nyc-wolf-lamb-steakhouse", "text": "Live jazz on Thursday, Dec 31, from 7:30 to 10 PM. To book, call 212-317-1950."},
         {"id": "li-colbeh", "text": "Comedy night and soirée on Thursday, Dec 31, at the Great Neck restaurant.", "url": "https://colbeh.com/"},
         {"id": "nyc-rothschild-tlv", "text": "Its website invites guests to celebrate New Year's Eve there on Dec 31, with table booking online.", "url": "https://rtrestaurant.com/"}
       ],
       "web": [
+        {"id": "bergen-becca", "hours": [[990, 1530]], "url": "https://beccanj.com/nye2026/"},
+        {"id": "nyc-pongal", "hours": [[720, 1290]], "src": "owner"},
         {"id": "nyc-tiberias", "hours": [[720, 1500]], "url": "https://tiberiasnyc.com/"},
         {"id": "nyc-rothschild-tlv", "hours": [[720, 1320]], "url": "https://rtrestaurant.com/"},
         {"id": "nyc-wolf-lamb-steakhouse", "hours": [[720, 1320]], "url": "https://www.wolfandlambsteakhouse.com/"},
@@ -97,7 +102,7 @@
       "path": "/kosher/new-years-day/",
       "date": "2027-01-01",
       "checked": "2026-12-17",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "label": "New Year's Day lunch",
       "image": "/og-new-years-day-2x.png",
       "title": "Kosher Restaurants Open on New Year's Day 2027 · NYC & NJ",
@@ -108,6 +113,7 @@
       "highlight": {"title": "Bagels, delis and brunch", "match": "bagel|brunch|deli|appetizing", "intro": "The slow New Year's morning option. These bagel shops, delis and brunch spots post hours that have them open for Friday lunch."},
       "events": [],
       "web": [
+        {"id": "nyc-pongal", "hours": [[720, 1320]], "src": "owner"},
         {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},
         {"id": "nyc-2nd-ave-deli-murray-hill", "hours": [[660, 1200]], "url": "https://2ndavedeli.com/"},
         {"id": "nyc-2nd-ave-deli-ues", "hours": [[660, 1260]], "url": "https://2ndavedeli.com/"},
