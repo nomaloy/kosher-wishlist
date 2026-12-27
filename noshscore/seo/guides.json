@@ -72,6 +72,8 @@
       "web": [
         {"id": "bergen-becca", "hours": [[990, 1530]], "url": "https://beccanj.com/nye2026/"},
         {"id": "nyc-pongal", "hours": [[720, 1290]], "src": "owner"},
+        {"id": "nyc-fortuna-nyc", "hours": [[690, 1440]], "src": "owner"},
+        {"id": "monsey-the-diner", "hours": [[780, 1320]], "src": "owner"},
         {"id": "nyc-tiberias", "hours": [[720, 1500]], "url": "https://tiberiasnyc.com/"},
         {"id": "nyc-rothschild-tlv", "hours": [[720, 1320]], "url": "https://rtrestaurant.com/"},
         {"id": "nyc-wolf-lamb-steakhouse", "hours": [[720, 1320]], "url": "https://www.wolfandlambsteakhouse.com/"},
