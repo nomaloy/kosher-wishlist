@@ -533,7 +533,7 @@ h2{font-weight:700;font-size:24px}
 .c3{width:150px;right:9%;bottom:14px;transform:rotate(-6deg)}
 .hnote{position:absolute;left:0;top:6px;padding:8px 14px 9px;border-radius:6px;background:#FBE9A6;box-shadow:var(--lift-s);font:600 25px/1 var(--hand);color:var(--accent-d);transform:rotate(-7deg);white-space:nowrap}
 .badge717{position:absolute;left:4%;bottom:0;width:104px;height:104px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid var(--ink);box-shadow:var(--lift-s);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 11.5px/1.15 var(--body);transform:rotate(-9deg)}
-.badge717 b{font:700 30px/1 var(--head);margin-bottom:2px}
+.badge717 b{font:700 24px/1 var(--head);margin-bottom:2px}
 @media (max-width:860px){.hero.home{grid-template-columns:1fr;padding:26px 0 6px}.heroart{display:none}}
 
 /* Search and chips with an inked edge */
@@ -715,3 +715,15 @@ h2{font-weight:700;font-size:24px}
 
 /* Short description of a place (restaurants.json `ab`) */
 .about{margin:10px 0 0;font-size:15px;line-height:1.5}
+
+/* the restaurant's own logo on the cover, until it has a photo */
+.clogo{display:flex;align-items:center;justify-content:center;width:72%;height:48%;margin-top:20px;padding:12px 18px;background:#fff;border:2px solid var(--ink);border-radius:14px;box-sizing:border-box}
+.clogo.dk{background:#16181d}
+.clogo img{max-width:100%;max-height:100%;object-fit:contain}
+.dcover .clogo{width:min(340px,70vw);height:150px;margin:0;padding:20px 28px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px;align-items:start}
+.cgrid h3{margin:12px 0 4px}
+.ctable{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.ctable th{text-align:left;font-weight:500;color:var(--mute)}
+.ctable th,.ctable td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line,#eee);overflow-wrap:anywhere}
+.ctable th:not(:first-child),.ctable td:not(:first-child){text-align:right;overflow-wrap:normal;padding-right:0;padding-left:12px}

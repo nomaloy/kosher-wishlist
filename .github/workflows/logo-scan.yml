@@ -1,0 +1,38 @@
+# Collects each restaurant's logo from its own website and pushes the images to the
+# logo-scan-results branch, where they are checked before any of them goes on the site.
+# Run by hand from the Actions tab.
+name: Scan restaurant logos
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "scan = plain read of every site; browser = open the sites of places still without a logo in a real browser"
+        default: scan
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the logos from the restaurants' own websites
+        if: inputs.mode != 'browser'
+        run: |
+          pip install --quiet Pillow
+          python3 -P tools/logo_scan.py tools/restaurants.json /tmp/scan/logos
+      - name: Read the remaining sites with a real browser
+        if: inputs.mode == 'browser'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1.49 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/pw/node_modules node tools/logo_browser.js tools/restaurants.json noshscore/data/logos.json /tmp/scan/logos-browser
+      - name: Push results to the logo-scan-results branch
+        run: |
+          git fetch origin logo-scan-results 2>/dev/null && git checkout -B logo-scan-results origin/logo-scan-results || { git checkout --orphan logo-scan-results; git rm -rfq --cached .; git clean -fdxq; }
+          for d in /tmp/scan/*; do rm -rf "$(basename "$d")"; cp -r "$d" .; git add "$(basename "$d")"; done
+          git -c user.name="NoshScore bot" -c user.email="nomaloy@users.noreply.github.com" commit -q -m "Logo scan $(date -u +%F)" || exit 0
+          git push origin logo-scan-results

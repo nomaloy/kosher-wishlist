@@ -28,6 +28,11 @@ REGSLUG = {"nyc": "nyc", "bergen": "bergen-county", "monsey": "monsey-rockland",
 DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 MIN_AREA = 3          # an area page needs at least this many places, so no page is nearly empty
 MIN_COMBO = 3         # a food + area page (e.g. /kosher/nyc/uws/sushi/) needs at least this many places
+# Which food + area pages Google may list. The others stay on the site for visitors, but are noindex and
+# left out of the sitemap, and come back by themselves once they pass.
+INDEX_COMBO = 4       # at least this many places
+INDEX_FILLED = 3      # at least this many of them with a description, hours, a score or a photo
+INDEX_OVERLAP = 0.7   # not this much the same list as a food page Google already gets
 
 # Food pages for each area: (slug, H1 start, plural noun for the lede, test). Order matters: when two
 # foods list exactly the same places in an area, only the first gets a page, so no two pages repeat.
@@ -191,7 +196,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font
 """
 
 
-def page(path, title, desc, body, crumbs, jsonld=None, image=None):
+def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False):
     canon = f"{BASE}{path}"
     cr = " › ".join(f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
@@ -203,9 +208,9 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
+{'<meta name="robots" content="noindex,follow">' + chr(10) if noindex else ""}<meta property="og:type" content="website"><meta property="og:site_name" content="NoshScore">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v2.jpg'}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v4.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -220,6 +225,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None):
 </main>
 <footer><div class="wrap"><nav aria-label="Site"><a href="/">NoshScore</a><a href="/kosher/">Kosher restaurants by area</a><a href="/#/about">About</a><a href="/#/rules">Review rules</a><a href="/#/contact">Contact us</a><a href="/#/privacy">Privacy</a><a href="https://whatsapp.com/channel/0029VbEgO544Y9lnNzrBAs3w" target="_blank" rel="noopener">Follow on WhatsApp</a></nav>
 <p>Scores are never for sale. Featured places are always labeled. Hours © OpenStreetMap contributors.</p></div></footer>
+<script defer src="/config.js"></script><script defer src="/track.js"></script>
 <!-- Cloudflare Web Analytics: visit counts only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "cb005e76929d4cefbeaec810d453b9dd", "spa": true}}'></script>
 </body></html>
 """
@@ -290,7 +296,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             elif r.get("hours") and (r["hours"].get("w") or [])[dow:dow + 1]:
                 h = r["hours"]
                 ivs = h["w"][dow]
-                src = (("its website", h["url"]) if h.get("src") == "web" and h.get("url") else ("OpenStreetMap", "https://www.openstreetmap.org/copyright"))
+                src = (("its website", h["url"]) if h.get("src") == "web" and h.get("url") else ("the restaurant", "") if h.get("src") == "owner" else ("OpenStreetMap", "https://www.openstreetmap.org/copyright"))
             else:
                 continue
             if not ivs: continue
@@ -335,7 +341,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
                 if len(desc) <= 160: break
         body.append(f'<div class="card"><p style="margin:0">Holiday hours can change. Hours here are each place\'s usual {e(G["day_name"].split(",")[0])} hours, '
                     f'from its own website or OpenStreetMap, checked {chk}. '
-                    + {"christmas": "None has posted special Christmas hours yet, so call ahead before you go.",
+                    + {"christmas": "Most haven't posted special Christmas hours, so call ahead before you go.",
                        "newyearsday": "Some places open late or stay closed on New Year\'s Day, so call ahead before you go."}.get(
                            G["key"], "Book ahead for New Year\'s Eve, and call to check late hours.")
                     + '</p></div>')
@@ -509,6 +515,7 @@ def main():
         return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(" · ".join(bits))}{sc}</small></li>'
 
     urls = [("/", None), ("/kosher/", None)]
+    hidden = []         # restaurant pages kept out of Google for now (see "thin" below)
 
     # ---- restaurant pages
     for r in data:
@@ -527,9 +534,9 @@ def main():
         au = area_url(r["reg"], r["area"]); hu = hood_url(r.get("hood"))
         area_links = " · ".join(x for x in [f'<a href="{hu}">{e(r["hood"])}</a>' if hu else e(r.get("hood") or ""),
                                             f'<a href="{au}">{e(r["area"])}</a>', f'<a href="{reg_url(r["reg"])}">{e(REG[r["reg"]][0])}</a>'] if x)
-        facts = [("Address", f'<a href="{maps}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
+        facts = [("Address", f'<a href="{maps}" data-count="address" data-place="{r["id"]}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
                  ("Area", area_links),
-                 ("Website", f'<a href="{e(web)}" target="_blank" rel="noopener">{e(urllib.parse.urlparse(web).netloc.removeprefix("www."))}</a>') if web else None,
+                 ("Website", f'<a href="{e(web)}" data-count="website" data-place="{r["id"]}" target="_blank" rel="noopener">{e(urllib.parse.urlparse(web).netloc.removeprefix("www."))}</a>') if web else None,
                  ("Hechsher", e(r["cert"]) if r.get("cert") else "Not confirmed yet"),
                  ("Price", price) if price else None,
                  ("Last checked", e(date.fromisoformat(r["checked"]).strftime("%B %-d, %Y"))) if r.get("checked") else None]
@@ -541,6 +548,9 @@ def main():
             if h.get("src") == "web" and re.match(r"https?://[^\s\"'<>]+$", h.get("url") or ""):
                 when = f', last checked {date.fromisoformat(h["cd"]).strftime("%B %-d, %Y")}' if h.get("cd") else ""
                 src = f'Hours from <a href="{e(h["url"])}" target="_blank" rel="noopener">{e(r["n"])}\'s website</a>{when}'
+            elif h.get("src") == "owner":
+                when = f', {date.fromisoformat(h["cd"]).strftime("%B %-d, %Y")}' if h.get("cd") else ""
+                src = f'Hours sent to NoshScore by {e(r["n"])}{when}'
             else:
                 src = "Hours from OpenStreetMap"
             hrs = f'<h2>Hours</h2><table>{rows}</table><p class="fine">{src}. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>'
@@ -561,7 +571,7 @@ def main():
         body = f"""{hero}<h1>{e(r["n"])}</h1>
 <p class="lede">A {e(kind(r))}{f" serving {e(cuis)} food" if cuis and cuis.lower() not in (r.get("cat") or "").lower() and cuis != r.get("type") else ""} in {e(loc)}.</p>
 {about}<ul class="tags">{"".join(tags)}</ul>{note}
-<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" rel="noopener">Directions</a>{f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">Website</a>' if web else ""}</div>
+<div class="acts"><a class="btn primary" href="/#/r/{r["id"]}">Rate it or read reviews</a><a class="btn" href="{maps}" data-count="directions" data-place="{r["id"]}" rel="noopener">Directions</a>{f'<a class="btn" href="{e(web)}" data-count="website" data-place="{r["id"]}" target="_blank" rel="noopener">Website</a>' if web else ""}</div>
 {scorebox}
 <div class="card"><dl>{facts}</dl></div>
 {more}{hrs}{nearhtml}
@@ -623,8 +633,12 @@ def main():
         crumbs = [("NoshScore", "/"), (re.sub(r"^the ", "", REG[r["reg"]][0]), reg_url(r["reg"]))]
         if au != reg_url(r["reg"]): crumbs.append((r["area"], au))
         crumbs.append((r["n"], None))
-        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld], ph[0]["url"] if ph else None))
-        urls.append((f"/r/{r['id']}/", r.get("checked")))
+        # A page with nothing but a name and address is kept out of Google (noindex, not in the sitemap)
+        # until it has a description, hours, a score or a photo. It stays on the site and in the lists.
+        thin = not (r.get("about") or r.get("hours") or sc or ph)
+        write(site, f"/r/{r['id']}/", page(f"/r/{r['id']}/", title, desc, body, crumbs, [ld], ph[0]["url"] if ph else None, noindex=thin))
+        if thin: hidden.append(r["id"])
+        else: urls.append((f"/r/{r['id']}/", r.get("checked")))
 
     # ---- food + area pages: /kosher/<area path>/<food>/, e.g. /kosher/nyc/brooklyn/sushi/
     # Built for every region, town/borough and NYC neighborhood page, only when at least MIN_COMBO
@@ -679,10 +693,19 @@ def main():
     def in_place(name):
         return f"on {name}" if name.startswith("the Upper") else f"in {name}"
 
+    hidden_ids = set(hidden)
+    indexed = []        # id sets of the food pages Google gets; wider areas come first in pending
+    food_hidden = 0
     for u, name, pl, crumbs, ts, h1, noun in pending:
         path = f"{u}{ts}/"
+        ids = combo_sets[(u, ts)]
+        weak = (len(ids) < INDEX_COMBO or len(ids - hidden_ids) < INDEX_FILLED
+                or any(len(ids & o) / len(ids | o) >= INDEX_OVERLAP for o in indexed))
+        if weak: food_hidden += 1
+        else: indexed.append(ids)
         pl = sorted(pl, key=sortkey)
         scored = [x for x in pl if headscore(x) is not None]
+        timed = [x for x in pl if x.get("hours")]
         n = len(pl)
         heading = f"{h1} {in_place(name)}"
         types = defaultdict(int)
@@ -696,7 +719,7 @@ def main():
         shab = sum(1 for x in pl if x.get("open_shabbat"))
         wheres = {x.get("hood") or x["area"] for x in pl}
         lede = (f'{n} {noun} {e(in_place(name))}' + (f" ({mix})" if mix and ts not in ("dairy", "meat") else "") +
-                ", each with its hechsher, price, hours and score." +
+                (f", {len(timed)} with opening hours listed." if timed else ".") +
                 (f' The highest scored right now is <a href="/r/{scored[0]["id"]}/">{e(scored[0]["n"])}</a> at {fmt(headscore(scored[0]))}.' if scored else ""))
         facts = []
         if cert_s: facts.append(f"Hechsherim here: {e(cert_s)}.")
@@ -723,15 +746,15 @@ def main():
                 f'<li><a href="{a}">{e(l)} <span class="fine">{c}</span></a></li>' for a, l, c in others) + "</ul>")
         body.append('<p class="fine">Know a place that belongs here? <a href="/#/contact">Tell us</a>. Scores are never for sale.</p>')
         top3 = ", ".join(x["n"] for x in (scored or pl)[:3])
-        desc = f"{n} {noun} {in_place(name)}, best scored first: {top3}. Hechsher, prices, hours and reviews."
-        if len(desc) > 160: desc = f"{n} {noun} {in_place(name)}, with hechsher, prices, hours and scores out of ten."
+        desc = f"{n} {noun} {in_place(name)}, {"best scored first" if scored else "including"}: {top3}. Hechsher, prices and hours where known."
+        if len(desc) > 160: desc = f"{n} {noun} {in_place(name)}, with hechsher, prices and hours where known."
         title = next((t_ for t_ in (f"{heading} · {n} places{', rated' if scored else ''} | NoshScore", f"{heading} | NoshScore", heading)
                       if len(t_) <= 62), heading)
         ld = {"@context": "https://schema.org", "@type": "ItemList", "name": heading, "numberOfItems": n,
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, r in enumerate(pl)]}
-        write(site, path, page(path, title, desc, "\n".join(body), crumbs + [(cap(h1.removeprefix("Kosher ")), None)], [ld]))
-        urls.append((path, max((x.get("checked") or "") for x in pl) or None))
-    print(f"food pages: {len(pending)}")
+        write(site, path, page(path, title, desc, "\n".join(body), crumbs + [(cap(h1.removeprefix("Kosher ")), None)], [ld], noindex=weak))
+        if not weak: urls.append((path, max((x.get("checked") or "") for x in pl) or None))
+    print(f"food pages: {len(pending)}, {food_hidden} of them kept out of Google until they are fuller")
 
     def food_links(u):
         c = combos.get(u)
@@ -808,7 +831,7 @@ def main():
                "Amazonbot", "cohere-ai", "Diffbot", "Omgilibot"]
     robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in AI_BOTS) + f"Sitemap: {BASE}/sitemap.xml\n"
     open(os.path.join(site, "robots.txt"), "w").write(robots)
-    print(f"pages: {len(urls)} ({len(data)} restaurants), scores for {len(scores)} places")
+    print(f"pages: {len(urls)} in the sitemap ({len(data)} restaurants, {len(hidden)} kept out of Google until they have content), scores for {len(scores)} places")
 
 
 if __name__ == "__main__":

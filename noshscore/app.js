@@ -10,6 +10,7 @@ const REGNAME = Object.fromEntries(REGIONS);
 
 let DATA = [], BYID = {};
 let SCORES = {};            // id -> {official_score, community_score, community_count}
+let LOGOS = {};             // id -> [file, plate]: the restaurant's own logo, shown on the cover until it has a photo. plate: "l" white, "d" dark (light logo), or the logo's own background "#rrggbb"
 let PHOTOS = {};            // id -> [{id, public_path, credit, url}] approved photos, oldest first
 let FEAT = {};              // id -> featured row (blurb, link, link_label, ends_on)
 let user = null, profile = null, isAdmin = false;
@@ -184,6 +185,7 @@ function typeTag(t){ if(!t) return ""; const c = /^Meat/.test(t)?"meat":/^Dairy/
 async function loadData(){
   const r = await fetch("data/restaurants.json"); DATA = await r.json();
   DATA.forEach(x => BYID[x.id] = x);
+  try{ LOGOS = await (await fetch("data/logos.json")).json(); }catch(e){ LOGOS = {}; }
 }
 async function loadPhotos(){
   if(!LIVE) return;
@@ -249,6 +251,7 @@ async function loadUser(){
       sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle()
     ]);
     profile = p; isAdmin = !!a;
+    if(isAdmin) try{ localStorage.setItem("ns-admin", "1"); }catch(e){}   // track.js skips browsers an admin has signed in on
   }
 }
 function renderAuth(){
@@ -349,9 +352,10 @@ function hoursTable(r){
     const txt = iv.length ? iv.map(([a,b]) => b - a >= 1440 ? "Open 24 hours" : `${hm(a)} – ${hm(b)}`).join(", ") : "Closed";
     return `<tr${i === d ? ' class="today"' : ""}><th scope="row">${DAYS[i]}</th><td>${esc(txt)}${sun ? ` <span class="muted small">(${cut ? (i === 5 ? "closes for Shabbat" : "opens after Shabbat") : "set by sunset"})</span>` : ""}</td></tr>`; }).join("");
   const osm = r.hours.osm ? `https://www.openstreetmap.org/${{n:"node",w:"way",r:"relation"}[r.hours.osm[0]]}/${r.hours.osm.slice(1)}` : "https://www.openstreetmap.org/copyright";
-  // hours checked by hand on the restaurant's own website (src "web", url = the page they came from)
+  // hours checked by hand on the restaurant's own website (src "web", url = the page they came from); src "owner" = the restaurant sent them to us
   const own = r.hours.src === "web" && /^https?:\/\/[^\s"'<>]+$/i.test(r.hours.url || "");
   const credit = own ? `Hours from <a href="${esc(r.hours.url)}" target="_blank" rel="noopener">${esc(r.n)}'s website</a>${r.hours.cd ? `, last checked ${checkedTxt(r.hours.cd)}` : ""}`
+    : r.hours.src === "owner" ? `Hours sent to NoshScore by ${esc(r.n)}${r.hours.cd ? `, ${checkedTxt(r.hours.cd)}` : ""}`
     : `Hours from <a href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>${r.hours.cd ? `, last confirmed there ${checkedTxt(r.hours.cd)}` : ""}`;
   return `<p class="hrs ${o.open ? (o.soon ? "soon" : "open") : "shut"}">${esc(o.txt)}</p><table class="htable">${rows}</table>
     <p class="muted small">${credit}. Friday, holiday and Chol Hamoed hours often change, so call ahead.</p>`;
@@ -446,6 +450,7 @@ const ICON = {
   pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
   plate: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M6 8v10M3 8v6a3 3 0 0 0 6 0V8M6 18v22M42 8c-3 2-4 7-4 12h4v20"/></svg>`
 };
+const coverArt = r => { const l = LOGOS[r.id]; return l ? `<span class="clogo${l[1] === "d" ? " dk" : ""}"${l[1][0] === "#" ? ` style="background:${esc(l[1])}"` : ""}><img src="img/logos/${esc(l[0])}.webp" alt="" loading="lazy" decoding="async"></span>` : coverName(r); };
 const coverName = r => { const n = r.n.replace(/\s*\((?:formerly|sources|inside)[^)]*\)/i, "").trim(); const L = n.length; return `<span class="cname ${L <= 10 ? "l1" : L <= 18 ? "l2" : L <= 28 ? "l3" : "l4"}">${esc(n)}</span>`; };
 // small line icons for the covers: meat = flame, dairy = cup, pareve = leaf
 const TICON = {
@@ -475,7 +480,7 @@ function card(r){
   const where = [r.hood, r.area].filter(Boolean).join(", ");
   const ft = FEAT[r.id];
   return `<article class="card${ft?" feat":""}">
-    <div class="cover t-${tcls(r.type)}${photo1(r)?" hasph":""}" aria-hidden="true">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="" loading="lazy" decoding="async">` : coverName(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}<span class="cico">${TICON[tcls(r.type)]}</span></div>
+    <div class="cover t-${tcls(r.type)}${photo1(r)?" hasph":""}" aria-hidden="true">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="" loading="lazy" decoding="async">` : coverArt(r)}${r.cuisine?`<span class="cuis">${esc(r.cuisine)}</span>`:""}<span class="cico">${TICON[tcls(r.type)]}</span></div>
     <div class="pillrow">${s.official_score != null ? spill(s.official_score) + cpill(s) : s.community_count ? cpill(s) : spill(null)}</div>${saveBtn(r)}
     <div class="cbody">
       ${ft?`<span class="ftag">Featured</span>`:""}
@@ -580,7 +585,7 @@ function viewHome(){
   const cats = [...new Set(DATA.map(r => r.cat).filter(Boolean))].sort();
   $("#main").innerHTML = `
   <section class="hero home"><div class="herotext"><h1>Where to eat kosher,<br><em>scored out of ten.</em></h1>
-    <p>${DATA.length} certified places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></div>${heroArt(DATA.length)}</section>
+    <p>${DATA.length.toLocaleString("en-US")} kosher places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></div>${heroArt(DATA.length.toLocaleString("en-US"))}</section>
   <div class="finder" id="finder">
     <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
@@ -1018,6 +1023,10 @@ function viewTop(){
 const webUrl = r => /^https?:\/\/[^\s"'<>]+$/i.test(r.web || "") ? r.web : "";
 const webHost = r => { try { return new URL(webUrl(r)).hostname.replace(/^www\./, ""); } catch(e){ return "Website"; } };
 
+// marks a link so track.js counts its clicks
+const counted = (kind, r) => `data-count="${kind}" data-place="${esc(r.id)}"`;
+const featKind = r => /menu/i.test(FEAT[r.id].link_label || "") ? "menu" : "website";
+
 async function viewRestaurant(id){
   const r = BYID[id];
   const D = $("#drawer"), body = $("#dbody");
@@ -1026,28 +1035,28 @@ async function viewRestaurant(id){
   document.title = `${r.n} · NoshScore`;
   const s = SCORES[r.id] || {};
   body.innerHTML = `
-  <div class="dcover t-${tcls(r.type)}${photo1(r)?" hasph":""}">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="${esc(r.n)}">${photo1(r).credit?`<span class="credit">${creditHTML(photo1(r).credit)}</span>`:""}` : `<span aria-hidden="true">${coverName(r)}</span>`}<span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
+  <div class="dcover t-${tcls(r.type)}${photo1(r)?" hasph":""}">${photo1(r) ? `<img class="cphoto" src="${esc(photo1(r).url)}" alt="${esc(r.n)}">${photo1(r).credit?`<span class="credit">${creditHTML(photo1(r).credit)}</span>`:""}` : `<span aria-hidden="true">${coverArt(r)}</span>`}<span class="cico" aria-hidden="true">${TICON[tcls(r.type)]}</span>${saveBtn(r)}</div>
   <section class="rhead">
     <div class="info"><h1 id="dtitle">${esc(r.n)}</h1>
       <p class="dek">${esc([r.cuisine, r.cat].filter(Boolean).join(" · "))}${tier(r) ? `${r.cuisine || r.cat ? " · " : ""}${ptier(r)}` : ""}</p>
       <div class="pills">${pills(r)}</div>
       ${r.about ? `<p class="about">${esc(r.about)}</p>` : ""}
       <div class="acts2">
-        <a class="btn small" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([r.n, r.ad || r.area].join(", "))}" target="_blank" rel="noopener">${ICON.nav}Google Maps</a>
-        ${r.g ? `<a class="btn small" href="https://waze.com/ul?ll=${r.g[0]},${r.g[1]}&navigate=yes" target="_blank" rel="noopener">${ICON.nav}Waze</a>` : ""}
-        ${FEAT[r.id]?.link ? `<a class="btn small" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Website")}</a>` : webUrl(r) ? `<a class="btn small" href="${esc(webUrl(r))}" target="_blank" rel="noopener">Website ↗</a>` : ""}
+        <a class="btn small" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([r.n, r.ad || r.area].join(", "))}" ${counted("directions", r)} target="_blank" rel="noopener">${ICON.nav}Google Maps</a>
+        ${r.g ? `<a class="btn small" href="https://waze.com/ul?ll=${r.g[0]},${r.g[1]}&navigate=yes" ${counted("waze", r)} target="_blank" rel="noopener">${ICON.nav}Waze</a>` : ""}
+        ${FEAT[r.id]?.link ? `<a class="btn small" href="${esc(FEAT[r.id].link)}" ${counted(featKind(r), r)} target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Website")}</a>` : webUrl(r) ? `<a class="btn small" href="${esc(webUrl(r))}" ${counted("website", r)} target="_blank" rel="noopener">Website ↗</a>` : ""}
       </div>
       <dl class="facts">
-        <dt>Address</dt><dd><a href="${mapUrl(r)}" target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
+        <dt>Address</dt><dd><a href="${mapUrl(r)}" ${counted("address", r)} target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
-        ${webUrl(r) ? `<dt>Website</dt><dd><a href="${esc(webUrl(r))}" target="_blank" rel="noopener">${esc(webHost(r))} ↗</a></dd>` : ""}
+        ${webUrl(r) ? `<dt>Website</dt><dd><a href="${esc(webUrl(r))}" ${counted("website", r)} target="_blank" rel="noopener">${esc(webHost(r))} ↗</a></dd>` : ""}
         <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
         <dt>Hours</dt><dd>${r.hours ? hoursTable(r) : `<span class="muted">Not listed yet.</span>`}</dd>
         ${r.price ? `<dt>Price</dt><dd>${ptier(r)} <span class="num">${esc(r.price)}</span> per person</dd>` : ""}
         ${r.checked ? `<dt>Last checked</dt><dd>${checkedTxt(r.checked)}</dd>` : ""}
       </dl>
       ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
-      ${FEAT[r.id] ? `<div class="featbox"><span class="ftag">Featured</span>${FEAT[r.id].blurb?`<p>${esc(FEAT[r.id].blurb)}</p>`:""}${FEAT[r.id].link?`<a class="btn small primary" href="${esc(FEAT[r.id].link)}" target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Visit website")} ↗</a>`:""}<p class="fine">Featured places pay to be listed first. It never changes their score.</p></div>` : ""}
+      ${FEAT[r.id] ? `<div class="featbox"><span class="ftag">Featured</span>${FEAT[r.id].blurb?`<p>${esc(FEAT[r.id].blurb)}</p>`:""}${FEAT[r.id].link?`<a class="btn small primary" href="${esc(FEAT[r.id].link)}" ${counted(featKind(r), r)} target="_blank" rel="noopener sponsored">${esc(FEAT[r.id].link_label || "Visit website")} ↗</a>`:""}<p class="fine">Featured places pay to be listed first. It never changes their score.</p></div>` : ""}
       ${LIVE ? `<p style="margin:12px 0 0"><button class="linkbtn" id="fix">Closed, moved or wrong info? Tell us</button> · <a class="linkbtn" href="#/business?r=${encodeURIComponent(r.id)}">Own this restaurant?</a> · <a class="linkbtn" href="#/photos/${encodeURIComponent(r.id)}">${PHOTOS[r.id]?.length ? "Add photos" : "Add the first photo"}</a></p>` : ""}
     </div>
     <div class="scores">
@@ -1506,7 +1515,8 @@ async function viewAdmin(){
   if(!isAdmin){ location.hash = "#/"; return; }
   $("#main").innerHTML = `<section class="hero"><h1>Admin</h1></section>
     <div class="adminsum" id="asum"><p class="muted">Loading…</p></div>
-    <h2>Photos waiting for approval</h2><div id="pq"><p class="muted">Loading…</p></div>
+    <h2>Where visitors come from</h2><div id="traffic"><p class="muted">Loading…</p></div>
+    <h2 style="margin-top:28px">Photos waiting for approval</h2><div id="pq"><p class="muted">Loading…</p></div>
     <h2 style="margin-top:28px">New community reviews</h2><div id="newrevs"><p class="muted">Loading…</p></div>
     <h2 style="margin-top:28px">Messages</h2><div id="msgs"></div>
     <h2 style="margin-top:28px">Restaurant owners</h2><div id="inq"></div>
@@ -1515,7 +1525,7 @@ async function viewAdmin(){
     sb.from("subscribers").select("email,source,created_at").order("created_at", {ascending:false}),
     sb.from("business_inquiries").select("*").order("created_at", {ascending:false}),
     sb.from("featured").select("*")]);
-  loadNewReviews(0); loadPhotoQueue();
+  loadNewReviews(0); loadPhotoQueue(); loadTraffic(7);
   const {data:msgs} = await sb.from("contact_messages").select("*").order("created_at", {ascending:false});
   const TL = Object.fromEntries(TOPICS);
   $("#msgs").innerHTML = msgs?.length ? msgs.map(x => `<article class="review"><div style="flex:1;min-width:0"><div class="who">${esc(TL[x.topic] || x.topic)}<span class="when">${when(x.created_at)}</span></div>
@@ -1549,6 +1559,24 @@ async function viewAdmin(){
       <div class="acts"><button class="linkbtn" data-kill="${rv.id}">Delete review</button><button class="linkbtn" data-keep="${rp.id}">Keep it, dismiss report</button></div></div></article>`; }).join("");
   document.querySelectorAll("[data-kill]").forEach(b => b.onclick = async () => { if(!confirm("Delete this review?")) return; await sb.from("reviews").delete().eq("id", b.dataset.kill); await loadScores(); viewAdmin(); });
   document.querySelectorAll("[data-keep]").forEach(b => b.onclick = async () => { await sb.from("reports").delete().eq("id", b.dataset.keep); viewAdmin(); });
+}
+
+// Admin: visits by source and clicks on directions, website and menu links (see track.js)
+const COUNT_NAMES = {directions:"Google Maps", waze:"Waze", address:"Address link", website:"Website", menu:"Menu"};
+const SOURCE_NAMES = {fbgroup:"Facebook group", fbpage:"Our Facebook Page", facebook:"Facebook, untagged", instagram:"Instagram", whatsapp:"WhatsApp", email:"Email", partner:"Partner site", google:"Google", bing:"Bing", duckduckgo:"DuckDuckGo", direct:"Direct or unknown app", unknown:"Unknown"};
+async function loadTraffic(days){
+  const box = $("#traffic"); if(!box) return;
+  const {data, error} = await sb.rpc("site_stats", {p_days:days});
+  if(error){ box.innerHTML = `<div class="empty">Counts couldn't load. ${esc(error.message)}</div>`; return; }
+  const table = (head, rows) => rows.length ? `<table class="ctable"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<p class="muted">Nothing counted yet.</p>`;
+  const name = x => esc(SOURCE_NAMES[x.source] || x.source) + (x.campaign ? `: ${esc(x.campaign)}` : "");
+  box.innerHTML = `<p>${[7, 28, 90].map(d => d === days ? `<b>Last ${d} days</b>` : `<button class="linkbtn" data-days="${d}">Last ${d} days</button>`).join(" · ")}</p>
+    <p class="muted small">Came back: the same browser was here on an earlier day. Counted since December 26, 2026, and on the low side, because some phones clear this.</p>
+    <div class="cgrid"><div><h3>Sources</h3>${table(["Came from", "Visits", "Came back", "Clicks"], data.sources.map(x => [name(x), x.visits, x.returns ?? 0, x.clicks]))}</div>
+    <div><h3>Buttons</h3>${table(["Button", "Clicks"], data.buttons.map(x => [esc(COUNT_NAMES[x.event] || x.event), x.clicks]))}</div>
+    <div><h3>Most clicked places</h3>${table(["Place", "Clicks"], data.places.map(x => [`<a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(BYID[x.restaurant_id]?.n || x.restaurant_id)}</a>`, x.clicks]))}</div>
+    <div><h3>First page they saw</h3>${table(["Page", "Visits"], data.pages.map(x => [esc(x.page), x.visits]))}</div></div>`;
+  box.querySelectorAll("[data-days]").forEach(b => b.onclick = () => loadTraffic(+b.dataset.days));
 }
 
 // Admin: newest community reviews first. "New" marks ones posted since the admin last looked.
@@ -1633,7 +1661,7 @@ function viewContact(pre){
 function viewPrivacy(){
   setNav("");
   $("#main").innerHTML = `<article class="prose legal"><h1>Privacy policy</h1>
-  <p class="muted">Last updated December 8, 2026</p>
+  <p class="muted">Last updated December 26, 2026</p>
   <p>NoshScore (noshscore.com) is an independent kosher restaurant guide run from New Jersey. This page explains what we collect, why, who helps us run the site, and how to delete your information. Questions: <a href="#/contact?t=privacy">contact us</a> or email <a href="mailto:hello@noshscore.com">hello@noshscore.com</a>.</p>
   <h2>What we collect</h2>
   <ul>
@@ -1642,17 +1670,18 @@ function viewPrivacy(){
     <li><b>If you write to us:</b> through the contact form or the restaurant owners form, what you send: your name, email, phone if you give it, and your message.</li>
     <li><b>We don't collect:</b> passwords (there are none), payment details, or your location (see below). We don't use advertising trackers.</li>
     <li><b>Visit counts:</b> we use Cloudflare Web Analytics to count visits: which pages are viewed, which site you came from, your country, and your type of device and browser. It sets no cookies, doesn't follow you to other sites, and doesn't tell us who you are.</li>
+    <li><b>Links and buttons:</b> we keep daily totals of where visits come from (for example, a link we posted in a Facebook group) of visits from browsers that were here on an earlier day, and of clicks on directions, website and menu links. These are totals only: we don't store who clicked, an IP address or an exact time.</li>
   </ul>
   <h2>What's public</h2>
   <p>Your display name, your scores and reviews, and their dates are shown on the site to everyone. Your email address is never shown. Pick a display name you're comfortable sharing.</p>
   <h2>Your location</h2>
   <p>When you tap <b>Near me</b>, your browser asks whether to share your location. If you allow it, your location is used only inside your browser to sort places by distance. It is never sent to NoshScore or saved. When you search an address on the map, the text you type is sent to OpenStreetMap's address search to find it.</p>
   <h2>Saved on your device</h2>
-  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), and a note that you allowed location, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
+  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), a note that you allowed location, the date of your last visit (it stays on your device and is never sent to us), and, until you close the tab, which link brought you here, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
   <h2>Who helps us run the site</h2>
   <p>We don't sell or rent your information, and we don't share it with advertisers. These services handle data on our behalf so the site can work:</p>
   <ul>
-    <li><b>Supabase:</b> stores accounts, reviews, lists and messages, and handles sign-in.</li>
+    <li><b>Supabase:</b> stores accounts, reviews, lists, messages and the daily totals above, and handles sign-in.</li>
     <li><b>Resend:</b> sends sign-in emails, and sends us a copy of each contact-form message.</li>
     <li><b>ImprovMX:</b> forwards email sent to our noshscore.com addresses to our inbox.</li>
     <li><b>GitHub Pages:</b> hosts the website.</li>

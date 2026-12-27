@@ -6,7 +6,12 @@
 (function(){
   var p = location.pathname.replace(/\/+$/, "") || "/";
   var known = /^\/(top|about|contact|privacy|rules|business|me|admin|list|photos\/[a-z0-9-]+|r\/[a-z0-9-]+)$/i;
-  location.replace("/#" + (known.test(p) ? p : "/") + location.search);
+  // Link tags (?from=, utm_) go before the # and the referrer is passed on, so track.js still counts the visit.
+  var tags = new URLSearchParams(), rest = new URLSearchParams();
+  new URLSearchParams(location.search).forEach(function(v, k){ (k === "from" || k.indexOf("utm_") === 0 ? tags : rest).append(k, v); });
+  var q = function(s){ s = s.toString(); return s ? "?" + s : ""; };
+  try{ sessionStorage.setItem("ns-ref", document.referrer); }catch(e){}
+  location.replace("/" + q(tags) + "#" + (known.test(p) ? p : "/") + q(rest));
 })();
 </script></head>
 <body style="font-family:Arial,sans-serif;background:#FAF9F6;color:#1F2937;padding:40px">
