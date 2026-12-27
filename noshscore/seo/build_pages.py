@@ -484,6 +484,58 @@ def build_chinese_christmas(site, data, urls, reg_url, headscore):
     return (path, C["label"], n)
 
 
+def build_home_from_israel(site, data, urls, item, reg_url, sortkey):
+    """/kosher/home-from-israel/: where to take a gap-year student home for winter break, by what they
+    missed. Sections come from seo/guides.json and reuse the TOPICS tests; scored places come first."""
+    gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.json")
+    if not os.path.exists(gp): return None
+    C = json.load(open(gp)).get("home_from_israel")
+    if not C: return None
+    tests = {t[0]: t[3] for t in TOPICS}
+    live = [r for r in data if not re.search(r"temporarily closed|closed for", r.get("note") or "", re.I)]
+    order = {k: i for i, (k, _, _) in enumerate(REGIONS)}
+    rank = lambda r: (sortkey(r)[0], sortkey(r)[1], order[r["reg"]], r["n"].lower())     # scored first, then by area
+    seen = {}
+
+    def ul(rows, sub=lambda r: r.get("hood") or r["area"]):
+        for r in rows: seen.setdefault(r["id"], r)
+        return '<ul class="list">' + "".join(item(r, sub(r)) for r in rows) + "</ul>"
+
+    def closes(r, dow):
+        w = (r.get("hours") or {}).get("w") or []
+        return max((b for _, b in w[dow] if not isinstance(b, str)), default=0) if len(w) > dow else 0
+
+    body = ["<h1>Where to take your kid home from Israel</h1>",
+            '<p class="lede">Home for winter break, and hungry. After a few months of falafel and schnitzel, these are the kosher meals that taste like '
+            "New York and New Jersey: a deli sandwich, a bagel, takeout Chinese, a burger, and one big dinner with everyone at the table.</p>",
+            '<div class="card"><p style="margin:0">Places that already have a score come first in each list, then the rest by area. Scores are never for sale, and no restaurant paid to be here.</p></div>']
+    for s in C["sections"]:
+        rows = sorted((r for r in live if tests[s["topic"]](r) and s.get("type") in (None, r.get("type"))), key=rank)
+        if rows: body.append(f'<h2>{e(s["title"])} <span class="fine">{len(rows)}</span></h2><p>{e(s["intro"])}</p>' + ul(rows))
+    L = C["late"]
+    late = sorted((r for r in live if closes(r, 4) >= L["from"] or closes(r, 6) >= L["from"]), key=rank)
+
+    def when(r):
+        th, sa = closes(r, 4), closes(r, 6)
+        bits = [f"Thu till {clock(th % 1440)}" if th >= L["from"] else None, f"Sat night till {clock(sa % 1440)}" if sa >= L["from"] else None]
+        return " · ".join(x for x in [r.get("hood") or r["area"], *bits] if x)
+    if late:
+        body.append(f'<h2>{e(L["title"])} <span class="fine">{len(late)}</span></h2><p>{e(L["intro"])} Call ahead, hours can change.</p>' + ul(late, when))
+    body.append('<h2>Closer to home</h2><ul class="areas">' + "".join(
+        f'<li><a href="{reg_url(k)}">{e(n[4:] if n.startswith("the ") else n)}</a></li>' for k, n, _ in REGIONS if any(r["reg"] == k for r in data)) + "</ul>")
+    body.append('<div class="acts" style="margin-top:28px"><a class="btn primary" href="/#/">Search all kosher places</a><a class="btn" href="/#/top">Top rated</a></div>')
+    n = len(seen)
+    title = "Where to Take Your Kid Home from Israel · Kosher NYC & NJ"
+    desc = f"{n} kosher places in NYC, NJ and Long Island for a winter break reunion: delis, bagels, Chinese, burgers, steakhouses and late-night spots, with scores."
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Where to take your kid home from Israel", "numberOfItems": n,
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, r in enumerate(seen.values())]}
+    write(site, C["path"], page(C["path"], title, desc, "\n".join(body), [("NoshScore", "/"), ("By area", "/kosher/"), (C["label"], None)], [ld],
+                                image=BASE + C["image"]))
+    urls.append((C["path"], C["updated"]))
+    print(f"guide {C['path']}: {n} places, {len(late)} open late")
+    return (C["path"], C["label"], n)
+
+
 def main():
     data_path, site = sys.argv[1], sys.argv[2]
     data = json.load(open(data_path))
@@ -819,6 +871,8 @@ def main():
     guide_links = build_guides(site, data, urls, item, reg_url, headscore)
     cc = build_chinese_christmas(site, data, urls, reg_url, headscore)
     if cc: guide_links.append(cc)
+    hi = build_home_from_israel(site, data, urls, item, reg_url, sortkey)
+    if hi: guide_links.append(hi)
 
     body = f"""<h1>Kosher restaurants by area</h1>
 <p class="lede">{len(data)} certified kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher, price, hours and an honest score out of ten.</p>

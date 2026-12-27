@@ -1,5 +1,19 @@
 {
   "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day. An 'events' or 'web' entry with no url came from the restaurant by email and is credited to it.",
+  "home_from_israel": {
+    "path": "/kosher/home-from-israel/",
+    "label": "Home from Israel",
+    "image": "/og-home-from-israel-2x.png",
+    "updated": "2026-12-27",
+    "sections": [
+      {"title": "A proper deli sandwich", "intro": "Pastrami on rye, a pickle and a Dr. Brown's kind of lunch.", "topic": "delis", "type": "Meat"},
+      {"title": "A real bagel", "intro": "The first breakfast home. Go early on Sunday.", "topic": "bagels"},
+      {"title": "American Chinese", "intro": "The takeout-box kind, with a fortune cookie at the end.", "topic": "chinese"},
+      {"title": "A burger", "intro": "Good for the group chat reunion, and easy on whoever is paying.", "topic": "burgers"},
+      {"title": "The big family dinner", "intro": "Steakhouses, for the night the whole family is finally at one table. Book ahead.", "topic": "steakhouses"}
+    ],
+    "late": {"title": "Friends reunion, open late", "intro": "Places whose posted hours run to midnight or later on a Thursday, or after Shabbat on Saturday night.", "from": 1440}
+  },
   "chinese_christmas": {
     "path": "/kosher/chinese-for-christmas/",
     "label": "Chinese for Christmas",
