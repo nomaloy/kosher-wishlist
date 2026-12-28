@@ -9,20 +9,31 @@ One master list, `tools/restaurants.json`, feeds everything:
 Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools/build.py`.
 
 ## The rules the list follows
-- Kosher only: a current hechsher. Certified places that are open on Shabbat stay, with `"os": 1` (see the record format).
+- Kosher only: a confirmed hechsher, a self-certified place, or a Verify place still inside its time limit (see "Kashrut rules"). Kosher places that are open on Shabbat stay, with `"os": 1` (see the record format).
 - Areas: NYC (5 boroughs), Bergen County NJ, Monsey & Rockland County, the Five Towns (Lawrence, Cedarhurst, Woodmere, Hewlett, Inwood, plus Atlantic Beach), Passaic & Clifton NJ, Lakewood NJ (with Toms River, Jackson, Howell), Long Island beyond the Five Towns (Great Neck, West Hempstead, Roslyn, Plainview, Oceanside), Westchester NY, Highland Park & New Brunswick NJ, West Orange / Livingston / Roseland NJ, and the Jersey Shore (Deal, Oakhurst, Allenhurst, Long Branch). Skip everything else.
-- Hechsher counts as confirmed only from the agency itself: its own list, or the NY State registry (Noam, Dec 20). A restaurant's own site, Instagram, a news item or a directory is not enough: set `"k": "Verify"` and put what that source says in the note, e.g. "hechsher not confirmed by the agency yet (its own site shows the Five Towns Vaad)".
-- "Verify" in the hechsher field means no certifier was confirmed yet: confirm it from the agency sources in "Kashrut agency check" below and fill it in.
+- Certifiers, "Self-certified" and "Verify": see "Kashrut rules" just below.
 - No closed places. Permanently closed on Google Maps, or reported closed by a reliable source: remove it.
 - Must be on Google Maps. A place you can't find on Maps is not added.
 - Temporarily closed: keep it, and set the note to "Temporarily closed on Google Maps (Mon YYYY)". When it reopens, clear that note.
-- Unknown hechsher: `"k": "Verify"`.
 - Pastrami Queen stays on the list (Noam, Dec 8), even though it is self-certified and open on Shabbat. Don't flag it.
+
+## Kashrut rules (Noam, Dec 28 2026)
+1. **What confirms a certifier (`k`):** the agency's own list, an email or letter from the agency, or a certificate the restaurant presents that appears reliable.
+   - A certificate appears reliable when it names the agency or rabbi, names this shop (name and address), and is not expired. A certificate with no expiry date counts only if it is dated within the past year.
+   - A logo, a line of text ("under the CRC") or an expired certificate is not a certificate. It can still be the restaurant's own declaration (rule 3).
+   - If the agency says the place isn't theirs, the agency's word wins over the certificate: don't name it, and bring the conflict to Noam.
+   - If the certificate covers only part of the menu, say so in the note.
+2. **Leads only, never confirmation:** the NY State registry, YeahThatsKosher, news items, synagogue lists and other directories. Ask the agency, or find the certificate.
+3. **Self-certified (`"k": "Self-certified"`):** no confirmed certifier, but the restaurant itself says it is kosher, on its own website, menu, sign or social account, or in a message to us. A third-party site saying so doesn't count, and neither does the word "kosher" in the name on Google Maps. The note says what the restaurant claims and that no agency confirmed it. The site shows "Self-certified" and never lists it as a hechsher.
+4. **Verify (`"k": "Verify"`):** neither of the above yet. Put what is known in the note. It is up for removal when 60 days have passed since we first asked an agency (or since it became Verify, when there was no one to ask), or as soon as its likely agency says no and no other certifier or declaration turns up.
+5. **Never remove a place under these rules before Noam has seen the list and said yes.** When supervision ends, the place becomes Verify (or Self-certified if it declares itself kosher).
+6. **Record the source.** Every time you set or confirm `k`, write the place's entry in `tools/cert_sources.json`: `k`, `src` (agency list / agency email / certificate / restaurant's declaration), `date` checked, and `url`, `by`, `said` or `until` (expiry) where they apply. For Verify: `asked` = the day we first asked an agency, or `since` when there was no one to ask.
+7. **Recheck every certifier and declaration** every six months, and the whole list once in the month before Pesach. `python3 tools/cert_check.py` lists what is due, expired certificates and Verify places past 60 days. Places without a source on file get one the first time they are rechecked.
 
 ## Record format (`restaurants.json`)
 `{"id","r","n","a","h"?,"ad","c","m","q","k","no"?,"s","g"}`
 - `id`: region prefix + slug of the name, e.g. `nyc-sushi-tokyo-uws`, `five-anju`. Must be unique.
-- `os`: 1 = certified kosher but OPEN ON SHABBAT. Keep these on the list (Noam's rule, Dec 7): they show an "Open on Shabbat" badge. When checking hours, set `os` for any place whose Google hours show it open on Saturday before nightfall; remove `os` if that changes.
+- `os`: 1 = kosher but OPEN ON SHABBAT. Keep these on the list (Noam's rule, Dec 7): they show an "Open on Shabbat" badge. When checking hours, set `os` for any place whose Google hours show it open on Saturday before nightfall; remove `os` if that changes.
 - `pp`: price per person exactly as Google Maps shows it under the name ("$10–20", "$20–30", "$100+"). Update it when you check a place; leave it out if Google shows none.
 - "Last checked" is not stored here: build.py takes it from `tools/checks.json`, which `queue.py --mark` updates. So always mark every place you checked (step 7), or its date goes stale on the site.
 - `r`: `nyc` | `bergen` | `monsey` | `five` | `passaic` | `lakewood` (incl. Toms River, Jackson, Howell) | `li` (Great Neck, West Hempstead, Roslyn, Plainview) | `westchester` | `hp` (Highland Park, New Brunswick) | `essex` (West Orange, Livingston, Roseland) | `shore` (Deal, Oakhurst, Allenhurst, Long Branch)
@@ -42,9 +53,10 @@ Never edit the outputs by hand. Edit `restaurants.json`, then run `python3 tools
 1. `python3 tools/queue.py > /tmp/batch.tsv` gives this week's ~170 places: every flagged one plus the ones checked longest ago (the whole list rotates about monthly).
 2. Check each batch place on Google Maps (places_search if the session has it; otherwise the browser; otherwise web search). Note its price per person for `pp`. Look for: "permanently closed", "(CLOSED)" in the name, a new name at the same address, a moved address, no hours.
 3. Kashrut agency check (Noam, Dec 18). Do every week, for the whole list, not just the batch. See "Kashrut agency check" below for the sources and how to match.
-   a. Still certified: for each agency that has a readable list, get the list and compare it with every place whose `k` names that agency. For NY places of agencies without a list, use the NY State registry.
-   b. Verify: try to resolve every `"k": "Verify"` place and every place with no `k`.
+   a. Still certified: for each agency that has a readable list, get the list and compare it with every place whose `k` names that agency. For agencies without a list, the NY State registry can raise a question but doesn't confirm (rule 2).
+   b. Verify: try to resolve every `"k": "Verify"` place and every place with no `k`: agency, then certificate, then the restaurant's own declaration.
    c. New places: anything on an agency list in one of the guide's areas that isn't on our list is a lead. Check it on Google Maps and add it in step 6.
+   d. Run `python3 tools/cert_check.py` and act on it: recheck what is due, and list the places past 60 days for Noam.
 4. Look for news since the last run: search for kosher restaurant openings and closings in NYC, Brooklyn, Queens, Teaneck/Bergen County, Monsey, the Five Towns, Passaic, Lakewood, Great Neck/West Hempstead, Westchester, Highland Park, West Orange and Deal/Long Branch. Good sources: jewishlink.news "kosher openings and closings", yeahthatskosher.com, 5tjt.com, collive.com, the agency lists in "Kashrut agency check" below. Check each lead on Google Maps before adding.
 5. Visitor reports: read `noshscore/data/listing_reports.json` (pull main first). A GitHub Action
    (`.github/workflows/export-reports.yml`) copies them there from Supabase every Sunday before this run,
@@ -70,7 +82,7 @@ The certifier's own list is the best evidence that a place is certified today. R
 - On the agency's list, with the same address: confirmed. If our `k` is different or "Verify", set `k` to that agency.
 - Missing from a list that loaded fully, or the agency posts that the place is "no longer certified", "not under our supervision" or a kashrus alert: do NOT remove it on that alone. Confirm with a second source (the NY State registry only if it names a different certifier for that same store, the restaurant's own site or Instagram, yeahthatskosher, a news item). Two sources agree it lost its hechsher: remove it, reason "Lost <agency> certification (<source>)". Otherwise list it for Noam under "Needs your call".
 - A list that didn't load, came back empty or looks cut off proves nothing. Say so in the report and move on.
-- A place now under a different agency: change `k`, and say so in the report.
+- A place now under a different agency: change `k` and its entry in `cert_sources.json`, and say so in the report.
 
 ### Sources by agency
 NY State registry (all NY areas: NYC, Monsey/Rockland, Five Towns, Long Island, Westchester). New York law makes every place that sells kosher food register its certifier; the state updates it weekly.
@@ -79,7 +91,7 @@ NY State registry (all NY areas: NYC, Monsey/Rockland, Five Towns, Long Island, 
 - Read the whole table in Claude in Chrome with a script over every `<tr>` (1,286 rows on Dec 23); WebFetch only gets part of it.
 - It lists owner company names more than store names, so match by street address, then confirm the store name on Google Maps.
 - It is incomplete and has old entries (closed places, old addresses). A place missing from it proves nothing: never count that as the second source for a removal. A row counts as current only if the store name fits the place that is there now, not just the address.
-- Use it for the agencies below that have no list of their own (Tartikov, Tarnopol, CRC/Hisachdus, Kehilah, IKC, VHR, VKM, New Square, the individual rabbis).
+- It is a lead, not confirmation (Noam, Dec 28): it named the Queens Vaad at an address the Vaad says isn't theirs. Use it to find whom to ask for the agencies below that have no list of their own (Tartikov, Tarnopol, CRC/Hisachdus, Kehilah, IKC, VHR, VKM, New Square, the individual rabbis).
 
 Agencies with their own lists:
 | `k` on our list | Agency list | Notes |
@@ -90,7 +102,7 @@ Agencies with their own lists:
 | RCBC | https://rcbcvaad.org/stores/ (also https://rcbcvaad.org/list-of-establishments/) | Bergen. Names only, no towns; advisories on https://rcbcvaad.org/. The old rcbc.org domain is for sale: don't use it. |
 | Vaad of MetroWest | https://www.metrowestvaad.org | West Orange / Livingston. List and "no longer certified" notices are on the home page |
 | Star-K | https://www.star-k.org/retail-establishments?cat=P1L9MECR | Restaurants/takeout; NY and NJ sections (#NY, #NJ) |
-| OK | https://www.ok.org/restaurant-guide/ | Current guide, named by OK itself (Dec 23, 2026). The list loads by script, so open it in Claude in Chrome; WebFetch sees no entries. 95 places worldwide on Dec 23, 5 pages (`?paged=N`). It isn't complete: Sababa Bakery, which OK confirmed by email, is missing, so not being on it proves nothing. The 2016 guide (https://www.ok.org/article/tri-state-area-ok-kosher-restaurant-guide-2/) is only a hint. Confirm OK places with the NY registry or yeahthatskosher |
+| OK | https://www.ok.org/restaurant-guide/ | Current guide, named by OK itself (Dec 23, 2026). The list loads by script, so open it in Claude in Chrome; WebFetch sees no entries. 95 places worldwide on Dec 23, 5 pages (`?paged=N`). It isn't complete: Sababa Bakery, which OK confirmed by email, is missing, so not being on it proves nothing. The 2016 guide (https://www.ok.org/article/tri-state-area-ok-kosher-restaurant-guide-2/) is only a hint. Confirm OK places by email (info@ok.org) |
 | OU | https://oukosher.org/wp-json/kosher-api/v1/restaurants/posts?page=1 | The data behind https://oukosher.org/restaurants/; WebFetch reads it. 10 per page, about 11 pages (`total` gives the count). `company_terminated: true` means no longer OU. OU calls this its "featured" list and it isn't complete: being on it confirms a place, missing from it proves nothing |
 | JSOR | https://www.jsor.org/ | Full list with addresses (116 on Dec 22), but only in a real browser: open it in Claude in Chrome and use get_page_text. If Chrome is offline, use yeahthatskosher and say so in the report |
 | KCL | https://www.kclkashrus.org/ ("See Complete Listing" PDF) | Lakewood, Jackson, Toms River, Howell. Take the PDF link from the home page each week. Names only. The PDF posted on Dec 22, 2026 is dated December 2025, so missing from it proves nothing |
@@ -98,10 +110,10 @@ Agencies with their own lists:
 Agencies whose own list we can't read, so use the other sources:
 | `k` | Site | Use instead |
 |---|---|---|
-| KOF-K | https://www.kof-k.org/ | NY registry; yeahthatskosher |
-| Tarnopol | https://tarnopol.org/ (placeholder page) | NY registry |
+| KOF-K | https://www.kof-k.org/ | Ask by email (info@kof-k.org); registry and yeahthatskosher are leads |
+| Tarnopol | https://tarnopol.org/ (placeholder page) | Ask by email (kashrus@tarnopol.org); registry is a lead |
 
-No public list found (Dec 2026): PCK (Passaic-Clifton), Vaad of Raritan Valley (vaadrv.org now redirects to the ROC NJ calendar), Vaad Hakashrus of Flatbush, Westchester Vaad, Vaad of Staten Island, Mishmeres Hakashrus, Chelkas Hakashrus, Machon L'Kashrus. For NY ones use the registry. For NJ ones use yeahthatskosher and the restaurant's own site. If you find an agency site that works, add it to the tables above in the same commit.
+No public list found (Dec 2026): PCK (Passaic-Clifton), Vaad of Raritan Valley (vaadrv.org now redirects to the ROC NJ calendar), Vaad Hakashrus of Flatbush, Westchester Vaad, Vaad of Staten Island, Mishmeres Hakashrus, Chelkas Hakashrus, Machon L'Kashrus. Ask the agency by email, or find the certificate on the restaurant's own site; the registry (NY) and yeahthatskosher are leads only. If you find an agency site that works, add it to the tables above in the same commit.
 
 Cross-agency directories (good for "Verify" and NJ, never the only source for a removal):
 - https://directory.yeahthatskosher.com/ : each listing page (/listings/<id>) names the certifier under "Kosher Certification". Search by address: `https://directory.yeahthatskosher.com/?q=<address>&rad=1&unit=mi`

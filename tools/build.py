@@ -104,10 +104,12 @@ for r in data:
     no = re.sub(r"Re-added: now on Google Maps at this address;?\s*", "", no).strip(" ;")
     k = r.get("k")
     if k in (None, "Verify"): k = None
+    self_cert = k == "Self-certified"   # the restaurant says it is kosher; no certifier confirmed. Never shown as a hechsher.
+    if self_cert: k = None
     ad = r.get("ad") or ""
     if r["r"] == "nyc" and ad and not re.search(r"\bNY\b", ad): ad = f"{ad}, {r['a']}, NY"
     rec = {"id": r["id"], "reg": r["r"], "n": r["n"], "area": r["a"], "hood": r.get("h"), "ad": ad,
-           "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "note": no or None, "open_shabbat": bool(r.get("os")), "price": r.get("pp"), "checked": r.get("lc"),
+           "cat": r.get("c"), "type": r.get("m"), "cuisine": r.get("q"), "cert": k, "self": self_cert or None, "note": no or None, "open_shabbat": bool(r.get("os")), "price": r.get("pp"), "checked": r.get("lc"),
            "g": [round(g[0], 4), round(g[1], 4)]}
     if r.get("w"): rec["web"] = r["w"]              # the restaurant's own website
     if r.get("aka"): rec["aka"] = r["aka"]          # other names people search for (spellings, Hebrew, old names)
