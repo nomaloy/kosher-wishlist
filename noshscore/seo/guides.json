@@ -1,5 +1,25 @@
 {
   "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day. An 'events' or 'web' entry with no url came from the restaurant by email and is credited to it.",
+  "day_off": {
+    "path": "/kosher/mlk-day-with-kids/",
+    "label": "MLK Day with the kids",
+    "date": "2027-01-18",
+    "updated": "2026-12-28",
+    "image": "/og-mlk-day-2x.png",
+    "title": "Kosher Food with Kids on MLK Day 2027 · NYC & NJ",
+    "desc": "{n} kid-friendly kosher places in NYC, NJ and Long Island for MLK Day, Monday, Jan 18, 2027: bagels, pizza, burgers, sushi and dessert, with Monday hours where posted.",
+    "h1": "Kosher food with the kids on MLK Day",
+    "lede": "Most schools are off on Monday, January 18, 2027, and somebody will be hungry by 11. Here are easy kosher places in NYC, New Jersey, Rockland, Long Island and Westchester that kids actually eat at: bagels, pizza, burgers, sushi, and something sweet after.",
+    "note": "Hours here are each place's usual Monday hours, from its own website or OpenStreetMap. The holiday can change them, so call ahead before you load the car. Scores are never for sale, and no restaurant paid to be here.",
+    "sections": [
+      {"title": "Lunch and a play space", "intro": "A cafe with a kids' play space attached. Check its open-play times before you go.", "ids": ["five-lollibop-cafe-play"], "any_hours": true},
+      {"title": "Bagels first", "intro": "The easiest start to a day off. Go before late afternoon, when many of them close.", "match": "bagel"},
+      {"title": "Pizza, always", "intro": "The one lunch nobody argues about.", "match": "pizza"},
+      {"title": "Burgers, chicken and schnitzel", "intro": "Fries included, which is the point.", "match": "burger|chicken|schnitzel|hot dog"},
+      {"title": "Sushi, for the one who only eats sushi", "intro": "There is one in every family now.", "match": "sushi|poke", "skip": "omakase"},
+      {"title": "Something sweet after", "intro": "Ice cream, donuts, cookies and frozen yogurt. Many of these don't post Monday hours, so call first.", "match": "ice cream|gelato|frozen yogurt|donut|doughnut|cookie|dessert|candy", "skip": "rita's", "any_hours": true}
+    ]
+  },
   "home_from_israel": {
     "path": "/kosher/home-from-israel/",
     "label": "Home from Israel",

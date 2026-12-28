@@ -536,6 +536,59 @@ def build_home_from_israel(site, data, urls, item, reg_url, sortkey):
     return (C["path"], C["label"], n)
 
 
+def build_day_off(site, data, urls, reg_url, headscore):
+    """/kosher/mlk-day-with-kids/: kid-friendly kosher places for a school-free Monday. The main sections list only
+    places whose posted Monday hours cover lunch or the afternoon; sections marked any_hours also take places
+    with no posted hours and say so. Settings are in seo/guides.json under "day_off"."""
+    gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.json")
+    if not os.path.exists(gp): return None
+    C = json.load(open(gp)).get("day_off")
+    if not C: return None
+    day = date.fromisoformat(C["date"])
+    dow = (day.weekday() + 1) % 7          # 0 = Sunday, as in hours "w"
+    live = [r for r in data if not re.search(r"temporarily closed|closed for", r.get("note") or "", re.I)]
+    order = {k: i for i, (k, _, _) in enumerate(REGIONS)}
+    seen = {}
+
+    def hours(r):
+        """That weekday's intervals: None when no hours are posted, [] when closed."""
+        w = (r.get("hours") or {}).get("w") or []
+        return w[dow] if len(w) > dow else None
+
+    def daytime(r):
+        ivs = hours(r) or []
+        return any(not isinstance(a, str) and not isinstance(b, str) and min(b, 1020) - max(a, 660) >= 60 for a, b in ivs)   # an hour or more between 11 AM and 5 PM
+
+    def li(r):
+        seen.setdefault(r["id"], r)
+        v = headscore(r)
+        sc = f' · ★ {fmt(v)}' if v is not None else ""
+        sub = " · ".join(x for x in [r.get("hood") or r["area"], r.get("cuisine") or r.get("cat")] if x)
+        ivs = hours(r)
+        when = "Mondays: " + ", ".join("open 24 hours" if (a, b) == (0, 1440) else f"{clock(a)} – {clock(b)}" for a, b in ivs) if ivs else "Monday hours not posted, call first"
+        return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(sub)}{sc}</small><small>{e(when)}</small></li>'
+
+    body = [f'<h1>{e(C["h1"])}</h1>', f'<p class="lede">{e(C["lede"])}</p>',
+            f'<div class="card"><p style="margin:0">{e(C["note"])}</p></div>']
+    for s in C["sections"]:
+        rows = [r for r in live if (r["id"] in s["ids"] if "ids" in s else re.search(s["match"], _f(r)))
+                and not re.search(s.get("skip", r"$^"), f'{r["n"]} {_f(r)}', re.I)]
+        rows = [r for r in rows if daytime(r) or (s.get("any_hours") and hours(r) is None)]
+        rows.sort(key=lambda r: (headscore(r) is None, -(headscore(r) or 0), hours(r) is None, order[r["reg"]], r["n"].lower()))
+        if rows: body.append(f'<h2>{e(s["title"])} <span class="fine">{len(rows)}</span></h2><p>{e(s["intro"])}</p><ul class="list">' + "".join(map(li, rows)) + "</ul>")
+    body.append('<h2>Closer to home</h2><ul class="areas">' + "".join(
+        f'<li><a href="{reg_url(k)}">{e(n[4:] if n.startswith("the ") else n)}</a></li>' for k, n, _ in REGIONS if any(r["reg"] == k for r in data)) + "</ul>")
+    body.append('<div class="acts" style="margin-top:28px"><a class="btn primary" href="/#/">Search all kosher places</a><a class="btn" href="/#/top">Top rated</a></div>')
+    n = len(seen)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": C["h1"], "numberOfItems": n,
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, r in enumerate(seen.values())]}
+    write(site, C["path"], page(C["path"], C["title"], C["desc"].format(n=n), "\n".join(body), [("NoshScore", "/"), ("By area", "/kosher/"), (C["label"], None)], [ld],
+                                image=BASE + C["image"]))
+    urls.append((C["path"], C["updated"]))
+    print(f"guide {C['path']}: {n} places")
+    return (C["path"], C["label"], n)
+
+
 def main():
     data_path, site = sys.argv[1], sys.argv[2]
     data = json.load(open(data_path))
@@ -873,6 +926,8 @@ def main():
     if cc: guide_links.append(cc)
     hi = build_home_from_israel(site, data, urls, item, reg_url, sortkey)
     if hi: guide_links.append(hi)
+    do = build_day_off(site, data, urls, reg_url, headscore)
+    if do: guide_links.append(do)
 
     body = f"""<h1>Kosher restaurants by area</h1>
 <p class="lede">{len(data)} certified kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher, price, hours and an honest score out of ten.</p>
