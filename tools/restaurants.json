@@ -9902,7 +9902,7 @@
   "m": "Meat",
   "q": "Bar",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.6757708,
@@ -10237,7 +10237,7 @@
   "m": "Dairy",
   "q": "Juice & acai",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.617641,
@@ -11001,7 +11001,7 @@
   "m": "Dairy",
   "q": "Pizza & salads",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.6031349,
@@ -17408,8 +17408,8 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Schnitzel",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "k": "OU",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.7597441,
@@ -17427,7 +17427,7 @@
   "c": "Restaurant",
   "q": "Sushi",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.7744952,
