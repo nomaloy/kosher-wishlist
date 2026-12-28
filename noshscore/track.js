@@ -14,8 +14,11 @@ const ss = {get(){ try{ return JSON.parse(sessionStorage.getItem(KEY) || "null")
 const clean = s => String(s || "").toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 const own = h => /(^|\.)noshscore\.com$/.test(h);
 
-// Off for automated browsers, copies of the site on other addresses, and browsers an admin has signed in on.
-const off = () => { try{ if(localStorage.getItem("ns-admin")) return true; }catch(e){} return navigator.webdriver || !own(location.hostname) || !CFG.supabaseUrl; };
+// Search engines and link previews load pages too, e.g. Google's test when a page is sent for indexing.
+// The letter before "bot" keeps Cubot phones, which are real visitors.
+const BOT = /[^u]bot\b|crawler|spider|Google-InspectionTool|GoogleOther|Google-Read-Aloud|Chrome-Lighthouse|HeadlessChrome|facebookexternalhit|meta-externalagent/i;
+// Off for bots, automated browsers, copies of the site on other addresses, and browsers an admin has signed in on.
+const off = () => { try{ if(localStorage.getItem("ns-admin")) return true; }catch(e){} return BOT.test(navigator.userAgent) || navigator.webdriver || !own(location.hostname) || !CFG.supabaseUrl; };
 
 // The page without its query. Sign-in links put private tokens after the #, so only plain routes are kept.
 function page(){
