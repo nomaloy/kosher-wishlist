@@ -1,10 +1,7 @@
 {
  "bergen-16-handles-garden-state-plaza": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "Services Available: Kosher Certified",
-  "src": "restaurant's declaration",
-  "url": "https://locations.16handles.com/garden-state-plaza-nj"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "bergen-bravo-pizza-american-dream": {
   "date": "2026-12-28",
@@ -22,32 +19,20 @@
   "k": "Verify"
  },
  "bergen-playa-bowls-englewood": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/englewood"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "bergen-playa-bowls-hackensack": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/hackensack"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "bergen-playa-bowls-ridgewood": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/ridgewood"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "bergen-playa-bowls-westwood": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/westwood"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "bergen-popup-bagels-tenafly": {
   "asked": "2026-12-23",
@@ -95,11 +80,8 @@
   "url": "http://muscatglatt.com/"
  },
  "five-playa-bowls-lawrence": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/lawrence"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "five-ready-coffee": {
   "asked": "2026-12-23",
@@ -254,11 +236,8 @@
   "k": "Verify"
  },
  "monsey-playa-bowls-nanuet": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/nanuet"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "monsey-r-kafe": {
   "asked": "2026-12-27",
@@ -285,11 +264,8 @@
   "k": "Verify"
  },
  "nyc-16-handles-chelsea": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "Services Available: Kosher Certified",
-  "src": "restaurant's declaration",
-  "url": "https://locations.16handles.com/chelsea-ny"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-ample-hills-creamery-astoria": {
   "asked": "2026-12-23",
@@ -540,78 +516,48 @@
   "url": "https://kosherpizzatime.com/"
  },
  "nyc-playa-bowls-grand-central": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/grand-central-urbanspace"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-greenwich-village": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/greenwich-village"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-hell-s-kitchen": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/mercedes-club-nyc"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-macdougal-st": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/macdougal-nyc"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-murray-hill": {
   "asked": "2026-12-23",
   "k": "Verify"
  },
  "nyc-playa-bowls-new-york-plaza": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/wall-street-nyc"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-pearl-st": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/fidi-financial-district"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-ues": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/upper-east-side"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-uws": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/upper-west-side"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-w-72nd-st": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/central-park-west"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-playa-bowls-williamsburg": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "\"Kosher\" in the branch page's list of features",
-  "src": "restaurant's declaration",
-  "url": "https://www.playabowls.com/location/williamsburg"
+  "asked": "2026-12-23",
+  "k": "Verify"
  },
  "nyc-popup-bagels-midtown-east": {
   "asked": "2026-12-23",
@@ -687,11 +633,8 @@
   "k": "Verify"
  },
  "westchester-16-handles-new-rochelle": {
-  "date": "2026-12-28",
-  "k": "Self-certified",
-  "said": "Services Available: Kosher Certified",
-  "src": "restaurant's declaration",
-  "url": "https://locations.16handles.com/new-rochelle-ny"
+  "k": "Verify",
+  "since": "2026-12-28"
  },
  "westchester-bagel-power": {
   "by": "Young Israel of Scarsdale office",
