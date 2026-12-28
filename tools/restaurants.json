@@ -1584,6 +1584,24 @@
   "w": "https://polancosocial.com/"
  },
  {
+  "id": "nyc-goodbird",
+  "r": "nyc",
+  "n": "Goodbird",
+  "a": "Manhattan",
+  "h": "UWS",
+  "ad": "474 Columbus Ave",
+  "c": "Takeout",
+  "m": "Meat",
+  "q": "Fried chicken",
+  "k": "Verify",
+  "no": "Added Dec 27 (weekly update); order at the kiosk inside Polanco Social; hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.7845028,
+   -73.974012
+  ]
+ },
+ {
   "id": "nyc-saba-s-pizza-uws",
   "r": "nyc",
   "n": "Saba's Pizza (UWS)",
@@ -1631,7 +1649,7 @@
   "c": "Restaurant",
   "m": "Pareve",
   "q": "Sushi",
-  "k": "OU",
+  "k": "OK",
   "s": 0,
   "g": [
    40.7917,
@@ -1714,7 +1732,7 @@
    40.8512,
    -73.9285
   ],
-  "pp": "$10–20",
+  "pp": "$10–30",
   "w": "http://www.burgersandgrill.com/"
  },
  {
@@ -2983,13 +3001,14 @@
   "m": "Dairy",
   "q": "Cafe",
   "k": "Verify",
-  "no": "Address to confirm",
   "s": 0,
   "g": [
    40.63437,
    -73.96614
   ],
-  "w": "https://www.milkandhoneycafeny.com"
+  "w": "https://www.milkandhoneycafeny.com",
+  "ad": "1119 Newkirk Ave",
+  "pp": "$20–30"
  },
  {
   "id": "nyc-the-canteen",
@@ -3046,6 +3065,26 @@
   ],
   "pp": "$20–30",
   "w": "https://www.caferosebrooklyn.com/"
+ },
+ {
+  "id": "nyc-holy-schnitzel-sheepshead-bay",
+  "r": "nyc",
+  "n": "Holy Schnitzel (Sheepshead Bay)",
+  "a": "Brooklyn",
+  "h": "Gravesend",
+  "ad": "819 Avenue U",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Schnitzel",
+  "k": "Verify",
+  "no": "Added Dec 27 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of Staten Island)",
+  "s": 0,
+  "g": [
+   40.5983511,
+   -73.9624309
+  ],
+  "pp": "$10–20",
+  "w": "https://holyschnitzel.com/"
  },
  {
   "id": "nyc-toast-it-ave-u",
@@ -3420,7 +3459,7 @@
    40.625,
    -73.964
   ],
-  "pp": "$30–40",
+  "pp": "$20–60",
   "w": "https://www.estihana.com/"
  },
  {
@@ -3720,7 +3759,6 @@
   "m": "Dairy",
   "q": "Pizza",
   "k": "Kehilah",
-  "no": "Temporarily closed on Google Maps (Dec 2026); Temporarily closed on Google Maps (Nov 2026)",
   "s": 0,
   "g": [
    40.6099,
@@ -4101,13 +4139,13 @@
   "m": "Meat",
   "q": "Grill",
   "k": "Rabbi Yisroel Gornish",
-  "no": "Address to confirm",
   "s": 0,
   "g": [
    40.61744,
    -73.96431
   ],
-  "ad": "1018 Avenue M"
+  "ad": "1018 Avenue M",
+  "pp": "$50–100"
  },
  {
   "id": "nyc-smash-house-burgers-barclays-center",
@@ -4166,25 +4204,6 @@
   ],
   "pp": "$40–100",
   "w": "https://www.bassandbourbon.com"
- },
- {
-  "id": "nyc-falafalafa",
-  "r": "nyc",
-  "n": "Falafalafa",
-  "a": "Brooklyn",
-  "h": "Sheepshead Bay",
-  "ad": "3115 Avenue U",
-  "c": "Restaurant",
-  "m": "Pareve",
-  "q": "Falafel",
-  "k": "OK",
-  "s": 0,
-  "g": [
-   40.6019,
-   -73.9349
-  ],
-  "pp": "$10–20",
-  "w": "https://falafalafa.getsauce.com/"
  },
  {
   "id": "nyc-florencia-pizzeria-cafe",
@@ -8443,27 +8462,6 @@
   "ab": "A dairy Israeli cafe on York Avenue on the Upper East Side. It serves shakshuka with hummus and pita, omelets, French toast and smoked fish platters, plus falafel platters, hummus and Mediterranean bowls. Coffee, smoothies and fresh-pressed juice are made to order, and catering is available."
  },
  {
-  "id": "nyc-hummus-place",
-  "r": "nyc",
-  "n": "Hummus Place",
-  "a": "Manhattan",
-  "h": "UWS",
-  "ad": "305 Amsterdam Ave",
-  "c": "Restaurant",
-  "m": "Pareve",
-  "q": "Israeli vegetarian",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (its own site says United Kosher Supervision)",
-  "s": 0,
-  "g": [
-   40.7801,
-   -73.9805
-  ],
-  "pp": "$20–30",
-  "os": 1,
-  "w": "https://www.hummusplace.com"
- },
- {
   "id": "nyc-patis-bakery-uws",
   "r": "nyc",
   "n": "Patis Bakery (UWS)",
@@ -10847,7 +10845,7 @@
   "m": "Dairy",
   "q": "Donuts",
   "k": "KOA",
-  "no": "Added Dec 23 (weekly update)",
+  "no": "Added Dec 23 (weekly update); KOA's supervision here ends January 1, 2027 (KOA notice)",
   "s": 0,
   "g": [
    40.8620736,
@@ -11245,7 +11243,6 @@
   "m": "Meat",
   "q": "Fried chicken (formerly Chickies)",
   "k": "Vaad of the Five Towns",
-  "no": "Maps shows no hours, check before going",
   "s": 0,
   "g": [
    40.6228,
@@ -11970,7 +11967,7 @@
    40.6182,
    -73.7287
   ],
-  "pp": "$20–30",
+  "pp": "$20–50",
   "w": "http://sunflowercafe.com/"
  },
  {
@@ -13700,7 +13697,7 @@
    40.13307,
    -74.28291
   ],
-  "pp": "$40–90",
+  "pp": "$40–100",
   "w": "http://www.pescadanj.com/"
  },
  {
@@ -14188,7 +14185,7 @@
    40.7879,
    -73.7276
   ],
-  "pp": "$30–90",
+  "pp": "$30–80",
   "w": "https://www.paprikacater.com/"
  },
  {
@@ -15045,7 +15042,7 @@
    40.25328,
    -74.0007
   ],
-  "pp": "$20–30"
+  "pp": "$20–50"
  },
  {
   "id": "shore-bloombar-cafe-et-fleurs",
@@ -15513,7 +15510,7 @@
    40.28329,
    -73.9846
   ],
-  "pp": "$10–20",
+  "pp": "$10–30",
   "w": "http://larivapizzacafe.com/"
  },
  {
@@ -15832,7 +15829,7 @@
    -73.62028
   ],
   "os": 1,
-  "pp": "$1–20",
+  "pp": "$10–20",
   "w": "https://www.bagelboss.com/"
  },
  {
@@ -16096,7 +16093,7 @@
   "m": "Dairy",
   "q": "Acai bowls",
   "k": "Rabbi Asher Schechter",
-  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "no": "Added Dec 7 (open-on-Shabbat sweep); Rabbi Schechter's supervision here ends January 1, 2027 (his Dec 27 notice, via YeahThatsKosher)",
   "s": 0,
   "g": [
    40.77476,
@@ -16433,7 +16430,7 @@
   "m": "Dairy",
   "q": "Acai bowls",
   "k": "Rabbi Asher Schechter",
-  "no": "Added Dec 23 (weekly update)",
+  "no": "Added Dec 23 (weekly update); Rabbi Schechter's supervision here ends January 1, 2027 (his Dec 27 notice, via YeahThatsKosher)",
   "s": 0,
   "g": [
    40.588089,
@@ -16684,14 +16681,14 @@
   "m": "Dairy",
   "q": "Bakery",
   "k": "Rabbi Chaim Marder",
-  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "no": "Added Dec 7 (open-on-Shabbat sweep); Temporarily closed on Google Maps (Dec 2026)",
   "s": 0,
   "g": [
    41.02257,
    -73.76014
   ],
   "os": 1,
-  "pp": "$1–20",
+  "pp": "$1–10",
   "w": "https://www.whiteplainsbakeshoppe.com/"
  },
  {
@@ -18105,7 +18102,7 @@
   "m": "Dairy",
   "q": "Donuts",
   "k": "KOA",
-  "no": "Added Dec 23 (weekly update)",
+  "no": "Added Dec 23 (weekly update); KOA's supervision here ends January 1, 2027 (KOA notice)",
   "s": 0,
   "g": [
    40.7500357,
