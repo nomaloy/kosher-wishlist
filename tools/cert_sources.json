@@ -326,8 +326,11 @@
   "k": "Verify"
  },
  "nyc-cheburechnaya": {
-  "asked": "2026-12-27",
-  "k": "Verify"
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher food",
+  "src": "restaurant's declaration",
+  "url": "https://www.instagram.com/cheburechnaya.queens/"
  },
  "nyc-crisp-crumb": {
   "by": "CHK, Rabbi Chaim Schwartz",
@@ -419,12 +422,19 @@
   "k": "Verify"
  },
  "nyc-kairi-sushi": {
-  "asked": "2026-12-23",
-  "k": "Verify"
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "OU Supervision",
+  "src": "restaurant's declaration",
+  "url": "https://www.instagram.com/kairi.sushi/"
  },
  "nyc-kosher-kitchen-plov-center": {
-  "asked": "2026-12-27",
-  "k": "Verify"
+  "date": "2026-12-28",
+  "k": "Tiferet Israel (R. Khaimov)",
+  "said": "names Plov Center, no address; signed by Rabbi Amnon Khaimov; 11/16/26 to 5/16/27",
+  "src": "certificate",
+  "until": "2027-05-16",
+  "url": "https://www.instagram.com/plovcenter.nyc/"
  },
  "nyc-l-amour-restaurant": {
   "k": "Verify",
@@ -478,8 +488,11 @@
   "k": "Verify"
  },
  "nyc-neat-bar": {
-  "asked": "2026-12-23",
-  "k": "Verify"
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "a kosher bar experience in Brooklyn",
+  "src": "restaurant's declaration",
+  "url": "https://www.meatny.com/pages/the-bar"
  },
  "nyc-neto-chocolatier": {
   "by": "Amir Sharon, NETO Chocolate, by email",
@@ -580,10 +593,6 @@
  "nyc-sips-salt": {
   "asked": "2026-12-27",
   "k": "Verify"
- },
- "nyc-sobol-uws": {
-  "k": "Verify",
-  "since": "2026-12-28"
  },
  "nyc-tandoori-bukharian-bakery": {
   "asked": "2026-12-27",
