@@ -5319,6 +5319,7 @@
   "m": "Meat",
   "q": "Bukharian / Central Asian",
   "k": "Verify",
+  "no": "hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 1,
   "g": [
    40.72767,
@@ -5444,6 +5445,7 @@
   "c": "Bakery",
   "q": "Samsa & bread",
   "k": "Verify",
+  "no": "hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.73237,
@@ -5461,7 +5463,7 @@
   "m": "Meat",
   "q": "Uzbek",
   "k": "Verify",
-  "no": "Temporarily closed on Google Maps (Nov 2026)",
+  "no": "Temporarily closed on Google Maps (Nov 2026); hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.72642,
@@ -10510,7 +10512,7 @@
   "m": "Meat",
   "q": "Uzbek / Bukharian",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.73204,
@@ -10565,7 +10567,7 @@
   "c": "Cafe",
   "q": "Juice & food",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.60058,
@@ -13967,8 +13969,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza & sushi",
-  "k": "VHQ",
-  "no": "Added Dec 7 (new area)",
+  "k": "Verify",
+  "no": "Added Dec 7 (new area); hechsher not confirmed by the agency yet (two Great Neck synagogues list Kehilah Kashrus; the Queens Vaad says it isn't theirs)",
   "s": 0,
   "g": [
    40.80043,
@@ -14366,8 +14368,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "VHQ",
-  "no": "Added Dec 7 (new area)",
+  "k": "Verify",
+  "no": "Added Dec 7 (new area); hechsher not confirmed by the agency yet (two Great Neck synagogues list Kehilah Kashrus; the Queens Vaad says it isn't theirs)",
   "s": 0,
   "g": [
    40.78668,
