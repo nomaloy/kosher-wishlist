@@ -9686,8 +9686,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Pizza & wine bar",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed (its own site says CHK, but it isn't on CHK's list, and VKM says it doesn't certify it)",
+  "k": "CHK",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.670276,
