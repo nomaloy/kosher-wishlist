@@ -5319,8 +5319,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Bukharian / Central Asian",
-  "k": "Verify",
-  "no": "hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
+  "k": "Self-certified",
+  "no": "Its Instagram says kosher; it doesn't name a certifier. The Queens Vaad says it doesn't certify it",
   "s": 1,
   "g": [
    40.72767,
@@ -7929,7 +7929,7 @@
   "m": "Meat",
   "q": "Uzbek",
   "k": "Self-certified",
-  "no": "Its own website says it is glatt kosher; it doesn't name a certifier. It left the Queens Vaad in October 2026",
+  "no": "Its own website says it is glatt kosher. It left the Queens Vaad in October 2026; the owner was reported saying it is now under Tiferet Israel (Rabbi Khaimov) and no longer glatt",
   "s": 0,
   "h": "Forest Hills",
   "g": [
@@ -9904,8 +9904,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Bar",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
+  "k": "Self-certified",
+  "no": "Its website says kosher under the OU, but the OU says it doesn't certify this location",
   "s": 0,
   "g": [
    40.6757708,
@@ -10508,12 +10508,12 @@
   "n": "Kosher Kitchen Plov Center",
   "a": "Queens",
   "h": "Rego Park",
-  "ad": "63-34 99th St",
+  "ad": "63-24 99th St",
   "c": "Restaurant",
   "m": "Meat",
   "q": "Uzbek / Bukharian",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
+  "k": "Tiferet Israel (R. Khaimov)",
+  "no": "Also called Registan Kitchen; certificate shown on its Instagram, valid to May 16, 2027",
   "s": 0,
   "g": [
    40.73204,
@@ -17430,8 +17430,8 @@
   "ad": "1129 Lexington Ave",
   "c": "Restaurant",
   "q": "Sushi",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
+  "k": "Self-certified",
+  "no": "Its Instagram says OU supervision, but the OU says it doesn't certify this location",
   "s": 0,
   "g": [
    40.7744952,
@@ -18464,27 +18464,6 @@
   ],
   "pp": "$10–20",
   "w": "https://www.popupbagels.com/",
-  "os": 1
- },
- {
-  "id": "nyc-sobol-uws",
-  "r": "nyc",
-  "n": "SoBol (UWS)",
-  "a": "Manhattan",
-  "h": "UWS",
-  "ad": "550 Columbus Ave",
-  "c": "Cafe",
-  "m": "Dairy",
-  "q": "Acai bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed (YeahThatsKosher says Rabbi Asher Schechter, but this branch isn't on the rabbi's September 2026 list)",
-  "s": 0,
-  "g": [
-   40.7870124,
-   -73.9720523
-  ],
-  "pp": "$10–20",
-  "w": "https://mysobol.com/",
   "os": 1
  },
  {
