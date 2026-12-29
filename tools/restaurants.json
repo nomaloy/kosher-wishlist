@@ -2993,25 +2993,6 @@
   "w": "https://www.malka-usa.com/"
  },
  {
-  "id": "nyc-milk-honey-cafe-flatbush",
-  "r": "nyc",
-  "n": "Milk & Honey Cafe (Flatbush)",
-  "a": "Brooklyn",
-  "h": "Flatbush",
-  "c": "Cafe",
-  "m": "Dairy",
-  "q": "Cafe",
-  "k": "Verify",
-  "s": 0,
-  "g": [
-   40.63437,
-   -73.96614
-  ],
-  "w": "https://www.milkandhoneycafeny.com",
-  "ad": "1119 Newkirk Ave",
-  "pp": "$20–30"
- },
- {
   "id": "nyc-the-canteen",
   "r": "nyc",
   "n": "The Canteen",
@@ -8817,7 +8798,7 @@
   "m": "Dairy",
   "q": "Cafe & desserts",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (Kehilah Kashrus says it isn't theirs)",
   "s": 0,
   "g": [
    40.6044,
