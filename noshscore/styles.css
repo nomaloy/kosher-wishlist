@@ -729,3 +729,22 @@ h2{font-weight:700;font-size:24px}
 .ctable th{text-align:left;font-weight:500;color:var(--mute)}
 .ctable th,.ctable td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line,#eee);overflow-wrap:anywhere}
 .ctable th:not(:first-child),.ctable td:not(:first-child){text-align:right;overflow-wrap:normal;padding-right:0;padding-left:12px}
+
+/* Drop-down suggestions under the homepage search */
+.sugg{position:absolute;left:24px;right:24px;top:80px;z-index:3;margin:0;padding:6px;list-style:none;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:2px solid var(--ink);border-radius:22px;box-shadow:var(--lift)}
+.sugg[hidden]{display:none}
+.sugg li{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 12px;border-radius:15px;cursor:pointer}
+.sugg li:hover,.sugg li[aria-selected="true"]{background:var(--accent-soft)}
+.sgi{flex:none;width:42px;height:42px;display:grid;place-items:center}
+.sgi img{width:42px;height:42px;object-fit:contain}
+.sgi svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sgi svg[viewBox="0 0 48 48"]{width:38px;height:38px}
+.sgt{flex:1;min-width:0;line-height:1.25}
+.sgt b,.sgt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgt b{font-size:16px}
+.sgt small{font-size:13px;color:var(--mute)}
+.sgt mark{background:none;color:var(--accent)}
+.sgk{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:3px 9px}
+.sugg .sgall{border-top:1px solid var(--line2);border-radius:0 0 15px 15px;margin-top:4px;font-weight:600}
+.sgall svg{flex:none;width:18px;height:18px;margin:0 12px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+@media (max-width:560px){.sugg{left:16px;right:16px;top:74px}.sugg li{gap:10px;padding:6px 8px}.sgk{font-size:10px;padding:2px 7px}.sgk.k-place{display:none}}

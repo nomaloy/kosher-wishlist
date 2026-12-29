@@ -17,7 +17,7 @@ let user = null, profile = null, isAdmin = false;
 let here = null;            // [lat,lng] when the visitor shares location
 let hereAt = 0;             // when we got it; a tab can stay open for days while its owner moves around
 const HERE_MS = 5 * 60e3;
-const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:"", open:false, grp:"", occ:""};
+const st = {reg:"all", sub:"", q:"", type:"", cat:"", sort:"score", view:"list", shown:12, chip:"", price:new Set(), pin:null, radius:1, list:"", open:false, grp:"", occ:"", cert:""};
 /* "What are you craving?" tiles: groups built from each place's kind and cuisine. */
 const GROUPS = [
   ["pizza", "Pizza", "A slice of heaven", /pizza/i],
@@ -404,14 +404,77 @@ function fuzzyCost(r, qn){
   }
   return cost;
 }
+/* ---------- drop-down suggestions under the homepage search ---------- */
+const HOODNAME = {UWS:"Upper West Side", UES:"Upper East Side", FiDi:"Financial District"};
+const HOODAKA = {"Lower East Side":"LES", "Boro Park":"Borough Park", "Five Towns":"5 Towns"};
+// A place listed under two agencies counts for both. Where our sources disagree, it counts for neither.
+const certsOf = r => !r.cert || /sources differ/i.test(r.cert) ? [] : r.cert.replace(/\(.*?\)/g, "").split(/\s*[\/&]\s*/).map(x => x.trim()).filter(Boolean);
+let SGX = null;
+function suggIndex(){
+  if(SGX) return SGX;
+  const areas = [], seen = new Set();
+  const add = (reg, sub, label) => {
+    if(seen.has(label)) return; seen.add(label);
+    const n = DATA.filter(r => r.reg === reg && (!sub || r.area === sub || (reg === "nyc" && r.hood === sub))).length;
+    if(n) areas.push({kind:"area", reg, sub, label, n, keys:[label, sub, HOODAKA[label]].filter(Boolean).map(norm)});
+  };
+  REGIONS.forEach(([k, l]) => { if(k !== "all") add(k, "", l); });
+  DATA.forEach(r => { add(r.reg, r.area, r.area); if(r.reg === "nyc" && r.hood) add("nyc", r.hood, HOODNAME[r.hood] || r.hood); });
+  const foods = GROUPS.map(([k, l, tag, re]) => ({kind:"food", grp:k, label:l, tag, re, n:DATA.filter(r => re.test(kindOf(r))).length, keys:[norm(l)]}));
+  const cc = {}; DATA.forEach(r => certsOf(r).forEach(c => cc[c] = (cc[c] || 0) + 1));
+  const certs = Object.entries(cc).map(([c, n]) => ({kind:"cert", cert:c, label:c, n, keys:[norm(c)]}));
+  const places = DATA.map(r => ({kind:"place", r, label:r.n, keys:[r.n, ...(r.aka || [])].map(norm)}));
+  return SGX = {areas, foods, certs, places};
+}
+// 0: the whole name, 1: starts the name, 2: starts a word in it; null: no match.
+const suggRank = (o, qn) => { let b = null; for(const k of o.keys){ const v = k === qn ? 0 : k.startsWith(qn) ? 1 : (" " + k).includes(" " + qn) ? 2 : null; if(v != null && (b == null || v < b)) b = v; } return b; };
+function suggest(q){
+  const qn = norm(q); if(!qn) return [];
+  const X = suggIndex(), hits = (L, max, tie) => L.map(o => [suggRank(o, qn), o]).filter(x => x[0] != null).sort((a, b) => a[0] - b[0] || tie(a[1], b[1])).slice(0, max);
+  const big = (a, b) => b.n - a.n || a.label.localeCompare(b.label);
+  // "pizza teaneck", "sushi in great neck": a food and an area together.
+  const w = qn.split(" ").filter(x => !["in", "near", "kosher"].includes(x)), both = [];
+  for(let i = 1; i < w.length; i++) for(const [f, a] of [[w.slice(0, i), w.slice(i)], [w.slice(i), w.slice(0, i)]]){
+    if(f.join(" ").length < 3) continue;
+    const F = X.foods.find(o => suggRank(o, f.join(" ")) != null); if(!F) continue;
+    X.areas.map(o => [suggRank(o, a.join(" ")), o]).filter(x => x[0] != null).sort((x, y) => x[0] - y[0] || big(x[1], y[1])).slice(0, 3).forEach(([, A]) => {
+      const n = DATA.filter(r => r.reg === A.reg && (!A.sub || r.area === A.sub || (A.reg === "nyc" && r.hood === A.sub)) && F.re.test(kindOf(r))).length;
+      const name = `${F.label} ${/Side$/.test(A.label) ? "on the" : /^Bronx|Five Towns|District$|Shore$/.test(A.label) ? "in the" : "in"} ${A.label}`;
+      if(n && !both.some(b => b.label === name)) both.push({kind:"both", grp:F.grp, reg:A.reg, sub:A.sub, label:name, n});
+    });
+  }
+  const other = [...hits(X.foods, 2, big), ...hits(X.areas, 3, big), ...hits(X.certs, 2, big)].sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const top = [...both.slice(0, 3), ...other].slice(0, 5);
+  let P = hits(X.places, 8, (a, b) => (headScore(b.r.id) ?? -1) - (headScore(a.r.id) ?? -1) || a.label.localeCompare(b.label));
+  const exact = P.filter(x => x[0] === 0).map(x => x[1]); P = P.filter(x => x[0] > 0).map(x => x[1]);
+  let out = [...exact, ...top, ...P].slice(0, 7);
+  if(!out.length && qn.length > 3) out = X.places.map(o => [fuzzyCost(o.r, qn), o]).filter(x => x[0] != null && x[0] < 2).sort((a, b) => a[0] - b[0] || a[1].label.localeCompare(b[1].label)).slice(0, 4).map(x => x[1]);
+  return out;
+}
+const markHit = (label, q) => { // bold the letters that were typed
+  const w = q.trim().split(/\s+/).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length);
+  if(!w.length) return esc(label);
+  return label.split(new RegExp(`((?<![\\p{L}\\p{N}])(?:${w.join("|")}))`, "giu")).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join("");
+};
+function suggRow(o, i, q){
+  const pic = g => TILE_IMG[g] ? `<img src="img/food/${TILE_IMG[g]}.webp" alt="">` : GICON[g] || ICON.plate;
+  const places = n => `${n} ${n === 1 ? "place" : "places"}`;
+  let ic, sub, tag;
+  if(o.kind === "place"){ const r = o.r, g = GROUPS.find(x => x[3].test(kindOf(r))); ic = g ? pic(g[0]) : ICON.plate; sub = [HOODNAME[r.hood] || r.hood || r.area, r.type, r.cert || (r.self ? "Self-certified" : "")].filter(Boolean).join(" · "); tag = "Restaurant"; }
+  else if(o.kind === "area"){ ic = ICON.pin; sub = places(o.n); tag = "Area"; }
+  else if(o.kind === "cert"){ ic = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/></svg>`; sub = places(o.n); tag = "Hechsher"; }
+  else { ic = pic(o.grp); sub = (o.tag ? o.tag + " · " : "") + places(o.n); tag = "Craving"; }
+  return `<li role="option" id="sg${i}" data-sg="${i}" aria-selected="false"><span class="sgi" aria-hidden="true">${ic}</span><span class="sgt"><b>${markHit(o.label, q)}</b><small>${esc(sub)}</small></span><span class="sgk k-${o.kind}">${tag}</span></li>`;
+}
 let FUZZY = null; // {q, names:[...]} when the search had to guess
 
 function filtered(){
-  const qn = norm(st.q);
+  const qn = norm(st.q).replace(/ (in|near) (?=.)/g, " "); // "sushi in great neck"
   const base = r =>
     (st.reg === "all" || r.reg === st.reg) &&
     (!st.sub || (r.reg === "nyc" ? (r.hood === st.sub || r.area === st.sub) : r.area === st.sub)) &&
     (!st.type || (r.type||"").startsWith(st.type)) &&
+    (!st.cert || certsOf(r).includes(st.cert)) &&
     (!st.cat || r.cat === st.cat) &&
     (!st.grp || (GROUPS.find(g => g[0] === st.grp) || [,,,/./])[3].test(kindOf(r))) &&
     (!st.occ || (OCCASIONS.find(o => o[0] === st.occ) || [,,() => true])[2](r)) &&
@@ -587,7 +650,8 @@ function viewHome(){
   <section class="hero home"><div class="herotext"><h1>Where to eat kosher,<br><em>scored out of ten.</em></h1>
     <p>${DATA.length.toLocaleString("en-US")} kosher places across NYC, New Jersey, Rockland, Long Island and Westchester. One official reviewer scores each one, and anyone can add their own.</p></div>${heroArt(DATA.length.toLocaleString("en-US"))}</section>
   <div class="finder" id="finder">
-    <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+    <label class="searchpill">${ICON.search}<span class="sr">Search</span><input id="q" type="search" placeholder="Search a place, food, town or hechsher" value="${esc(st.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"></label>
+    <ul class="sugg" id="sugg" role="listbox" aria-label="Suggestions" hidden></ul>
     <div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip fbtn" id="fopen" aria-haspopup="dialog">${ICON.sliders}Filters<span class="fnum" id="fnum" hidden></span></button>${[["","All"],["near","Near me"],["top","Top rated"],["Meat","Meat"],["Dairy","Dairy"],["Pareve","Pareve"],["saved","Saved"]].map(([k,l]) => `<button type="button" class="chip q-${(k||"all").toLowerCase()}" data-chip="${k}" aria-pressed="${st.chip===k}">${k==="saved"?ICON.heart:k==="near"?ICON.pin:""}${l}</button>${k==="near"?`<button type="button" class="chip q-open" id="openchip" aria-pressed="${st.open}">${ICON.clock}Open now</button>`:""}`).join("")}</div>
   </div>
   ${holidayLinks()}
@@ -642,14 +706,14 @@ function viewHome(){
   const nFilters = () => (st.reg !== "all") + !!st.sub + st.price.size + !!st.cat + st.open;
   const summary = () => {
     const n = nFilters(); $("#fnum").hidden = !n; $("#fnum").textContent = n;
-    const tags = [st.grp ? (GROUPS.find(g => g[0] === st.grp) || [])[1] : "", st.occ ? (OCCASIONS.find(o => o[0] === st.occ) || [])[1] : "", st.open ? "Open now" : "", st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
+    const tags = [st.grp ? (GROUPS.find(g => g[0] === st.grp) || [])[1] : "", st.occ ? (OCCASIONS.find(o => o[0] === st.occ) || [])[1] : "", st.open ? "Open now" : "", st.cert, st.reg !== "all" ? (REGIONS.find(x => x[0] === st.reg)||[])[1] : "", st.sub, ...[...st.price].sort().map(p => "$".repeat(p)), st.cat].filter(Boolean);
     const pin = st.pin ? `<span class="pinbar">${ICON.pin}Within <select id="rad" aria-label="Distance from pin">${[0.5,1,2,5,10].map(m => `<option value="${m}"${st.radius===m?" selected":""}>${m} mi</option>`).join("")}</select> of your pin<button type="button" class="linkbtn" id="unpin">Remove pin</button></span>` : "";
     $("#activef").innerHTML = pin + (tags.length ? tags.map(t => `<span class="pill">${esc(t)}</span>`).join("") + `<button type="button" class="linkbtn" id="aclear">Clear filters</button>` : "");
     if($("#aclear")) $("#aclear").onclick = clearAll;
     if($("#rad")) $("#rad").onchange = e => { st.radius = +e.target.value; FIT = ""; reset(); };
     if($("#unpin")) $("#unpin").onclick = () => { st.pin = null; reset(); };
   };
-  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; st.grp = ""; st.occ = ""; syncCrave(); syncCity(); if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
+  const clearAll = () => { st.reg = "all"; st.sub = ""; st.price.clear(); st.cat = ""; st.pin = null; st.open = false; st.grp = ""; st.occ = ""; st.cert = ""; syncCrave(); syncCity(); if($("#openchip")) $("#openchip").setAttribute("aria-pressed", false); syncSheet(); subs(); reset(); };
   const syncSheet = () => {
     document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.reg === st.reg));
     document.querySelectorAll("[data-price]").forEach(x => x.setAttribute("aria-pressed", st.price.has(+x.dataset.price)));
@@ -668,7 +732,7 @@ function viewHome(){
     $("#topnow").innerHTML = T; $("#topnow").hidden = !T;
     // With nothing chosen, the top places already sit at the top of the page, so this row only shows for a filter.
     // Sorted by distance it stays away: its high scorers can be an hour from the visitor.
-    const narrowed = st.grp || st.occ || st.reg !== "all" || st.sub || st.type || st.cat || st.price.size || st.open || st.chip;
+    const narrowed = st.grp || st.occ || st.cert || st.reg !== "all" || st.sub || st.type || st.cat || st.price.size || st.open || st.chip;
     const P = narrowed && !st.q.trim() && !st.pin && st.sort !== "near" && !["saved","top"].includes(st.chip) && st.view === "list" ? picks(L) : "";
     $("#picks").innerHTML = P; $("#picks").hidden = !P;
     summary();
@@ -741,7 +805,7 @@ function viewHome(){
     : `<div class="emptybox">${ICON.search}<h3>No places match</h3><p>Try a shorter search, another area, or clear the filters.</p><button type="button" class="btn primary" data-go="clear">Clear filters</button></div>`;
   $("#grid").addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if(!g) return;
-    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; st.open = false; st.grp = ""; st.occ = ""; viewHome(); return; }
+    if(g.dataset.go === "clear"){ st.q = ""; st.reg = "all"; st.sub = ""; st.cat = ""; st.type = ""; st.chip = ""; st.price.clear(); st.pin = null; st.open = false; st.grp = ""; st.occ = ""; st.cert = ""; viewHome(); return; }
     setChip(g.dataset.go);
   });
   const setChip = k => {
@@ -877,7 +941,48 @@ function viewHome(){
       if(top > stick + 8) scrollBy({top: top - stick, behavior: "auto"});
     }
   };
-  $("#q").oninput = e => { st.q = e.target.value; reset(); searchMode(); };
+  $("#q").oninput = e => { st.q = e.target.value; reset(); searchMode(); showSugg(); };
+  /* Drop-down: foods, areas, hechshers and places that match what's typed so far. */
+  const qi = $("#q"), sg = $("#sugg"); let S = [], cur = -1;
+  const hideSugg = () => { sg.hidden = true; cur = -1; qi.setAttribute("aria-expanded", "false"); qi.removeAttribute("aria-activedescendant"); };
+  const showSugg = () => {
+    S = suggest(st.q); if(!S.length) return hideSugg();
+    const n = filtered().length;
+    if(n && !FUZZY) S.push({kind:"all"});
+    sg.innerHTML = S.map((o, i) => o.kind === "all" ? `<li role="option" id="sg${i}" data-sg="${i}" aria-selected="false" class="sgall">${ICON.search}<span>See all ${n} ${n === 1 ? "result" : "results"} for “${esc(st.q.trim())}”</span></li>` : suggRow(o, i, st.q)).join("");
+    sg.hidden = false; sg.scrollTop = 0; cur = -1; qi.setAttribute("aria-expanded", "true"); qi.removeAttribute("aria-activedescendant");
+    // Stay above the bottom of the screen, and above a phone's keyboard.
+    const vv = window.visualViewport, bottom = vv ? vv.offsetTop + vv.height : innerHeight;
+    sg.style.maxHeight = Math.max(170, bottom - sg.getBoundingClientRect().top - 12) + "px";
+  };
+  const moveSugg = d => {
+    cur = (cur + d + S.length + (cur < 0 && d < 0 ? 1 : 0)) % S.length;
+    sg.querySelectorAll("[data-sg]").forEach((x, i) => { x.setAttribute("aria-selected", i === cur); if(i === cur) x.scrollIntoView({block:"nearest"}); });
+    qi.setAttribute("aria-activedescendant", "sg" + cur);
+  };
+  const pickSugg = o => {
+    hideSugg(); qi.blur();
+    if(o.kind === "all") return toList();
+    if(o.kind === "place"){ location.hash = "#/r/" + encodeURIComponent(o.r.id); return; }
+    // The count on the row is for the whole site, so filters picked earlier step aside.
+    st.q = qi.value = ""; st.type = ""; st.chip = ""; if(st.sort === "near") st.sort = "score";
+    document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === ""));
+    clearAll();
+    st.reg = o.reg || "all"; st.sub = o.sub || ""; st.grp = o.grp || ""; st.cert = o.cert || "";
+    syncCrave(); syncCity(); syncSheet(); subs(); reset(); searchMode();
+    $("#allhead").scrollIntoView({block:"start"});
+  };
+  qi.addEventListener("focus", () => { if(st.q.trim()) showSugg(); });
+  qi.addEventListener("blur", hideSugg);
+  qi.addEventListener("keydown", e => {
+    if(e.isComposing) return;
+    const open = !sg.hidden;
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){ if(!open){ showSugg(); if(sg.hidden) return; } e.preventDefault(); moveSugg(e.key === "ArrowDown" ? 1 : -1); }
+    else if(e.key === "Enter"){ if(open && cur >= 0){ e.preventDefault(); pickSugg(S[cur]); } else if(st.q.trim()){ hideSugg(); qi.blur(); toList(); } }
+    else if(e.key === "Escape" && open){ e.preventDefault(); hideSugg(); }
+  });
+  sg.addEventListener("mousedown", e => e.preventDefault()); // keep the box focused until the click lands
+  sg.addEventListener("click", e => { const li = e.target.closest("[data-sg]"); if(li) pickSugg(S[+li.dataset.sg]); });
   $("#didyou").onclick = e => { const b = e.target.closest("[data-q]"); if(!b) return; st.q = b.dataset.q; $("#q").value = st.q; reset(); searchMode(); };
   document.querySelectorAll("#fdlg [data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; st.sub = ""; document.querySelectorAll("#fdlg [data-reg]").forEach(x => x.setAttribute("aria-pressed", x === b)); subs(); syncCity(); reset(); });
   $("#cat").onchange = e => { st.cat = e.target.value; reset(); };
