@@ -364,7 +364,7 @@ function hoursTable(r){
 /* ---------- search: forgiving about spelling, accents and other names ---------- */
 const norm = v => (v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’‘`´.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9\u0590-\u05ff]+/g, " ").trim();
 function idx(r){
-  if(!r._t){ r._t = norm([r.n, (r.aka||[]).join(" "), r.area, r.hood, r.cuisine, r.cat, r.cert, r.ad].join(" ")); r._tok = [...new Set(r._t.split(" "))];
+  if(!r._t){ r._t = norm([r.n, (r.aka||[]).join(" "), r.area, r.hood, r.cuisine, r.cat, r.cert, r.self ? "self-certified" : "", r.ad].join(" ")); r._tok = [...new Set(r._t.split(" "))];
     r._nm = [r.n, ...(r.aka||[])].map(x => norm(x).replace(/ /g, "")); }
   return r;
 }
@@ -461,7 +461,7 @@ const TICON = {
 };
 const tcls = t => /^Meat/.test(t||"") ? "meat" : /^Dairy/.test(t||"") ? "dairy" : /^Pareve/.test(t||"") ? "pareve" : "none";
 function pills(r){
-  return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
+  return `${r.type ? `<span class="pill ${tcls(r.type)}">${esc(r.type.split(" ")[0])}</span>` : ""}${r.cert ? `<span class="pill cert">${esc(r.cert)}</span>` : r.self ? `<span class="pill self">Self-certified</span>` : `<span class="pill warn">Hechsher unconfirmed</span>`}${r.open_shabbat ? `<span class="pill osb">Open on Shabbat</span>` : ""}`;
 }
 // community badge on a card: people icon, average, and how many reviews it's from
 const PEOPLE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14c2.4-.3 4.3 1.2 4.7 4.2"/></svg>`;
@@ -1050,7 +1050,7 @@ async function viewRestaurant(id){
         <dt>Address</dt><dd><a href="${mapUrl(r)}" ${counted("address", r)} target="_blank" rel="noopener">${esc(r.ad || r.area)} ↗</a></dd>
         <dt>Area</dt><dd>${esc([r.hood, r.area, REGNAME[r.reg]].filter(Boolean).join(", "))}</dd>
         ${webUrl(r) ? `<dt>Website</dt><dd><a href="${esc(webUrl(r))}" ${counted("website", r)} target="_blank" rel="noopener">${esc(webHost(r))} ↗</a></dd>` : ""}
-        <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : `<span class="tag warn">Not confirmed yet</span>`}</dd>
+        <dt>Hechsher</dt><dd>${r.cert ? esc(r.cert) : r.self ? `<span class="tag self">Self-certified</span> The restaurant says it's kosher. We haven't confirmed a certifier.` : `<span class="tag warn">Not confirmed yet</span>`}</dd>
         <dt>Hours</dt><dd>${r.hours ? hoursTable(r) : `<span class="muted">Not listed yet.</span>`}</dd>
         ${r.price ? `<dt>Price</dt><dd>${ptier(r)} <span class="num">${esc(r.price)}</span> per person</dd>` : ""}
         ${r.checked ? `<dt>Last checked</dt><dd>${checkedTxt(r.checked)}</dd>` : ""}
@@ -1610,7 +1610,7 @@ function viewAbout(){
   <p><b>Never for sale.</b> No restaurant can pay for a higher score, a better review or to have a bad review removed. Every score is the reviewer's own opinion, and it stays that way.</p>
   <p><b>Official score.</b> One reviewer eats, scores and writes up each place. That's the big number on every restaurant.</p>
   <p><b>Community score.</b> Anyone can sign in with an email and add a score and a review. The community score is the average of those.</p>
-  <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>
+  <p><b>Kashrus.</b> The hechsher shown for each place comes from public listings and may be out of date. "Self-certified" means the restaurant says it's kosher, but we haven't confirmed a kashrus agency or rabbi behind it. Places marked "not confirmed" need checking. Always look at the certificate in the restaurant before you eat.</p>
   <p><b>Fair reviews.</b> Review what you ate and how it was. Reviews that are abusive, fake or about something else get removed. Use "Report" on any review that crosses the line.</p>
   <p><b>Featured places.</b> Restaurants can pay to be listed first in their area. They're always marked Featured, and it never changes a score. <a href="#/business">For restaurant owners</a></p>
   <h2>Who runs NoshScore</h2>

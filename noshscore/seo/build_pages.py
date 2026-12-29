@@ -175,7 +175,7 @@ h3{font:700 17px/1.3 var(--head);margin:24px 0 8px}h3 a{color:var(--ink);text-de
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
 .tags li{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F3F4F6}
 .tags .meat{background:var(--meat-bg);color:var(--meat)}.tags .dairy{background:var(--dairy-bg);color:var(--dairy)}.tags .pareve{background:var(--pareve-bg);color:var(--pareve)}
-.tags .shab{background:#FEF3C7;color:#92400E}.tags .warn{background:#FEF3C7;color:#92400E}
+.tags .shab{background:#FEF3C7;color:#92400E}.tags .warn{background:#FEF3C7;color:#92400E}.tags .self{background:#E0E7FF;color:#3730A3}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:20px 0}
 dl{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin:0}dt{color:var(--mute)}dd{margin:0}
@@ -378,7 +378,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
                     + "".join(f'<a class="btn" href="{x["path"]}">{e(x["label"])}</a>' for x in other)
                     + '<a class="btn" href="/kosher/">Browse by area</a></div>')
         body.append('<p class="fine">Know a kosher place that\'s open and missing here? <a href="/#/contact">Tell us</a>. '
-                    'Every place listed has a hechsher; places marked open on Shabbat are certified but open Saturdays.</p>')
+                    'Each page shows the hechsher, or says when we haven\'t confirmed one. Places marked open on Shabbat are open Saturdays.</p>')
         ld = {"@context": "https://schema.org", "@type": "ItemList", "name": G["h1"], "numberOfItems": n,
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/r/{r['id']}/", "name": r["n"]} for i, (r, _, _) in enumerate(rows)]}
         write(site, G["path"], page(G["path"], G["title"], desc, "\n".join(body),
@@ -471,7 +471,7 @@ def build_chinese_christmas(site, data, urls, reg_url, headscore):
                 + (f'<a class="btn" href="{xg["path"]}">Everything open on Christmas Day</a>' if xg else "")
                 + '<a class="btn" href="/kosher/">Browse by area</a></div>')
     body.append('<p class="fine">Know a kosher Chinese place that\'s missing here? <a href="/#/contact">Tell us</a>. '
-                'Every place listed has a hechsher; places marked open on Shabbat are certified but open Saturdays.</p>')
+                'Each page shows the hechsher, or says when we haven\'t confirmed one. Places marked open on Shabbat are open Saturdays.</p>')
     title = f"Kosher Chinese Food for Christmas {y} · NYC & NJ | NoshScore"
     desc = (f"All {n} kosher Chinese restaurants in NYC, NJ, Monsey and Long Island with hours for Christmas Eve, Thursday Dec 24, "
             f"and Christmas Day, Friday Dec 25, {y}.")
@@ -639,7 +639,7 @@ def main():
         tl = (r.get("type") or "").lower()
         tags = [f'<li class="{tl}">{e(r["type"])}</li>' if tl in ("meat", "dairy", "pareve") else "",
                 f'<li>{e(r["cuisine"])}</li>' if r.get("cuisine") and r["cuisine"] not in (r.get("cat"), r.get("type")) else "", f'<li>{e(r["cat"])}</li>' if r.get("cat") else "",
-                f'<li>{e(r["cert"])}</li>' if r.get("cert") else '<li class="warn">Hechsher not confirmed yet</li>',
+                f'<li>{e(r["cert"])}</li>' if r.get("cert") else '<li class="self">Self-certified</li>' if r.get("self") else '<li class="warn">Hechsher not confirmed yet</li>',
                 '<li class="shab">Open on Shabbat</li>' if r.get("open_shabbat") else ""]
         price = f'<span class="ptier" aria-label="Price {t} of 4">{"$" * t}<i aria-hidden="true">{"$" * (4 - t)}</i></span> {e(r["price"])} per person' if t else ""
         web = r.get("web") if re.match(r"https?://[^\s\"'<>]+$", r.get("web") or "") else None   # the restaurant's own site
@@ -650,7 +650,7 @@ def main():
         facts = [("Address", f'<a href="{maps}" data-count="address" data-place="{r["id"]}" rel="noopener">{e(r.get("ad") or r["area"])}</a>'),
                  ("Area", area_links),
                  ("Website", f'<a href="{e(web)}" data-count="website" data-place="{r["id"]}" target="_blank" rel="noopener">{e(urllib.parse.urlparse(web).netloc.removeprefix("www."))}</a>') if web else None,
-                 ("Hechsher", e(r["cert"]) if r.get("cert") else "Not confirmed yet"),
+                 ("Hechsher", e(r["cert"]) if r.get("cert") else "Self-certified. The restaurant says it's kosher. We haven't confirmed a certifier." if r.get("self") else "Not confirmed yet"),
                  ("Price", price) if price else None,
                  ("Last checked", e(date.fromisoformat(r["checked"]).strftime("%B %-d, %Y"))) if r.get("checked") else None]
         facts = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in [f for f in facts if f])
@@ -799,7 +799,7 @@ def main():
         t = tier(r.get("price"))
         bits = [x for x in [r.get("type"), r.get("cuisine") if r.get("cuisine") != r.get("type") else None,
                             (r.get("hood") or r["area"]) if show_where else None,
-                            r.get("cert") or "hechsher not confirmed yet", "$" * t if t else None,
+                            r.get("cert") or ("self-certified" if r.get("self") else "hechsher not confirmed yet"), "$" * t if t else None,
                             "open on Shabbat" if r.get("open_shabbat") else None] if x]
         return f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(" · ".join(bits))}{sc}</small></li>'
 
@@ -840,7 +840,7 @@ def main():
             lo = next(x["price"] for x in pl if tier(x.get("price")) == tiers[0])
             hi = next(x["price"] for x in pl if tier(x.get("price")) == tiers[-1])
             facts.append(f"Prices run from about {e(lo)} to {e(hi)} per person.")
-        if shab: facts.append(f'{shab} {"is" if shab == 1 else "are"} open on Shabbat: certified, but open Saturdays.')
+        if shab: facts.append(f'{shab} {"is" if shab == 1 else "are"} open on Shabbat.')
         others = [x for x in combos[u] if x[0] != path]
         wider = [(a, node_by_url[a][1]) for a in node_by_url[u][3] if (a, ts) in combo_sets]
         narrower = [(n_[0], n_[1]) for n_ in nodes if u in n_[3] and (n_[0], ts) in combo_sets and u == n_[3][0]]
@@ -884,7 +884,7 @@ def main():
         top = f' The highest scored right now is <a href="/r/{scored[0]["id"]}/">{e(scored[0]["n"])}</a> at {fmt(headscore(scored[0]))}.' if scored else ""
         sub = lambda x: x.get("hood") if x["reg"] == "nyc" and x.get("hood") != name else (x["area"] if x["area"] != name else None)
         body = f"""<h1>Kosher restaurants in {e(name)}</h1>
-<p class="lede">{len(places)} certified kosher places{f" ({mix})" if mix else ""}, with hechsher, prices, hours and scores.{top}</p>{intro}
+<p class="lede">{len(places)} kosher places{f" ({mix})" if mix else ""}, with hechsher, prices, hours and scores.{top}</p>{intro}
 <div class="acts"><a class="btn primary" href="/#/">Search and map them on NoshScore</a></div>
 {sub_links}<h2>All {len(places)} places{", best scored first" if scored else ""}</h2><ul class="list">{"".join(item(x, sub(x)) for x in places)}</ul>"""
         desc = f"{len(places)} kosher restaurants in {name}: meat, dairy and pareve, with hechsher, prices, hours and scores out of ten."
@@ -930,7 +930,7 @@ def main():
     if do: guide_links.append(do)
 
     body = f"""<h1>Kosher restaurants by area</h1>
-<p class="lede">{len(data)} certified kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher, price, hours and an honest score out of ten.</p>
+<p class="lede">{len(data)} kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher where confirmed, price, hours and an honest score out of ten.</p>
 <ul class="areas">{"".join(reg_links)}</ul>
 {f'<h2>Holiday guides</h2><ul class="areas">{"".join(f"""<li><a href="{u}">{e(l)} <span class="fine">{n}</span></a></li>""" for u, l, n in guide_links)}</ul>' if guide_links else ""}
 <div class="acts" style="margin-top:24px"><a class="btn primary" href="/#/">Search and map all places</a><a class="btn" href="/#/top">Top rated</a></div>"""
@@ -942,9 +942,10 @@ def main():
     sm = "".join(f"<url><loc>{BASE}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
     open(os.path.join(site, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
-    # Search engines are welcome; AI training crawlers are asked to stay out (we promised restaurants this).
-    AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
-               "Google-Extended", "Applebot-Extended", "CCBot", "PerplexityBot", "Bytespider", "meta-externalagent",
+    # Search engines are welcome, and so are AI tools that answer people's questions (ChatGPT-User, OAI-SearchBot,
+    # Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended for Gemini). Crawlers that only collect training
+    # data are asked to stay out. Google-Extended covers both Gemini's answers and training; it has no separate switch.
+    AI_BOTS = ["GPTBot", "ClaudeBot", "anthropic-ai", "Applebot-Extended", "CCBot", "Bytespider", "meta-externalagent",
                "Amazonbot", "cohere-ai", "Diffbot", "Omgilibot"]
     robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in AI_BOTS) + f"Sitemap: {BASE}/sitemap.xml\n"
     open(os.path.join(site, "robots.txt"), "w").write(robots)

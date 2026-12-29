@@ -135,6 +135,7 @@ h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
 .pill.pareve{background:var(--pareve-bg);color:var(--pareve)}
 .pill.cert{background:#F3F4F6;color:#374151}
 .pill.warn{background:#FEF3C7;color:#92400E}
+.pill.self{background:#E0E7FF;color:#3730A3}
 .pill.osb{background:#FFE4D6;color:#9A3412}
 
 /* score pill floating on the cover */
@@ -320,6 +321,7 @@ select.inp{appearance:auto}
 .small{font-size:13px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F3F4F6;margin-left:8px}
 .tag.warn{background:#FEF3C7;color:#92400E;margin:0}
+.tag.self{background:#E0E7FF;color:#3730A3;margin:0}
 .osb{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#FFE4D6;color:#9A3412}
 
 /* ---------- mobile ---------- */

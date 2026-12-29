@@ -1,0 +1,669 @@
+{
+ "bergen-16-handles-garden-state-plaza": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-bravo-pizza-american-dream": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "every restaurant listed on the site is kosher-certified; the certificate is in the store (paraphrase)",
+  "src": "restaurant's declaration",
+  "url": "https://bravokosherpizza.com/kosher-faq"
+ },
+ "bergen-carvel-teaneck": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-mrs-fields-american-dream": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-playa-bowls-englewood": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-playa-bowls-hackensack": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-playa-bowls-ridgewood": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-playa-bowls-westwood": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-popup-bagels-tenafly": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-sweet-crunch-tanghulu-american-dream": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-vegan-pastry-lab": {
+  "date": "2026-12-28",
+  "k": "NKS",
+  "said": "signed by Rabbi Aaron D. Mehlman, names 18 E. Forest Avenue, baked goods only",
+  "src": "certificate",
+  "until": "2026-12-31",
+  "url": "https://veganpastrylab.com/pages/kosher-certification"
+ },
+ "bergen-wetzel-s-pretzels-american-dream": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "essex-fialkoff-s-kosher-pizza": {
+  "by": "Vaad of MetroWest, Rabbi Metzger",
+  "date": "2026-12-28",
+  "k": "Vaad of MetroWest",
+  "src": "agency email"
+ },
+ "essex-holy-schnitzel": {
+  "by": "Vaad of MetroWest, Rabbi Metzger",
+  "date": "2026-12-28",
+  "k": "Vaad of MetroWest",
+  "src": "agency email"
+ },
+ "essex-sweet-kneads-by-ridhima": {
+  "by": "Vaad of MetroWest, Rabbi Metzger",
+  "date": "2026-12-28",
+  "k": "Vaad of MetroWest",
+  "src": "agency email"
+ },
+ "five-muscat-glatt": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Glatt Kosher cuisine prepared under strict supervision",
+  "src": "restaurant's declaration",
+  "url": "http://muscatglatt.com/"
+ },
+ "five-playa-bowls-lawrence": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "five-ready-coffee": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "five-the-starting-five": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Hashgacha page with the logo of the Five Towns Vaad (no certificate)",
+  "src": "restaurant's declaration",
+  "url": "https://www.thestarting5t.com/hashgacha"
+ },
+ "hp-dunkin": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "lakewood-bolo": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "lakewood-fialkoff-s-pizza-jackson": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Fialkoff's Kosher Pizza; lists 740 Brewers Bridge Rd, Jackson",
+  "src": "restaurant's declaration",
+  "url": "https://fialkoffskosherpizza.com/"
+ },
+ "lakewood-fish-grill": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "kashrus symbol of Chelkas Hakashrus Zichron Yaakov, Rabbi Doniel Neustadt (no certificate, no date)",
+  "src": "restaurant's declaration",
+  "url": "https://fishgrill.com/wp-content/uploads/2025/05/fishgrill-lakewood-location.pdf"
+ },
+ "lakewood-frieds-gourmet": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "timeless kosher favorites",
+  "src": "restaurant's declaration",
+  "url": "https://friedsgourmet.toast.site/"
+ },
+ "lakewood-hot-bagels-drive-thru": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "lakewood-hot-bagels-river-ave": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "lakewood-ice-cream-house": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "lakewood-joseph-and-david-juice-for-life-howell": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher Certification: Rav Hamachshir - Rabbi Doniel Neustadt",
+  "src": "restaurant's declaration",
+  "url": "https://josephanddavid.com/faqs"
+ },
+ "lakewood-joseph-and-david-juice-for-life-jackson": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher Certification: Rav Hamachshir - Rabbi Doniel Neustadt",
+  "src": "restaurant's declaration",
+  "url": "https://josephanddavid.com/faqs"
+ },
+ "lakewood-lechem-bakery": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "All Lechem Bakery products are certified Kosher under Hisachdus",
+  "src": "restaurant's declaration",
+  "url": "https://www.lechembakery.com/"
+ },
+ "lakewood-pie-pizza": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "lakewood-r-s-kosher-restaurant": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "lakewood-sushi-k-by-kalamata": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "lakewood-taam-eden-bakery": {
+  "asked": "2026-12-20",
+  "k": "Verify"
+ },
+ "li-bravo-pizza": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "every restaurant listed on the site is kosher-certified; the certificate is in the store (paraphrase)",
+  "src": "restaurant's declaration",
+  "url": "https://bravokosherpizza.com/kosher-faq"
+ },
+ "li-buddies-frozen-yogurt": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "li-carvel-oceanside": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "li-carvel-west-hempstead": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "li-cold-stone-creamery-lynbrook": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "li-dunkin-east-atlantic-beach": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "li-haagen-dazs-oceanside": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "li-long-beach-pizza-co": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "li-marvel-frozen-dairy": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "li-moolala-frozen-yogurt": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "li-paradise-pizza-sushi": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "li-popup-bagels-garden-city": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "li-popup-bagels-roslyn": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "monsey-berry-burst-kosher": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "monsey-fresco": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "monsey-playa-bowls-nanuet": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "monsey-r-kafe": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "monsey-saffron-premium-eats": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "monsey-seasons-express": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "monsey-sweet-expressions": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "monsey-vegan-pastry-lab-nyack": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "monsey-zaftig": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-16-handles-chelsea": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-ample-hills-creamery-astoria": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-ample-hills-creamery-the-social-brooklyn": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-ample-hills-creamery-uws": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-ample-hills-creamery-vanderbilt-ave": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-angela-restaurant": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-baya-bar-ave-j": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-biarritz": {
+  "by": "CHK, Rabbi Chaim Schwartz",
+  "date": "2026-12-28",
+  "k": "CHK",
+  "src": "agency email"
+ },
+ "nyc-bis-by-patis": {
+  "by": "Tartikov",
+  "date": "2026-12-27",
+  "k": "Tartikov",
+  "src": "agency email"
+ },
+ "nyc-by-the-way-bakery-ues": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "shops not supervised by OK Kosher; local rabbis inspect them (paraphrase)",
+  "src": "restaurant's declaration",
+  "url": "https://www.btwbakery.com/kosher-certified"
+ },
+ "nyc-by-the-way-bakery-uws": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "shops not supervised by OK Kosher; local rabbis inspect them (paraphrase)",
+  "src": "restaurant's declaration",
+  "url": "https://www.btwbakery.com/kosher-certified"
+ },
+ "nyc-carvel-staten-island": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-carvel-times-square": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-cheburechnaya": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher food",
+  "src": "restaurant's declaration",
+  "url": "https://www.instagram.com/cheburechnaya.queens/"
+ },
+ "nyc-crisp-crumb": {
+  "by": "CHK, Rabbi Chaim Schwartz",
+  "date": "2026-12-28",
+  "k": "CHK",
+  "src": "agency email"
+ },
+ "nyc-cucina-modern-kitchen": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "We are Kosher Certified!",
+  "src": "restaurant's declaration",
+  "url": "https://cucinamodern.com/"
+ },
+ "nyc-dunkin-3rd-ave": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-dunkin-ave-j": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "nyc-dunkin-fort-hamilton-pkwy": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-dunkin-staten-island": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-dunkin-uws": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-falafel-tanami-ave-m": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-goodbird": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-green-mandala": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-gshmak-bakery-cafe": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher · CRC · Cholov Yisroel",
+  "src": "restaurant's declaration",
+  "url": "https://gshmakbakery.com/"
+ },
+ "nyc-holy-schnitzel-sheepshead-bay": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "all Holy Schnitzel locations are fully kosher certified",
+  "src": "restaurant's declaration",
+  "url": "https://holyschnitzel.com/"
+ },
+ "nyc-holy-schnitzel-times-square": {
+  "by": "OU, TASK0070868",
+  "date": "2026-12-28",
+  "k": "OU",
+  "src": "agency email"
+ },
+ "nyc-ian-s-cookie-jar-bryant-park": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-ice-cream-house-williamsburg": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-insomnia-cookies-penn-station": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-insomnia-cookies-ues": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-jus-by-julie-18th-ave": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-jus-by-julie-ave-m": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-kairi-sushi": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "OU Supervision",
+  "src": "restaurant's declaration",
+  "url": "https://www.instagram.com/kairi.sushi/"
+ },
+ "nyc-kosher-kitchen-plov-center": {
+  "date": "2026-12-28",
+  "k": "Tiferet Israel (R. Khaimov)",
+  "said": "names Plov Center, no address; signed by Rabbi Amnon Khaimov; 11/16/26 to 5/16/27",
+  "src": "certificate",
+  "until": "2027-05-16",
+  "url": "https://www.instagram.com/plovcenter.nyc/"
+ },
+ "nyc-l-amour-restaurant": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "nyc-lagman-lounge": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "GLATT KOSHER RESTAURANT IN QUEENS",
+  "src": "restaurant's declaration",
+  "url": "http://lagmanloungeny.com/"
+ },
+ "nyc-lutali-ave-k": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "your go-to kosher restaurant in Brooklyn and Toms River",
+  "src": "restaurant's declaration",
+  "url": "https://lutali.com/"
+ },
+ "nyc-meal-mart": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "serves Kosher Food on 4521 Fort Hamilton Pkwy",
+  "src": "restaurant's declaration",
+  "url": "https://mealmart.netwaiter.com/"
+ },
+ "nyc-menchie-s-frozen-yogurt": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "nyc-mermelstein-takeout": {
+  "by": "CHK, Rabbi Chaim Schwartz",
+  "date": "2026-12-28",
+  "k": "CHK",
+  "src": "agency email"
+ },
+ "nyc-milk-honey-cafe-flatbush": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-milk-n-honey-boro-park": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-milk-n-honey-staten-island": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-mimi-jack-s": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-neat-bar": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "a kosher bar experience in Brooklyn",
+  "src": "restaurant's declaration",
+  "url": "https://www.meatny.com/pages/the-bar"
+ },
+ "nyc-neto-chocolatier": {
+  "by": "Amir Sharon, NETO Chocolate, by email",
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "everything sold at the shop is made in its Brooklyn factory; the Tartikov certificate they sent names the factory (2133 Knapp St), all pareve, not the shop",
+  "src": "restaurant's declaration",
+  "until": "2026-12-31",
+  "url": "https://www.netochocolate.com/"
+ },
+ "nyc-orchidea": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher Dairy Restaurant in Boro Park",
+  "src": "restaurant's declaration",
+  "url": "https://orchidearestaurant.com/"
+ },
+ "nyc-pints-n-pies": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "We took on new supervision CRC",
+  "src": "restaurant's declaration",
+  "url": "https://pintsnpies.com/"
+ },
+ "nyc-pizza-heights-on-albany": {
+  "by": "CHK, Rabbi Chaim Schwartz",
+  "date": "2026-12-28",
+  "k": "CHK",
+  "src": "agency email"
+ },
+ "nyc-pizza-time": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher Pizza in Midwood, Brooklyn",
+  "src": "restaurant's declaration",
+  "url": "https://kosherpizzatime.com/"
+ },
+ "nyc-playa-bowls-grand-central": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-greenwich-village": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-hell-s-kitchen": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-macdougal-st": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-murray-hill": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-new-york-plaza": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-pearl-st": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-ues": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-uws": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-w-72nd-st": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-playa-bowls-williamsburg": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-popup-bagels-midtown-east": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-popup-bagels-ues": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-popup-bagels-uws": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-popup-bagels-williamsburg": {
+  "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "nyc-sips-salt": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-tandoori-bukharian-bakery": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-taste-of-samarkand": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-the-breakfast-house": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "nyc-think-sweet-cafe": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "nyc-tower-cafe": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Kosher Cafe ... in Williamsburg Brooklyn",
+  "src": "restaurant's declaration",
+  "url": "https://cafe28ny.com/"
+ },
+ "nyc-urbanpops-kings-hwy": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "nyc-viva-la-dough-ave-m": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Certified under Rabbi Gornish",
+  "src": "restaurant's declaration",
+  "url": "https://vivaladough.com/locations"
+ },
+ "nyc-yumze-food": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "passaic-rita-s-italian-ice": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "Passaic: Passaic-Clifton Kashrus, Cholov Yisroel, Pas Yisroel",
+  "src": "restaurant's declaration",
+  "url": "https://www.ritaskosher.com/locations"
+ },
+ "shore-nahum-grill": {
+  "asked": "2026-12-27",
+  "k": "Verify"
+ },
+ "westchester-16-handles-new-rochelle": {
+  "k": "Verify",
+  "since": "2026-12-28"
+ },
+ "westchester-bagel-power": {
+  "by": "Young Israel of Scarsdale office",
+  "date": "2026-12-28",
+  "k": "Rabbi Morgenstern (Young Israel of Scarsdale)",
+  "src": "agency email"
+ },
+ "westchester-by-the-way-bakery-hastings": {
+  "date": "2026-12-28",
+  "k": "Self-certified",
+  "said": "shops not supervised by OK Kosher; local rabbis inspect them (paraphrase)",
+  "src": "restaurant's declaration",
+  "url": "https://www.btwbakery.com/kosher-certified"
+ },
+ "westchester-the-scoop-shop": {
+  "by": "Young Israel of Scarsdale office",
+  "date": "2026-12-28",
+  "k": "Rabbi Morgenstern (Young Israel of Scarsdale)",
+  "src": "agency email"
+ }
+}

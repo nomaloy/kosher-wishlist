@@ -2231,7 +2231,7 @@
   "a": "Brooklyn",
   "h": "Boro Park",
   "c": "Restaurant",
-  "k": "Verify",
+  "k": "Self-certified",
   "s": 0,
   "g": [
    40.6365,
@@ -2239,7 +2239,8 @@
   ],
   "pp": "$50–100",
   "ad": "4815 12th Ave",
-  "w": "https://orchidearestaurant.com/"
+  "w": "https://orchidearestaurant.com/",
+  "no": "Its own website says it is a kosher dairy restaurant; it doesn't name a certifier"
  },
  {
   "id": "nyc-pavilion-39",
@@ -3076,8 +3077,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Schnitzel",
-  "k": "Verify",
-  "no": "Added Dec 27 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Vaad of Staten Island)",
+  "k": "Self-certified",
+  "no": "Added Dec 27 (weekly update); The Holy Schnitzel website says all its locations are kosher certified and lists this branch; it doesn't name the certifier",
   "s": 0,
   "g": [
    40.5983511,
@@ -5318,7 +5319,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Bukharian / Central Asian",
-  "k": "Verify",
+  "k": "Self-certified",
+  "no": "Its Instagram says kosher; it doesn't name a certifier. The Queens Vaad says it doesn't certify it",
   "s": 1,
   "g": [
    40.72767,
@@ -5444,6 +5446,7 @@
   "c": "Bakery",
   "q": "Samsa & bread",
   "k": "Verify",
+  "no": "hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.73237,
@@ -5461,7 +5464,7 @@
   "m": "Meat",
   "q": "Uzbek",
   "k": "Verify",
-  "no": "Temporarily closed on Google Maps (Nov 2026)",
+  "no": "Temporarily closed on Google Maps (Nov 2026); hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.72642,
@@ -5517,7 +5520,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Classic Jewish deli",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "s": 1,
   "g": [
    40.8855,
@@ -7767,8 +7770,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Ice cream",
-  "k": "CRC",
-  "no": "Added Dec 23 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (the state registry and YeahThatsKosher say the Central Rabbinical Congress)",
   "s": 0,
   "g": [
    41.1099152,
@@ -7925,8 +7928,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Uzbek",
-  "k": "Verify",
-  "no": "Added Nov 19; dropped VHQ for a non-glatt hechsher (Oct 2026)",
+  "k": "Self-certified",
+  "no": "Its own website says it is glatt kosher. It left the Queens Vaad in October 2026; the owner was reported saying it is now under Tiferet Israel (Rabbi Khaimov) and no longer glatt",
   "s": 0,
   "h": "Forest Hills",
   "g": [
@@ -8060,8 +8063,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is kosher certified and shows its certificate in the store; it doesn't name the certifier",
   "s": 0,
   "g": [
    40.8083437,
@@ -8079,8 +8082,8 @@
   "c": "Bakery",
   "m": "Pareve",
   "q": "Vegan bakery",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its site posts a National Kosher Supervision certificate, baked goods only, valid through Dec 31, 2026)",
+  "k": "NKS",
+  "no": "Added Dec 23 (weekly update); The certificate covers baked goods only and runs through December 31, 2026",
   "s": 0,
   "g": [
    40.8851098,
@@ -8851,8 +8854,8 @@
   "ad": "295 Avenue O",
   "c": "Dessert",
   "q": "Dairy-free ice cream",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (its own site says CRC; state registry has CRC & Star-K at its old address)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is under the CRC. We haven't confirmed that with the agency.",
   "s": 0,
   "g": [
    40.6116285,
@@ -9128,8 +9131,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (Kehilah says it is under a different certifier; YeahThatsKosher says National Kosher Supervision)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is a kosher pizza shop; it doesn't name a certifier",
   "s": 0,
   "g": [
    40.6249108,
@@ -9205,8 +9208,8 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Takeout",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "Self-certified",
+  "no": "Added Nov 19 (Maps sweep); Its own website says it serves kosher food; it doesn't name a certifier",
   "s": 0,
   "g": [
    40.6401,
@@ -9225,7 +9228,7 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Luncheonette",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "no": "Added Nov 19 (Maps sweep); No outside agency: owner certifies it himself",
   "s": 0,
   "g": [
@@ -9666,8 +9669,8 @@
   "ad": "18 Spencer St",
   "c": "Cafe",
   "q": "Cafe",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed by the agency yet (YeahThatsKosher says Central Rabbinical Congress)",
+  "k": "Self-certified",
+  "no": "Added Nov 19 (Maps sweep); Its own website says it is a kosher cafe; it doesn't name a certifier",
   "s": 0,
   "g": [
    40.6985,
@@ -9803,8 +9806,8 @@
   "ad": "4420 18th Ave",
   "c": "Restaurant",
   "q": "Italian",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (the Central Rabbinical Congress certificate on its site expired March 26, 2026)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is kosher certified, but the CRC certificate posted there expired March 26, 2026",
   "s": 0,
   "g": [
    40.6306069,
@@ -9841,8 +9844,8 @@
   "ad": "164 Wallabout St",
   "c": "Bakery",
   "q": "Heimish bakery & cafe",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Central Rabbinical Congress)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is under the CRC, Cholov Yisroel. We haven't confirmed that with the agency.",
   "s": 0,
   "g": [
    40.6997209,
@@ -9881,8 +9884,8 @@
   "c": "Restaurant",
   "m": "Dairy",
   "q": "Italian & sushi",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Yisrael P. Gornish)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is a kosher restaurant; it doesn't name a certifier",
   "s": 0,
   "g": [
    40.6225506,
@@ -9901,8 +9904,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Bar",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "k": "Self-certified",
+  "no": "Its website says kosher under the OU, but the OU says it doesn't certify this location",
   "s": 0,
   "g": [
    40.6757708,
@@ -9997,8 +10000,8 @@
   "ad": "501 Avenue M",
   "c": "Bakery",
   "q": "French pastries",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Rabbi Gornish)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says this shop is under Rabbi Gornish. We haven't confirmed that with him",
   "s": 0,
   "g": [
    40.6170539,
@@ -10178,8 +10181,8 @@
   "c": "Cafe",
   "m": "Dairy",
   "q": "Coffee & donuts",
-  "k": "NKS",
-  "no": "Added Dec 23 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (the state registry and YeahThatsKosher say National Kosher Supervision)",
   "s": 0,
   "g": [
    40.624957,
@@ -10237,7 +10240,7 @@
   "m": "Dairy",
   "q": "Juice & acai",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.617641,
@@ -10505,12 +10508,12 @@
   "n": "Kosher Kitchen Plov Center",
   "a": "Queens",
   "h": "Rego Park",
-  "ad": "63-34 99th St",
+  "ad": "63-24 99th St",
   "c": "Restaurant",
   "m": "Meat",
   "q": "Uzbek / Bukharian",
-  "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "k": "Tiferet Israel (R. Khaimov)",
+  "no": "Also called Registan Kitchen; certificate shown on its Instagram, valid to May 16, 2027",
   "s": 0,
   "g": [
    40.73204,
@@ -10565,7 +10568,7 @@
   "c": "Cafe",
   "q": "Juice & food",
   "k": "Verify",
-  "no": "Added Nov 19 (Maps sweep)",
+  "no": "Added Nov 19 (Maps sweep); hechsher not confirmed yet (the Queens Vaad says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.60058,
@@ -10865,8 +10868,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Frozen yogurt",
-  "k": "Rabbi Israel M. Steinberg",
-  "no": "Added Dec 23 (weekly update)",
+  "k": "Verify",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (the state registry and YeahThatsKosher say Rabbi Israel M. Steinberg)",
   "s": 0,
   "g": [
    40.886576,
@@ -11001,7 +11004,7 @@
   "m": "Dairy",
   "q": "Pizza & salads",
   "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the OU says it doesn't certify this location)",
   "s": 0,
   "g": [
    40.6031349,
@@ -11508,8 +11511,8 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Burgers & American",
-  "k": "Verify",
-  "no": "Added Dec 20 (weekly update); hechsher not confirmed by the agency yet (its own site shows the Five Towns Vaad)",
+  "k": "Self-certified",
+  "no": "Added Dec 20 (weekly update); Its own website shows the Five Towns Vaad's logo, but no certificate. We haven't confirmed that with the agency.",
   "s": 0,
   "g": [
    40.6279674,
@@ -11925,14 +11928,15 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Israeli grill",
-  "k": "Verify",
+  "k": "Self-certified",
   "s": 0,
   "g": [
    40.6239,
    -73.7365
   ],
   "pp": "$20–30",
-  "w": "http://muscatglatt.com/"
+  "w": "http://muscatglatt.com/",
+  "no": "Its own website says it is glatt kosher under supervision; it doesn't name a certifier"
  },
  {
   "id": "five-prime-bistro",
@@ -12386,8 +12390,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Ice & custard",
-  "k": "Verify",
-  "no": "At the Passaic train station. Hechsher not confirmed by the agency yet (Rita's Kosher site shows Passaic-Clifton Kashrus, Cholov Yisroel)",
+  "k": "Self-certified",
+  "no": "At the Passaic train station. Rita's Kosher's website says it is under Passaic-Clifton Kashrus, Cholov Yisroel. We haven't confirmed that with the agency.",
   "s": 0,
   "g": [
    40.84944,
@@ -13489,8 +13493,8 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Smoked meats (Thu-Fri)",
-  "k": "Verify",
-  "no": "Added Dec 7 (new area); hechsher not confirmed yet",
+  "k": "Self-certified",
+  "no": "Added Dec 7 (new area); Its own website says its food is kosher; it doesn't name a certifier",
   "s": 0,
   "g": [
    40.05583,
@@ -13967,8 +13971,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza & sushi",
-  "k": "VHQ",
-  "no": "Added Dec 7 (new area)",
+  "k": "Verify",
+  "no": "Added Dec 7 (new area); hechsher not confirmed by the agency yet (two Great Neck synagogues list Kehilah Kashrus; the Queens Vaad says it isn't theirs)",
   "s": 0,
   "g": [
    40.80043,
@@ -14366,8 +14370,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "VHQ",
-  "no": "Added Dec 7 (new area)",
+  "k": "Self-certified",
+  "no": "Added Dec 7 (new area); Its own website says it is kosher certified and shows its certificate in the store; it doesn't name the certifier. The Queens Vaad says it isn't theirs; two Great Neck synagogues list Kehilah Kashrus",
   "s": 0,
   "g": [
    40.78668,
@@ -16641,7 +16645,7 @@
   "c": "Cafe/Bagels",
   "m": "Dairy",
   "q": "Bagels",
-  "k": "Young Israel of Scarsdale",
+  "k": "Rabbi Morgenstern (Young Israel of Scarsdale)",
   "no": "Added Dec 7 (open-on-Shabbat sweep)",
   "s": 0,
   "g": [
@@ -16778,7 +16782,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Classic Jewish deli",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "no": "Added Dec 23 (weekly update); No outside agency: owner certifies it himself",
   "s": 0,
   "g": [
@@ -16838,7 +16842,7 @@
   "c": "Bakery",
   "m": "Pareve",
   "q": "Gluten-free bakery",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "no": "Added Dec 23 (weekly update); No outside agency certifies the shops (the OK confirmed by email, Dec 24); the bakery says local rabbis inspect them. The OK supervises only its central kitchen, so only sealed packages with the OK symbol are OK-certified",
   "s": 0,
   "g": [
@@ -16897,8 +16901,8 @@
   "c": "Dessert",
   "m": "Dairy",
   "q": "Ice cream",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Rabbi Morgenstern of Young Israel of Scarsdale)",
+  "k": "Rabbi Morgenstern (Young Israel of Scarsdale)",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.984336,
@@ -17016,7 +17020,7 @@
   "c": "Restaurant",
   "m": "Meat",
   "q": "Classic Jewish deli",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "no": "Closed for renovations, per Pastrami Queen's website (Dec 2026); Added Dec 7 (open-on-Shabbat sweep)",
   "s": 0,
   "g": [
@@ -17408,8 +17412,8 @@
   "c": "Fast casual",
   "m": "Meat",
   "q": "Schnitzel",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "k": "OU",
+  "no": "Added Dec 23 (weekly update)",
   "s": 0,
   "g": [
    40.7597441,
@@ -17426,8 +17430,8 @@
   "ad": "1129 Lexington Ave",
   "c": "Restaurant",
   "q": "Sushi",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Orthodox Union Kosher)",
+  "k": "Self-certified",
+  "no": "Its Instagram says OU supervision, but the OU says it doesn't certify this location",
   "s": 0,
   "g": [
    40.7744952,
@@ -17815,7 +17819,7 @@
   "c": "Bakery",
   "m": "Pareve",
   "q": "Gluten-free bakery",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "no": "Added Dec 23 (weekly update); No outside agency certifies the shops (the OK confirmed by email, Dec 24); the bakery says local rabbis inspect them. The OK supervises only its central kitchen, so only sealed packages with the OK symbol are OK-certified",
   "s": 0,
   "g": [
@@ -17836,7 +17840,7 @@
   "c": "Bakery",
   "m": "Pareve",
   "q": "Gluten-free bakery",
-  "k": "Self-certified (owner)",
+  "k": "Self-certified",
   "no": "Added Dec 23 (weekly update); No outside agency certifies the shops (the OK confirmed by email, Dec 24); the bakery says local rabbis inspect them. The OK supervises only its central kitchen, so only sealed packages with the OK symbol are OK-certified. The state registry lists Rabbi Daniel Cohen for this shop",
   "s": 0,
   "g": [
@@ -18183,10 +18187,10 @@
   "h": "UES",
   "ad": "197 E 76th St",
   "c": "Dessert",
-  "m": "Dairy",
+  "m": "Pareve",
   "q": "Chocolate",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); shop not certified (Tartikov says it doesn't supervise the shop, but the shop sells products it certifies)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); The owner says everything sold here is made in its own Brooklyn factory. Tartikov certifies that factory as pareve (certificate valid until December 2026, renewal requested) but says it doesn't supervise the shop",
   "s": 0,
   "g": [
    40.7725758,
@@ -18463,27 +18467,6 @@
   "os": 1
  },
  {
-  "id": "nyc-sobol-uws",
-  "r": "nyc",
-  "n": "SoBol (UWS)",
-  "a": "Manhattan",
-  "h": "UWS",
-  "ad": "550 Columbus Ave",
-  "c": "Cafe",
-  "m": "Dairy",
-  "q": "Acai bowls",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed (YeahThatsKosher says Rabbi Asher Schechter, but this branch isn't on the rabbi's September 2026 list)",
-  "s": 0,
-  "g": [
-   40.7870124,
-   -73.9720523
-  ],
-  "pp": "$10–20",
-  "w": "https://mysobol.com/",
-  "os": 1
- },
- {
   "id": "shore-slices",
   "r": "shore",
   "n": "Slices",
@@ -18681,8 +18664,8 @@
   "ad": "6834 US-9, Howell, NJ 07731",
   "c": "Fast casual",
   "q": "Grilled fish",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed yet (the restaurant's site shows Rabbi Doniel Neustadt, Chelkas Hakashrus Zichron Yaakov; OK Kosher says it doesn't certify this location)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website shows the symbol of Rabbi Doniel Neustadt, Chelkas Hakashrus Zichron Yaakov, but no dated certificate. We haven't confirmed it with him",
   "s": 0,
   "g": [
    40.1126189,
@@ -18700,8 +18683,8 @@
   "c": "Pizza",
   "m": "Dairy",
   "q": "Pizza",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is kosher pizza and lists this shop; it doesn't name a certifier",
   "s": 0,
   "g": [
    40.1222977,
@@ -18774,8 +18757,8 @@
   "c": "Bakery",
   "m": "Pareve",
   "q": "Bread",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Central Rabbinical Congress)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is under the CRC (Hisachdus). We haven't confirmed that with the agency.",
   "s": 0,
   "g": [
    40.0457315,
@@ -18812,8 +18795,8 @@
   "c": "Cafe",
   "m": "Pareve",
   "q": "Juice & smoothies",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Rabbi Doniel Neustadt)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is under Rabbi Doniel Neustadt. We haven't confirmed that with him",
   "s": 0,
   "g": [
    40.1193069,
@@ -18831,8 +18814,8 @@
   "c": "Cafe",
   "m": "Pareve",
   "q": "Juice & smoothies",
-  "k": "Verify",
-  "no": "Added Dec 23 (weekly update); hechsher not confirmed by the agency yet (its own site says Rabbi Doniel Neustadt)",
+  "k": "Self-certified",
+  "no": "Added Dec 23 (weekly update); Its own website says it is under Rabbi Doniel Neustadt. We haven't confirmed that with him",
   "s": 0,
   "g": [
    40.0825228,
