@@ -1,0 +1,3553 @@
+{
+ "https://www.loxnewyork.com": {
+  "ids": [
+   "nyc-lox-cafe-museum-of-jewish-heritage",
+   "nyc-lox-at-the-jewish-museum"
+  ],
+  "hits": [],
+  "len": 1723
+ },
+ "http://amalavitany.com": {
+  "ids": [
+   "nyc-ama-la-vita"
+  ],
+  "hits": [],
+  "len": 7538
+ },
+ "https://www.kosherdeluxe46.com": {
+  "ids": [
+   "nyc-kosher-deluxe"
+  ],
+  "hits": [],
+  "len": 3947
+ },
+ "https://moshefalafel.com": {
+  "ids": [
+   "nyc-moshe-s-falafel-truck",
+   "nyc-moshe-s-falafel-uws"
+  ],
+  "hits": [],
+  "len": 292
+ },
+ "https://www.robustaigt.com": {
+  "ids": [
+   "nyc-robusta"
+  ],
+  "hits": [],
+  "len": 1751
+ },
+ "https://www.smashhouseburgers.com/locations/new-york/manhattan-47th-st": {
+  "ids": [
+   "nyc-smash-house-burgers-47th-st"
+  ],
+  "hits": [],
+  "len": 5868
+ },
+ "https://stackedandtoasted.com": {
+  "ids": [
+   "nyc-stacked-and-toasted"
+  ],
+  "hits": [],
+  "len": 1211
+ },
+ "https://taamtovkosher.com": {
+  "ids": [
+   "nyc-taam-tov"
+  ],
+  "hits": [],
+  "len": 1165
+ },
+ "https://www.bravokosherdowntown.com": {
+  "ids": [
+   "nyc-bravo-pizza-fidi"
+  ],
+  "hits": [],
+  "len": 1479
+ },
+ "http://jjdeli.com": {
+  "ids": [
+   "nyc-jj-deli"
+  ],
+  "hits": [],
+  "len": 280
+ },
+ "https://www.reservecut.com/location/broad-street": {
+  "ids": [
+   "nyc-reserve-cut-at-the-setai"
+  ],
+  "hits": [],
+  "len": 10676
+ },
+ "https://vivaladough.com": {
+  "ids": [
+   "nyc-viva-la-dough-fidi",
+   "nyc-viva-la-dough-midtown",
+   "nyc-viva-la-dough-boro-park",
+   "lakewood-viva-la-dough"
+  ],
+  "hits": [],
+  "len": 5390
+ },
+ "http://wallstreetgrill.com": {
+  "ids": [
+   "nyc-wall-street-grill"
+  ],
+  "hits": [],
+  "len": 6400
+ },
+ "https://www.jusbyjulienyc.com": {
+  "ids": [
+   "nyc-just-by-julie"
+  ],
+  "hits": [],
+  "len": 2034
+ },
+ "http://miznonkosher.com": {
+  "ids": [
+   "nyc-miznon"
+  ],
+  "hits": [],
+  "len": 3850
+ },
+ "https://mrbroadwaynyc.com": {
+  "ids": [
+   "nyc-mr-broadway"
+  ],
+  "hits": [],
+  "len": 4174
+ },
+ "https://www.rosieskosherpizza.com": {
+  "ids": [
+   "nyc-rosie-s-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 2369
+ },
+ "https://www.smashhouseburgers.com/locations/new-york/manhattan-37th-st": {
+  "ids": [
+   "nyc-smash-house-burgers-37th-st"
+  ],
+  "hits": [],
+  "len": 5886
+ },
+ "https://www.finsandscales.com": {
+  "ids": [
+   "nyc-sushi-by-bou-fins-scales"
+  ],
+  "hits": [],
+  "len": 1579
+ },
+ "https://www.tabernaclesteakhouse.com": {
+  "ids": [
+   "nyc-tabernacle-steakhouse"
+  ],
+  "hits": [
+   {
+    "page": "https://www.tabernaclesteakhouse.com/",
+    "text": "Instagram\nABOUT NEWS PRESS CONTACT EMAIL SIGNUP\npowered by BentoBox\nJOIN US NEW YEAR'S EVE!\nThe Party Of The Year Is Back!\nMORE INFORMATION\nTabernacle Steakhouse Home\nTabernacle Steakhouse Home\nlogo, company name\na group of people performing on stage in front of a building\na tray of food on a table\na glass of wine"
+   }
+  ],
+  "len": 6441
+ },
+ "https://pitabar.nyc": {
+  "ids": [
+   "nyc-pitabar"
+  ],
+  "hits": [],
+  "len": 2344
+ },
+ "http://pickleguys.com": {
+  "ids": [
+   "nyc-the-pickle-guys"
+  ],
+  "hits": [],
+  "len": 20471
+ },
+ "https://j2nyc.com": {
+  "ids": [
+   "nyc-jerusalem-cafe"
+  ],
+  "hits": [],
+  "len": 278
+ },
+ "https://sensakana.com": {
+  "ids": [
+   "nyc-sen-sakana"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sensakana.com/\nCall log:\n  - navigating to \"https://sensakana.com/\", waiting until \"domcontentloaded\""
+ },
+ "https://abaita.com": {
+  "ids": [
+   "nyc-abaita"
+  ],
+  "hits": [],
+  "len": 1459
+ },
+ "https://barneabistro.com": {
+  "ids": [
+   "nyc-barnea-bistro"
+  ],
+  "hits": [],
+  "len": 3094,
+  "err": "Error: site took over 45 s"
+ },
+ "http://www.mikesbistro.com": {
+  "ids": [
+   "nyc-mike-s-bistro"
+  ],
+  "hits": [],
+  "len": 2325
+ },
+ "https://mochaburgertimessquare.com": {
+  "ids": [
+   "nyc-mocha-burger-lux"
+  ],
+  "hits": [],
+  "len": 1956
+ },
+ "https://www.pitagrill.com": {
+  "ids": [
+   "nyc-pita-grill"
+  ],
+  "hits": [],
+  "len": 6948
+ },
+ "https://www.reservecut.com/location/park-avenue": {
+  "ids": [
+   "nyc-reserve-cut-midtown-east"
+  ],
+  "hits": [],
+  "len": 10781
+ },
+ "https://www.wolfandlambsteakhouse.com": {
+  "ids": [
+   "nyc-wolf-lamb-steakhouse"
+  ],
+  "hits": [],
+  "len": 2182
+ },
+ "https://2ndavedeli.com": {
+  "ids": [
+   "nyc-2nd-ave-deli-murray-hill",
+   "nyc-2nd-ave-deli-ues"
+  ],
+  "hits": [],
+  "len": 3212
+ },
+ "https://kosherinmidtown.com": {
+  "ids": [
+   "nyc-eden-wok-kosher-in-midtown"
+  ],
+  "hits": [],
+  "len": 2626
+ },
+ "https://koshepoke.com": {
+  "ids": [
+   "nyc-kosher-poke"
+  ],
+  "hits": [],
+  "len": 649
+ },
+ "https://labrochetteny.com": {
+  "ids": [
+   "nyc-la-brochette-steakhouse"
+  ],
+  "hits": [],
+  "len": 2235
+ },
+ "https://www.tiberiasnyc.com": {
+  "ids": [
+   "nyc-tiberias"
+  ],
+  "hits": [],
+  "len": 5689
+ },
+ "https://www.mendysdeli.com": {
+  "ids": [
+   "nyc-mendy-s"
+  ],
+  "hits": [],
+  "len": 755
+ },
+ "http://lemarais.net": {
+  "ids": [
+   "nyc-le-marais"
+  ],
+  "hits": [],
+  "len": 1323
+ },
+ "https://bagelskosher.com": {
+  "ids": [
+   "nyc-bagels-co-ues"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://bagelskosher.com/\nCall log:\n  - navigating to \"https://bagelskosher.com/\", waiting until \"domcontentl"
+ },
+ "https://bloombarcafe.com": {
+  "ids": [
+   "nyc-bloombar-cafe-et-fleurs"
+  ],
+  "hits": [],
+  "len": 18564
+ },
+ "https://www.casateverenyc.com": {
+  "ids": [
+   "nyc-casa-tevere"
+  ],
+  "hits": [],
+  "len": 1923
+ },
+ "https://eighteen.getsauce.com": {
+  "ids": [
+   "nyc-eighteen-restaurant"
+  ],
+  "hits": [],
+  "len": 3389
+ },
+ "https://grillpointnyc.com": {
+  "ids": [
+   "nyc-grill-point-ues",
+   "nyc-grill-point-main-st"
+  ],
+  "hits": [],
+  "len": 6899
+ },
+ "https://www.libbinyc.com": {
+  "ids": [
+   "nyc-libbi"
+  ],
+  "hits": [],
+  "len": 1473
+ },
+ "https://www.mellowyellow.getsauce.com": {
+  "ids": [
+   "nyc-mellow-yellow"
+  ],
+  "hits": [],
+  "len": 3277
+ },
+ "https://rtrestaurant.com": {
+  "ids": [
+   "nyc-rothschild-tlv"
+  ],
+  "hits": [
+   {
+    "page": "https://rtrestaurant.com/",
+    "text": "Rothschild TLV - Mediterranean Kosher Restaurant in New York, NY\n×\nJoin Us On New Years Eve!\nDec 31st\nCelebrate the New Year with us and join us on New Year's Eve!\nBook Table\nSkip to Main Content\nFacebook page\nInstagram page\nOUR STORY\nMENU"
+   },
+   {
+    "page": "https://rtrestaurant.com/new-york-manhattan-rothschild-tlv-events",
+    "text": "GIFT CARDS\nTAKE OUT/DELIVERY\nEvents\nNEW YEAR'S EVE\nThursday December 31st\nCelebrate the New Year with us and join us on New Year's Eve!\n12:00 PM - 10:00 PM\nRothschild TLV logo top\nRothschild TLV logo scroll\nfacebook logo\ninstagram logo"
+   }
+  ],
+  "len": 6107
+ },
+ "https://www.sabaspizzanyc.com": {
+  "ids": [
+   "nyc-saba-s-pizza-ues"
+  ],
+  "hits": [],
+  "len": 5510
+ },
+ "http://shmashnyc.com": {
+  "ids": [
+   "nyc-shmash"
+  ],
+  "hits": [],
+  "len": 445
+ },
+ "https://ourismarket.com": {
+  "ids": [
+   "nyc-the-coffee-bar-ouri-s-market"
+  ],
+  "hits": [],
+  "len": 212
+ },
+ "https://wmgreenbergdesserts.com": {
+  "ids": [
+   "nyc-william-greenberg-desserts-ues",
+   "nyc-william-greenberg-desserts-uws"
+  ],
+  "hits": [
+   {
+    "page": "https://wmgreenbergdesserts.com/",
+    "text": "Log in\nCart\nFirst Dessert of 2027\nWelcome the new year with dessert from William Greenberg Desserts. Send our hand-decorated petit fours or custom Black & White cookies to friends and family across the country. Celebrating in New York? Pick up Cake Diane, chocolate dipped strawberries or our New Year's Cake.\nShop New Year's Desserts\nFeatured Items\nYour Colors, Our Classics\nOur signature Black & White Cookies, iced in any two colors you choose. Match a party, a team or a favorite person.Ready for your party or shipped to someone else's.\nChoose Your Colors\nThe Original Sticky Bun\nOur Traditional Schnecken have been on the menu since day one. Sour cream dough is swirled with cinnamon, then topped with maple syrup, chopped pecans and raisins.\nShop Schnecken"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/",
+    "text": "No matter where home is — William Greenberg has you covered with a large selection of treats shipping nationwide and local delivery straight to your door. Or come visit our flagship bakery at 1100 Madison Avenue or our Upper West Side location at 285 Amsterdam Avenue in New York.\nShop Our Bakery\nDelicious News & Updates\nA Chocolate Lover's New Year's Eve\nDECEMBER 28, 2026\nFour chocolate desserts for the last night of the year, from a layer cake filled three ways to strawberries dipped by hand.\nA Holiday Baking Project for Young Bakers\nDECEMBER 24, 2026\nA child-sized apron, mini tools and two of our recipes: the Kids' Baking Kit turns a winter afternoon into a baking project for a young baker and a grown-up.\nA Gingerbread House for the Christmas Table\nDECEMBER 20, 2026\nCovered in colorful candy and frosting, our gingerbread houses make an edible centerpiece for the Christmas table. Pick o"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/collections/new-years-eve",
+    "text": "Contact\nLog in\nCart\nNew Year's Eve\nBanish the old and bring in the new year with our unique desserts. Choose from hand-decorated glacé Petit Fours, rich all-chocolate cake, fresh strawberries delicately dipped in chocolate, or our famous Black & White cookies.\nThese sophisticated treats elevate any celebration, whether you're hosting an extravagant soirée or enjoying an intimate gathering. Our timeless desserts combine William Greenberg's legendary New York bakery traditions with festive elegance, ensuring your New Year begins with extraordinary taste and style.\nFilter:\nAvailability\nPrice\nCan Be Delivered\nSort by:\nFeatured"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/collections/new-years-eve",
+    "text": "Regular price\nFrom $7.50\nLocal Only\nNew Year's Cake\nRegular price\n$32.00\nLocal Only\nChocolate Dipped Strawberries\nRegular price\n$60.00\nNew Year's Eve at William Greenberg Desserts\nBanish the old and bring in the new year with unique desserts from William Greenberg Desserts. Choose from hand-decorated glacé Petit Fours, rich all-chocolate cake, fresh strawberries delicately dipped in chocolate, or our famous Black & White cookies."
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/collections/new-years-eve",
+    "text": "$60.00\nNew Year's Eve at William Greenberg Desserts\nBanish the old and bring in the new year with unique desserts from William Greenberg Desserts. Choose from hand-decorated glacé Petit Fours, rich all-chocolate cake, fresh strawberries delicately dipped in chocolate, or our famous Black & White cookies.\nThese sophisticated treats elevate any celebration, whether you're hosting an extravagant soirée or enjoying an intimate gathering. Our timeless desserts combine William Greenberg's legendary New York bakery traditions with festive elegance, ensuring your New Year begins with extraordinary taste and style.\nFresh From The Oven\nSign up with your email address to receive news and updates.\nEmail\nShop\nFAQS\nContact\nSearch\nAccessibility"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/collections/new-years-eve",
+    "text": "Payment methods\n© 2026, William Greenberg Desserts Powered by Shopify\nWilliam Greenberg Desserts\nNew Years desserts from William Greenberg, chocolate cake, chocolate covered strawberries, petit fours\nFPink iced William Greenberg Desserts petit fours, hand-decorated with chocolate lines and sugar flowers, on a white plate\nCustom Black & White cookies iced in red, yellow, blue, purple and orange with white\nWilliam Greenberg Desserts Cake Diane, a chocolate cake with a glossy ganache glaze and chocolate pieces on top, on a white cake stand\nA slice of William Greenberg Desserts All Chocolate Cake, dark chocolate cake with bittersweet fudge, on a white plate\nWilliam Greenberg Desserts chocolate ganache tart topped with piped chocolate and chocolate shavings on a white plate\nWilliam Greenberg Desserts New Year's Cake, a round chocolate cake piped with Happy New Year in yellow, blue and red ici"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/pages/holidays",
+    "text": "Thanksgiving\nHanukkah\nChristmas\nNew Year's Eve\nGame Day\nValentine's Day\nSt. Patrick's Day\nPurim\nEaster\nPassover\nMother's Day\nMemorial Day"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/blogs/news/chocolate-desserts-new-years-eve",
+    "text": "Contact\nLog in\nCart\nA Chocolate Lover's New Year's Eve\nDECEMBER 28, 2026\nShare\nFor a New Year's Eve that ends on chocolate, William Greenberg Desserts has four ways to get there, from a layer cake filled three ways to strawberries dipped by hand. All four are available at our Manhattan bakeries, and all are kosher.\nCake Diane\nCake Diane is layers of chocolate cake filled with chocolate ganache, chocolate mousse and chocolate buttercream, then finished with a chocolate ganache glaze. It comes in 6 inch and 8 inch sizes.\nAll Chocolate Cake\nOur All Chocolate Cake is dark chocolate cake with bittersweet fudge, dense and rich. Serve it at room temperature, when the cake and fudge meld together, or cold, when it eats like a chilled chocolate bar. Choose 6 inch or 8 inch.\nChocolate Ganache Tart"
+   },
+   {
+    "page": "https://wmgreenbergdesserts.com/blogs/news/chocolate-desserts-new-years-eve",
+    "text": "Our Chocolate Dipped Strawberries are ripe strawberries dipped by hand in chocolate, sold by the dozen. Because they are pickup only, you can order as many dozen as the party needs. Set them out when the countdown starts.\nHow to order\nAll four are ordered by phone. Call the Upper East Side bakery at 212-861-1340 or the Upper West Side bakery at 212-865-2621, and please allow at least two days' notice. The cakes and the tart are available for pickup or local delivery in New York. The strawberries are pickup only, at 1100 Madison Avenue or 285 Amsterdam Avenue.\nSending something out of town? Our Petit Fours ship nationwide. For the New Year's Cake and more, see A Pretty Way to Ring in the New Year and our full New Year's Eve collection.\nFrequently asked questions\nWhat chocolate desserts does William Greenberg Desserts make for New Year's Eve?\nCake Diane, the All Chocolate Cake, the Chocola"
+   }
+  ],
+  "len": 4631
+ },
+ "https://www.bagelsandcoamsterdam.com": {
+  "ids": [
+   "nyc-bagels-co-uws"
+  ],
+  "hits": [],
+  "len": 15566
+ },
+ "https://www.bearsboominbakery.org": {
+  "ids": [
+   "nyc-bear-s-boomin-bakery"
+  ],
+  "hits": [],
+  "len": 828
+ },
+ "http://www.caffearonne.com": {
+  "ids": [
+   "nyc-caffe-aronne-uws"
+  ],
+  "hits": [],
+  "len": 15111
+ },
+ "https://grazebrands.com/carlos-gabbys": {
+  "ids": [
+   "nyc-carlos-gabby-s-uws",
+   "five-carlos-gabby-s"
+  ],
+  "hits": [],
+  "len": 2089
+ },
+ "https://kasbah-grill.com": {
+  "ids": [
+   "nyc-deli-kasbah",
+   "nyc-kasbah-restaurant"
+  ],
+  "hits": [],
+  "len": 607
+ },
+ "http://eshelny.com": {
+  "ids": [
+   "nyc-eshel"
+  ],
+  "hits": [],
+  "len": 3169
+ },
+ "https://grazebrands.com": {
+  "ids": [
+   "nyc-graze-smokehouse"
+  ],
+  "hits": [],
+  "len": 3043
+ },
+ "https://www.leliscafe.com": {
+  "ids": [
+   "nyc-le-lis-cafe"
+  ],
+  "hits": [],
+  "len": 592
+ },
+ "https://www.noiduecafe.com": {
+  "ids": [
+   "nyc-noi-due-cafe"
+  ],
+  "hits": [],
+  "len": 1017
+ },
+ "https://www.noiduecarne.com": {
+  "ids": [
+   "nyc-noi-due-carne"
+  ],
+  "hits": [],
+  "len": 548
+ },
+ "http://picnicbytheblackparrot.com": {
+  "ids": [
+   "nyc-picnic-by-the-black-parrot"
+  ],
+  "hits": [],
+  "len": 300
+ },
+ "http://six60one.com": {
+  "ids": [
+   "nyc-pies-and-fries-at-six-60-one"
+  ],
+  "hits": [],
+  "len": 16278
+ },
+ "https://polancosocial.com": {
+  "ids": [
+   "nyc-polanco-social"
+  ],
+  "hits": [],
+  "len": 18722
+ },
+ "https://shabazinyc.com": {
+  "ids": [
+   "nyc-shawarma-shabazi"
+  ],
+  "hits": [],
+  "len": 3666
+ },
+ "https://taliassteakhouse.com": {
+  "ids": [
+   "nyc-talia-s-steakhouse-bar"
+  ],
+  "hits": [
+   {
+    "page": "https://taliassteakhouse.com/",
+    "text": "RESERVATION\nMENUS\nSHABBAT\nNEW YEAR’S EVE\nHOLIDAYS\nWEST SIDE WOK\nGIFT CERTIFICATES\nHOME\nABOUT US\nRESERVATION\nMENUS\nSHABBAT"
+   },
+   {
+    "page": "https://taliassteakhouse.com/",
+    "text": "RESERVATION\nMENUS\nSHABBAT\nNEW YEAR’S EVE\nHOLIDAYS\nWEST SIDE WOK\nGIFT CERTIFICATES\nCLICK HERE TO ORDER FROM: TALIA'S | SHAWARMA SHABAZI | WEST SIDE WOK | KONATA SUSHI BAR (COMMISSIONS-FREE)\nClick here to book on Resy\n668 Amsterdam Ave (92/93 St). New York, NY 10025\n212-580-3770\nOUR STORY"
+   },
+   {
+    "page": "https://taliassteakhouse.com/",
+    "text": "(COMMISSIONS FREE)\nCLICK HERE\nUPCOMING HOLIDAYS & EVENTS\nNew Year’s Eve 2027\nCelebrate New Year’s Eve on Thursday, December 31 at Talia’s.\nLive music and DJ starting at 8 PM (no dancing). Open until 3 AM!\nFor more info, CLICK HERE\nGroupon Brunch Deal & Gift Cards\nWe are absolutely thrilled to announce that Talia’s Steakhouse is back on Groupon after a five-year hiatus!\nPlease note, this limited-time brunch deal is exclusively available for Sunday brunch and cannot be used for dinner or lunch during the week. However, you may use the gift cards for lunch and dinner during the week.\nFor more info, CLICK HERE\nWeekly Prepaid Shabbat Dinner"
+   },
+   {
+    "page": "https://taliassteakhouse.com/",
+    "text": "Mobile Logo\nTalisa Restaurants owner\nWest Side Wok Logo\nNew Year image\nshabazi yelp 25\nBuy Gift Certificates"
+   },
+   {
+    "page": "https://taliassteakhouse.com/new-years-eve/",
+    "text": "RESERVATION\nMENUS\nSHABBAT\nNEW YEAR’S EVE\nHOLIDAYS\nWEST SIDE WOK\nGIFT CERTIFICATES\nNEW YEAR’S EVE PARTY\nJoin us for a New Year’s Eve Celebration Party on Thursday, December 31, 2026.\nLive music plus a DJ starts spinning at 8 p.m. until 3 am (no dancing).\nWe are taking reservations for New Year’s Eve 2027\nThree seating options are available with flexible times:"
+   },
+   {
+    "page": "https://taliassteakhouse.com/new-years-eve/",
+    "text": "Third seating: 10:45 PM and later\nAll reservations require a non-refundable deposit of $50 per TABLE (not per person).\nIf you attend the dinner, the $50 will be credited to your bill. – Click Here to Reserve and Pay Online\nPrintable New Year’s Eve Prix Fixe Menu $120– Click Here\nLimited a la carte menu will also be available. – Click Here\nMenus subject to change without notice.\nNew Year’s Eve prix fixe menu includes one glass of wine or champagne or one bottle of beer, plus unlimited soda, coffee or tea.\nService fees are included in the prix fixe menu. Only sales tax is not included.\nNew Year’s Eve Catering Menu Order Online – Click Here\nFor Shawarma Shabazi catering – Click Here\nFor Talia’s catering – Click Here\nFor West Side Wok catering – Click Here"
+   },
+   {
+    "page": "https://taliassteakhouse.com/new-years-eve/",
+    "text": "For Konata Sushi Bar catering – Click Here\nOrder Online for Pickup / Delivery. We are also on all major food delivery apps.\nLive Broadcast of Ball Drop at midnight.\nTreat yourself to unforgettable fine casual dining. Indulge in a delicious steak and wine in our inviting and romantic spot. Talia’s is your spot to impress your date or friends. The energy, the gourmet cuisine, the outstanding service, the superb wine list, and the mouthwatering entrées make Talia’s Steakhouse the ideal spot to celebrate New Year’s Eve 2027.\nQUICK LINK\nLOCATION\nABOUT US\nGROUP DINING\nWHAT IS KOSHER\nClick here to book on Resy\nOTHER LINKS\nHASHGACHA"
+   },
+   {
+    "page": "https://taliassteakhouse.com/location/",
+    "text": "RESERVATION\nMENUS\nSHABBAT\nNEW YEAR’S EVE\nHOLIDAYS\nWEST SIDE WOK\nGIFT CERTIFICATES\nLocation\nTalia’s proudly earned the “A” letter grade from the NYC Department of Health.\nTalia’s Steakhouse and BAR\n668 Amsterdam Avenue\nBetween 92nd and 93rd Street"
+   }
+  ],
+  "len": 8302
+ },
+ "http://www.burgersandgrill.com": {
+  "ids": [
+   "nyc-burgers-grill"
+  ],
+  "hits": [],
+  "len": 797
+ },
+ "https://chopchopkosher.com": {
+  "ids": [
+   "nyc-chop-chop"
+  ],
+  "hits": [],
+  "len": 2098
+ },
+ "http://golannyc.com": {
+  "ids": [
+   "nyc-golan-heights"
+  ],
+  "hits": [],
+  "len": 1008
+ },
+ "https://www.grandmaspizza.getsauce.com": {
+  "ids": [
+   "nyc-grandma-s-pizza"
+  ],
+  "hits": [],
+  "len": 2854
+ },
+ "http://lake-como-pizza.square.site": {
+  "ids": [
+   "nyc-lake-como-pizza"
+  ],
+  "hits": [],
+  "len": 767
+ },
+ "https://baycafebk.com": {
+  "ids": [
+   "nyc-the-bay-caf"
+  ],
+  "hits": [],
+  "len": 287
+ },
+ "http://weissabisushi.com": {
+  "ids": [
+   "nyc-weissabi-sushi"
+  ],
+  "hits": [],
+  "len": 294
+ },
+ "http://tenambreakfast.com": {
+  "ids": [
+   "nyc-10-am"
+  ],
+  "hits": [],
+  "len": 296
+ },
+ "https://1982coffeeroasters.com": {
+  "ids": [
+   "nyc-1982-coffee-roasters"
+  ],
+  "hits": [],
+  "len": 2560
+ },
+ "https://bennysfamouspizza.com": {
+  "ids": [
+   "nyc-benny-s-famous-pizza-plus"
+  ],
+  "hits": [],
+  "len": 5497
+ },
+ "http://cafeparisnyc.com": {
+  "ids": [
+   "nyc-caf-paris"
+  ],
+  "hits": [
+   {
+    "page": "https://cafeparisnyc.com/",
+    "text": "Day\nChoose a day\nToday, Wed, Dec 30\nThu, Dec 31\nSun, Jan 3\nMon, Jan 4\nTue, Jan 5\nWed, Jan 6\nThu, Jan 7\nSun, Jan 10\nMon, Jan 11\nTue, Jan 12"
+   }
+  ],
+  "len": 7592,
+  "err": "Error: site took over 45 s"
+ },
+ "http://www.glattalacarte.com": {
+  "ids": [
+   "nyc-glatt-a-la-carte"
+  ],
+  "hits": [],
+  "len": 2103,
+  "err": "Error: site took over 45 s"
+ },
+ "https://hadargeulah.com": {
+  "ids": [
+   "nyc-hadar-geulah"
+  ],
+  "hits": [],
+  "len": 10730
+ },
+ "https://www.mamillastreetfood.com": {
+  "ids": [
+   "nyc-mamilla"
+  ],
+  "hits": [],
+  "len": 485
+ },
+ "https://www.milkcratecoffee.com": {
+  "ids": [
+   "nyc-milk-crate-coffee"
+  ],
+  "hits": [],
+  "len": 387
+ },
+ "https://milknhoneymenu.com": {
+  "ids": [
+   "nyc-milk-n-honey-boro-park"
+  ],
+  "hits": [],
+  "len": 6218
+ },
+ "https://www.munchchef.com": {
+  "ids": [
+   "nyc-munch-heimish",
+   "nyc-munch-street-food"
+  ],
+  "hits": [],
+  "len": 11724
+ },
+ "https://noribar.com": {
+  "ids": [
+   "nyc-noribar-13th-ave",
+   "lakewood-noribar"
+  ],
+  "hits": [],
+  "len": 282
+ },
+ "http://www.primetime13.com": {
+  "ids": [
+   "nyc-prime-time"
+  ],
+  "hits": [],
+  "len": 296
+ },
+ "http://sauteednyc.com": {
+  "ids": [
+   "nyc-saut-ed-boro-park"
+  ],
+  "hits": [],
+  "len": 1298
+ },
+ "http://sushitaeem.com": {
+  "ids": [
+   "nyc-sushi-ta-eem-13th-ave",
+   "nyc-sushi-ta-eem-ave-j"
+  ],
+  "hits": [],
+  "len": 426
+ },
+ "http://table40.com": {
+  "ids": [
+   "nyc-table-40"
+  ],
+  "hits": [],
+  "len": 3945
+ },
+ "http://www.theloftsteakhouse.com": {
+  "ids": [
+   "nyc-the-loft-steakhouse",
+   "lakewood-the-loft-steakhouse"
+  ],
+  "hits": [],
+  "len": 229
+ },
+ "https://www.urbanaboropark.com": {
+  "ids": [
+   "nyc-urbana"
+  ],
+  "hits": [],
+  "len": 1178
+ },
+ "https://www.almahcafe.getsauce.com": {
+  "ids": [
+   "nyc-almah-cafe-albany-ave",
+   "nyc-almah-cafe-utica-ave"
+  ],
+  "hits": [],
+  "len": 4769
+ },
+ "http://www.boeufbun.com": {
+  "ids": [
+   "nyc-boeuf-bun"
+  ],
+  "hits": [],
+  "len": 1757
+ },
+ "http://www.brooklynab.com": {
+  "ids": [
+   "nyc-brooklyn-artisan-bakehouse"
+  ],
+  "hits": [],
+  "len": 981
+ },
+ "http://www.bunchobagels.com": {
+  "ids": [
+   "nyc-bunch-o-bagels"
+  ],
+  "hits": [],
+  "len": 2545
+ },
+ "http://chbutchergrillhouse.com": {
+  "ids": [
+   "nyc-butcher-grill-house"
+  ],
+  "hits": [],
+  "len": 3839
+ },
+ "https://holesomebagels.com": {
+  "ids": [
+   "nyc-holesome-bagels"
+  ],
+  "hits": [],
+  "len": 916
+ },
+ "https://thehouseofglatt.com": {
+  "ids": [
+   "nyc-house-of-glatt"
+  ],
+  "hits": [],
+  "len": 6082
+ },
+ "http://izzyssmokehouse.com": {
+  "ids": [
+   "nyc-izzy-s-brooklyn-smokehouse"
+  ],
+  "hits": [],
+  "len": 1885
+ },
+ "http://kingstonbakeshop.com": {
+  "ids": [
+   "nyc-kingston-bake-shop"
+  ],
+  "hits": [],
+  "len": 1281
+ },
+ "https://www.mendysjcm.com": {
+  "ids": [
+   "nyc-mendy-s-crown-heights"
+  ],
+  "hits": [],
+  "len": 273
+ },
+ "http://www.noribar1.com": {
+  "ids": [
+   "nyc-noribar-kingston-ave"
+  ],
+  "hits": [],
+  "len": 3785
+ },
+ "http://kosherpizzach.com": {
+  "ids": [
+   "nyc-pizza-crust"
+  ],
+  "hits": [],
+  "len": 440
+ },
+ "http://ricotacoffee.com": {
+  "ids": [
+   "nyc-ricotta-coffee"
+  ],
+  "hits": [],
+  "len": 1575
+ },
+ "http://www.sushispot2.com": {
+  "ids": [
+   "nyc-sushi-spot"
+  ],
+  "hits": [
+   {
+    "page": "https://www.sushispot2.com/",
+    "text": "Thursday\n11 AM – 11 PM\nFriday\nJan 1 · Closes 2 hours before Shabbos\n11 AM – 2:35 PM\nSaturday\nJan 2 · Opens ½ hour after Shabbos\n5:55 PM – Midnight\nFriday and Saturday-night times follow Shabbos and change every week.\nFind us\n426 Kingston Avenue\nBrooklyn, NY 11225"
+   }
+  ],
+  "len": 2744
+ },
+ "https://brooklyncanteen.com": {
+  "ids": [
+   "nyc-the-canteen"
+  ],
+  "hits": [],
+  "len": 1782
+ },
+ "https://www.caferosebrooklyn.com": {
+  "ids": [
+   "nyc-cafe-rose"
+  ],
+  "hits": [],
+  "len": 1720,
+  "err": "Error: site took over 45 s"
+ },
+ "https://toastitnyc.com": {
+  "ids": [
+   "nyc-toast-it-ave-u",
+   "nyc-toast-it"
+  ],
+  "hits": [],
+  "len": 5286
+ },
+ "https://castellsrestaurant.com": {
+  "ids": [
+   "nyc-castell-s"
+  ],
+  "hits": [],
+  "len": 2923
+ },
+ "http://corkandslice.com": {
+  "ids": [
+   "nyc-cork-slice",
+   "five-cork-slice"
+  ],
+  "hits": [],
+  "len": 462
+ },
+ "https://holytoast.com": {
+  "ids": [
+   "nyc-holy-toast"
+  ],
+  "hits": [],
+  "len": 9184
+ },
+ "https://www.getsauce.com/order/site/il-tevere": {
+  "ids": [
+   "nyc-il-tevere"
+  ],
+  "hits": [],
+  "len": 2134
+ },
+ "https://www.noribar.com": {
+  "ids": [
+   "nyc-noribar-kings-hwy"
+  ],
+  "hits": [],
+  "len": 290
+ },
+ "http://artofprime.com": {
+  "ids": [
+   "nyc-art-of-prime"
+  ],
+  "hits": [],
+  "len": 6256
+ },
+ "http://www.kosherbagelhole.com": {
+  "ids": [
+   "nyc-bagel-hole"
+  ],
+  "hits": [],
+  "len": 1488
+ },
+ "https://www.bhithursdays.com": {
+  "ids": [
+   "nyc-bhi-thursdays"
+  ],
+  "hits": [
+   {
+    "page": "https://www.bhithursdays.com/",
+    "text": "Game Lounge\nOrder online\nReserve\nNew Year’s Eve at BHI\nDec 31 · Regular dinner 5–9:30 PM\nCountdown from 9:30 PM · Event reservations via WhatsApp only\nBook countdown on WhatsApp\nView flyer\nBHI THURSDAYS · BROOKLYN, NY\nDinner and drinks\non Kings Highway.\nBHI Thursdays is an OU Certified Glatt Kosher restaurant and bar at 722 Kings Highway in Brooklyn. Steaks, burgers, tacos, and cocktails."
+   }
+  ],
+  "len": 3394,
+  "err": "Error: site took over 45 s"
+ },
+ "http://bordeauxnyc.com": {
+  "ids": [
+   "nyc-bordeaux-steakhouse"
+  ],
+  "hits": [],
+  "len": 1593
+ },
+ "http://www.caferenaissancebk.com": {
+  "ids": [
+   "nyc-cafe-renaissance"
+  ],
+  "hits": [],
+  "len": 4913
+ },
+ "https://crunchysbrooklyn.com": {
+  "ids": [
+   "nyc-crunchy-s"
+  ],
+  "hits": [],
+  "len": 3025
+ },
+ "https://www.estihana.com": {
+  "ids": [
+   "nyc-estihana"
+  ],
+  "hits": [],
+  "len": 5922
+ },
+ "https://fishgrill.com": {
+  "ids": [
+   "nyc-fish-grill",
+   "bergen-fish-grill-american-dream"
+  ],
+  "hits": [],
+  "len": 1335
+ },
+ "https://burgerspotny.com/brooklyn-ny-11230": {
+  "ids": [
+   "nyc-burger-spot-ave-j"
+  ],
+  "hits": [],
+  "len": 5189
+ },
+ "https://komanyc.com": {
+  "ids": [
+   "nyc-koma-sushi"
+  ],
+  "hits": [],
+  "len": 1190
+ },
+ "https://la-sova.com": {
+  "ids": [
+   "nyc-la-sova"
+  ],
+  "hits": [],
+  "len": 282
+ },
+ "http://lutalicarne.com": {
+  "ids": [
+   "nyc-lutali-carne"
+  ],
+  "hits": [],
+  "len": 608
+ },
+ "https://brooklyn.mazzaandmore.com": {
+  "ids": [
+   "nyc-mazza-more"
+  ],
+  "hits": [],
+  "len": 1158
+ },
+ "http://nysmash.com": {
+  "ids": [
+   "nyc-nysmash"
+  ],
+  "hits": [],
+  "len": 1090
+ },
+ "https://olympiasteakhouse.com": {
+  "ids": [
+   "nyc-olympia-pita"
+  ],
+  "hits": [],
+  "len": 302
+ },
+ "https://www.periziakosher.com": {
+  "ids": [
+   "nyc-perizia-pizza-e-16th-st"
+  ],
+  "hits": [],
+  "len": 540
+ },
+ "https://sushimeshuga.netwaiter.com": {
+  "ids": [
+   "nyc-sushi-meshuga"
+  ],
+  "hits": [],
+  "len": 312
+ },
+ "http://www.pescadanewyork.com": {
+  "ids": [
+   "nyc-pescada"
+  ],
+  "hits": [],
+  "len": 2700
+ },
+ "https://sauteednyc.com": {
+  "ids": [
+   "nyc-saut-ed-flatbush"
+  ],
+  "hits": [],
+  "len": 1298
+ },
+ "https://www.schnitzi.com": {
+  "ids": [
+   "nyc-schnitzi"
+  ],
+  "hits": [],
+  "len": 1095
+ },
+ "http://seorpizza.com": {
+  "ids": [
+   "nyc-se-or-pizza"
+  ],
+  "hits": [],
+  "len": 1889
+ },
+ "https://www.smashhouseburgers.com/locations/new-york/brooklyn": {
+  "ids": [
+   "nyc-smash-house-burgers-brooklyn"
+  ],
+  "hits": [],
+  "len": 5187
+ },
+ "https://sushitokyo.com/location/sushi-tokyo-brooklyn": {
+  "ids": [
+   "nyc-sushi-tokyo-kings-hwy"
+  ],
+  "hits": [],
+  "len": 22328
+ },
+ "http://thatcoffeeshopbk.com": {
+  "ids": [
+   "nyc-that-coffee-shop"
+  ],
+  "hits": [],
+  "len": 3052
+ },
+ "https://yakarsteakhouse.com": {
+  "ids": [
+   "nyc-yakar-kosher-steakhouse"
+  ],
+  "hits": [],
+  "len": 298
+ },
+ "http://www.daganpizza.com": {
+  "ids": [
+   "nyc-dagan-pizza"
+  ],
+  "hits": [],
+  "len": 1440
+ },
+ "https://millbasindeli.com": {
+  "ids": [
+   "nyc-mill-basin-deli"
+  ],
+  "hits": [
+   {
+    "page": "https://millbasindeli.com/",
+    "text": "כּשר Mill Basin Deli כּשר\nKosher Food\nAbout Us\nNew Year’s Eve Dinner Packages 2027\nTakeout Menu\nDelivery Menu\nCatering Menu\nDine In Menu\nORDER NOW\nMill Basin Kosher Deli in Brooklyn\n50+ Years of Authentic Jewish Deli Tradition\nSavor Authentic Kosher Cuisine"
+   },
+   {
+    "page": "https://millbasindeli.com/",
+    "text": "Email\nTikTok\nAbout Us\nNew Year’s Eve Dinner Packages 2027\nTakeout Menu\nDelivery Menu\nCatering Menu\nDine In Menu\nORDER NOW\nChat with\nUncle Moishe\n×"
+   },
+   {
+    "page": "https://millbasindeli.com/",
+    "text": "Triple Decker pastrami, corned beef and tongue sandwich\nMill Basin Gift Certificate\nmenufy Logo\nMill Basin Kosher Deli holiday dinner packages through December 31, 2026. For 6 to 8 people, $299.99 plus tax. Choose brisket or turkey, an appetizer, homemade soup, and two sides. Includes cranberry pineapple compote, coleslaw, and brown gravy. Other package sizes available. Call Paul or Frank at (718) 241-4910."
+   },
+   {
+    "page": "https://millbasindeli.com/new-year-holiday-dinner/",
+    "text": "כּשר Mill Basin Deli כּשר\nKosher Food\nAbout Us\nNew Year’s Eve Dinner Packages 2027\nTakeout Menu\nDelivery Menu\nCatering Menu\nDine In Menu\nORDER NOW\nNew Year’s Eve Dinner Packages 2027\nEnd 2026 deliciously and welcome 2027 with Mill Basin Kosher Deli! By popular demand, our traditional holiday dinner packages are available through December 31, 2026. Celebrate New Year’s Eve with tender brisket of beef, freshly sliced turkey breast, homemade Jewish soups, classic appetizers, kugel, and traditional side dishes. Our prepared holiday meals make hosting family dinners and New Year’s gatherings in Brooklyn easier and more delicious.\nNew Year’s Eve Dinner Catering in Brooklyn"
+   },
+   {
+    "page": "https://millbasindeli.com/new-year-holiday-dinner/",
+    "text": "New Year’s Eve Dinner Packages 2027\nEnd 2026 deliciously and welcome 2027 with Mill Basin Kosher Deli! By popular demand, our traditional holiday dinner packages are available through December 31, 2026. Celebrate New Year’s Eve with tender brisket of beef, freshly sliced turkey breast, homemade Jewish soups, classic appetizers, kugel, and traditional side dishes. Our prepared holiday meals make hosting family dinners and New Year’s gatherings in Brooklyn easier and more delicious.\nNew Year’s Eve Dinner Catering in Brooklyn\nPlanning a New Year’s Eve dinner at home? Let Mill Basin Kosher Deli prepare a traditional Jewish holiday meal for your family and guests. Our New Year’s dinner catering packages combine classic deli favorites with freshly prepared appetizers, homemade soups, hearty main courses, and traditional side dishes.\nWhether you’re welcoming 2027 with a small family celebration"
+   },
+   {
+    "page": "https://millbasindeli.com/new-year-holiday-dinner/",
+    "text": "$519.99 + Tax\nPlanning a larger New Year’s celebration? Enjoy our traditional holiday dinner selections with appetizers, homemade soup, your choice of main course, two side dishes, and classic accompaniments.\nDifferent package sizes are available! We’ll work with you to choose the right holiday dinner package for your gathering. Call (718) 241-4910 and ask for Paul or Frank.\nWhat’s Included in Our New Year’s Dinner Packages?\nOur traditional holiday dinner menu features your choice of brisket of beef or fresh white meat sliced turkey breast off the bone, along with a classic appetizer, homemade soup, and two traditional side dishes.\nChoice of Appetizer\nChoose from chopped liver, gefilte fish with horseradish, mini sweet and sour meatballs, or potted meatballs.\nHomemade Soup Selections\nOur homemade soups include chicken noodle soup, chicken soup with matzo balls or kreplach, split pea soup"
+   },
+   {
+    "page": "https://millbasindeli.com/new-year-holiday-dinner/",
+    "text": "Enjoy tender brisket of beef or fresh white meat sliced turkey breast off the bone. Our featured holiday menu includes a 4.5 lb. main-course selection. A whole roasted turkey substitution may also be available; please call for sizes and pricing.\nIncluded Holiday Accompaniments\nComplete your holiday table with cranberry pineapple compote, homemade coleslaw, and rich brown gravy. Our featured holiday menu includes 1 quart of cranberry pineapple compote, 2 quarts of homemade coleslaw, and 1 quart of brown gravy.\nTraditional Jewish Side Dishes for New Year’s Dinner\nChoose two traditional side dishes from our holiday menu. Selections include kasha varnishkes with gravy, egg barley and mushrooms with gravy, roasted balsamic vegetables, homestyle mashed potatoes, tzimmes with sweet potatoes, carrots and prunes, potato kugel, noodle kugel, sweet potato kugel, vegetable rice pilaf, broccoli almon"
+   },
+   {
+    "page": "https://millbasindeli.com/new-year-holiday-dinner/",
+    "text": "Mill Basin Kosher Deli offers traditional Jewish holiday dinner packages for customers throughout Brooklyn, including Mill Basin, Marine Park, Bergen Beach, Flatlands, Sheepshead Bay, Manhattan Beach, Brighton Beach, and surrounding neighborhoods.\nWhether you’re hosting New Year’s Eve dinner with family, gathering with friends, or welcoming guests for a holiday meal, our freshly prepared Jewish deli favorites make celebrating at home convenient and memorable.\nNew Year’s Holiday Dinner Frequently Asked Questions\nHow much do New Year’s dinner packages cost?\nOur dinner package for 6–8 people is $299.99 plus tax. The larger package for 12–14 people is $519.99 plus tax.\nCan I choose brisket or turkey?\nYes. Our holiday menu features a choice of brisket of beef or fresh white meat sliced turkey breast off the bone. Please ask about whole roasted turkey substitutions.\nWhat comes with a New Year’"
+   }
+  ],
+  "len": 3022
+ },
+ "https://www.bisonandbourbon.com": {
+  "ids": [
+   "nyc-bison-bourbon"
+  ],
+  "hits": [
+   {
+    "page": "https://www.bisonandbourbon.com/reservations-upstate",
+    "text": "Brooklyn 718.422.0801\nDate\nWed, Dec 30\nThu, Dec 31\nFri, Jan 1\nSat, Jan 2\nSun, Jan 3\nMon, Jan 4\nTue, Jan 5\nWed, Jan 6\nThu, Jan 7\nFri, Jan 8"
+   }
+  ],
+  "len": 3477
+ },
+ "https://www.bassandbourbon.com": {
+  "ids": [
+   "nyc-bass-bourbon"
+  ],
+  "hits": [],
+  "len": 1189
+ },
+ "https://florenciabrooklyn.com": {
+  "ids": [
+   "nyc-florencia-pizzeria-cafe"
+  ],
+  "hits": [],
+  "len": 302
+ },
+ "http://noribar.com": {
+  "ids": [
+   "nyc-noribar-bedford-ave",
+   "nyc-noribar-fidi"
+  ],
+  "hits": [],
+  "len": 282
+ },
+ "https://savoury-inc.square.site": {
+  "ids": [
+   "nyc-savoury"
+  ],
+  "hits": [],
+  "len": 1029
+ },
+ "https://www.burgerspotny.com": {
+  "ids": [
+   "nyc-burger-spot"
+  ],
+  "hits": [],
+  "len": 6617
+ },
+ "http://www.chosengarden.com": {
+  "ids": [
+   "nyc-chosen-garden"
+  ],
+  "hits": [],
+  "len": 225
+ },
+ "https://www.kingdavidnyc.com": {
+  "ids": [
+   "nyc-king-david-restaurant"
+  ],
+  "hits": [
+   {
+    "page": "https://www.kingdavidnyc.com/",
+    "text": "Corporate Events\nHost professional gatherings with exceptional catering and seamless service tailored for your business.\nView occasion\nChinese New Year Celebrations\nWelcome the Lunar New Year with vibrant festivities, authentic cuisine, and traditional décor.\nView occasion\nNew Year’s Eve Party\nRing in the New Year with style, sophistication, and unforgettable entertainment.\nView occasion\nFourth of July Celebrations\nExperience a memorable patriotic event filled with flavor, fun, and festivity.\nView occasion"
+   },
+   {
+    "page": "https://www.kingdavidnyc.com/occasions/chinese-new-year-celebrations",
+    "text": "About\nGet a Quote\nBook a Tour\nChinese New Year Venue Queens\nWelcome the Lunar New Year with vibrant festivities, authentic cuisine, and traditional décor.\nGet a Quote\nBook a Tour\nRecommended rooms\nDiscover our curated selection of rooms, chosen to match the style and size of your celebration.\nMain Hall\n100-200 guests\n3200 sq ft"
+   },
+   {
+    "page": "https://www.kingdavidnyc.com/occasions/new-year%E2%80%99s-eve-party",
+    "text": "About\nGet a Quote\nBook a Tour\nNew Year’s Eve Party Venue\nRing in the New Year with style, sophistication, and unforgettable entertainment.\nGet a Quote\nBook a Tour\nRecommended rooms\nDiscover our curated selection of rooms, chosen to match the style and size of your celebration.\nMain Hall\n100-200 guests\n3200 sq ft"
+   }
+  ],
+  "len": 7981
+ },
+ "http://www.klionyc.com": {
+  "ids": [
+   "nyc-klio-restaurant-and-bar"
+  ],
+  "hits": [],
+  "len": 1779
+ },
+ "https://www.mikihanasushi.com": {
+  "ids": [
+   "nyc-mikihana-sushi"
+  ],
+  "hits": [],
+  "len": 3177
+ },
+ "http://www.bennyskosherpizza.com": {
+  "ids": [
+   "nyc-benny-s-kosher-pizza-queens"
+  ],
+  "hits": [],
+  "len": 1272
+ },
+ "https://www.cafemuscat.com": {
+  "ids": [
+   "nyc-cafe-muscat"
+  ],
+  "hits": [
+   {
+    "page": "https://www.cafemuscat.com/",
+    "text": "Panini\nSignature Coffee\nTomato Soup\n1/1\nLooking for the perfect setting for your next Event, or Private Party? Cafe Muscat is  the solution for you.\nCafe Muscat has multiple options to fit all tastes and budgets. Seated dinner, cocktail party, dinner and lunch buffets, brunch events, in our private party room\nPerfect for Brit Milah Ceramony, Birthdays, Baby or Bridal Shower, Corporate Gatherings & More.\nWe can’t wait to plan your next event!\nCall Our Event Department For More Info\nCafe Muscat Events\nPlan Your Next Event With Us\nSING YOUR"
+   }
+  ],
+  "len": 3053
+ },
+ "http://kosherfortune.com": {
+  "ids": [
+   "nyc-fortune-chinese-fresh-meadows",
+   "nyc-fortune-sushi"
+  ],
+  "hits": [],
+  "len": 2356,
+  "err": "Error: site took over 45 s"
+ },
+ "https://primadicarne.com": {
+  "ids": [
+   "nyc-prima-de-carne"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://primadicarne.com/\nCall log:\n  - navigating to \"https://primadicarne.com/\", waiting until \"domcontentl"
+ },
+ "https://www.sizzlefalafelbarny.com": {
+  "ids": [
+   "nyc-sizzle"
+  ],
+  "hits": [],
+  "len": 135
+ },
+ "https://www.tandirkebabhouse.com": {
+  "ids": [
+   "nyc-tandir-kebab-house"
+  ],
+  "hits": [],
+  "len": 1492
+ },
+ "http://hotspotgrillny.com": {
+  "ids": [
+   "nyc-the-hot-spot-bbq-grill"
+  ],
+  "hits": [],
+  "len": 5559
+ },
+ "https://www.poshcafeny.com": {
+  "ids": [
+   "nyc-posh-pizza"
+  ],
+  "hits": [],
+  "len": 1968
+ },
+ "http://www.anniesk.com": {
+  "ids": [
+   "nyc-annie-s-kitchen"
+  ],
+  "hits": [],
+  "len": 5527
+ },
+ "https://www.bravopizzaqueens.com": {
+  "ids": [
+   "nyc-bravo-pizza-queens"
+  ],
+  "hits": [],
+  "len": 2274
+ },
+ "https://cafepremiata.com": {
+  "ids": [
+   "nyc-cafe-premiata"
+  ],
+  "hits": [],
+  "len": 23
+ },
+ "https://elitecafeny.com": {
+  "ids": [
+   "nyc-elite-cafe"
+  ],
+  "hits": [],
+  "len": 2158
+ },
+ "https://www.falafeltanami.net": {
+  "ids": [
+   "nyc-falafel-tanami"
+  ],
+  "hits": [],
+  "len": 828
+ },
+ "http://hapisgah.com": {
+  "ids": [
+   "nyc-hapisgah"
+  ],
+  "hits": [],
+  "len": 554
+ },
+ "https://mainstreetbagelsny.com": {
+  "ids": [
+   "nyc-main-street-bagels"
+  ],
+  "hits": [],
+  "len": 304
+ },
+ "https://www.naomiskosherpizzamenu.com": {
+  "ids": [
+   "nyc-naomi-s-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 9053
+ },
+ "https://www.smashhouseburgers.com/locations/new-york/queens-flushing": {
+  "ids": [
+   "nyc-smash-house-burgers-queens"
+  ],
+  "hits": [],
+  "len": 5379
+ },
+ "http://www.soysauceusa.com": {
+  "ids": [
+   "nyc-soy-sauce"
+  ],
+  "hits": [],
+  "len": 1704
+ },
+ "https://www.thesandwichbar.getsauce.com": {
+  "ids": [
+   "nyc-the-sandwich-bar"
+  ],
+  "hits": [],
+  "len": 3155
+ },
+ "https://grazebrands.com/uppercrust-queens": {
+  "ids": [
+   "nyc-the-upper-crust"
+  ],
+  "hits": [],
+  "len": 2319
+ },
+ "https://www.topnotchsushiny.com": {
+  "ids": [
+   "nyc-top-notch-sushi"
+  ],
+  "hits": [],
+  "len": 3682
+ },
+ "https://www.chaikhanasemsorok.com": {
+  "ids": [
+   "nyc-chaikhana"
+  ],
+  "hits": [],
+  "len": 7238
+ },
+ "https://kosherfortune.com": {
+  "ids": [
+   "nyc-fortune-chinese-rego-park"
+  ],
+  "hits": [],
+  "len": 2356,
+  "err": "Error: site took over 45 s"
+ },
+ "https://marani.netwaiter.com": {
+  "ids": [
+   "nyc-marani"
+  ],
+  "hits": [],
+  "len": 300
+ },
+ "https://www.koshermezze.com": {
+  "ids": [
+   "nyc-mezze-pizzeria"
+  ],
+  "hits": [],
+  "len": 7077
+ },
+ "https://www.carlosandgabbysriverdale.com": {
+  "ids": [
+   "nyc-carlos-gabby-s-riverdale"
+  ],
+  "hits": [],
+  "len": 327790
+ },
+ "https://www.kaifancuisine.com": {
+  "ids": [
+   "nyc-kai-fan"
+  ],
+  "hits": [],
+  "len": 1744
+ },
+ "https://liebmansdeli.com": {
+  "ids": [
+   "nyc-liebman-s-kosher-deli"
+  ],
+  "hits": [],
+  "len": 670595
+ },
+ "http://www.mosscafeny.com": {
+  "ids": [
+   "nyc-moss-cafe"
+  ],
+  "hits": [
+   {
+    "page": "https://www.mosscafeny.com/hoursandlocation",
+    "text": "12/4: Friday, First night of Chanukah\n12/24: Thursday, close at 3pm\n12/25: Friday, closed for Christmas + Surge’s B-day ;)\n12/31: Thursday, close at 3pm\nJANUARY 2027:\n1/1: Friday, open as usual (New Year’s Day)\nMARCH 2026:\n3/19: Friday, return to later Fridays, open until 3pm\n3/23: Tuesday, open as usual (Purim)\nAPRIL 2026:\n4/20: Tuesday, close early at 3pm, day before Passover begins\n4/21-4/29: Wednesday-Thursday, closed (Passover)"
+   }
+  ],
+  "len": 828
+ },
+ "http://www.thepizzablock.com": {
+  "ids": [
+   "nyc-pizza-block"
+  ],
+  "hits": [],
+  "len": 505
+ },
+ "https://www.secondhelpingkosher.com": {
+  "ids": [
+   "nyc-riverdale-second-helping"
+  ],
+  "hits": [],
+  "len": 1777
+ },
+ "https://www.sheinkinkitchen.com": {
+  "ids": [
+   "bergen-sheinkin"
+  ],
+  "hits": [],
+  "len": 3966
+ },
+ "https://noboteaneck.toast.site": {
+  "ids": [
+   "bergen-nobo"
+  ],
+  "hits": [],
+  "len": 304
+ },
+ "http://www.etcsteakhouse.com": {
+  "ids": [
+   "bergen-etc-steakhouse"
+  ],
+  "hits": [],
+  "len": 303
+ },
+ "https://beccanj.com": {
+  "ids": [
+   "bergen-becca"
+  ],
+  "hits": [
+   {
+    "page": "https://beccanj.com/",
+    "text": "Skip to main content\nBook New Year's Eve now\nEVENTS\nMENUS\nGALLERY\nINFO\nGIFT CARDS\nRESERVATIONS\na modern mediterranean escape with prime cuts,\nbrick oven, and a vibrant ambiance"
+   }
+  ],
+  "len": 2032
+ },
+ "https://mochableu.com": {
+  "ids": [
+   "bergen-mocha-bleu"
+  ],
+  "hits": [],
+  "len": 3724
+ },
+ "https://zulagrill.com": {
+  "ids": [
+   "bergen-zula"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://zulagrill.com/\nCall log:\n  - navigating to \"https://zulagrill.com/\", waiting until \"domcontentloaded\""
+ },
+ "http://www.seoul-bite.com": {
+  "ids": [
+   "bergen-seoul-bite"
+  ],
+  "hits": [],
+  "len": 288
+ },
+ "http://tavlintenafly.com": {
+  "ids": [
+   "bergen-tavlin"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "TimeoutError: page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"http://tavlintenafly.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "http://www.estihana.com": {
+  "ids": [
+   "bergen-estihana"
+  ],
+  "hits": [],
+  "len": 5922
+ },
+ "https://www.fairlawnroadhouse.com": {
+  "ids": [
+   "bergen-fair-lawn-roadhouse"
+  ],
+  "hits": [],
+  "len": 905
+ },
+ "http://www.thehumbletoast.com": {
+  "ids": [
+   "bergen-the-humble-toast"
+  ],
+  "hits": [],
+  "len": 2447
+ },
+ "http://ordermiddlefeast.com": {
+  "ids": [
+   "bergen-middle-feast"
+  ],
+  "hits": [],
+  "len": 1475
+ },
+ "https://tkotaconj.com": {
+  "ids": [
+   "bergen-tko-taco"
+  ],
+  "hits": [],
+  "len": 286
+ },
+ "http://taco185.com": {
+  "ids": [
+   "bergen-taco-185"
+  ],
+  "hits": [],
+  "len": 1071
+ },
+ "https://hummuselite.com": {
+  "ids": [
+   "bergen-hummus-elite"
+  ],
+  "hits": [],
+  "len": 779
+ },
+ "http://pressedelitesandwichbar.com": {
+  "ids": [
+   "bergen-pressed-elite-sandwich-bar"
+  ],
+  "hits": [],
+  "len": 1097
+ },
+ "https://www.chickiesteaneck.com": {
+  "ids": [
+   "bergen-chickies"
+  ],
+  "hits": [],
+  "len": 1726
+ },
+ "http://chopstixusa.com": {
+  "ids": [
+   "bergen-chopstix"
+  ],
+  "hits": [],
+  "len": 3666
+ },
+ "http://www.wok18.com": {
+  "ids": [
+   "bergen-wok-18"
+  ],
+  "hits": [],
+  "len": 1247
+ },
+ "https://www.sababagrill.com": {
+  "ids": [
+   "bergen-sababa-grill"
+  ],
+  "hits": [],
+  "len": 23
+ },
+ "http://perfectpitanj.com": {
+  "ids": [
+   "bergen-perfect-pita"
+  ],
+  "hits": [],
+  "len": 6725
+ },
+ "https://www.noahsark.net": {
+  "ids": [
+   "bergen-noah-s-ark"
+  ],
+  "hits": [],
+  "len": 692
+ },
+ "http://www.heimishfood.com": {
+  "ids": [
+   "bergen-heimish"
+  ],
+  "hits": [],
+  "len": 24344
+ },
+ "https://www.maadan.com": {
+  "ids": [
+   "bergen-ma-adan"
+  ],
+  "hits": [],
+  "len": 1476
+ },
+ "https://metsuyanteaneck.com": {
+  "ids": [
+   "bergen-sushi-metsuyan"
+  ],
+  "hits": [],
+  "len": 1946
+ },
+ "https://rocknrolltogo.com": {
+  "ids": [
+   "bergen-rock-n-roll-sushi-noodle-bar"
+  ],
+  "hits": [],
+  "len": 1120
+ },
+ "http://www.lcdnava.com": {
+  "ids": [
+   "bergen-la-cucina-di-nava"
+  ],
+  "hits": [],
+  "len": 1382
+ },
+ "https://benjyskosherpizza.com": {
+  "ids": [
+   "bergen-benjy-s-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 3442
+ },
+ "https://www.zevysnj.com": {
+  "ids": [
+   "bergen-zevy-s-pizza"
+  ],
+  "hits": [],
+  "len": 2187
+ },
+ "http://danaspizzanj.com": {
+  "ids": [
+   "bergen-dana-s-pizza"
+  ],
+  "hits": [],
+  "len": 292
+ },
+ "http://www.ejsplacenj.com": {
+  "ids": [
+   "bergen-ej-s-place"
+  ],
+  "hits": [],
+  "len": 1595
+ },
+ "https://ordersammysteaneck.com": {
+  "ids": [
+   "bergen-sammy-s-new-york-bagels"
+  ],
+  "hits": [],
+  "len": 1882
+ },
+ "https://www.thecafedemi.com": {
+  "ids": [
+   "bergen-cafe-demi"
+  ],
+  "hits": [],
+  "len": 2994
+ },
+ "http://lazybean-cafe.com": {
+  "ids": [
+   "bergen-lazy-bean-cafe"
+  ],
+  "hits": [],
+  "len": 4301
+ },
+ "https://www.thejavanut.com": {
+  "ids": [
+   "bergen-java-nut"
+  ],
+  "hits": [],
+  "len": 1108
+ },
+ "https://www.justeaneck.com": {
+  "ids": [
+   "bergen-jus-by-julie"
+  ],
+  "hits": [],
+  "len": 3614
+ },
+ "https://velvetcrushnj.com": {
+  "ids": [
+   "bergen-velvet-crush"
+  ],
+  "hits": [],
+  "len": 4618
+ },
+ "http://www.thedejavubakery.com": {
+  "ids": [
+   "bergen-deja-vu-bakery"
+  ],
+  "hits": [],
+  "len": 1108
+ },
+ "http://www.zadiesbakeshop.com": {
+  "ids": [
+   "bergen-zadies-bake-shop"
+  ],
+  "hits": [],
+  "len": 10531
+ },
+ "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html": {
+  "ids": [
+   "bergen-nothing-bundt-cakes"
+  ],
+  "hits": [
+   {
+    "page": "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html",
+    "text": "My Cart\n❄HOLIDAY GIFT GUIDE\n🎂BIRTHDAYS\n🥂NEW YEAR'S EVE\nCAKES\nBUNDT CAKES\nBundt, Big Bundt & Tiered\nBUNDTLETS\nPersonal Bundt Cakes\nBUNDTINIS® BY THE DOZEN\nMini Bundt Cakes\nGLUTEN-FREE"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html",
+    "text": "Seasonal Bundtinis®\n$33.45\nOrder Now\nHello New Year\n$43.85\nOrder Now\nCake in a Bakery Box\n$32.85\nOrder Now\nShop All Cakes\nBundtastic Rewards\nFree Bundtlet on your birthday"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html",
+    "text": "Assorted bundtinis\nAn individual bundtlet on a plate\nBundt cakes in various sizes\nNew Year's Eve decorated bundt cake\nFootball and Fan Finger Foam Decorated Bundt Cake\nFlower Decorated Bundt Cake\nBirthday Decorated Bundt Cake\nTOPS Malibu Sparklers Candles\nTOPS Malibu Sparklers Candles\nSmall Balloon Bouquet\nSmall Balloon Bouquet\nBlue Serving Packs"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/find-a-bakery/nj/paramus/bakery-438.html",
+    "text": "Sparkle Hats and Poms Bundtinis\nCinnamon Roll Big Bundt in a Bakery Box\nSeasonal Bundtinis®\nHello New Year\nCake in a Bakery Box\nBirthday Bundtlet\nCatering\nFundraising\nRed Velvet\nChocolate Chocolate Chip\nWhite Chocolate Raspberry\nConfetti"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/holiday/bundtember/",
+    "text": "Get tablescape inspiration for every holiday\ncelebration.\nWATCH VIDEO\nFrom Santa's Plate to Ringing in the New Year\nMake your holiday festivities fun and flavorful with Bundtinis®.\nBUY BUNDTINIS\n®\nFEATURED RECIPE\nBread Pudding Demo\nTurn your leftover Bundt Cake\ninto a new delicious dish.\nFEATURED RECIPE"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/holiday/bundtember/",
+    "text": "Play button icon\nA holiday table centerpiece with a Bundt cake with cream cheese frosting and a Santa hat topper, surrounded by greenery, berries, and Bundtinis® at place settings.\nPlay button icon\nBundtinis® with cream cheese frosting topped with New Year's party hat picks on a black cake stand, with a Happy New Year sign and confetti.\nBread pudding baked in a white dish, dusted with powdered sugar.\nPlay button icon\nA layered cake trifle in a glass bowl with cherries and white chocolate curls.\nPlay button icon\nA tower of Bundt cakes and Bundtinis® styled for Hanukkah.\nA Bundt cake decorated for Hanukkah.\nGift icon\nSnowman icon"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/holiday/bundtember/",
+    "text": "A Bundtlet with cream cheese frosting on a plate next to champagne flutes and a wrapped gift.\nIllustrated holiday gift tags in teal and red, including ornament shapes and a JOY tag.\nA printable Make the Perfect Amount party planning cheat sheet.\nA printable New Year, New Joy goals for 2027 worksheet.\nA printable Wishlist for Santa form on a red background.\nA printable snowman coloring page\nCompany Logo\nPowered by Onetrust"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/holiday/new-years/",
+    "text": "GIFT CARDS\nSHOP ALL GIFTS\nFUNDRAISING\nHome  Holiday  New Year's\nRING IN THE NEW YEAR WITH\nBUNDT CAKES\nNew Year's Cakes\nRing in the new year with cake! Our delicious Bundt cakes, Bundtlets, and Bundtinis® are the perfect treats to end your New Year's Eve celebrations on a sweet note.\nNew Year's FAQs\nWhat is an easy dessert for a New Year's Eve party?\nWhat should I bring to a New Year's Eve party as a host gift?\nWhich Nothing Bundt Cakes flavors are available for New Year's?"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/holiday/new-years/",
+    "text": "What is an easy dessert for a New Year's Eve party?\nWhat should I bring to a New Year's Eve party as a host gift?\nWhich Nothing Bundt Cakes flavors are available for New Year's?\nHow much cake do I need for a New Year's party?\nAre Nothing Bundt Cakes Bakeries open on holidays?\nShop\nAll Cakes\nOccasions\nPromotion Details\nGift Cards\nFind a Bakery\nCorporate Gifting"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/occasions/holidays/",
+    "text": "SHOP ALL GIFTS\nFUNDRAISING\nHome  Occasions  Holidays\nA HAPPY NEW YEAR STARTS\nWITH CAKE\nHoliday Cakes\nMake every holiday extra special with indulgent cakes, festive cake decorations and other party supplies.\nShop Other Holiday Cakes\nSt. Patrick's Day\nEaster\nHalloween\nThanksgiving"
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/product/hello-new-year-bundt-cake/?bakery=438",
+    "text": "GIFT CARDS\nSHOP ALL GIFTS\nFUNDRAISING\nHello New Year\nSkip to the end of the images gallery\nCustomize your cake and see it update instantly!\nSkip to the beginning of the images gallery\nHello New Year\n-\n+\nAdd to Cart\nWelcome the new year with a sweet countdown! Topped with a festive clock and two metallic sparklers, this late-night treat will certainly add a spark to your celebrations."
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/product/hello-new-year-bundt-cake/?bakery=438",
+    "text": "Add to Cart\nWelcome the new year with a sweet countdown! Topped with a festive clock and two metallic sparklers, this late-night treat will certainly add a spark to your celebrations.\nOur Decorated Bundt Cakes are gift-wrapped in cellophane for a unique and beautiful presentation.\nPerfect for: New Year's Eve Parties, New Year's Birthdays\nCake Care\nSTORING AND SERVING YOUR BUNDT CAKE\n1.\nOur cake is precious cargo! Keep box level, upright and cool.\n2.\nRemove any plastic wrap from the cake while cold.\n3.\nKeep refrigerated until a couple of hours before serving."
+   },
+   {
+    "page": "https://www.nothingbundtcakes.com/product/hello-new-year-bundt-cake/?bakery=438",
+    "text": "Account\nLog Out\nmain product photo\nHello New Year\nHello New Year Bundt Cake\nHello New Year\nHello New Year Bundt Cake\nBundt Cakes on cake stands\nCompany Logo\nPowered by Onetrust"
+   }
+  ],
+  "len": 5897
+ },
+ "http://chickiesfood.com": {
+  "ids": [
+   "bergen-chickies-american-dream"
+  ],
+  "hits": [],
+  "len": 1726
+ },
+ "http://www.churrasko.com": {
+  "ids": [
+   "monsey-churrasko-grill-house"
+  ],
+  "hits": [],
+  "len": 294
+ },
+ "http://www.firesidekosher.com": {
+  "ids": [
+   "monsey-fireside-kosher"
+  ],
+  "hits": [],
+  "len": 1620
+ },
+ "https://www.primaverakosher.com": {
+  "ids": [
+   "monsey-primavera-cafe-restaurant"
+  ],
+  "hits": [],
+  "len": 306
+ },
+ "http://www.ridgesteakhouse.com": {
+  "ids": [
+   "monsey-the-ridge-steakhouse"
+  ],
+  "hits": [],
+  "len": 2871
+ },
+ "http://rsvpny.com": {
+  "ids": [
+   "monsey-rsvp-new-york"
+  ],
+  "hits": [],
+  "len": 2823
+ },
+ "https://peppercrust.com": {
+  "ids": [
+   "monsey-peppercrust-steakhouse"
+  ],
+  "hits": [],
+  "len": 1820
+ },
+ "http://www.dinemontpellier.com": {
+  "ids": [
+   "monsey-montpellier"
+  ],
+  "hits": [],
+  "len": 306
+ },
+ "http://monseybbq.com": {
+  "ids": [
+   "monsey-monsey-barbeque"
+  ],
+  "hits": [],
+  "len": 764
+ },
+ "https://thedinerny.com": {
+  "ids": [
+   "monsey-the-diner"
+  ],
+  "hits": [],
+  "len": 4454
+ },
+ "http://glattkyo.com": {
+  "ids": [
+   "monsey-kyo"
+  ],
+  "hits": [],
+  "len": 690
+ },
+ "https://lebrickrestaurant.com": {
+  "ids": [
+   "monsey-le-brick"
+  ],
+  "hits": [],
+  "len": 1503
+ },
+ "https://kapaonow.com": {
+  "ids": [
+   "monsey-kapao-by-wok-tov"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://kapaonow.com/\nCall log:\n  - navigating to \"https://kapaonow.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "http://kcwesley.com": {
+  "ids": [
+   "monsey-kc-grill-family-restaurant"
+  ],
+  "hits": [],
+  "len": 550
+ },
+ "https://bonsaikosher.com": {
+  "ids": [
+   "monsey-bonsai",
+   "lakewood-bonsai"
+  ],
+  "hits": [],
+  "len": 292
+ },
+ "http://www.koshercastleny.com": {
+  "ids": [
+   "monsey-kosher-castle"
+  ],
+  "hits": [],
+  "len": 1889
+ },
+ "https://www.chicknchuck.com": {
+  "ids": [
+   "monsey-chick-n-chuck"
+  ],
+  "hits": [],
+  "len": 2241
+ },
+ "http://chicknhaus.online": {
+  "ids": [
+   "monsey-chick-n-h-us"
+  ],
+  "hits": [],
+  "len": 294
+ },
+ "https://www.smashhouseburgers.com": {
+  "ids": [
+   "monsey-smash-house-burgers"
+  ],
+  "hits": [],
+  "len": 6812
+ },
+ "https://olympiapita.com": {
+  "ids": [
+   "monsey-olympia-pita"
+  ],
+  "hits": [],
+  "len": 290
+ },
+ "http://www.sdny.store": {
+  "ids": [
+   "monsey-shawarma-delight"
+  ],
+  "hits": [],
+  "len": 669
+ },
+ "https://www.pitalandmonsey.com": {
+  "ids": [
+   "monsey-pita-land"
+  ],
+  "hits": [],
+  "len": 1558
+ },
+ "https://glattgeshmak.com": {
+  "ids": [
+   "monsey-glatt-geshmak-monsey"
+  ],
+  "hits": [],
+  "len": 293
+ },
+ "https://krispybygg.com": {
+  "ids": [
+   "monsey-krispy-by-gg"
+  ],
+  "hits": [],
+  "len": 288
+ },
+ "http://www.monseytakeout.com": {
+  "ids": [
+   "monsey-monsey-kosher-take-out"
+  ],
+  "hits": [],
+  "len": 731
+ },
+ "https://aldilapizzeriabistro.netwaiter.com": {
+  "ids": [
+   "monsey-al-di-la-pizzeria-italian-bistro"
+  ],
+  "hits": [],
+  "len": 328
+ },
+ "https://manchepani.com": {
+  "ids": [
+   "monsey-manche-pani"
+  ],
+  "hits": [],
+  "len": 1762
+ },
+ "http://www.shelispizza.com": {
+  "ids": [
+   "monsey-sheli-s-pizza-town-square"
+  ],
+  "hits": [],
+  "len": 756,
+  "err": "Error: site took over 45 s"
+ },
+ "https://yummys.pizza": {
+  "ids": [
+   "monsey-yummy-s-pizza"
+  ],
+  "hits": [
+   {
+    "page": "https://yummys.pizza/",
+    "text": "|\nAll rights Reserved ®\nfunction onEmbedLoad() {\ninitEmbed([null,null,null,null,null,[[[2,\"spotlit\",null,null,null,null,null,[null,null,null,null,null,null,null,null,null,null,11,null,[null,null,null,null,null,null,null,null,null,null,null,null,null,1]]]],null,null,[[null,null,null,null,null,null,null,null,null,null,null,null,null,[[[\"9926751136957299255\",\"2472191207104423356\"],\"/g/11f5dywlgv\",null,[411082876,3554317966],null,null,null,null,null,null,null,null,null,null,\"gcid:pizza_restaurant\"],0,0,null,null,0,null,0,0]]]],null,[\"en\",\"ru\"],[null,null,null,\"/maps/api/js/ApplicationService.GetEntityDetails\",\"/maps/embed/upgrade204\",null,\"/maps/embed/record204\"],null,null,null,null,null,null,null,null,\"lhU1a-v6B6K3qtsPyN3l6QU\",null,null,null,[[[12024.82440220607,-74.064933,41.1082876],null,null,13.10000038146973],null,0,[[\"0x89c2e7909c0b7a37:0x224efccdfc4da5bc\",\"Yummy's Pizza - Monsey, 54 N"
+   }
+  ],
+  "len": 4946,
+  "err": "Error: site took over 45 s"
+ },
+ "https://www.chaipizzasushi.com": {
+  "ids": [
+   "monsey-chai-pizza"
+  ],
+  "hits": [],
+  "len": 437
+ },
+ "https://seasonsxpress.com": {
+  "ids": [
+   "monsey-seasons-express"
+  ],
+  "hits": [],
+  "len": 1537
+ },
+ "https://bravokosherpizza.com": {
+  "ids": [
+   "monsey-bravo-pizza"
+  ],
+  "hits": [],
+  "len": 5501,
+  "err": "Error: site took over 45 s"
+ },
+ "http://shiraz.pizza": {
+  "ids": [
+   "monsey-shiraz-pizza-sushi"
+  ],
+  "hits": [],
+  "len": 1273
+ },
+ "https://www.piesnfriesny.com": {
+  "ids": [
+   "monsey-pies-n-fries-airmont",
+   "monsey-pies-n-fries-pomona"
+  ],
+  "hits": [
+   {
+    "page": "https://www.piesnfriesny.com/",
+    "text": "11 AM – 2 PM\nSaturday night\n1 hour after Shabbos – 11 PM\nNew Year's Eve (Thu Dec 31): Pomona closes at 7 PM.\nOrder\nCall\nDirections\nAt Hive Discount\nAIRMONT\n250 NY-59, Airmont, NY 10901\nOpen now · closes 7 PM\nSunday – Wednesday"
+   },
+   {
+    "page": "https://www.piesnfriesny.com/contact-us",
+    "text": "11 AM – 2 PM\nSaturday night\n6:30 – 11 PM\nNew Year's Eve (Thu Dec 31): Pomona closes at 7 PM.\nAirmont (at Hive Discount)\n250 NY-59, Airmont, NY 10901\nSunday – Wednesday\n8:30 AM – 7 PM\nThursday\n8:30 AM – 7:30 PM\nFriday\n8:30 AM – 2 PM"
+   }
+  ],
+  "len": 3501
+ },
+ "https://yoffeecoffee.com": {
+  "ids": [
+   "monsey-yoffee-coffee"
+  ],
+  "hits": [],
+  "len": 4005
+ },
+ "https://www.havajavaonline.com": {
+  "ids": [
+   "monsey-hava-java-town-square"
+  ],
+  "hits": [],
+  "len": 733
+ },
+ "https://bitescafeny.com": {
+  "ids": [
+   "monsey-bites-cafe"
+  ],
+  "hits": [],
+  "len": 1107
+ },
+ "http://www.r-kafe.com": {
+  "ids": [
+   "monsey-r-kafe"
+  ],
+  "hits": [],
+  "len": 1166
+ },
+ "http://piesnfries.com": {
+  "ids": [
+   "monsey-the-hive-cafe"
+  ],
+  "hits": [
+   {
+    "page": "https://www.piesnfriesny.com/",
+    "text": "11 AM – 2 PM\nSaturday night\n1 hour after Shabbos – 11 PM\nNew Year's Eve (Thu Dec 31): Pomona closes at 7 PM.\nOrder\nCall\nDirections\nAt Hive Discount\nAIRMONT\n250 NY-59, Airmont, NY 10901\nOpen now · closes 7 PM\nSunday – Wednesday"
+   },
+   {
+    "page": "https://www.piesnfriesny.com/contact-us",
+    "text": "11 AM – 2 PM\nSaturday night\n6:30 – 11 PM\nNew Year's Eve (Thu Dec 31): Pomona closes at 7 PM.\nAirmont (at Hive Discount)\n250 NY-59, Airmont, NY 10901\nSunday – Wednesday\n8:30 AM – 7 PM\nThursday\n8:30 AM – 7:30 PM\nFriday\n8:30 AM – 2 PM"
+   }
+  ],
+  "len": 3501
+ },
+ "https://rellacafe.com": {
+  "ids": [
+   "monsey-rella-cafe"
+  ],
+  "hits": [],
+  "len": 6494
+ },
+ "https://theacaibarcafe.com": {
+  "ids": [
+   "monsey-acai-bar-cafe-evergreen"
+  ],
+  "hits": [
+   {
+    "page": "https://theacaibarcafe.com/locations/monsey/",
+    "text": "Thursday\t9 AM – 11:30 PM\nFriday\t8:30 AM – 5 PM\nSaturday\t9:30 PM – 12 AM\nSaturday opens after Shabbos. Holiday hours may differ.\nDelivery\nGet Monsey acai bowls delivered through:\nOrder on\nUber Eats\nfor Monsey (opens in a new tab)\nOrder on\nPostmates\nfor Monsey (opens in a new tab)"
+   },
+   {
+    "page": "https://theacaibarcafe.com/locations/borough-park/",
+    "text": "Thursday\t9 AM – 11:30 PM\nFriday\t9 AM – 3 PM\nSaturday\t7 PM – 11:30 PM\nSaturday opens after Shabbos. Holiday hours may differ.\nDelivery\nGet Borough Park acai bowls delivered through:\nOrder on\nUber Eats\nfor Borough Park (opens in a new tab)\nOrder on\nDoorDash\nfor Borough Park (opens in a new tab)"
+   }
+  ],
+  "len": 3444
+ },
+ "https://locations.ritasice.com/ny/monsey/1417": {
+  "ids": [
+   "monsey-rita-s-italian-ice"
+  ],
+  "hits": [],
+  "len": 4795
+ },
+ "https://playabowls.com/location/fulton-street-nyc": {
+  "ids": [
+   "nyc-playa-bowls-fidi"
+  ],
+  "hits": [],
+  "len": 1636
+ },
+ "https://zoareskoshergrill.com": {
+  "ids": [
+   "nyc-zoares-kosher-grill"
+  ],
+  "hits": [],
+  "len": 3061
+ },
+ "https://justmunch.com": {
+  "ids": [
+   "nyc-just-munch"
+  ],
+  "hits": [],
+  "len": 286
+ },
+ "http://lagmanloungeny.com": {
+  "ids": [
+   "nyc-lagman-lounge"
+  ],
+  "hits": [],
+  "len": 3663
+ },
+ "https://flkexp.com": {
+  "ids": [
+   "bergen-kosher-express"
+  ],
+  "hits": [],
+  "len": 1902
+ },
+ "https://koshercafecorner.com": {
+  "ids": [
+   "bergen-cafe-corner"
+  ],
+  "hits": [],
+  "len": 728
+ },
+ "https://www.effyscafe.com": {
+  "ids": [
+   "nyc-effy-s-cafe"
+  ],
+  "hits": [],
+  "len": 4002
+ },
+ "https://effyscafe.com/locations/columbus-ave": {
+  "ids": [
+   "nyc-effy-s-cafe-patisserie-columbus"
+  ],
+  "hits": [],
+  "len": 3769
+ },
+ "https://www.effyscafeonyork.com": {
+  "ids": [
+   "nyc-effy-s-cafe-on-york"
+  ],
+  "hits": [],
+  "len": 2680
+ },
+ "https://patis.com": {
+  "ids": [
+   "nyc-patis-bakery-uws"
+  ],
+  "hits": [],
+  "len": 3534
+ },
+ "https://hummuskitchen.com/upper-east-side": {
+  "ids": [
+   "nyc-hummus-kitchen"
+  ],
+  "hits": [],
+  "len": 12426
+ },
+ "https://www.bandhdairykosher.com": {
+  "ids": [
+   "nyc-b-h-dairy"
+  ],
+  "hits": [
+   {
+    "page": "https://www.bandhdairykosher.com/",
+    "text": "&ldquo;Besties 🫶💕 @bandhdairy @visitmaine&rdquo;\n☔️ Hey everyone. Happy Christmas Eve. We are closed today due to weather and tomorrow for Christmas Day. See you on the 26th for breakfast!\nMerry Christmas from B&amp;H Dairy!\nBelow are our Christmas holiday hours:\nChristmas Eve &bull; December 24\nRestaurant: 7 AM-5 PM\nApp Delivery &amp; Pick-Up: 8 AM-4 PM\nChristmas Day &bull; December 25\nCLOSED\nHahhah&rsquo;s private party at B&amp;H last Thursday night!\n&mdash;\nHost Your Next Celebration at B&amp;H Dairy!"
+   },
+   {
+    "page": "https://www.bandhdairykosher.com/",
+    "text": "Host Your Next Celebration at B&amp;H Dairy!\nYes! B&amp;H is available for private evening parties for up to 20-35 guests. We&rsquo;ll serve your favorite B&amp;H Dairy dishes, prov\nB&amp;H Dairy\nHoliday Hours\nChristmas Eve &bull; December 24\nRestaurant: 7 AM-5 PM\nApp Delivery &amp; Pick-Up: 8 AM-4 PM\nChristmas Day &bull; December 25\nCLOSED\nNew Year&rsquo;s Eve &bull; December 31\nRestaurant: 7 AM-5 PM\nApp Delivery &amp; Pick-"
+   }
+  ],
+  "len": 9176
+ },
+ "https://fortunanyc.com": {
+  "ids": [
+   "nyc-fortuna-nyc"
+  ],
+  "hits": [],
+  "len": 3609
+ },
+ "https://www.anixinyc.com": {
+  "ids": [
+   "nyc-anixi"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.anixinyc.com/\nCall log:\n  - navigating to \"https://www.anixinyc.com/\", waiting until \"domcontentl"
+ },
+ "https://lebasquenyc.com": {
+  "ids": [
+   "nyc-le-basque"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://lebasquenyc.com/\nCall log:\n  - navigating to \"https://lebasquenyc.com/\", waiting until \"domcontentloa"
+ },
+ "https://willownewyork.com": {
+  "ids": [
+   "nyc-willow-vegan-bistro"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://willownewyork.com/\nCall log:\n  - navigating to \"https://willownewyork.com/\", waiting until \"domconten"
+ },
+ "https://www.colettanyc.com": {
+  "ids": [
+   "nyc-coletta"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.colettanyc.com/\nCall log:\n  - navigating to \"https://www.colettanyc.com/\", waiting until \"domcont"
+ },
+ "https://beyondsushi.com/locations/w-37th-street": {
+  "ids": [
+   "nyc-beyond-sushi"
+  ],
+  "hits": [],
+  "len": 0,
+  "err": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://beyondsushi.com/locations/w-37th-street\nCall log:\n  - navigating to \"https://beyondsushi.com/location"
+ },
+ "https://www.veganbodhi.com": {
+  "ids": [
+   "nyc-bodhi-kosher-vegetarian"
+  ],
+  "hits": [],
+  "len": 296
+ },
+ "https://www.falafelcrunch.com": {
+  "ids": [
+   "nyc-falafel-crunch"
+  ],
+  "hits": [],
+  "len": 583
+ },
+ "http://www.kingsolomonrestaurant.com": {
+  "ids": [
+   "nyc-king-solomon-palace"
+  ],
+  "hits": [],
+  "len": 4182
+ },
+ "https://kosherhutofbrooklyn.netwaiter.com": {
+  "ids": [
+   "nyc-kosher-hut-of-brooklyn"
+  ],
+  "hits": [],
+  "len": 327
+ },
+ "https://batyaskitchen.com": {
+  "ids": [
+   "nyc-batya-s-kitchen-2go"
+  ],
+  "hits": [],
+  "len": 1673
+ },
+ "https://www.renkosher.com": {
+  "ids": [
+   "nyc-ren"
+  ],
+  "hits": [],
+  "len": 1795
+ },
+ "https://eshkosherpizza.com": {
+  "ids": [
+   "nyc-esh-kosher-pizza"
+  ],
+  "hits": [
+   {
+    "page": "https://eshkosherpizza.com/",
+    "text": "11:00 AM–2:00 PM\nSaturday\n6:30 PM–11:30 PM\nHours match our online ordering schedule. Call for holiday hours.\nBRING ESH\nTO THE TABLE.\nBring ESH Kosher Pizza to your table with salad trays, pastas, baked dishes, and wrap platters. Salad and pasta trays measure 9 × 13 inches and serve 6–8 people.\nExplore catering\nGOOD TO KNOW\nYOUR QUESTIONS.\nWhere is ESH Kosher Pizza?\nWhat is on the ESH menu?"
+   },
+   {
+    "page": "https://eshkosherpizza.com/visit/",
+    "text": "11:00 AM–2:00 PM\nSaturday\n6:30 PM–11:30 PM\nHours match our online ordering schedule. Call for holiday hours.\nGET IN TOUCH.\n347-312-3460\nMenu information\nFIND ESH ON THE MAP.\nOpen directions in Google Maps\nHUNGRY?\nThe oven’s already hot.\nORDER NOW"
+   }
+  ],
+  "len": 3986
+ },
+ "http://chinaglatt.com": {
+  "ids": [
+   "nyc-china-glatt"
+  ],
+  "hits": [],
+  "len": 9324
+ },
+ "https://mealmart.netwaiter.com": {
+  "ids": [
+   "nyc-meal-mart"
+  ],
+  "hits": [],
+  "len": 305
+ },
+ "https://kaffkafe.com": {
+  "ids": [
+   "nyc-kaff-kafe"
+  ],
+  "hits": [],
+  "len": 3268
+ },
+ "http://www.citycafekosher.com": {
+  "ids": [
+   "nyc-city-cafe-kosher"
+  ],
+  "hits": [],
+  "len": 1687
+ },
+ "http://mermelstein-takeout.keeq.io": {
+  "ids": [
+   "nyc-mermelstein-takeout"
+  ],
+  "hits": [],
+  "len": 314
+ },
+ "http://bellunocafe.com": {
+  "ids": [
+   "nyc-belluno-cafe"
+  ],
+  "hits": [],
+  "len": 3247
+ },
+ "https://www.pizzaheightsbk.com": {
+  "ids": [
+   "nyc-pizza-heights-on-albany"
+  ],
+  "hits": [],
+  "len": 894
+ },
+ "https://sipsalt419.com": {
+  "ids": [
+   "nyc-sips-salt"
+  ],
+  "hits": [],
+  "len": 1202
+ },
+ "https://www.panini45lee.com": {
+  "ids": [
+   "nyc-panini-la-cafe"
+  ],
+  "hits": [],
+  "len": 1220
+ },
+ "http://cafeaulee.com": {
+  "ids": [
+   "nyc-caf-au-lee"
+  ],
+  "hits": [],
+  "len": 705
+ },
+ "https://www.cafe28ny.com": {
+  "ids": [
+   "nyc-caf-28"
+  ],
+  "hits": [],
+  "len": 1646
+ },
+ "https://cravebrooklyn.netlify.app": {
+  "ids": [
+   "nyc-crave-sourdough"
+  ],
+  "hits": [],
+  "len": 7501
+ },
+ "http://willibagel.com": {
+  "ids": [
+   "nyc-williamsburg-bagel-bakery"
+  ],
+  "hits": [],
+  "len": 1133,
+  "err": "Error: site took over 45 s"
+ },
+ "https://cafe28ny.com": {
+  "ids": [
+   "nyc-tower-cafe"
+  ],
+  "hits": [],
+  "len": 1646
+ },
+ "https://neighbors.coffee": {
+  "ids": [
+   "nyc-happy-neighbors"
+  ],
+  "hits": [],
+  "len": 939
+ },
+ "http://www.riverdalecornercafe.com": {
+  "ids": [
+   "nyc-corner-cafe-bakery"
+  ],
+  "hits": [],
+  "len": 756
+ },
+ "https://www.silkspoonsi.com": {
+  "ids": [
+   "nyc-silk-spoon"
+  ],
+  "hits": [],
+  "len": 1275
+ },
+ "http://www.anjuliny.com": {
+  "ids": [
+   "five-anju"
+  ],
+  "hits": [],
+  "len": 291
+ },
+ "https://bagelboys.godaddysites.com": {
+  "ids": [
+   "five-bagel-boys"
+  ],
+  "hits": [],
+  "len": 927
+ },
+ "http://barbacoany.com": {
+  "ids": [
+   "five-barbacoa-artisanal-burger-house"
+  ],
+  "hits": [],
+  "len": 3995
+ },
+ "https://orderbogopizza.com": {
+  "ids": [
+   "five-bogo-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 1681
+ },
+ "https://burgerspotny.com": {
+  "ids": [
+   "five-burger-spot"
+  ],
+  "hits": [],
+  "len": 6617
+ },
+ "https://chachaschicken.com": {
+  "ids": [
+   "five-chacha-s-chicken"
+  ],
+  "hits": [],
+  "len": 2165
+ },
+ "http://www.domalandsea.com": {
+  "ids": [
+   "five-doma-land-sea"
+  ],
+  "hits": [],
+  "len": 1406
+ },
+ "https://www.holyschnitzel.com/locations/cedarhurst-ny": {
+  "ids": [
+   "five-holy-schnitzel-cedarhurst"
+  ],
+  "hits": [],
+  "len": 882
+ },
+ "http://www.juscedarhurst.com": {
+  "ids": [
+   "five-jus-by-julie"
+  ],
+  "hits": [],
+  "len": 3604
+ },
+ "https://ondasnyc.com": {
+  "ids": [
+   "five-ondas-by-fuego"
+  ],
+  "hits": [],
+  "len": 844
+ },
+ "https://www.smashhouseburgers.com/locations/new-york/5-towns-ny": {
+  "ids": [
+   "five-smash-house-burgers"
+  ],
+  "hits": [],
+  "len": 3939
+ },
+ "https://stopwokandroll.net": {
+  "ids": [
+   "five-stop-wok-roll"
+  ],
+  "hits": [],
+  "len": 3206
+ },
+ "http://www.uppercrust5towns.com": {
+  "ids": [
+   "five-the-upper-crust"
+  ],
+  "hits": [],
+  "len": 2275
+ },
+ "http://unclemochi.com": {
+  "ids": [
+   "five-uncle-mochi-cafe"
+  ],
+  "hits": [],
+  "len": 3341
+ },
+ "http://geffenglatt.com": {
+  "ids": [
+   "five-geffen-glatt"
+  ],
+  "hits": [],
+  "len": 1151
+ },
+ "http://www.laffabarandgrill.com": {
+  "ids": [
+   "five-laffa-bar-grill"
+  ],
+  "hits": [],
+  "len": 4747
+ },
+ "https://ahuvasgrillexpress.com": {
+  "ids": [
+   "five-ahuva-s-grill-express"
+  ],
+  "hits": [],
+  "len": 3379,
+  "err": "Error: site took over 45 s"
+ },
+ "http://beanandberryny.com": {
+  "ids": [
+   "five-bean-berry"
+  ],
+  "hits": [],
+  "len": 1769
+ },
+ "https://bellagiocafeny.com": {
+  "ids": [
+   "five-bellagio-cafe"
+  ],
+  "hits": [
+   {
+    "page": "https://www.bellagiocafeny.com/",
+    "text": "Plate with burrata cheese, grilled peaches, cherry tomatoes, arugula, and balsamic glaze dressing.\nSalad with grilled peaches, cherry tomatoes, greens, nuts, and burrata cheese topped with balsamic glaze.\nKashrus certificate from the Vaad Hakashrus of the Five Towns for Bellagio Cafe NY, 345 Central Ave\nBellagio Café kashrus certification, valid until Dec 31 2026\nBellagio Cafe logo with a stylized letter B inside a decorative green emblem.\nBellagio Care logo with a decorative B emblem above the text.\nBrand Logo"
+   }
+  ],
+  "len": 7449
+ },
+ "https://chosenisland.netwaiter.com": {
+  "ids": [
+   "five-cho-sen-island"
+  ],
+  "hits": [],
+  "len": 312
+ },
+ "https://www.getsauce.com/order/site/giant-bagel": {
+  "ids": [
+   "five-giant-bagel"
+  ],
+  "hits": [],
+  "len": 3240
+ },
+ "https://grazebrands.com/graze-smokehouse": {
+  "ids": [
+   "five-graze-smokehouse"
+  ],
+  "hits": [],
+  "len": 2314
+ },
+ "https://hibanahibachi.com": {
+  "ids": [
+   "five-hibana"
+  ],
+  "hits": [],
+  "len": 3079
+ },
+ "https://mgcraftkitchen.com": {
+  "ids": [
+   "five-mg-craft-kitchen"
+  ],
+  "hits": [],
+  "len": 1012
+ },
+ "http://muscatglatt.com": {
+  "ids": [
+   "five-muscat-glatt"
+  ],
+  "hits": [],
+  "len": 7061
+ },
+ "https://prime-bistro.com": {
+  "ids": [
+   "five-prime-bistro"
+  ],
+  "hits": [],
+  "len": 1307
+ },
+ "https://sushitokyo.com/location/sushi-tokyo-long-island": {
+  "ids": [
+   "five-sushi-tokyo-lawrence"
+  ],
+  "hits": [],
+  "len": 6557
+ },
+ "https://patisseriecafeusa.com": {
+  "ids": [
+   "five-patisserie-cafe"
+  ],
+  "hits": [],
+  "len": 3150
+ },
+ "https://www.capriny.com": {
+  "ids": [
+   "five-capri"
+  ],
+  "hits": [
+   {
+    "page": "https://www.capriny.com/",
+    "text": "•\n•\n#foodie #InstaFood #food #cafe #Yum #EatLocal #restaurant #coffee #dinner #brunch\nWow, what a half-year it’s been! We appreciate all our loyal customers and will continue to grow, serving delicious food and creating great memories. Wishing you all a happy and sweet New Year\nThis is just the beginning.\n•\n•\n•\n#food #FoodLovers #CafeLife #Yum #EatLocal #restaurant #coffee #holiday #dinner #lunch\nWow, what a half-year it’s been! We appreciate all our loyal customers and will continue to grow, serving delicious food and creating great memories. Wishing you all a happy and sweet New Year\nThis is just the beginning.\n•"
+   }
+  ],
+  "len": 14960
+ },
+ "https://gottagettabagelny.com": {
+  "ids": [
+   "five-gotta-getta-bagel"
+  ],
+  "hits": [],
+  "len": 7240
+ },
+ "https://munchysgrillny.com": {
+  "ids": [
+   "five-munchy-s-grill"
+  ],
+  "hits": [],
+  "len": 2389,
+  "err": "Error: site took over 45 s"
+ },
+ "https://www.pizzapiousmenu.com": {
+  "ids": [
+   "five-pizza-pious"
+  ],
+  "hits": [],
+  "len": 5510
+ },
+ "https://thatsushispot5towns.com": {
+  "ids": [
+   "five-that-sushi-spot-woodmere"
+  ],
+  "hits": [],
+  "len": 1306
+ },
+ "http://www.passaicjerusalempizza.com": {
+  "ids": [
+   "passaic-jerusalem-pizza-falafel"
+  ],
+  "hits": [],
+  "len": 5834
+ },
+ "http://www.kingofdelancey.com": {
+  "ids": [
+   "passaic-king-of-delancey"
+  ],
+  "hits": [],
+  "len": 710
+ },
+ "http://bagelmunch.com": {
+  "ids": [
+   "passaic-bagel-munch"
+  ],
+  "hits": [],
+  "len": 1565
+ },
+ "https://micafepassaic.com": {
+  "ids": [
+   "passaic-mi-cafe"
+  ],
+  "hits": [],
+  "len": 6167
+ },
+ "http://www.mainingredientpassaic.com": {
+  "ids": [
+   "passaic-main-ingredient"
+  ],
+  "hits": [],
+  "len": 355
+ },
+ "http://glatthouse.com": {
+  "ids": [
+   "passaic-glatt-house"
+  ],
+  "hits": [],
+  "len": 136
+ },
+ "https://lighthousecafenj.com": {
+  "ids": [
+   "passaic-lighthouse-cafe"
+  ],
+  "hits": [],
+  "len": 1510
+ },
+ "https://locations.ritasice.com/nj/passaic/1553": {
+  "ids": [
+   "passaic-rita-s-italian-ice"
+  ],
+  "hits": [],
+  "len": 4812
+ },
+ "https://charqnj.com": {
+  "ids": [
+   "lakewood-char-q"
+  ],
+  "hits": [],
+  "len": 1014
+ },
+ "http://www.bordeauxnj.com": {
+  "ids": [
+   "lakewood-bordeaux"
+  ],
+  "hits": [],
+  "len": 2364
+ },
+ "https://mikeschicken.com": {
+  "ids": [
+   "lakewood-mike-s-chicken"
+  ],
+  "hits": [],
+  "len": 7816
+ },
+ "http://www.circalakewood.com": {
+  "ids": [
+   "lakewood-circa"
+  ],
+  "hits": [],
+  "len": 1200
+ },
+ "http://entreerestaurant.com": {
+  "ids": [
+   "lakewood-entree"
+  ],
+  "hits": [],
+  "len": 974
+ },
+ "https://milkcrate.coffee": {
+  "ids": [
+   "lakewood-milk-crate-coffee"
+  ],
+  "hits": [],
+  "len": 387
+ },
+ "https://nickiseats.com": {
+  "ids": [
+   "lakewood-nicki-s"
+  ],
+  "hits": [],
+  "len": 13033
+ },
+ "https://www.prestopies.com": {
+  "ids": [
+   "lakewood-presto-pizza"
+  ],
+  "hits": [],
+  "len": 517
+ },
+ "http://paninicafenj.com": {
+  "ids": [
+   "lakewood-panini-cafe"
+  ],
+  "hits": [],
+  "len": 3601,
+  "err": "Error: site took over 45 s"
+ },
+ "https://www.pizzalehmenu.com": {
+  "ids": [
+   "lakewood-pizzaleh"
+  ],
+  "hits": [],
+  "len": 2624
+ },
+ "https://eatattaquito.com": {
+  "ids": [
+   "lakewood-taquito"
+  ],
+  "hits": [],
+  "len": 2890
+ },
+ "https://villagepizzasouth.toast.site": {
+  "ids": [
+   "lakewood-village-pizza-cafe-south"
+  ],
+  "hits": [],
+  "len": 316
+ },
+ "https://www.gelbsteinsbakery.com": {
+  "ids": [
+   "lakewood-gelbstein-s-bakery"
+  ],
+  "hits": [],
+  "len": 1370
+ },
+ "https://www.fcbagel.com": {
+  "ids": [
+   "lakewood-four-corners-kosher-bagel-county-line"
+  ],
+  "hits": [],
+  "len": 956
+ },
+ "http://fourcornersbagel.com": {
+  "ids": [
+   "lakewood-four-corners-kosher-bagel-james-st"
+  ],
+  "hits": [],
+  "len": 956
+ },
+ "http://frenchpresscoffeeroasters.com": {
+  "ids": [
+   "lakewood-the-french-press-coffee-roasters"
+  ],
+  "hits": [],
+  "len": 3434
+ },
+ "https://lakewoodj2pizza.com": {
+  "ids": [
+   "lakewood-j2-pizza-south",
+   "lakewood-j2-pizza-north"
+  ],
+  "hits": [],
+  "len": 2596
+ },
+ "http://www.estreia978.com": {
+  "ids": [
+   "lakewood-estreia"
+  ],
+  "hits": [],
+  "len": 704
+ },
+ "https://glattbite.com": {
+  "ids": [
+   "lakewood-glatt-bite"
+  ],
+  "hits": [],
+  "len": 335448
+ },
+ "https://carvebistro.com": {
+  "ids": [
+   "lakewood-carve-bistro"
+  ],
+  "hits": [],
+  "len": 378
+ },
+ "http://www.glatt-gourmet.com": {
+  "ids": [
+   "lakewood-glatt-gourmet"
+  ],
+  "hits": [],
+  "len": 674
+ },
+ "http://uppercrustlakewood.com": {
+  "ids": [
+   "lakewood-the-upper-crust"
+  ],
+  "hits": [],
+  "len": 663
+ },
+ "https://getbun.com": {
+  "ids": [
+   "lakewood-bun"
+  ],
+  "hits": [],
+  "len": 281
+ },
+ "https://www.yapchik.com": {
+  "ids": [
+   "lakewood-yapchik"
+  ],
+  "hits": [],
+  "len": 2083
+ },
+ "http://www.flyshkosher.com": {
+  "ids": [
+   "lakewood-flysh"
+  ],
+  "hits": [],
+  "len": 633
+ },
+ "https://www.kavacoffeeonline.com": {
+  "ids": [
+   "lakewood-kava-coffee-house"
+  ],
+  "hits": [],
+  "len": 2678
+ },
+ "http://theavocadocafe.com": {
+  "ids": [
+   "lakewood-avocado"
+  ],
+  "hits": [],
+  "len": 296
+ },
+ "http://yishtabach.com": {
+  "ids": [
+   "lakewood-ishtabach"
+  ],
+  "hits": [],
+  "len": 288
+ },
+ "http://www.pizzaplacelakewood.com": {
+  "ids": [
+   "lakewood-pizza-place"
+  ],
+  "hits": [],
+  "len": 1610
+ },
+ "https://www.agripasstreet.com": {
+  "ids": [
+   "lakewood-agripas-street"
+  ],
+  "hits": [],
+  "len": 2338
+ },
+ "https://kalamatacafe.com": {
+  "ids": [
+   "lakewood-kalamata-cafe"
+  ],
+  "hits": [],
+  "len": 293
+ },
+ "https://www.getsauce.com/order/site/yerushalmi-lakewood": {
+  "ids": [
+   "lakewood-yerushalmi"
+  ],
+  "hits": [],
+  "len": 6245
+ },
+ "http://otlcafenj.com": {
+  "ids": [
+   "lakewood-out-to-lunch"
+  ],
+  "hits": [],
+  "len": 1742
+ },
+ "https://brickandbasilnj.com": {
+  "ids": [
+   "lakewood-brick-basil"
+  ],
+  "hits": [],
+  "len": 298
+ },
+ "https://koshersquarepizzatomsriver.com": {
+  "ids": [
+   "lakewood-kosher-square-pizza-toms-river"
+  ],
+  "hits": [],
+  "len": 320
+ },
+ "https://friedsgourmet.com": {
+  "ids": [
+   "lakewood-frieds-gourmet"
+  ],
+  "hits": [],
+  "len": 308
+ },
+ "http://www.akchinese.com": {
+  "ids": [
+   "lakewood-authentic-kosher-chinese"
+  ],
+  "hits": [],
+  "len": 294
+ },
+ "http://www.pescadanj.com": {
+  "ids": [
+   "lakewood-pescada"
+  ],
+  "hits": [],
+  "len": 3466
+ },
+ "http://baokosher.com": {
+  "ids": [
+   "lakewood-bao-kosher"
+  ],
+  "hits": [],
+  "len": 286
+ },
+ "https://www.teyavon.com": {
+  "ids": [
+   "lakewood-teyavon"
+  ],
+  "hits": [],
+  "len": 238
+ },
+ "https://hamisada.com": {
+  "ids": [
+   "lakewood-hamisada"
+  ],
+  "hits": [],
+  "len": 5902
+ },
+ "https://www.jusgreatneck.com": {
+  "ids": [
+   "li-jus-by-julie"
+  ],
+  "hits": [],
+  "len": 300
+ },
+ "http://houseofsubsny.com": {
+  "ids": [
+   "li-house-of-subs"
+  ],
+  "hits": [],
+  "len": 6712
+ },
+ "http://shirazgn.com": {
+  "ids": [
+   "li-shiraz"
+  ],
+  "hits": [],
+  "len": 1389
+ },
+ "https://www.elitepizzany.com": {
+  "ids": [
+   "li-elite-pizza"
+  ],
+  "hits": [],
+  "len": 1609
+ },
+ "https://grilltime.netwaiter.com": {
+  "ids": [
+   "li-grill-time-express"
+  ],
+  "hits": [],
+  "len": 307
+ },
+ "https://colbeh.com": {
+  "ids": [
+   "li-colbeh"
+  ],
+  "hits": [
+   {
+    "page": "https://colbeh.com/",
+    "text": "Skip to main content\nNew Year’s Eve · Thu, Dec 31\nComedy Night →\nBeth Sholom Grand Ballroom →\nMenu\nReserve\nLocations\nCatering\nEvents\nAbout"
+   },
+   {
+    "page": "https://colbeh.com/",
+    "text": "SINCE 1985\nMy Account\nOrder Online\nNew Year’s Eve\nTHURSDAY, DECEMBER 31\nColbeh Great Neck\nComedy Night & Soirée\nPremium Open Bar · Full Colbeh Dinner Menu · DJ All Night\nDoors open at 9:00 PM\n$180 per person + tax & service\nGroups of 10+ $165 per person\nGet tickets"
+   },
+   {
+    "page": "https://colbeh.com/",
+    "text": "View full menus\nShabbat packages\nCOMEDY BY THE TRAIN\nNew Year’s Eve\nComedy Night & Soirée\nSpend New Year’s Eve at Colbeh\nDustin Chafin\nTalia Reese\nBen Cohen\nTHURSDAY\nDec 31\nDoors open at 9:00 PM"
+   },
+   {
+    "page": "https://colbeh.com/events/new-years-eve-2026",
+    "text": "My Account\nOrder Online\nCOMEDY BY THE TRAIN\nNew Year’s Eve\nComedy Night & Soirée\nThursday, December 31, 2026·Doors open at 9:00 PM\nPremium Open Bar\nFull Colbeh Dinner Menu\nDJ All Night\nDustin Chafin\nCBS • HBO • Showtime\nTalia Reese"
+   },
+   {
+    "page": "https://colbeh.com/events/nye-grand-ballroom",
+    "text": "My Account\nOrder Online\nCOLBEH PRESENTS\nNew Year’s Eve\n2027\nThursday, December 31, 2026·Doors open at 9:00 PM\nFull Dinner\nOpen Bar\nLive VIP Sushi\nSamir Shukry\nRoni Shalom\nGeorge Radi"
+   },
+   {
+    "page": "https://colbeh.com/events/new-years-eve-2026/checkout",
+    "text": "Add guest\nBack\nContinue\nNew Year’s Eve\nComedy Night & Soirée\nThursday, December 31, 2026 · Doors open at 9:00 PM\n1 × $180.00\n$180.00\nService (20%)\n$36.00\nTax (8.625%)\n$18.63"
+   }
+  ],
+  "len": 34036
+ },
+ "http://dagimrestaurant.com": {
+  "ids": [
+   "li-dagim"
+  ],
+  "hits": [
+   {
+    "page": "https://dagimrestaurant.com/",
+    "text": "×\nWELCOME THE NEW YEAR AT DAGIM!\nJoin us for an elegant evening of celebration, beautiful music, and a midnight champagne toast. Let's raise a glass to new beginnings and unforgettable moments!\nBook Table\nSkip to main content\nMENU\nRESERVE\nORDER\nPARTIES\nEVENTS"
+   },
+   {
+    "page": "https://dagimrestaurant.com/great-neck-new-york-dagim-restaurant-events",
+    "text": "October\nNovember\nDecember\nNEW YEAR'S EVE PARTY!\nThursday December 31st\nJoin us for an elegant evening of celebration, beautiful music, and a midnight champagne toast. Let's raise a glass to new beginnings and unforgettable moments. Main seating begins at 8:30 PM. Early Seating also available!\nRead more\n08:30 PM - 01:00 AM\nDagim Restaurant logo top - Homepage\nDagim Restaurant logo scroll - Homepage\nVHQ certificate\nDagim Restaurant logo top - Homepage"
+   }
+  ],
+  "len": 6942
+ },
+ "http://pashagreatneck.com": {
+  "ids": [
+   "li-pasha"
+  ],
+  "hits": [
+   {
+    "page": "https://pashagreatneck.com/newsletter/",
+    "text": "CONTACT\nRESERVATION\nJOIN OUR NEWSLETTER\nGet the latest news, holiday hours, menu changes directly from Patio Time. Just submit your email below!\nLOCATIONS\n47 Middle Neck Rd, Great Neck, NY 11021\nQUICK LINKS\nAbout Us\nContact\nMenu\nGallery\nOPENING HOURS"
+   }
+  ],
+  "len": 1186
+ },
+ "https://tigersushi.us": {
+  "ids": [
+   "li-tiger-sushi"
+  ],
+  "hits": [],
+  "len": 1494
+ },
+ "https://www.chiyodakoshersushi.com": {
+  "ids": [
+   "li-chiyoda-kosher-sushi"
+  ],
+  "hits": [],
+  "len": 313
+ },
+ "http://www.elishacater.com": {
+  "ids": [
+   "li-elisha"
+  ],
+  "hits": [],
+  "len": 5617
+ },
+ "http://chatanoogarestaurant.com": {
+  "ids": [
+   "li-chatanooga"
+  ],
+  "hits": [],
+  "len": 655
+ },
+ "http://www.cafemuscat.com": {
+  "ids": [
+   "li-cafe-muscat-great-neck"
+  ],
+  "hits": [
+   {
+    "page": "https://www.cafemuscat.com/",
+    "text": "Panini\nSignature Coffee\nTomato Soup\n1/1\nLooking for the perfect setting for your next Event, or Private Party? Cafe Muscat is  the solution for you.\nCafe Muscat has multiple options to fit all tastes and budgets. Seated dinner, cocktail party, dinner and lunch buffets, brunch events, in our private party room\nPerfect for Brit Milah Ceramony, Birthdays, Baby or Bridal Shower, Corporate Gatherings & More.\nWe can’t wait to plan your next event!\nCall Our Event Department For More Info\nCafe Muscat Events\nPlan Your Next Event With Us\nSING YOUR"
+   }
+  ],
+  "len": 3053
+ },
+ "https://colbeh3.netwaiter.com": {
+  "ids": [
+   "li-the-cottage-by-colbeh"
+  ],
+  "hits": [],
+  "len": 302
+ },
+ "https://www.saulyspizzawh.com": {
+  "ids": [
+   "li-sauly-s-pizza"
+  ],
+  "hits": [],
+  "len": 1876
+ },
+ "https://sunflowerbakeshopny.com": {
+  "ids": [
+   "li-sunflower-bake-shop"
+  ],
+  "hits": [],
+  "len": 1501
+ },
+ "https://wingwankosherrestaurant.com": {
+  "ids": [
+   "li-wing-wan"
+  ],
+  "hits": [],
+  "len": 1395
+ },
+ "https://thepizzablock.com": {
+  "ids": [
+   "li-the-pizza-block"
+  ],
+  "hits": [],
+  "len": 505
+ },
+ "https://bagelsnappz.com": {
+  "ids": [
+   "li-bagels-n-appz"
+  ],
+  "hits": [],
+  "len": 291
+ },
+ "https://www.omassushi.com": {
+  "ids": [
+   "li-oma-s-sushi-and-grill"
+  ],
+  "hits": [],
+  "len": 400
+ },
+ "http://www.zuckerbakers.com": {
+  "ids": [
+   "li-zuckerbakers-bake-shop"
+  ],
+  "hits": [],
+  "len": 1230
+ },
+ "https://thenorthendgrill.com": {
+  "ids": [
+   "westchester-north-end-grill"
+  ],
+  "hits": [],
+  "len": 300
+ },
+ "http://prime-time-cafe.edan.io": {
+  "ids": [
+   "westchester-prime-time-cafe"
+  ],
+  "hits": [],
+  "len": 306
+ },
+ "https://www.edenwoknr.com/location/eden-wok": {
+  "ids": [
+   "westchester-eden-wok"
+  ],
+  "hits": [],
+  "len": 561
+ },
+ "https://jjoekosherpizzawhiteplains.toast.site": {
+  "ids": [
+   "westchester-j-joe-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 334
+ },
+ "https://bridgerestauranthp.com": {
+  "ids": [
+   "hp-bridge-turkish-mediterranean-grill"
+  ],
+  "hits": [],
+  "len": 2317
+ },
+ "https://chinaleekosher.com": {
+  "ids": [
+   "hp-china-lee"
+  ],
+  "hits": [],
+  "len": 1422
+ },
+ "https://fialkoffskosherpizza.com": {
+  "ids": [
+   "essex-fialkoff-s-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 983
+ },
+ "http://www.superduperbagels.com": {
+  "ids": [
+   "essex-super-duper-bagels"
+  ],
+  "hits": [],
+  "len": 801
+ },
+ "https://www.jeliscafe.com": {
+  "ids": [
+   "shore-jeli-s-cafe"
+  ],
+  "hits": [],
+  "len": 4884
+ },
+ "https://www.tevarestaurant.com": {
+  "ids": [
+   "shore-teva"
+  ],
+  "hits": [],
+  "len": 5911
+ },
+ "https://www.outpostsushi.com": {
+  "ids": [
+   "shore-outpost-sushi"
+  ],
+  "hits": [],
+  "len": 4077
+ },
+ "https://www.shengmaokosher.com": {
+  "ids": [
+   "shore-sheng-mao-sakura"
+  ],
+  "hits": [],
+  "len": 810
+ },
+ "https://wasabikosher.com": {
+  "ids": [
+   "shore-wasabi-kosher-sushi"
+  ],
+  "hits": [],
+  "len": 293
+ },
+ "http://casabytheshore.com": {
+  "ids": [
+   "shore-casa-by-the-shore"
+  ],
+  "hits": [],
+  "len": 3034
+ },
+ "http://www.jusbyjulie.com": {
+  "ids": [
+   "shore-jus-by-julie-allenhurst"
+  ],
+  "hits": [],
+  "len": 327792
+ },
+ "https://www.doughkrazy.com": {
+  "ids": [
+   "shore-dough-by-dough-krazy"
+  ],
+  "hits": [],
+  "len": 2136
+ },
+ "https://www.koshersquarepizza.com": {
+  "ids": [
+   "shore-kosher-square-pizza"
+  ],
+  "hits": [],
+  "len": 3315
+ },
+ "https://www.fortunecookie3949.com": {
+  "ids": [
+   "shore-fortune-cookie"
+  ],
+  "hits": [],
+  "len": 311
+ },
+ "https://656ocean.com": {
+  "ids": [
+   "shore-656-ocean",
+   "shore-stingers"
+  ],
+  "hits": [],
+  "len": 2704
+ },
+ "http://larivapizzacafe.com": {
+  "ids": [
+   "shore-la-riva-kosher-pizza"
+  ],
+  "hits": [],
+  "len": 1011
+ },
+ "https://trufflegrill.com": {
+  "ids": [
+   "shore-truffle-grill-and-bar"
+  ],
+  "hits": [],
+  "len": 292
+ },
+ "http://lbkgrill.com": {
+  "ids": [
+   "shore-lbk-grill"
+  ],
+  "hits": [],
+  "len": 1000
+ },
+ "https://thebutcherssteakhouse.com": {
+  "ids": [
+   "shore-the-butcher-s-steakhouse"
+  ],
+  "hits": [],
+  "len": 1748
+ },
+ "https://www.bagelbossroslyn.com": {
+  "ids": [
+   "li-bagel-boss-roslyn-heights"
+  ],
+  "hits": [],
+  "len": 1224
+ },
+ "https://www.theoriginalbagelboss.com": {
+  "ids": [
+   "li-bagel-boss-hicksville"
+  ],
+  "hits": [],
+  "len": 316
+ },
+ "https://mysobol.com": {
+  "ids": [
+   "li-sobol"
+  ],
+  "hits": [],
+  "len": 5302
+ },
+ "https://www.mysobol.com": {
+  "ids": [
+   "li-sobol-great-neck"
+  ],
+  "hits": [],
+  "len": 5303
+ },
+ "https://chennaidosas.site": {
+  "ids": [
+   "li-chennai-dosas"
+  ],
+  "hits": [],
+  "len": 7328
+ },
+ "https://bayabar.com": {
+  "ids": [
+   "li-baya-bar"
+  ],
+  "hits": [
+   {
+    "page": "https://bayabar.com/baya-bar-news/celebrating-10-years-of-baya-bar/",
+    "text": "When did Baya Bar open?\nOur first location opened in Bay Ridge, Brooklyn, on December 28, 2016. That means December 28, 2026, is our official 10th anniversary!\nHow can I celebrate with Baya Bar?\nStop by for a bowl, smoothie, juice, toast, or coffee to celebrate with us at any of our 42 locations across the country! You can also grab a bonus gift card with our holiday gift card deal through December 31; there are only 3 days left!\nHow do I find a Baya Bar near me?\nVisit the Baya Bar locations page on our website to find the Baya Bar nearest you!\nBecome a rewards member today at BayaBar.com or through our Baya Bar mobile app!\nBaya Bar is your go-to for açaí, smoothies, toast, and coffee.\nYou can find us in FL, LA, MA, MS, NY, PA, UT, and WI.\nRelated Posts\nBAYA BAR NEWS, FEATURED\nMerry Christmas from Baya Bar to You"
+   },
+   {
+    "page": "https://bayabar.com/baya-bar-news/merry-christmas-from-baya-bar-to-you/",
+    "text": "Merry Christmas from all of us at Baya Bar! As we wrap up a milestone year, we’re so grateful to have you with us. It’s the most wonderful time of year at Baya Bar, with new winter specials, festive holiday deals, and our 10 Days of Giveaways underway!\nWISHING YOU A JOYFUL HOLIDAY SEASON\nThe holidays are all about getting together with friends and family to wrap up the year. Treat yourself to a Baya Bar bowl or smoothie after the festivities and keep the good times going!\nLooking for a healthy meal after Christmas dinner? Join us in celebrating our 10th Anniversary on Saturday, December 26! We have a special anniversary deal featuring $10 bowls, $8 smoothies, and $7 juices. This year, you can also take home a free Baya Bar exclusive squishy when you spend $20 or more! These deals are only for the 26th, so act fast before it’s too late! If you still need to get someone special the gift of"
+   }
+  ],
+  "len": 2093
+ },
+ "https://www.scarsdalepastrycenter.com": {
+  "ids": [
+   "westchester-scarsdale-pastry-center"
+  ],
+  "hits": [],
+  "len": 2329
+ },
+ "https://www.whiteplainsbakeshoppe.com": {
+  "ids": [
+   "westchester-white-plains-bake-shoppe"
+  ],
+  "hits": [],
+  "len": 5315
+ },
+ "https://bagelemporium.com": {
+  "ids": [
+   "westchester-the-bagel-emporium"
+  ],
+  "hits": [],
+  "len": 435
+ },
+ "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce/dining": {
+  "ids": [
+   "westchester-hudson-bistro-bar"
+  ],
+  "hits": [
+   {
+    "page": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce",
+    "text": "Dining\nMeetings & Events\nReviews\nDec 30 - Dec 31\nFrom\nSearch\n1 / 32\nAt a Glance\nSee All\nBuffet Breakfast Available\nWiFi Available\nMobile Check-in"
+   },
+   {
+    "page": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce",
+    "text": "Sign In\nJoin for Free\nSpecial Notice\nOur restaurant will close at 9:30 PM on December 31, 2026. We thank you for your understanding.\nA Tranquil Tarrytown Retreat\nAmenity-rich hotel near corporations and attractions like Sunnyside\nRevel in a peaceful retreat blending timeless elegance with modern comforts and seamless hospitality at Sleepy Hollow Hotel, a Dolce by Wyndham. Optimally located off I-87 and I-287, seven miles from Metro-North North White Plains Station providing train service to and from NYC, and 15 miles from Westchester County Airport (HPN), this modern, non-smoking hotel offers the perfect haven for business and vacation guests. Easily access area corporations and Fortune 500 companies like IBM, Mastercard, and Regeneron® as well as Northwell Phelps Hospital, Mercy University, Sarah Lawrence College, and the majestic estates of Washington Irving’s Sunnyside and Jay Gould’s"
+   },
+   {
+    "page": "https://www.wyndhamhotels.com/dolce/locations?brands=DX",
+    "text": "South America\nNot Finding What You Need?\nLocation\nWed, Dec 30 – Thu, Dec 31\nRooms, Guests and Pets\n1 Room, 1 Guest\nSelect a rate to apply to your booking\nSpecial Rates\nSearch\nHotels by Wyndham\nEXTENDED STAY\nECONOMY"
+   },
+   {
+    "page": "https://www.wyndhamhotels.com/dolce/hotels?location=Tarrytown%2C+NY",
+    "text": "Find Stay\nSign In\nLocation\nWed, Dec 30 – Thu, Dec 31\nRooms, Guests and Pets\n1 Room, 1 Guest\nSelect a rate to apply to your booking\nSpecial Rates\nSearch\n0 from 0 results for Search Results\nUse Points\nSort By"
+   },
+   {
+    "page": "https://www.wyndhamhotels.com/hotels/las-vegas-nv?location=Las+Vegas%2C+NV%2C+USA&normalizedLocation=Las+Vegas%2C+NV%2C+US&lat=36.171563&lng=-115.1391009",
+    "text": "Find Stay\nSign In\nLocation\nWed, Dec 30 – Thu, Dec 31\nRooms, Guests and Pets\n1 Room, 1 Guest\nSelect a rate to apply to your booking\nSpecial Rates\nSearch\nResults are loading\nUse Points\nSort By"
+   }
+  ],
+  "len": 14905
+ },
+ "http://www.hotbagelbakery.com": {
+  "ids": [
+   "shore-hot-bagel-bakery"
+  ],
+  "hits": [],
+  "len": 1009
+ },
+ "https://www.sweetkneadsnj.com": {
+  "ids": [
+   "essex-sweet-kneads-by-ridhima"
+  ],
+  "hits": [],
+  "len": 7508
+ },
+ "https://www.pongalnyc.com": {
+  "ids": [
+   "nyc-pongal"
+  ],
+  "hits": [
+   {
+    "page": "https://www.pongalnyc.com/events/?source=pop_up&spot_id=7783&destination=events&promotion=nye_party",
+    "text": "October\nNovember\nDecember\nNEW YEAR'S EVE\nThursday December 31st 2026\nCelebrate the New Year with us and join us on New Year’s Eve!\n12:00 PM – 09:30 PM\nMARTIN LUTHER KING DAY\nMonday January 18th 2027\nWe just wanted to wish everyone happy MLK day!\n12:00 PM – 09:30 PM\nMARDI GRAS"
+   },
+   {
+    "page": "https://www.pongalnyc.com/specials/",
+    "text": "Happy Hour (all day): $5 beer, $9 house wine, $5 small bites Dine-in only.\n03:00 PM – 09:30 PM\nTHURSDAY\nDECEMBER 31ST\nHappy Hours $5 beer $9 house wine $5 small bites Dine-in only.\n03:00 PM – 06:00 PM\nFRIDAY\nJANUARY 1ST\nHappy Hour: $5 beer, $9 house wine, $5 small bites Dine-in only.\n03:00 PM – 06:00 PM\nMONDAY\nJANUARY 4TH"
+   }
+  ],
+  "len": 9540
+ },
+ "https://hummuskitchen.com": {
+  "ids": [
+   "nyc-hummus-kitchen-hell-s-kitchen"
+  ],
+  "hits": [],
+  "len": 12205
+ },
+ "https://www.urbanvegankitchen.com": {
+  "ids": [
+   "nyc-urban-vegan-kitchen"
+  ],
+  "hits": [
+   {
+    "page": "https://www.urbanvegankitchen.com/events",
+    "text": "Private Event\nClosed for dine-in from 4:30 pm - 8:00 pm.\nTakeout and delivery available.\nFriday, January 1\nAaron Ouellette\nLive Jazz Duo featuring Trumpet & Guitar · Roots & Rebels Nights\n7:00 pm - 9:00 pm\nReserve for January 1\nSaturday, January 2\nJasmina\nLive Jazz, R&B & Soul · Roots & Rebels Nights\n7:00 pm - 9:00 pm"
+   }
+  ],
+  "len": 5214
+ },
+ "https://tsioncafe.com": {
+  "ids": [
+   "nyc-tsion-cafe"
+  ],
+  "hits": [],
+  "len": 3022
+ },
+ "https://www.peacefoodnyc.com": {
+  "ids": [
+   "nyc-peacefood"
+  ],
+  "hits": [],
+  "len": 936
+ },
+ "https://www.himalayavegan.com": {
+  "ids": [
+   "nyc-himalaya-vegan-organic"
+  ],
+  "hits": [],
+  "len": 1737
+ },
+ "https://www.maykaidee.com": {
+  "ids": [
+   "nyc-may-kaidee"
+  ],
+  "hits": [],
+  "len": 5762
+ }
+}
