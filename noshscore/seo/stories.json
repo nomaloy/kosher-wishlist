@@ -1,0 +1,64 @@
+{
+  "_about": "Dish story pages built by build_story() in build_pages.py, at /stories/<slug>/. Media sits in noshscore/stories/<slug>/. 'places' lists only NoshScore places whose own online menu names the dish; 'menu' is that page and 'checked' the day it was read. Never list a place that is not on NoshScore. Every fact in the story needs a source in 'sources'.",
+  "stories": [
+    {
+      "slug": "knish",
+      "label": "The Great Knish War",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "title": "The Great Knish War of 1916, and Where to Get One Now",
+      "desc": "In 1916 two Rivington Street shops fought over the knish with 3-cent prices, a cabaret and a German band. The true story, plus {n} kosher places to get one.",
+      "h1": "The Great Knish War of 1916",
+      "lede": "Two shops, one street, and a fight over mashed potatoes in dough that made The New York Times.",
+      "video": {
+        "file": "knish-war.mp4", "poster": "reel-cover.jpg", "uploaded": "2026-12-29", "duration": "PT41S",
+        "name": "The Great Knish War", "caption": "The story in 41 seconds, with sound. The narrator's voice is computer-generated.",
+        "desc": "How two knish shops on Rivington Street went to war in January 1916."
+      },
+      "share": "share.jpg",
+      "body": [
+        {"p": "In January 1916, Max Green was selling knishes at 150 Rivington Street, on the Lower East Side, for 5 cents each. By his own account he had invented them. Then a man named Morris London opened directly across the street, at number 155, and hung up a sign calling his shop the United Knish Factory."},
+        {"p": "On January 27 the story made page 7 of The New York Times. “It is a knish war,” the paper reported."},
+        {"h": "How the fighting went"},
+        {"list": [
+          "Green cut his price from 5 cents to 3.",
+          "London matched him, and added a cabaret show.",
+          "Green hired a German band to play in the shop.",
+          "London put up signs saying his knishes were the best in the world.",
+          "Green started giving out coupons with every knish, good for prizes."
+        ]},
+        {"p": "The coupons did the most damage. One customer had his eye on a pocket knife, so he ate twenty knishes in one sitting. He had to be carried home."},
+        {"img": "orchard-rivington-1915.jpg", "w": 1720, "h": 1198, "alt": "Pushcarts and shoppers crowd the corner of Orchard and Rivington Streets on the Lower East Side", "cap": "Sunday morning at Orchard and Rivington, 1915, the year before the war. Bain News Service, Library of Congress."},
+        {"h": "So who won?"},
+        {"p": "Nobody knows. In August 1919 a magazine called The Mediator told the story again. By then London had a phonograph and a ladies' orchestra, and Green still had his band. The magazine told it a little differently, with London going to 3 cents first. It didn't pick a winner either. It only hoped the best knish would win."},
+        {"h": "What was in a 1916 knish?"},
+        {"p": "The Times had to explain it to its readers: mashed potatoes with onions and a sprinkling of cheese, wrapped in dough and baked. So the knish at the center of the war was dairy. The places listed below all serve meat, so don't expect cheese in theirs. Look for potato, kasha, spinach or meat."},
+        {"p": "The word came to English from Yiddish, which took it from the Polish and Ukrainian name for a filled bun."},
+        {"h": "Round or square?"},
+        {"p": "Many New York delis sell both. The round one is baked, with a thin dough around a lot of filling. The square one is fried, and it is usually called a Coney Island knish. Elia and Bella Gabay started making those in 1921, sold them from pushcarts on the Lower East Side, and named the business Gabila's."},
+        {"img": "rivington-street-1910.jpg", "w": 1720, "h": 1361, "alt": "Women in shawls and men in bowler hats walk past pushcarts on Rivington Street", "cap": "Rivington Street around 1910. Library of Congress."}
+      ],
+      "places_title": "Where to get a kosher knish today",
+      "places_intro": "Green's knishes cost 5 cents, then 3. These {n} kosher places list knishes on their own menus, and where the menu gives a price, a full-size potato knish runs from $5.50 to $9.95. Menus change, so call ahead if you're making a trip for it.",
+      "places_checked": "2026-12-29",
+      "places": [
+        {"id": "nyc-2nd-ave-deli-murray-hill", "has": "Potato (round or square), kasha, spinach", "menu": "https://2ndavedeli.com/menus/dine-in-take-out/"},
+        {"id": "nyc-2nd-ave-deli-ues", "has": "Potato (round or square), kasha, spinach", "menu": "https://2ndavedeli.com/menus/dine-in-take-out/"},
+        {"id": "nyc-essen-ny-deli", "has": "Potato, kasha, pastrami, and loaded Coney Island squares", "menu": "https://essennydeli.com/Essen_Menu.pdf"},
+        {"id": "nyc-mill-basin-deli", "has": "Potato (baked or Coney Island square), kasha, spinach, sweet potato", "menu": "https://millbasindeli.com/take-out/"},
+        {"id": "nyc-meal-mart-on-main-street", "has": "Potato, kasha, mushroom, meat, spinach, sweet potato", "menu": "https://mealmartonmainstreet.com/selection.php"},
+        {"id": "nyc-liebman-s-kosher-deli", "has": "Potato (round or square), kasha, spinach, meat", "menu": "https://liebmansdeli.com/liebmans-bronx/takeout/"},
+        {"id": "westchester-liebman-s-deli", "has": "Potato (round or square), kasha, spinach, meat", "menu": "https://liebmansdeli.com/liebmans-westchester/westchester-takeout/"},
+        {"id": "bergen-noah-s-ark", "has": "Potato, spinach, kasha, and one stuffed with mushrooms and onions", "menu": "https://zmedia.zoeysite.com/zcom-media/sites/a0i0L00000R02GjQAJ/media/mediamanager/Noah_s_Ark_Take_Out_Menu_2026.pdf"},
+        {"id": "bergen-ma-adan", "has": "Potato, kasha, and Montreal-style potato", "menu": "https://maadan.com/product/potato-knish/"}
+      ],
+      "ask": "Who makes the best one? Open a place, rate it, and help settle a war that has been going since 1916.",
+      "sources": [
+        ["The New York Times, January 27, 1916, page 7, and The Mediator, August 8, 1919, as quoted by Barry Popik", "https://barrypopik.com/blog/86"],
+        ["JTA: The long-forgotten knish war of the Lower East Side", "https://jta.org/jewniverse/2017/the-long-forgotten-knish-war-of-the-lower-east-side"],
+        ["CBS New York: Gabila's square knish", "https://www.cbsnews.com/newyork/news/iconic-food-9-gabilas-square-knish"],
+        ["Wikipedia: Knish, for the word's history", "https://en.wikipedia.org/wiki/Knish"]
+      ]
+    }
+  ]
+}
