@@ -1668,7 +1668,7 @@ async function viewAdmin(){
 
 // Admin: visits by source and clicks on directions, website and menu links (see track.js)
 const COUNT_NAMES = {directions:"Google Maps", waze:"Waze", address:"Address link", website:"Website", menu:"Menu"};
-const SOURCE_NAMES = {fbgroup:"Facebook group", fbpage:"Our Facebook Page", facebook:"Facebook, untagged", instagram:"Instagram", whatsapp:"WhatsApp", email:"Email", partner:"Partner site", google:"Google", bing:"Bing", duckduckgo:"DuckDuckGo", direct:"Direct or unknown app", unknown:"Unknown"};
+const SOURCE_NAMES = {fbgroup:"Facebook group", fbpage:"Our Facebook Page", facebook:"Facebook, untagged", instagram:"Instagram", whatsapp:"WhatsApp", email:"Email", partner:"Partner site", google:"Google", bing:"Bing", duckduckgo:"DuckDuckGo", homescreen:"Home screen icon", direct:"Direct or unknown app", unknown:"Unknown"};
 async function loadTraffic(days){
   const box = $("#traffic"); if(!box) return;
   const {data, error} = await sb.rpc("site_stats", {p_days:days});
@@ -1679,6 +1679,7 @@ async function loadTraffic(days){
     <p class="muted small">Came back: the same browser was here on an earlier day. Counted since December 26, 2026, and on the low side, because some phones clear this.</p>
     <div class="cgrid"><div><h3>Sources</h3>${table(["Came from", "Visits", "Came back", "Clicks"], data.sources.map(x => [name(x), x.visits, x.returns ?? 0, x.clicks]))}</div>
     <div><h3>Buttons</h3>${table(["Button", "Clicks"], data.buttons.map(x => [esc(COUNT_NAMES[x.event] || x.event), x.clicks]))}</div>
+    ${data.app ? `<div><h3>Add to home screen</h3>${table(["Step", "Count"], [["Saw the card", data.app.shown], ["Tapped the button", data.app.taps], ["Phones that added it", data.app.added], ["Visits from the icon", data.app.opens]])}</div>` : ""}
     <div><h3>Most clicked places</h3>${table(["Place", "Clicks"], data.places.map(x => [`<a href="#/r/${encodeURIComponent(x.restaurant_id)}">${esc(BYID[x.restaurant_id]?.n || x.restaurant_id)}</a>`, x.clicks]))}</div>
     <div><h3>First page they saw</h3>${table(["Page", "Visits"], data.pages.map(x => [esc(x.page), x.visits]))}</div></div>`;
   box.querySelectorAll("[data-days]").forEach(b => b.onclick = () => loadTraffic(+b.dataset.days));
@@ -1775,14 +1776,14 @@ function viewPrivacy(){
     <li><b>If you write to us:</b> through the contact form or the restaurant owners form, what you send: your name, email, phone if you give it, and your message.</li>
     <li><b>We don't collect:</b> passwords (there are none), payment details, or your location (see below). We don't use advertising trackers.</li>
     <li><b>Visit counts:</b> we use Cloudflare Web Analytics to count visits: which pages are viewed, which site you came from, your country, and your type of device and browser. It sets no cookies, doesn't follow you to other sites, and doesn't tell us who you are.</li>
-    <li><b>Links and buttons:</b> we keep daily totals of where visits come from (for example, a link we posted in a Facebook group) of visits from browsers that were here on an earlier day, and of clicks on directions, website and menu links. These are totals only: we don't store who clicked, an IP address or an exact time.</li>
+    <li><b>Links and buttons:</b> we keep daily totals of where visits come from (for example, a link we posted in a Facebook group) of visits from browsers that were here on an earlier day, of clicks on directions, website and menu links, and of how many phones were offered, and added, the home screen icon. These are totals only: we don't store who clicked, an IP address or an exact time.</li>
   </ul>
   <h2>What's public</h2>
   <p>Your display name, your scores and reviews, and their dates are shown on the site to everyone. Your email address is never shown. Pick a display name you're comfortable sharing.</p>
   <h2>Your location</h2>
   <p>When you tap <b>Near me</b>, your browser asks whether to share your location. If you allow it, your location is used only inside your browser to sort places by distance. It is never sent to NoshScore or saved. When you search an address on the map, the text you type is sent to OpenStreetMap's address search to find it.</p>
   <h2>Saved on your device</h2>
-  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), a note that you allowed location, the date of your last visit (it stays on your device and is never sent to us), and, until you close the tab, which link brought you here, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
+  <p>Your browser keeps your sign-in session, your saved lists (when you're not signed in), a note that you allowed location, whether you closed or used the home screen offer, the date of your last visit (it stays on your device and is never sent to us), and, until you close the tab, which link brought you here, so the site works the next time you visit. Clearing your browser's site data removes them. We don't use cookies for tracking.</p>
   <h2>Who helps us run the site</h2>
   <p>We don't sell or rent your information, and we don't share it with advertisers. These services handle data on our behalf so the site can work:</p>
   <ul>

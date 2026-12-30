@@ -192,6 +192,13 @@ table{border-collapse:collapse}td{padding:2px 18px 2px 0;vertical-align:top}
 .areas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.areas a{display:block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
 .areas a:hover{border-color:var(--accent);color:var(--accent-d)}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:14px;color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px}
+.story{max-width:680px;font-size:17px;line-height:1.7}.story h2{margin-top:32px}.story ol{padding-left:22px}.story li{margin:6px 0}
+.story figure{margin:28px 0}.story figure img{display:block;width:100%;height:auto;border-radius:16px}.story figcaption,.reel figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:8px}
+.stories{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.stories a{display:block;color:var(--ink);text-decoration:none}
+.stories img{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:10px}.stories b{display:block;font:700 19px/1.3 var(--head)}.stories span{color:var(--mute);font-size:15px}.stories a:hover b{color:var(--accent-d)}
+@media (max-width:600px){.stories{grid-template-columns:minmax(0,1fr)}}
+.storytop{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px;align-items:start}.reel{margin:6px 0 0;position:sticky;top:20px}.reel video{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:var(--ink)}
+@media (max-width:760px){.storytop{grid-template-columns:minmax(0,1fr);gap:0}.reel{order:-1;position:static;max-width:300px;margin:4px auto 20px}}
 @media (max-width:600px){.list{columns:1}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
 """
 
@@ -212,7 +219,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v4.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/fonts/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2) format('woff2')}}@font-face{{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500.woff2) format('woff2')}}@font-face{{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff2) format('woff2')}}@font-face{{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700.woff2) format('woff2')}}@font-face{{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/jakarta-600.woff2) format('woff2')}}@font-face{{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/jakarta-700.woff2) format('woff2')}}@font-face{{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/jakarta-800.woff2) format('woff2')}}</style>
 <link rel="stylesheet" href="/seo.css">
@@ -223,9 +230,9 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
 </main>
-<footer><div class="wrap"><nav aria-label="Site"><a href="/">NoshScore</a><a href="/kosher/">Kosher restaurants by area</a><a href="/#/about">About</a><a href="/#/rules">Review rules</a><a href="/#/contact">Contact us</a><a href="/#/privacy">Privacy</a><a href="https://whatsapp.com/channel/0029VbEgO544Y9lnNzrBAs3w" target="_blank" rel="noopener">Follow on WhatsApp</a></nav>
+<footer><div class="wrap"><nav aria-label="Site"><a href="/">NoshScore</a><a href="/kosher/">Kosher restaurants by area</a><a href="/stories/">Food stories</a><a href="/#/about">About</a><a href="/#/rules">Review rules</a><a href="/#/contact">Contact us</a><a href="/#/privacy">Privacy</a><a href="https://whatsapp.com/channel/0029VbEgO544Y9lnNzrBAs3w" target="_blank" rel="noopener">Follow on WhatsApp</a></nav>
 <p>Scores are never for sale. Featured places are always labeled. Hours © OpenStreetMap contributors.</p></div></footer>
-<script defer src="/config.js"></script><script defer src="/track.js"></script>
+<script defer src="/config.js"></script><script defer src="/track.js"></script><script defer src="/install.js"></script>
 <!-- Cloudflare Web Analytics: visit counts only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "cb005e76929d4cefbeaec810d453b9dd", "spa": true}}'></script>
 </body></html>
 """
@@ -589,6 +596,84 @@ def build_day_off(site, data, urls, reg_url, headscore):
     return (C["path"], C["label"], n)
 
 
+def build_stories(site, data, urls, item, headscore):
+    """/stories/ and /stories/<slug>/: a dish's true story with its reel, and the NoshScore places whose own menu
+    lists the dish. Text, sources and places are in seo/stories.json; the video and pictures are in stories/<slug>/.
+    Only stories marked live are built, newest first (all of them with PREVIEW_STORIES=1)."""
+    sp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stories.json")
+    if not os.path.exists(sp): return []
+    byid = {r["id"]: r for r in data}
+    order = {k: i for i, (k, _, _) in enumerate(REGIONS)}
+    cfg = json.load(open(sp))
+    live = sorted((S for S in cfg["stories"] if S.get("live") or os.environ.get("PREVIEW_STORIES")), key=lambda S: S["published"], reverse=True)
+    if not live: return []
+    sec = cfg["section"]
+
+    def cards(L):
+        return '<ul class="stories">' + "".join(
+            f'<li><a href="/stories/{S["slug"]}/"><img src="/stories/{S["slug"]}/{S["share"]}" width="1200" height="630" alt="" loading="lazy">'
+            f'<b>{e(S["label"])}</b><span>{e(S["teaser"])}</span></a></li>' for S in L) + "</ul>"
+
+    for S in live:
+        path = f'/stories/{S["slug"]}/'
+        places = [(byid[x["id"]], x) for x in S["places"] if x["id"] in byid
+                  and not re.search(r"temporarily closed|closed for", byid[x["id"]].get("note") or "", re.I)]
+        places.sort(key=lambda x: (headscore(x[0]) is None, -(headscore(x[0]) or 0), order[x[0]["reg"]], x[0]["n"].lower()))
+        n = len(places)
+
+        def li(r, x):
+            v = headscore(r)
+            sc = f' · <span class="{ "s-hi" if v >= 8.5 else "s-mid" if v >= 7 else ""}">★ {fmt(v)}</span>' if v is not None else ""
+            sub = " · ".join(b for b in [r.get("hood") or r["area"], r.get("cert") or ("self-certified" if r.get("self") else "hechsher not confirmed yet"),
+                                         "open on Shabbat" if r.get("open_shabbat") else None] if b)
+            return (f'<li><a href="/r/{r["id"]}/">{e(r["n"])}</a><small>{e(sub)}{sc}</small>'
+                    f'<small>{e(x["has"])} <a href="{e(x["menu"])}" rel="noopener nofollow" style="font-weight:400;color:var(--mute);text-decoration:underline">(menu)</a></small></li>')
+
+        def block(b):
+            if "list" in b: return "<ol>" + "".join(f"<li>{e(t)}</li>" for t in b["list"]) + "</ol>"
+            if "ul" in b: return "<ul>" + "".join(f"<li>{e(t)}</li>" for t in b["ul"]) + "</ul>"
+            if "img" in b: return (f'<figure><img src="{path}{b["img"]}" width="{b["w"]}" height="{b["h"]}" alt="{e(b["alt"])}" loading="lazy">'
+                                   f'<figcaption>{e(b["cap"])}</figcaption></figure>')
+            if "h" in b: return f'<h2>{e(b["h"])}</h2>'
+            return f'<p>{e(b["p"])}</p>'
+
+        also = ""
+        if S.get("also"):    # the best scored places of the same cuisine
+            A = S["also"]
+            top = sorted((r for r in data if headscore(r) is not None and re.search(A["match"], _f(r)) and r["id"] not in {x["id"] for x in S["places"]}
+                          and not re.search(r"temporarily closed|closed for", r.get("note") or "", re.I)), key=lambda r: (-headscore(r), r["n"].lower()))[:A["max"]]
+            also = (f'<h2>{e(A["title"])}</h2><p>{e(A["intro"])}</p><ul class="list">{"".join(item(r, r.get("hood") or r["area"]) for r in top)}</ul>' if top else "") + \
+                   f'<p><a href="{e(A["more"][0])}">{e(A["more"][1])}</a></p>'
+        others = [x for x in live if x is not S][:4]
+        V = S["video"]
+        chk = date.fromisoformat(S["places_checked"]).strftime("%B %-d, %Y")
+        body = (f'<h1>{e(S["h1"])}</h1><p class="lede">{e(S["lede"])}</p>'
+                f'<div class="storytop"><article class="story">{"".join(map(block, S["body"]))}</article>'
+                f'<figure class="reel"><video controls playsinline preload="none" poster="{path}{V["poster"]}" aria-label="{e(V["name"])}"><source src="{path}{V["file"]}" type="video/mp4"></video>'
+                f'<figcaption>{e(V["caption"])}</figcaption></figure></div>'
+                f'<h2>{e(S["places_title"])}</h2><p>{e(S["places_intro"].format(n=n))}</p><ul class="list">{"".join(li(*x) for x in places)}</ul>'
+                f'<p class="fine">Menus checked {chk}. Know a kosher place that belongs here? <a href="/#/contact">Tell us</a>.</p>{also}'
+                f'<div class="card"><p style="margin:0 0 14px">{e(S["ask"])}</p><div class="acts" style="margin:0"><a class="btn primary" href="/#/">Search all kosher places</a><a class="btn" href="/kosher/">Browse by area</a></div></div>'
+                f'<h2>Sources</h2><ul class="fine">{"".join(f"""<li><a href="{e(u)}" rel="noopener">{e(t)}</a></li>""" for t, u in S["sources"])}</ul>'
+                + (f'<h2>More food stories</h2>{cards(others)}' if others else ""))
+        img = f'{BASE}{path}{S["share"]}'
+        desc = S["desc"].format(n=n)
+        org = {"@type": "Organization", "name": "NoshScore", "url": BASE + "/"}
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": S["h1"], "description": desc, "image": [img], "datePublished": S["published"],
+               "dateModified": S["updated"], "author": org, "publisher": org, "mainEntityOfPage": BASE + path},
+              {"@context": "https://schema.org", "@type": "VideoObject", "name": V["name"], "description": V["desc"], "uploadDate": V["uploaded"] + f'T{V.get("time", "16:30")}:00-05:00',
+               "duration": V["duration"], "thumbnailUrl": [f'{BASE}{path}{V["poster"]}'], "contentUrl": f'{BASE}{path}{V["file"]}'}]
+        write(site, path, page(path, S["title"], desc, body, [("NoshScore", "/"), (sec["h1"], "/stories/"), (S["label"], None)], ld, image=img))
+        urls.append((path, S["updated"]))
+        print(f"story {path}: {n} places")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": sec["h1"], "numberOfItems": len(live),
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{BASE}/stories/{S["slug"]}/', "name": S["h1"]} for i, S in enumerate(live)]}
+    write(site, "/stories/", page("/stories/", sec["title"], sec["desc"], f'<h1>{e(sec["h1"])}</h1><p class="lede">{e(sec["lede"])}</p>{cards(live)}',
+                                  [("NoshScore", "/"), (sec["h1"], None)], [ld], image=f'{BASE}/stories/{live[0]["slug"]}/{live[0]["share"]}'))
+    urls.append(("/stories/", max([sec["updated"]] + [S["updated"] for S in live])))
+    return [(f'/stories/{S["slug"]}/', S["label"]) for S in live]
+
+
 def main():
     data_path, site = sys.argv[1], sys.argv[2]
     data = json.load(open(data_path))
@@ -928,11 +1013,13 @@ def main():
     if hi: guide_links.append(hi)
     do = build_day_off(site, data, urls, reg_url, headscore)
     if do: guide_links.append(do)
+    story_links = build_stories(site, data, urls, item, headscore)
 
     body = f"""<h1>Kosher restaurants by area</h1>
 <p class="lede">{len(data)} kosher places across New York City, New Jersey, Rockland, Long Island and Westchester, each with its hechsher where confirmed, price, hours and an honest score out of ten.</p>
 <ul class="areas">{"".join(reg_links)}</ul>
 {f'<h2>Holiday guides</h2><ul class="areas">{"".join(f"""<li><a href="{u}">{e(l)} <span class="fine">{n}</span></a></li>""" for u, l, n in guide_links)}</ul>' if guide_links else ""}
+{f'<h2><a href="/stories/" style="color:inherit">Food stories</a></h2><ul class="areas">{"".join(f"""<li><a href="{u}">{e(l)}</a></li>""" for u, l in story_links)}</ul>' if story_links else ""}
 <div class="acts" style="margin-top:24px"><a class="btn primary" href="/#/">Search and map all places</a><a class="btn" href="/#/top">Top rated</a></div>"""
     write(site, "/kosher/", page("/kosher/", "Kosher restaurants in NYC, NJ, Rockland & Long Island | NoshScore",
                                  f"Browse {len(data)} kosher restaurants by area, with hechsher, prices, hours and scores out of ten.", body,

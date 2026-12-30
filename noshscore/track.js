@@ -1,5 +1,5 @@
 /* Counts where visits come from and clicks on directions, website and menu links, as daily totals
-   (setup_v8_counts.sql, setup_v9_returning.sql). No cookies and no visitor id. Runs on the app and on every static page.
+   (setup_v8_counts.sql, setup_v9_returning.sql, setup_v10_home_screen.sql). No cookies and no visitor id. Runs on the app and on every static page.
 
    Tagged links: add ?from=<source>-<detail> before any #, e.g.
      https://noshscore.com/kosher/bergen-county/teaneck/?from=fbgroup-teaneck-moms
@@ -66,16 +66,23 @@ function cameBack(){
   }catch(e){ return false; }
 }
 
+// Opened from the icon on a phone's home screen (see install.js)
+const icon = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
 let from = ss.get();
 const tag = readTag();
 let inside = false; try{ inside = own(new URL(ref).hostname); }catch(e){}
 const nav = (performance.getEntriesByType("navigation")[0] || {}).type || "navigate";
 const signIn = /access_token|error_description/.test(location.hash);
 if((tag || !inside) && nav === "navigate" && !signIn){
-  from = tag || guess(); ss.set(from); send("visit", from);
-  if(cameBack()) send("return", from);
+  from = tag || (icon ? {s:"homescreen", c:""} : guess()); ss.set(from); send("visit", from);
+  if(cameBack()){ send("return", from); try{ sessionStorage.setItem("ns-back", "1"); }catch(e){} }
 }
 if(!from) from = {s:"unknown", c:""};
+// The first time a phone opens the site from its icon counts as one phone that added it. iPhones don't
+// report the adding itself, and this works the same way on both.
+if(icon) try{ if(!localStorage.getItem("ns-app-added")){ localStorage.setItem("ns-app-added", "1"); send("app-added", from); } }catch(e){}
+window.NOSH_COUNT = event => send(event, from);   // for install.js
 
 const onClick = e => {
   if(e.type === "auxclick" && e.button !== 1) return;
