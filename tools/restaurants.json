@@ -1547,24 +1547,6 @@
   "w": "http://picnicbytheblackparrot.com/"
  },
  {
-  "id": "nyc-pies-and-fries-at-six-60-one",
-  "r": "nyc",
-  "n": "Pies and Fries at Six 60 One",
-  "a": "Manhattan",
-  "h": "UWS",
-  "ad": "661 Amsterdam Ave",
-  "c": "Pizza",
-  "m": "Dairy",
-  "q": "Pizza & fries",
-  "k": "OK",
-  "s": 0,
-  "g": [
-   40.7916,
-   -73.9721
-  ],
-  "w": "http://six60one.com/"
- },
- {
   "id": "nyc-polanco-social",
   "r": "nyc",
   "n": "Polanco Social",
