@@ -1547,24 +1547,6 @@
   "w": "http://picnicbytheblackparrot.com/"
  },
  {
-  "id": "nyc-pies-and-fries-at-six-60-one",
-  "r": "nyc",
-  "n": "Pies and Fries at Six 60 One",
-  "a": "Manhattan",
-  "h": "UWS",
-  "ad": "661 Amsterdam Ave",
-  "c": "Pizza",
-  "m": "Dairy",
-  "q": "Pizza & fries",
-  "k": "OK",
-  "s": 0,
-  "g": [
-   40.7916,
-   -73.9721
-  ],
-  "w": "http://six60one.com/"
- },
- {
   "id": "nyc-polanco-social",
   "r": "nyc",
   "n": "Polanco Social",
@@ -1594,12 +1576,13 @@
   "m": "Meat",
   "q": "Fried chicken",
   "k": "Verify",
-  "no": "Added Dec 27 (weekly update); order at the kiosk inside Polanco Social; hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 27 (weekly update); order at the kiosk inside Polanco Social, whose own certificate is from National Kosher Supervision (NKS); that certificate doesn't name Goodbird, and we have asked NKS about it",
   "s": 0,
   "g": [
    40.7845028,
    -73.974012
-  ]
+  ],
+  "pp": "$10–20"
  },
  {
   "id": "nyc-saba-s-pizza-uws",
@@ -8272,8 +8255,8 @@
   "c": "Takeout",
   "m": "Meat",
   "q": "Hot food & snacks",
-  "k": "Verify",
-  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (a 2018 Jewish Link article says Skver). In the Delta gas station",
+  "k": "New Square Kashrus Council",
+  "no": "Added Dec 30 (weekly update); in the Delta gas station",
   "s": 0,
   "g": [
    40.8685215,
@@ -13226,7 +13209,7 @@
   "m": "Dairy",
   "q": "French bakery cafe",
   "k": "KCL",
-  "no": "Added Dec 7 (new area)",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.10761,
@@ -15805,7 +15788,7 @@
   "m": "Meat",
   "q": "Boardwalk grill",
   "k": "JSOR",
-  "no": "Added Dec 7 (new area)",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Added Dec 7 (new area)",
   "s": 0,
   "g": [
    40.29943,
@@ -17297,7 +17280,7 @@
   "m": "Dairy",
   "q": "Ethiopian-Israeli",
   "k": "Rabbi Andre Malek",
-  "no": "Added Dec 7 (open-on-Shabbat sweep)",
+  "no": "Temporarily closed on Google Maps (Dec 2026); Added Dec 7 (open-on-Shabbat sweep)",
   "s": 0,
   "g": [
    40.82632,

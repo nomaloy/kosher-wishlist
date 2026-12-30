@@ -108,6 +108,7 @@
       ],
       "web": [
         {"id": "nyc-moss-cafe", "hours": [[420, 900]], "url": "https://www.mosscafeny.com/hoursandlocation"},
+        {"id": "nyc-b-h-dairy", "hours": [[420, 1020]], "url": "https://www.bandhdairykosher.com/"},
         {"id": "nyc-bhi-thursdays", "hours": [[1020, 1290]], "url": "https://www.bhithursdays.com/"},
         {"id": "westchester-hudson-bistro-bar", "hours": [[1050, 1290]], "url": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce"},
         {"id": "bergen-becca", "hours": [[990, 1530]], "url": "https://beccanj.com/nye2026/"},
@@ -138,6 +139,7 @@
         {"id": "shore-sheng-mao-sakura", "hours": [[720, 1320]], "url": "https://www.shengmaokosher.com/"}
       ],
       "unsure": [
+        {"id": "five-ondas-by-fuego", "why": "Google Maps listing has holiday hours entered as 5 to 5:30 PM (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-le-marais", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-sushi-by-bou-fins-scales", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"}
       ],
@@ -176,6 +178,8 @@
         {"id": "monsey-kapao-by-wok-tov", "hours": [[660, "s-138"]], "url": "https://kapaonow.com/"}
       ],
       "unsure": [
+        {"id": "li-zuckerbakers-bake-shop", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "essex-sweet-kneads-by-ridhima", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-kosher-deluxe", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-the-pickle-guys", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-taam-tov", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
