@@ -138,7 +138,6 @@
         {"id": "shore-sheng-mao-sakura", "hours": [[720, 1320]], "url": "https://www.shengmaokosher.com/"}
       ],
       "unsure": [
-        {"id": "nyc-pies-and-fries-at-six-60-one", "why": "Pies n' Fries at this address is marked permanently closed on Google Maps (seen Dec 30, 2026); the Six 60 One market there is open"},
         {"id": "nyc-le-marais", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-sushi-by-bou-fins-scales", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"}
       ],
@@ -179,7 +178,6 @@
       "unsure": [
         {"id": "li-zuckerbakers-bake-shop", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "essex-sweet-kneads-by-ridhima", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
-        {"id": "nyc-pies-and-fries-at-six-60-one", "why": "Pies n' Fries at this address is marked permanently closed on Google Maps (seen Dec 30, 2026); the Six 60 One market there is open"},
         {"id": "nyc-kosher-deluxe", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-the-pickle-guys", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
         {"id": "nyc-taam-tov", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
