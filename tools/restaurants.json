@@ -1576,12 +1576,13 @@
   "m": "Meat",
   "q": "Fried chicken",
   "k": "Verify",
-  "no": "Added Dec 27 (weekly update); order at the kiosk inside Polanco Social; hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "no": "Added Dec 27 (weekly update); order at the kiosk inside Polanco Social, whose own certificate is from National Kosher Supervision (NKS); that certificate doesn't name Goodbird, and we have asked NKS about it",
   "s": 0,
   "g": [
    40.7845028,
    -73.974012
-  ]
+  ],
+  "pp": "$10–20"
  },
  {
   "id": "nyc-saba-s-pizza-uws",
