@@ -41,7 +41,8 @@ const hits = t => {
     for (let u; (u = q.shift());) {
       const r = res[u] = { ids: by[u], hits: [], len: 0 };
       const c = await b.newContext({ ignoreHTTPSErrors: true });
-      try {
+      let timer; const limit = new Promise((_, no) => { timer = setTimeout(() => no(new Error("site took over 45 s")), 45000); });
+      const visit = async () => {
         const h = await read(c, u, 6000), host = new URL(h.url).host;
         r.len = h.t.length;
         hits(h.t).forEach(text => r.hits.push({ page: h.url, text }));
@@ -56,13 +57,16 @@ const hits = t => {
         for (const [, l] of next.slice(0, 4)) {
           try { const g = await read(c, l, 2500); hits(g.t).forEach(text => { if (!r.hits.some(x => x.text === text)) r.hits.push({ page: g.url, text }); }); } catch {}
         }
-      } catch (e) { r.err = String(e).slice(0, 160); }
-      await c.close().catch(() => {});
+      };
+      const v = visit(); v.catch(() => {});
+      try { await Promise.race([v, limit]); } catch (e) { r.err = String(e).slice(0, 160); }
+      clearTimeout(timer);
+      await Promise.race([c.close().catch(() => {}), new Promise(ok => setTimeout(ok, 5000))]);
     }
   };
-  await Promise.all(Array.from({ length: 10 }, work));
-  await b.close();
+  await Promise.all(Array.from({ length: 16 }, work));
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(out + "/holiday.json", JSON.stringify(res, null, 1));
   console.log(Object.values(res).filter(x => x.hits.length).length, "with hits", Object.values(res).filter(x => x.err).length, "errors");
+  process.exit(0);
 })();
