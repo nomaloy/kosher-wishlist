@@ -1,5 +1,5 @@
 {
-  "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day. An 'events' or 'web' entry with no url came from the restaurant by email and is credited to it.",
+  "_about": "Holiday guide pages built by build_pages.py. Hours come only from a place's own website (listed here with url and check date) or from OpenStreetMap via tools/hours.json. Never from Google. 'events' = the place's own site announces something for that date; 'web' = usual hours for that weekday from its own site (overrides OSM); 'closed' = its own site says closed that day. 'unsure' = left off the list for that day because something suggests it is closed (see 'why') but we have no source to cite. 'from' names the source when it isn't the place's website. An 'events' or 'web' entry with no url came from the restaurant by email and is credited to it.",
   "day_off": {
     "path": "/kosher/mlk-day-with-kids/",
     "label": "MLK Day with the kids",
@@ -89,7 +89,7 @@
       "path": "/kosher/new-years-eve/",
       "date": "2026-12-31",
       "checked": "2026-12-17",
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "label": "New Year's Eve",
       "title": "Kosher New Year's Eve 2026 · NYC & NJ Restaurants | NoshScore",
       "h1": "Kosher New Year's Eve 2026: where to eat on Dec 31",
@@ -100,10 +100,16 @@
         {"id": "nyc-talia-s-steakhouse-bar", "text": "New Year's Eve party on Thursday, Dec 31, 2026: seatings at 6, 8:15 and 10:45 PM, a $120 prix fixe (tax not included) or a smaller à la carte menu, live music and a DJ until 3 AM, and the ball drop on screen. Tables need a $50 deposit, credited to the bill.", "url": "https://taliassteakhouse.com/new-years-eve/"},
         {"id": "bergen-becca", "text": "Three prix fixe seatings on Thursday, Dec 31, tax and gratuity included: 4:30 to 6:30 PM and 6:30 to 8:30 PM at $150 a person with a glass of wine, then a countdown party from 8:30 PM to 1:30 AM at $225 (21 and over) with an open bar and a midnight toast. DJ from 7 PM. Prepaid on Resy, no refunds.", "url": "https://beccanj.com/nye2026/"},
         {"id": "nyc-wolf-lamb-steakhouse", "text": "Live jazz on Thursday, Dec 31, from 7:30 to 10 PM. To book, call 212-317-1950."},
-        {"id": "li-colbeh", "text": "Comedy night and soirée on Thursday, Dec 31, at the Great Neck restaurant.", "url": "https://colbeh.com/"},
-        {"id": "nyc-rothschild-tlv", "text": "Its website invites guests to celebrate New Year's Eve there on Dec 31, with table booking online.", "url": "https://rtrestaurant.com/"}
+        {"id": "li-colbeh", "text": "Comedy night and soirée on Thursday, Dec 31, at the Great Neck restaurant: doors open at 9 PM, $180 a person plus tax and service, with an open bar, the full dinner menu and a DJ.", "url": "https://colbeh.com/"},
+        {"id": "nyc-rothschild-tlv", "text": "Its website invites guests to celebrate New Year's Eve there on Dec 31, with table booking online.", "url": "https://rtrestaurant.com/"},
+        {"id": "li-dagim", "text": "New Year's Eve party on Thursday, Dec 31, from 8:30 PM to 1 AM, with music and a midnight champagne toast. Main seating starts at 8:30 PM, and early seating is available.", "url": "https://dagimrestaurant.com/great-neck-new-york-dagim-restaurant-events"},
+        {"id": "nyc-bhi-thursdays", "text": "Regular dinner on Thursday, Dec 31, from 5 to 9:30 PM, then a countdown from 9:30 PM. The countdown is by reservation, on WhatsApp only.", "url": "https://www.bhithursdays.com/"},
+        {"id": "nyc-tabernacle-steakhouse", "text": "Its website announces a New Year's Eve party. Ask the restaurant for times and prices.", "url": "https://www.tabernaclesteakhouse.com/"}
       ],
       "web": [
+        {"id": "nyc-moss-cafe", "hours": [[420, 900]], "url": "https://www.mosscafeny.com/hoursandlocation"},
+        {"id": "nyc-bhi-thursdays", "hours": [[1020, 1290]], "url": "https://www.bhithursdays.com/"},
+        {"id": "westchester-hudson-bistro-bar", "hours": [[1050, 1290]], "url": "https://www.wyndhamhotels.com/dolce/tarrytown-new-york/sleepy-hollow-hotel-a-dolce"},
         {"id": "bergen-becca", "hours": [[990, 1530]], "url": "https://beccanj.com/nye2026/"},
         {"id": "nyc-pongal", "hours": [[720, 1290]], "src": "owner"},
         {"id": "nyc-fortuna-nyc", "hours": [[690, 1440]], "src": "owner"},
@@ -131,6 +137,10 @@
         {"id": "hp-china-lee", "hours": [[660, 1260]], "url": "https://chinaleekosher.com/"},
         {"id": "shore-sheng-mao-sakura", "hours": [[720, 1320]], "url": "https://www.shengmaokosher.com/"}
       ],
+      "unsure": [
+        {"id": "nyc-le-marais", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "nyc-sushi-by-bou-fins-scales", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"}
+      ],
       "closed": []
     },
     {
@@ -138,7 +148,7 @@
       "path": "/kosher/new-years-day/",
       "date": "2027-01-01",
       "checked": "2026-12-17",
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "label": "New Year's Day lunch",
       "image": "/og-new-years-day-2x.png",
       "title": "Kosher Restaurants Open on New Year's Day 2027 · NYC & NJ",
@@ -149,6 +159,8 @@
       "highlight": {"title": "Bagels, delis and brunch", "match": "bagel|brunch|deli|appetizing", "intro": "The slow New Year's morning option. These bagel shops, delis and brunch spots post hours that have them open for Friday lunch."},
       "events": [],
       "web": [
+        {"id": "bergen-zadies-bake-shop", "hours": [[480, 840]], "url": "https://www.facebook.com/share/p/1dhVntkFxz/", "from": "its Facebook post"},
+        {"id": "nyc-sushi-spot", "hours": [[660, 875]], "url": "https://www.sushispot2.com/"},
         {"id": "nyc-pongal", "hours": [[720, 1320]], "src": "owner"},
         {"id": "nyc-bodhi-kosher-vegetarian", "hours": [[660, 1305]], "url": "https://www.veganbodhi.com/"},
         {"id": "nyc-2nd-ave-deli-murray-hill", "hours": [[660, 1200]], "url": "https://2ndavedeli.com/"},
@@ -162,6 +174,17 @@
         {"id": "hp-china-lee", "hours": [[660, 840]], "url": "https://chinaleekosher.com/"},
         {"id": "bergen-chopstix", "hours": [[690, 870]], "url": "https://www.chopstixusa.com/"},
         {"id": "monsey-kapao-by-wok-tov", "hours": [[660, "s-138"]], "url": "https://kapaonow.com/"}
+      ],
+      "unsure": [
+        {"id": "nyc-kosher-deluxe", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "nyc-the-pickle-guys", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "nyc-taam-tov", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "nyc-mellow-yellow", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "nyc-jerusalem-bagels", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "bergen-java-nut", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "bergen-nothing-bundt-cakes", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "bergen-pressed-elite-sandwich-bar", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"},
+        {"id": "nyc-bear-s-boomin-bakery", "why": "Google Maps listing has holiday hours entered as closed (seen Dec 30, 2026); its own site says nothing"}
       ],
       "closed": [
         {"id": "nyc-rothschild-tlv", "why": "closed Fridays, per its website", "url": "https://rtrestaurant.com/"},

@@ -273,11 +273,12 @@ def build_guides(site, data, urls, item, reg_url, headscore):
         chk = date.fromisoformat(G["checked"]).strftime("%B %-d, %Y")
         web = {x["id"]: x for x in G.get("web", []) if x["id"] in byid}
         closed = {x["id"]: x for x in G.get("closed", []) if x["id"] in byid}
+        unsure = {x["id"] for x in G.get("unsure", [])}   # signs it's closed that day, nothing we can cite: left off
         events = [x for x in G.get("events", []) if x["id"] in byid]
 
         def credit(x):
             """An entry with no url was sent in by the restaurant itself."""
-            return ("its website", x["url"]) if x.get("url") else ("the restaurant", "")
+            return (x.get("from") or "its website", x["url"]) if x.get("url") else ("the restaurant", "")
 
         def cite(src):
             t = f'({e(src[0])})'
@@ -304,7 +305,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
 
         rows = []
         for r in data:
-            if r["id"] in closed: continue
+            if r["id"] in closed or r["id"] in unsure: continue
             if re.search(r"temporarily closed|closed for", r.get("note") or "", re.I): continue
             if r["id"] in web:
                 ivs, src = web[r["id"]]["hours"], credit(web[r["id"]])
@@ -356,6 +357,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
                 if len(desc) <= 160: break
         body.append(f'<div class="card"><p style="margin:0">Holiday hours can change. Hours here are each place\'s usual {e(G["day_name"].split(",")[0])} hours, '
                     f'from its own website or OpenStreetMap, checked {chk}. '
+                    + ("Where a place announced different hours for the holiday, we show those. " if G["key"] in ("nye", "newyearsday") else "")
                     + {"christmas": "Most haven't posted special Christmas hours, so call ahead before you go.",
                        "newyearsday": "Some places open late or stay closed on New Year\'s Day, so call ahead before you go."}.get(
                            G["key"], "Book ahead for New Year\'s Eve, and call to check late hours.")
