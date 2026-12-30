@@ -6164,6 +6164,27 @@
   ]
  },
  {
+  "id": "bergen-foster-village-kosher-deli",
+  "r": "bergen",
+  "n": "Foster Village Kosher Deli",
+  "a": "Bergenfield",
+  "ad": "469 S Washington Ave, Bergenfield, NJ 07621",
+  "c": "Restaurant",
+  "m": "Meat",
+  "q": "Classic Jewish deli",
+  "k": "Self-certified",
+  "no": "Added Dec 30 (weekly update); its website says it is under Rabbi Dr. Bernard Rosenberg, Behr Kosher Supervision; not confirmed by him yet",
+  "s": 0,
+  "g": [
+   40.9132781,
+   -73.9964846
+  ],
+  "pp": "$10–30",
+  "w": "https://fostervillagekosherdeli.com/",
+  "ab": "Kosher deli open since 1966. Serves pastrami, corned beef and brisket sandwiches, homemade soups, knishes and stuffed cabbage.",
+  "os": 1
+ },
+ {
   "id": "bergen-benjy-s-kosher-pizza",
   "r": "bergen",
   "n": "Benjy's Kosher Pizza",
@@ -8149,6 +8170,62 @@
   "os": 1
  },
  {
+  "id": "bergen-dunkin-american-dream",
+  "r": "bergen",
+  "n": "Dunkin' (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.8094502,
+   -74.0669268
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "bergen-cinnabon-american-dream",
+  "r": "bergen",
+  "n": "Cinnabon (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Bakery",
+  "m": "Dairy",
+  "q": "Cinnamon rolls",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.8094502,
+   -74.0669268
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
+  "id": "bergen-red-mango-american-dream",
+  "r": "bergen",
+  "n": "Red Mango (American Dream)",
+  "a": "East Rutherford",
+  "ad": "1 American Dream Wy, East Rutherford, NJ 07073",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Frozen yogurt",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says Kof-K)",
+  "s": 0,
+  "g": [
+   40.8083798,
+   -74.0704425
+  ],
+  "os": 1
+ },
+ {
   "id": "bergen-playa-bowls-englewood",
   "r": "bergen",
   "n": "Playa Bowls (Englewood)",
@@ -8185,6 +8262,42 @@
   ],
   "w": "https://locations.ritasice.com/nj/englewood/1362",
   "os": 1
+ },
+ {
+  "id": "bergen-snaxit",
+  "r": "bergen",
+  "n": "Snaxit",
+  "a": "Englewood",
+  "ad": "475 NJ-4 W, Englewood, NJ 07631",
+  "c": "Takeout",
+  "m": "Meat",
+  "q": "Hot food & snacks",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (a 2018 Jewish Link article says Skver). In the Delta gas station",
+  "s": 0,
+  "g": [
+   40.8685215,
+   -73.9728034
+  ],
+  "pp": "$10–20"
+ },
+ {
+  "id": "bergen-the-good-neighbor-juice-bar",
+  "r": "bergen",
+  "n": "The Good Neighbor Juice Bar",
+  "a": "Englewood",
+  "ad": "18A S Dean St, Englewood, NJ 07631",
+  "c": "Cafe",
+  "m": "Pareve",
+  "q": "Juice & smoothies",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (a 2019 Jewish Link article says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.8929742,
+   -73.9749554
+  ],
+  "pp": "$10–20"
  },
  {
   "id": "bergen-rita-s-italian-ice-glen-rock",
@@ -8341,6 +8454,25 @@
   "os": 1
  },
  {
+  "id": "bergen-dunkin-teaneck",
+  "r": "bergen",
+  "n": "Dunkin' (Teaneck)",
+  "a": "Teaneck",
+  "ad": "1406 Teaneck Rd, Teaneck, NJ 07666",
+  "c": "Cafe",
+  "m": "Dairy",
+  "q": "Coffee & donuts",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (it was under Rabbi Elazar Teitz of Elizabeth, who has since died; other lists say the Elizabeth rabbinate)",
+  "s": 0,
+  "g": [
+   40.9000615,
+   -74.0003742
+  ],
+  "pp": "$1–10",
+  "os": 1
+ },
+ {
   "id": "bergen-popup-bagels-tenafly",
   "r": "bergen",
   "n": "PopUp Bagels (Tenafly)",
@@ -8377,6 +8509,25 @@
    -74.0317114
   ],
   "w": "https://www.playabowls.com/location/westwood",
+  "os": 1
+ },
+ {
+  "id": "bergen-playa-bowls-franklin-lakes",
+  "r": "bergen",
+  "n": "Playa Bowls (Franklin Lakes)",
+  "a": "Franklin Lakes",
+  "ad": "833 Franklin Lake Rd, Franklin Lakes, NJ 07417",
+  "c": "Dessert",
+  "m": "Dairy",
+  "q": "Açaí & smoothie bowls",
+  "k": "Verify",
+  "no": "Added Dec 30 (weekly update); hechsher not confirmed by the agency yet (YeahThatsKosher says National Kosher Supervision)",
+  "s": 0,
+  "g": [
+   40.9937932,
+   -74.2144704
+  ],
+  "pp": "$10–20",
   "os": 1
  },
  {

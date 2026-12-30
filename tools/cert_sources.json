@@ -14,12 +14,35 @@
   "asked": "2026-12-23",
   "k": "Verify"
  },
+ "bergen-cinnabon-american-dream": {
+  "asked": "2026-12-30",
+  "k": "Verify"
+ },
+ "bergen-dunkin-american-dream": {
+  "asked": "2026-12-30",
+  "k": "Verify"
+ },
+ "bergen-dunkin-teaneck": {
+  "asked": "2026-12-30",
+  "k": "Verify"
+ },
+ "bergen-foster-village-kosher-deli": {
+  "date": "2026-12-30",
+  "k": "Self-certified",
+  "said": "under the supervision of Rabbi Dr. Bernard Rosenberg, Behr Kosher Supervision",
+  "src": "restaurant's declaration",
+  "url": "https://fostervillagekosherdeli.com/"
+ },
  "bergen-mrs-fields-american-dream": {
   "asked": "2026-12-23",
   "k": "Verify"
  },
  "bergen-playa-bowls-englewood": {
   "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-playa-bowls-franklin-lakes": {
+  "asked": "2026-12-30",
   "k": "Verify"
  },
  "bergen-playa-bowls-hackensack": {
@@ -38,8 +61,20 @@
   "asked": "2026-12-23",
   "k": "Verify"
  },
+ "bergen-red-mango-american-dream": {
+  "asked": "2026-12-30",
+  "k": "Verify"
+ },
+ "bergen-snaxit": {
+  "asked": "2026-12-30",
+  "k": "Verify"
+ },
  "bergen-sweet-crunch-tanghulu-american-dream": {
   "asked": "2026-12-23",
+  "k": "Verify"
+ },
+ "bergen-the-good-neighbor-juice-bar": {
+  "asked": "2026-12-30",
   "k": "Verify"
  },
  "bergen-vegan-pastry-lab": {
