@@ -219,7 +219,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{e(image) if image else BASE + '/og-v4.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/fonts/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2) format('woff2')}}@font-face{{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500.woff2) format('woff2')}}@font-face{{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff2) format('woff2')}}@font-face{{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700.woff2) format('woff2')}}@font-face{{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/jakarta-600.woff2) format('woff2')}}@font-face{{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/jakarta-700.woff2) format('woff2')}}@font-face{{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/jakarta-800.woff2) format('woff2')}}</style>
 <link rel="stylesheet" href="/seo.css">
@@ -232,7 +232,7 @@ def page(path, title, desc, body, crumbs, jsonld=None, image=None, noindex=False
 </main>
 <footer><div class="wrap"><nav aria-label="Site"><a href="/">NoshScore</a><a href="/kosher/">Kosher restaurants by area</a><a href="/stories/">Food stories</a><a href="/#/about">About</a><a href="/#/rules">Review rules</a><a href="/#/contact">Contact us</a><a href="/#/privacy">Privacy</a><a href="https://whatsapp.com/channel/0029VbEgO544Y9lnNzrBAs3w" target="_blank" rel="noopener">Follow on WhatsApp</a></nav>
 <p>Scores are never for sale. Featured places are always labeled. Hours © OpenStreetMap contributors.</p></div></footer>
-<script defer src="/config.js"></script><script defer src="/track.js"></script>
+<script defer src="/config.js"></script><script defer src="/track.js"></script><script defer src="/install.js"></script>
 <!-- Cloudflare Web Analytics: visit counts only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "cb005e76929d4cefbeaec810d453b9dd", "spa": true}}'></script>
 </body></html>
 """
