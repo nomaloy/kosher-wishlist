@@ -7,8 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "scan = OSM + plain site read; browser = open the sites of places still without hours in a real browser"
+        description: "scan = OSM + plain site read; browser = open the sites of places still without hours in a real browser; holiday = look on listed places' sites for notices about the holiday dates below"
         default: scan
+      dates:
+        description: "holiday mode: words to look for (regex)"
+        default: "new year|\\bNYE\\b|holiday hours|\\bdec(ember|\\.)? ?31|\\b12/31|\\bjan(uary|\\.)? ?1(st)?\\b|\\b0?1/0?1\\b"
+      weekdays:
+        description: "holiday mode: weekdays of those dates, 0 = Sunday"
+        default: "4,5"
 
 permissions:
   contents: write
@@ -20,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Scan OSM and restaurant websites
-        if: inputs.mode != 'browser'
+        if: inputs.mode == 'scan'
         run: python3 -I tools/hours_scan.py tools/restaurants.json tools/hours.json /tmp/scan
       - name: Read the remaining sites with a real browser
         if: inputs.mode == 'browser'
@@ -28,6 +34,15 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1.49 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
           cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/pw/node_modules node tools/hours_browser.js tools/restaurants.json tools/hours.json /tmp/scan
+      - name: Look for holiday notices on the listed places' sites
+        if: inputs.mode == 'holiday'
+        env:
+          DATES: ${{ inputs.dates }}
+          WEEKDAYS: ${{ inputs.weekdays }}
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1.49 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/pw/node_modules node tools/holiday_scan.js noshscore/data/restaurants.json /tmp/scan "$DATES" "$WEEKDAYS"
       - name: Push results to the hours-scan-results branch
         run: |
           git fetch origin hours-scan-results 2>/dev/null && git checkout -B hours-scan-results origin/hours-scan-results || git checkout --orphan hours-scan-results
