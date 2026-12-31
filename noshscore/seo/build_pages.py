@@ -312,7 +312,7 @@ def build_guides(site, data, urls, item, reg_url, headscore):
             elif r.get("hours") and (r["hours"].get("w") or [])[dow:dow + 1]:
                 h = r["hours"]
                 ivs = h["w"][dow]
-                src = (("its website", h["url"]) if h.get("src") == "web" and h.get("url") else ("the restaurant", "") if h.get("src") == "owner" else ("OpenStreetMap", "https://www.openstreetmap.org/copyright"))
+                src = (("its website", h["url"]) if h.get("src") == "web" and h.get("url") else ("the restaurant", "") if h.get("src") in ("owner", "sign") else ("OpenStreetMap", "https://www.openstreetmap.org/copyright"))
             else:
                 continue
             if not ivs: continue
@@ -748,6 +748,9 @@ def main():
             if h.get("src") == "web" and re.match(r"https?://[^\s\"'<>]+$", h.get("url") or ""):
                 when = f', last checked {date.fromisoformat(h["cd"]).strftime("%B %-d, %Y")}' if h.get("cd") else ""
                 src = f'Hours from <a href="{e(h["url"])}" target="_blank" rel="noopener">{e(r["n"])}\'s website</a>{when}'
+            elif h.get("src") == "sign":
+                when = f', seen {date.fromisoformat(h["cd"]).strftime("%B %-d, %Y")}' if h.get("cd") else ""
+                src = f'Hours from the sign on the door at {e(r["n"])}{when}'
             elif h.get("src") == "owner":
                 when = f', {date.fromisoformat(h["cd"]).strftime("%B %-d, %Y")}' if h.get("cd") else ""
                 src = f'Hours sent to NoshScore by {e(r["n"])}{when}'
