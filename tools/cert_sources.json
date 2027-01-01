@@ -266,6 +266,14 @@
   "asked": "2026-12-23",
   "k": "Verify"
  },
+ "li-sobol-great-neck": {
+  "k": "Verify",
+  "since": "2027-01-01"
+ },
+ "li-sobol-long-beach": {
+  "k": "Verify",
+  "since": "2027-01-01"
+ },
  "monsey-berry-burst-kosher": {
   "asked": "2026-12-27",
   "k": "Verify"
@@ -474,6 +482,18 @@
   "src": "certificate",
   "until": "2027-05-16",
   "url": "https://www.instagram.com/plovcenter.nyc/"
+ },
+ "nyc-krispy-kreme-fordham": {
+  "k": "Verify",
+  "since": "2027-01-01"
+ },
+ "nyc-krispy-kreme-penn-station": {
+  "k": "Verify",
+  "since": "2027-01-01"
+ },
+ "nyc-krispy-kreme-staten-island": {
+  "k": "Verify",
+  "since": "2027-01-01"
  },
  "nyc-l-amour-restaurant": {
   "k": "Verify",
